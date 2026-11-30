@@ -79,8 +79,22 @@ data/demo/                19 văn bản hư cấu của bản demo + 3 câu mẫ
 Đã có và đã test (chạy được không cần mạng): metric, BM25, RRF, định dạng dữ liệu, runner chạy đầu-cuối với BM25
 trên kho demo.
 
-Đã viết nhưng **chưa chạy thử** vì cần HippoRAG 2, model embedding và khoá Azure: `dense`, `hybrid`, `hippo.py`.
-Logic của `hippo.py` lấy từ hàm `ablation()` trong `build_index.py` của bản demo.
+Cả 7 phương pháp đã chạy trên kho demo (3 câu). Hạng của mọi gold pid khớp bảng “Hạng của đoạn cần tìm” trong
+README của bản demo; `tests/test_demo_hippo_ranks.py` giữ các con số đó làm test hồi quy (tự bỏ qua khi chưa cài
+HippoRAG 2 hoặc chưa có `.env`). Muốn chạy mà không gọi lại LLM để lập chỉ mục thì chép `outputs/hipporag/`
+từ bản demo sang.
+
+Kết quả demo (chỉ để kiểm tra code, 3 câu không đủ để kết luận gì):
+
+| Phương pháp | recall@5 | ndcg@10 | mrr |
+|---|---:|---:|---:|
+| bm25 | 0.444 | 0.274 | 0.215 |
+| dense | 0.667 | 0.615 | 0.456 |
+| hybrid | 0.444 | 0.439 | 0.292 |
+| hipporag2 | 0.889 | 0.523 | 0.389 |
+| vihippo-doc | 0.889 | 0.479 | 0.333 |
+| vihippo | 0.889 | 0.479 | 0.333 |
+| vihippo-inherit | 0.889 | 0.666 | 0.611 |
 
 Còn phải làm:
 1. **Kho văn bản thật** (khoảng 300 văn bản từ Cổng TTĐT Chính phủ và trang của một số trường): thu thập, chuyển về
