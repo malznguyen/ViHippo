@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vihippo"
+version = "0.1.0"
+description = "Truy xuất đa bước trên đồ thị tri thức văn bản hành chính tiếng Việt dựa trên HippoRAG 2"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "numpy>=1.26",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+# Truy xuất vector và lai. HippoRAG 2 cài riêng từ repo chính chủ (xem README).
+dense = ["sentence-transformers>=3.0,<4"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["vihippo"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["third_party"]

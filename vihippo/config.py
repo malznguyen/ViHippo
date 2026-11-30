@@ -1,0 +1,30 @@
+"""Cấu hình chung cho ViHippo (đọc từ biến môi trường, có giá trị mặc định)."""
+import os
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "data"
+DEMO_CORPUS_DIR = DATA_DIR / "demo" / "corpus"
+CORPUS_DIR = Path(os.getenv("VIHIPPO_CORPUS_DIR", DEMO_CORPUS_DIR))
+OUTPUT_DIR = Path(os.getenv("VIHIPPO_OUTPUT_DIR", ROOT / "outputs" / "hipporag"))  # đồ thị, embedding, OpenIE, cache LLM
+RUNS_DIR = ROOT / "outputs" / "runs"  # kết quả đánh giá
+
+# Ngày tham chiếu khi xét hiệu lực. Cố định để kết quả chạy lại được.
+REFERENCE_DATE = os.getenv("VIHIPPO_REFERENCE_DATE", "2026-11-13")
+
+# bge-m3 là mặc định của bản demo. Trên kho thật của GMRAG, AITeamVN/Vietnamese_Embedding
+# đạt recall@10 0.970 (embed-ab, 322 đoạn, 67 câu): nên thử làm biến thể.
+EMBEDDING_MODEL = os.getenv("VIHIPPO_EMBEDDING", "BAAI/bge-m3")
+
+# Tham số truy xuất
+TOP_K = 5  # = qa_top_k mặc định của HippoRAG 2 (paper §4.4); đề cương dùng Recall@5
+SUPERSEDED_FACTOR = float(os.getenv("VIHIPPO_SUPERSEDED_FACTOR", "0.5"))  # giảm điểm đoạn đã bị sửa
+BELONG_WEIGHT = 0.5  # cạnh đoạn văn – văn bản chứa nó
+
+
+def load_env():
+    try:
+        from dotenv import load_dotenv
+        load_dotenv(ROOT / ".env")
+    except ImportError:
+        pass
