@@ -36,9 +36,18 @@ def _stream_text(obj) -> str:
         data = obj.get_data()
     except Exception:  # noqa: BLE001
         return ""
-    out = [m.group(1) for m in re.finditer(STR + rb"\s*Tj", data)]
-    for m in re.finditer(rb"\[(.*?)\]\s*TJ", data, re.DOTALL):
-        out.append(b"".join(re.findall(STR, m.group(1))))
+    out = []
+    # Dò toán tử trước để tránh quét lặp qua các stream hình ảnh lớn không có dấu đóng ngoặc.
+    for op in re.finditer(rb"\bT[jJ]\b", data):
+        tail = data[max(0, op.start() - 8192):op.start()].rstrip()
+        if op.group() == b"Tj" and tail.endswith(b")"):
+            strings = re.findall(STR, tail)
+            if strings:
+                out.append(strings[-1])
+        elif op.group() == b"TJ" and tail.endswith(b"]"):
+            start = tail.rfind(b"[")
+            if start >= 0:
+                out.append(b"".join(re.findall(STR, tail[start + 1:-1])))
     return " ".join(x.decode("latin-1", "ignore") for x in out)
 
 

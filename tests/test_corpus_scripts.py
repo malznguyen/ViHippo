@@ -308,6 +308,16 @@ def test_pdf_meta_nothing_embedded(tmp_path):
     assert not pdf_meta.read_embedded(f).found
 
 
+def test_pdf_annotation_stream_text_ignores_large_unclosed_arrays():
+    import pdf_meta
+
+    class Stream:
+        def get_data(self):
+            return b"[" * 1_000_000 + b" (First) Tj [(Second) -10 (Third)] TJ"
+
+    assert pdf_meta._stream_text(Stream()) == "First SecondThird"
+
+
 def test_blank_number_and_date_filled_from_verified_supplement():
     raw = ["ĐẠI HỌC HUẾ", "Số: /QĐ-ĐHH Thừa Thiên Huế, ngày tháng 8 năm 2022", "QUYẾT ĐỊNH",
            "Về việc sửa đổi một số điều của Quy chế", "Điều 1. Sửa đổi", "1. Sửa đổi khoản 2 Điều 5 như sau:"]
