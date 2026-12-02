@@ -1,0 +1,67 @@
+[
+  {
+    "doc_key": "VHU-KTTC-000",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Biểu đồ đào tạo năm học 2025 - 2026 11 tháng 01 năm 2024",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/kttc/file%2025-26/VHU%20KH32.MYH25%20Bieu%20do%20dao%20tao%20nam%20hoc%202025-2026%20bac%20dai%20hoc%2025082025.pdf",
+    "source_page": "https://kttc.vhu.edu.vn/vi/quy-dinh-quyet-dinh/bieu-do-dao-tao-nam-hoc-2023-2024-0356",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "VHU-KTTC-001",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Biểu đồ đào tạo năm học 2025 - 2026 11 tháng 01 năm 2024",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/kttc/VHU%20QLDT%20KH33.MYH23%20Bieu%20do%20dao%20tao%20nam%20hoc%202023-2024%20bac%20sau%20dai%20hoc%20-%20dai%20hoc%2028072023.pdf",
+    "source_page": "https://kttc.vhu.edu.vn/vi/quy-dinh-quyet-dinh/bieu-do-dao-tao-nam-hoc-2023-2024-0356",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "VHU-KTTC-002",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Quy đinh hướng dẫn viết báo cáo thực tập tốt nghiệp ngành Tài chính - Ngân hàng 07 tháng 03 năm 2023",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/kttc/KTTC.Quy%20dinh%20bao%20cao%20Thuc%20tap%20TN.TCNH_6.2021.pdf",
+    "source_page": "https://kttc.vhu.edu.vn/vi/quy-dinh-quyet-dinh/quy-dinh-huong-dan-viet-bao-cao-thuc-tap-tot-nghiep",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "VHU-KTTC-003",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Quy định năng lực ngoại ngữ, công nghệ thông tin và kỹ năng mềm của sinh viên tốt nghiệp đại học và cao đẳng áp dụng từ khóa tuyển sinh 2018 16 tháng 02 năm 2023",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/qldt/VHU_QD%20806%20Ban%20hanh%20Quy%20dinh%20CDR.pdf",
+    "source_page": "https://kttc.vhu.edu.vn/vi/quy-dinh-quyet-dinh/quy-dinh-nang-luc-ngoai-ngu-cong-nghe-thong-tin-va-ky-nang-mem-cua-sinh-vien-tot-nghiep-dai-hoc-va-cao-dang-ap-dung-tu-khoa-tuyen-sinh-2018-2437",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "VHU-KTTC-004",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Quy định thực hiện khóa luận, đồ án tốt nghiệp của Trường Đại học Văn Hiến 16 tháng 02 năm 2023",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/qldt/QLDT_QuyDinhLamKhoaLuan_DoAnTotNghiep.pdf",
+    "source_page": "https://kttc.vhu.edu.vn/vi/quy-dinh-quyet-dinh/quy-dinh-thuc-hien-khoa-luan-do-an-tot-nghiep-cua-truong-dai-hoc-van-hien-5857",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  }
+]
