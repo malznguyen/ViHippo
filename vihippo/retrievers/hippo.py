@@ -86,55 +86,94 @@ class HippoRetriever:
         return cached
 
     def ranked_pids(self, question: str) -> list[tuple[str, float]]:
-        eng, v = self.engine, self.variant
-        full_graph, superseded = eng.graph, eng.superseded_idx
-        try:
-            if not v.doc_layer:
-                eng.graph = self._graph_without_doc_layer()
-            elif v.graph_mode != "full":
-                eng.graph = self._graph_for_mode(v.graph_mode)
-            eng.superseded_idx = superseded if v.penalty else set()
-            question = eng.prepare_query(question)
-            eng.get_query_embeddings([question])
-            fact_scores = eng.get_fact_scores(question)
-            top_idx, top_facts, _ = eng.rerank_facts(question, fact_scores)
-            used_ppr = bool(top_facts or eng._query_refs)
-            if top_facts:
-                eng.graph_search_with_fact_entities(
-                    question,
-                    eng.global_config.linking_top_k,
-                    fact_scores,
-                    top_facts,
-                    top_idx,
-                    eng.global_config.passage_node_weight,
-                )
-                raw = eng._last_raw_doc_scores
-            elif eng._query_refs:
-                eng.run_ppr(np.zeros(eng.graph.vcount()), eng.global_config.damping)
-                raw = eng._last_raw_doc_scores
-            else:  # không còn bộ ba sau khi lọc: HippoRAG 2 rơi về truy xuất vector
-                ids, scores = eng.dense_passage_retrieval(question)
-                raw = np.zeros(len(eng.passage_node_keys))
-                raw[ids] = scores
-            if v.validity is not None:
-                from .. import config as C
-                from ..validity import apply_validity
-
-                order = np.argsort(raw)[::-1]
-                ranked = [(eng.key_to_pid[eng.passage_node_keys[i]], float(raw[i])) for i in order]
-                if C.FUSE_DENSE and used_ppr:
-                    from .base import reciprocal_rank_fusion
-
-                    dense_ids, dense_scores = eng.dense_passage_retrieval(question)
-                    dense = [(eng.key_to_pid[eng.passage_node_keys[i]], float(score))
-                             for i, score in zip(dense_ids, dense_scores)]
-                    ranked = reciprocal_rank_fusion([ranked, dense], C.RRF_K)
-                mode = C.VALIDITY_MODE if v.validity == "configured" else v.validity
-                return apply_validity(ranked, eng.corpus, mode, inherit=v.inherit)
-            order, ordered_scores = eng.apply_validity(raw, inherit=v.inherit)
-        finally:
-            eng.graph, eng.superseded_idx = full_graph, superseded
-        return [(eng.key_to_pid[eng.passage_node_keys[i]], float(s)) for i, s in zip(order, ordered_scores)]
+        return retrieve_pipeline(self.engine, question, self.variant, graphs=self).ranking
 
     def retrieve(self, question: str, k: int) -> list[tuple[str, float]]:
         return self.ranked_pids(question)[:k]
+
+
+@dataclass
+class PipelineResult:
+    question: str
+    normalized_query: str
+    variant: str
+    doc_refs: list[dict]
+    seeds: list[dict]
+    kept: list
+    ppr_ranking: list[tuple[str, float]]
+    vector_ranking: list[tuple[str, float]]
+    fused_ranking: list[tuple[str, float]]
+    ranking: list[tuple[str, float]]
+    statuses: dict[str, str]
+    fallback: str | None
+    ppr_vector: list[float]
+
+
+def retrieve_pipeline(engine, question, variant, graphs=None) -> PipelineResult:
+    """Một luồng duy nhất cho truy xuất và giải thích, khôi phục đồ thị kể cả khi có lỗi."""
+    from .. import config as C
+    from ..validity import apply_validity
+    from .base import reciprocal_rank_fusion
+
+    v = VARIANTS[variant] if isinstance(variant, str) else variant
+    graphs = graphs or HippoRetriever(engine, v.name)
+    eng = engine
+    if not eng.ready_to_retrieve:
+        eng.prepare_retrieval_objects()
+    full_graph, superseded = eng.graph, eng.superseded_idx
+    try:
+        if not v.doc_layer:
+            eng.graph = graphs._graph_without_doc_layer()
+        elif v.graph_mode != "full":
+            eng.graph = graphs._graph_for_mode(v.graph_mode)
+        eng.superseded_idx = superseded if v.penalty else set()
+        normalized = eng.prepare_query(question)
+        refs = [vars(ref).copy() for ref in eng._query_refs]
+        eng.get_query_embeddings([normalized])
+        fact_scores = eng.get_fact_scores(normalized)
+        top_idx, top_facts, _ = eng.rerank_facts(normalized, fact_scores)
+        used_ppr = bool(top_facts or eng._query_refs)
+        fallback = None
+        if top_facts:
+            eng.graph_search_with_fact_entities(normalized, eng.global_config.linking_top_k, fact_scores,
+                                                top_facts, top_idx, eng.global_config.passage_node_weight)
+            raw = eng._last_raw_doc_scores
+        elif eng._query_refs:
+            fallback = "ppr_doc_refs"
+            eng.run_ppr(np.zeros(eng.graph.vcount()), eng.global_config.damping)
+            raw = eng._last_raw_doc_scores
+        else:
+            fallback = "dense"
+            ids, scores = eng.dense_passage_retrieval(normalized)
+            raw = np.zeros(len(eng.passage_node_keys))
+            raw[ids] = scores
+        def pid_for(index):
+            return eng.key_to_pid[eng.passage_node_keys[index]]
+        vector_ids, vector_scores = eng.dense_passage_retrieval(normalized)
+        dense = [(pid_for(i), float(score)) for i, score in zip(vector_ids, vector_scores)]
+        order = np.argsort(raw)[::-1]
+        ranked = [(pid_for(i), float(raw[i])) for i in order]
+        ppr_ranking = list(ranked) if used_ppr else []
+        fused = (reciprocal_rank_fusion([ranked, dense], C.RRF_K)
+                 if v.validity is not None and C.FUSE_DENSE and used_ppr else list(ranked))
+        if v.validity is not None:
+            mode = C.VALIDITY_MODE if v.validity == "configured" else v.validity
+            final = apply_validity(fused, eng.corpus, mode, inherit=v.inherit)
+        else:
+            legacy_order, legacy_scores = eng.apply_validity(raw, inherit=v.inherit)
+            final = [(pid_for(i), float(score)) for i, score in zip(legacy_order, legacy_scores)]
+        statuses = {pid: eng.corpus.passages[pid].status for pid, _ in final}
+        seeds = []
+        reset = getattr(eng, "_last_reset", None) if used_ppr else None
+        if reset is not None and hasattr(eng, "_node_info"):
+            for idx in np.flatnonzero(reset > 0):
+                info = eng._node_info(int(idx))
+                info["weight"] = float(reset[idx])
+                seeds.append(info)
+            seeds.sort(key=lambda seed: -seed["weight"])
+        ppr = getattr(eng, "_last_ppr", None) if used_ppr else None
+        return PipelineResult(question, normalized, v.name, refs, seeds, [list(f) for f in top_facts],
+                              ppr_ranking, dense, fused, final, statuses, fallback,
+                              [] if ppr is None else np.asarray(ppr, dtype=float).tolist())
+    finally:
+        eng.graph, eng.superseded_idx = full_graph, superseded

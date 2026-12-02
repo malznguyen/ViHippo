@@ -49,3 +49,29 @@ def test_gold_rank_matches_demo(retrievers, question, pid):
         ranked = [p for p, _ in retrievers[name].ranked_pids(question)]
         got.append(ranked.index(pid) + 1)
     assert tuple(got) == EXPECTED[(question, pid)]
+
+
+def test_explain_matches_retriever_for_all_legacy_variants(retrievers):
+    for name, retriever in retrievers.items():
+        result = retriever.retrieve(Q1, 5)
+        explained = retriever.engine.explain(Q1, top_k=5, variant=name)
+        assert [(p["pid"], p["score"]) for p in explained["passages"]] == result
+
+
+def test_explain_matches_new_variants_when_indexes_exist():
+    from vihippo.corpus import load_corpus
+    from vihippo.eval.runner import build_retrievers
+
+    profiles = ("orig", "v2", "v2-fixed")
+    if any(not list((C.OUTPUT_DIR / profile).glob("*/openie_state.json")) for profile in profiles):
+        pytest.skip("new profile indexes are not present")
+    C.load_env()
+    corpus = load_corpus(C.DEMO_CORPUS_DIR, reference_date=C.REFERENCE_DATE)
+    names = ["hipporag2", "vihippo", "vihippo-no-structchunk", "vihippo-no-rules",
+             "vihippo-uniform-weights", "vihippo-no-validity"]
+    built = build_retrievers(names, corpus)
+    for name, retriever in built.items():
+        expected = retriever.retrieve(Q1, 5)
+        engine = retriever.base.engine if name == "vihippo-no-structchunk" else retriever.engine
+        explained = engine.explain(Q1, top_k=5, variant=name)
+        assert [(p["pid"], p["score"]) for p in explained["passages"]] == expected

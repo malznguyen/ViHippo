@@ -333,92 +333,29 @@ class ViHippoRAG(HippoRAG):
         return rows
 
     # ------------------------------------------------------------- truy xuất
-    def explain(self, query: str, top_k: int = C.TOP_K) -> dict:
-        if not self.ready_to_retrieve:
-            self.prepare_retrieval_objects()
-        original_query = query
-        query = self.prepare_query(query)
-        self.get_query_embeddings([query])
-        fact_scores = self.get_fact_scores(query)
-        order = np.argsort(fact_scores)[::-1]
-        fact_rows = self.fact_embedding_store.get_rows([self.fact_node_keys[i] for i in order[:10]])
-        import ast
-        candidates = [{"fact": list(ast.literal_eval(fact_rows[self.fact_node_keys[i]]["content"])),
-                       "score": float(fact_scores[i]), "to_llm": rank < self.global_config.linking_top_k}
-                      for rank, i in enumerate(order[:10])]
+    def explain(self, query: str, top_k: int = C.TOP_K, variant: str | None = None) -> dict:
+        """Trình bày các tầng của cùng pipeline mà retriever sử dụng."""
+        from .retrievers.hippo import retrieve_pipeline
 
-        top_idx, top_facts, _ = self.rerank_facts(query, fact_scores)
-        kept = [list(f) for f in top_facts]
-        reasons = self.rerank_filter.last_reasons()
-        trace = {"query": original_query, "normalized_query": query,
-                 "doc_refs": [vars(ref) for ref in self._query_refs], "candidates": candidates, "kept": kept, "filter_reasons": reasons,
-                 "filter_raw": self.rerank_filter.last_response}
+        variant = variant or ("vihippo-legacy" if self.profile == "legacy-v1" else
+                              "hipporag2" if self.profile == "orig" else "vihippo")
+        result = retrieve_pipeline(self, query, variant)
 
-        if not top_facts and self._query_refs:
-            ids, scores = self.run_ppr(np.zeros(self.graph.vcount()), self.global_config.damping)
-            raw = self._last_raw_doc_scores
-            trace["fallback"] = "Không còn bộ ba; PPR dùng tham chiếu văn bản."
-            trace.update(seeds=[], top_nodes=[], iterations=None, graph=None)
-            for name, inh in (("passages", False), ("passages_inherit", True)):
-                o, sc = self.apply_validity(raw, inherit=inh)
-                trace[name] = [self._passage_row(int(i), score, raw[int(i)]) for i, score in zip(o[:top_k], sc[:top_k])]
-            trace["passages_top10"] = trace["passages"]
-            return trace
-        if not top_facts:
-            ids, scores = self.dense_passage_retrieval(query)
-            trace["fallback"] = "Không còn bộ ba nào sau khi lọc → dùng truy xuất vector (như HippoRAG 2 gốc)."
-            # vẫn áp hệ số hiệu lực
-            raw = np.zeros(len(self.passage_node_keys))
-            raw[ids] = scores
-            trace.update(seeds=[], top_nodes=[], iterations=None, graph=None)
-            for name, inh in (("passages", False), ("passages_inherit", True)):
-                o, sc = self.apply_validity(raw, inherit=inh)
-                trace[name] = [self._passage_row(int(i), s_, raw[int(i)]) for i, s_ in zip(o[:top_k], sc[:top_k])]
-            trace["passages_top10"] = trace["passages"]
-            return trace
+        def rows(ranking):
+            corpus = self.corpus
+            if hasattr(corpus, "chunk_to_pids"):
+                from .chunking import expand_chunk_ranking
 
-        ids, scores = self.graph_search_with_fact_entities(
-            query=query, link_top_k=self.global_config.linking_top_k, query_fact_scores=fact_scores,
-            top_k_facts=top_facts, top_k_fact_indices=top_idx, passage_node_weight=self.global_config.passage_node_weight)
+                ranking = expand_chunk_ranking(ranking, corpus.chunk_to_pids)
+                corpus = corpus.original
+            return [{"pid": pid, "score": score, "status": corpus.passages[pid].status,
+                     "citation": corpus.passages[pid].citation} for pid, score in ranking[:top_k]]
 
-        reset = self._last_reset
-        seed_idx = [int(i) for i in np.argsort(reset)[::-1] if reset[i] > 0]
-        seeds = []
-        for i in seed_idx:
-            info = self._node_info(i)
-            info["weight"] = float(reset[i])
-            seeds.append(info)
-        phrase_seeds = [s for s in seeds if s["type"] == "cụm từ"]
-        passage_seeds = [s for s in seeds if s["type"] == "đoạn văn"]
-        trace["seeds"] = phrase_seeds + passage_seeds[:5]
-        trace["n_passage_seeds"] = len(passage_seeds)
-
-        ppr = self._last_ppr
-        top_nodes = []
-        for i in np.argsort(ppr)[::-1][:20]:
-            info = self._node_info(int(i))
-            info["ppr"] = float(ppr[i])
-            info["is_seed"] = bool(reset[i] > 0 and info["type"] == "cụm từ")
-            top_nodes.append(info)
-        trace["top_nodes"] = top_nodes
-
-        raw = self._last_raw_doc_scores
-        trace["passages"] = [self._passage_row(int(i), s, raw[int(i)]) for i, s in zip(ids[:top_k], scores[:top_k])]
-        trace["passages_top10"] = [self._passage_row(int(i), s, raw[int(i)]) for i, s in zip(ids[:10], scores[:10])]
-        o2, s2 = self.apply_validity(raw, inherit=True)
-        trace["passages_inherit"] = [self._passage_row(int(i), s, raw[int(i)]) for i, s in zip(o2[:top_k], s2[:top_k])]
-        trace["passages_inherit_top10"] = [self._passage_row(int(i), s, raw[int(i)]) for i, s in zip(o2[:10], s2[:10])]
-        trace["iterations"] = self.ppr_iterations(reset, self.global_config.damping)
-
-        # đồ thị con quanh hạt giống và kết quả để vẽ
-        show = [i for i in np.argsort(ppr)[::-1][:28]]
-        show += [s for s in seed_idx if self._node_info(s)["type"] == "cụm từ"]
-        top_passage_v = [self.passage_node_idxs[int(i)] for i in ids[:C.TOP_K]]
-        show += top_passage_v
-        trace["graph"] = self.subgraph(list(dict.fromkeys(int(i) for i in show)),
-                                       highlight={int(i): float(reset[i]) for i in seed_idx if self._node_info(int(i))["type"] == "cụm từ"})
-        trace["graph"]["top_passages"] = top_passage_v
-        return trace
+        return {"query": result.question, "normalized_query": result.normalized_query,
+                "variant": result.variant, "doc_refs": result.doc_refs, "seeds": result.seeds,
+                "kept": result.kept, "fallback": result.fallback, "ppr": rows(result.ppr_ranking),
+                "vector": rows(result.vector_ranking), "rrf": rows(result.fused_ranking),
+                "passages": rows(result.ranking)}
 
     def baseline(self, query: str, top_k: int = C.TOP_K) -> dict:
         if not self.ready_to_retrieve:
