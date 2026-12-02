@@ -74,7 +74,9 @@ class HippoRetriever:
         cached = getattr(self.engine, key, None)
         if cached is None:
             cached = self.engine.graph.copy()
-            relation_edges = [e.index for e in cached.es if e["edge_kind"] not in (None, "thuoc_van_ban")]
+            from ..corpus import RELATION_WEIGHTS
+
+            relation_edges = [e.index for e in cached.es if e["edge_kind"] in RELATION_WEIGHTS]
             if mode == "no-rules":
                 cached.delete_edges(relation_edges)
             else:

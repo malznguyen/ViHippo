@@ -104,3 +104,23 @@ def test_hippo_fuses_ppr_and_dense_only_after_ppr(monkeypatch):
     assert fused[0][1] == fused[1][1]
     engine.has_facts = False
     assert retriever.ranked_pids("q") == [("b", 0.8), ("a", 0.2)]
+
+
+def test_graph_ablations_preserve_fact_and_synonym_edges():
+    from types import SimpleNamespace
+
+    import pytest
+
+    from vihippo.retrievers.hippo import HippoRetriever
+
+    igraph = pytest.importorskip("igraph")
+    graph = igraph.Graph(n=4, edges=[(0, 1), (1, 2), (2, 3), (0, 3)])
+    graph.es["edge_kind"] = ["fact", "synonym", "thuoc_van_ban", "sua_doi"]
+    graph.es["weight"] = [3.0, 0.9, 0.5, 3.0]
+    engine = SimpleNamespace(graph=graph, ready_to_retrieve=True)
+    retriever = HippoRetriever(engine, "vihippo-no-rules")
+    reduced = retriever._graph_for_mode("no-rules")
+    assert reduced.es["edge_kind"] == ["fact", "synonym", "thuoc_van_ban"]
+    uniform = retriever._graph_for_mode("uniform")
+    assert uniform.es["weight"] == [3.0, 0.9, 0.5, 1.0]
+    assert graph.es["weight"] == [3.0, 0.9, 0.5, 3.0]

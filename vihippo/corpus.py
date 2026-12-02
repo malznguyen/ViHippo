@@ -369,7 +369,8 @@ def load_corpus(corpus_dir: Path, core_files: Optional[set] = None, reference_da
     rules = [
         ("thay_the", re.compile(r"\bthay\s+thế\s+(?P<attached>quy\s+(?:chế|định)\b[^.;\n]*?"
                                  r"ban\s+hành\s+kèm\s+theo\s+)" + doc_ref, re.IGNORECASE)),
-        ("thay_the", re.compile(r"\bthay\s+thế\s+" + doc_ref, re.IGNORECASE)),
+        ("thay_the", re.compile(r"\bthay\s+thế\s+(?:(?:khoản\s+(?P<khoan>\d+)\s+)?"
+                                r"điều\s+(?P<dieu>\d+)\s+của\s+)?" + target_ref, re.IGNORECASE)),
         ("bai_bo", re.compile(r"\bbãi\s+bỏ\s+(?:(?:khoản\s+(?P<khoan>\d+)\s+)?"
                               r"điều\s+(?P<dieu>\d+)\s+của\s+)?" + target_ref, re.IGNORECASE)),
         ("bo_sung", re.compile(r"\bbổ\s+sung\s+(?:khoản\s+(?P<khoan>\d+)\s+vào\s+"

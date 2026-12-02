@@ -41,6 +41,8 @@ def test_legal_targets_and_attached_documents():
     assert corpus.docs[old(6)].status == "valid"
     assert corpus.passages[f"{old(6)}#Đ2.K1"].status == "repealed"
     assert corpus.passages[f"{old(6)}#Đ2.K2"].status == "repealed"
+    assert corpus.passages[f"{old(8)}#Đ2.K2"].status == "repealed"
+    assert corpus.docs[old(8)].status == "valid"
     assert corpus.docs[old(7)].status == "expired"
     assert corpus.docs[attached(7)].status == "expired"
     assert corpus.docs[old(9)].status == "expired"

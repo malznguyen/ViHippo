@@ -37,21 +37,45 @@ copy .env.example .env   # điền Azure OpenAI
 ```powershell
 .venv\Scripts\python -m vihippo.eval.runner --questions data/demo/questions.jsonl --methods bm25
 .venv\Scripts\python -m vihippo.eval.runner --questions data/viadmin_mhqa.jsonl --corpus data/corpus `
-    --methods bm25,dense,hybrid,hipporag2,vihippo-doc,vihippo,vihippo-inherit
+    --split dev --methods bm25,dense,hybrid,hybrid+validity,hipporag1,hipporag2,vihippo
 ```
 
-Kết quả nằm trong `outputs/runs/<thời điểm>/`: `ranks.jsonl` (hạng từng câu, để phân tích lỗi),
-`summary.json` và `summary.md` (bảng theo nhóm `all` / `graph` / `manual`).
+Runner hỏi xác nhận trước khi gọi OpenIE cho các đoạn chưa có trong hồ sơ chỉ mục; thêm `--yes` để bỏ qua
+câu hỏi. Chỉ lập chỉ mục mới khi đã kiểm tra chi phí. Kết quả trong `outputs/runs/<thời điểm>/` gồm
+`ranks.jsonl`, `summary.json`, `summary.md`. Câu `unanswerable` được giữ trong kết quả nhưng không tính vào
+trung bình Recall@5, nDCG@10 và MRR; báo cáo tách `all`, `graph`, `manual`, loại câu và số hop.
 
-| Tên phương pháp | Là gì |
+| Phương pháp | Cấu hình |
 |---|---|
-| `bm25` | BM25 Okapi trên âm tiết (k1 = 1.5, b = 0.75) |
-| `dense` | Cosine trên embedding, cùng model với ViHippo (`VIHIPPO_EMBEDDING`) |
-| `hybrid` | RRF (k = 60) gộp `bm25` và `dense` |
-| `hipporag2` | HippoRAG 2 gốc trên cùng chỉ mục, bỏ lớp văn bản |
-| `vihippo-doc` | + nút văn bản và cạnh quan hệ (sửa đổi > dẫn chiếu > căn cứ) |
-| `vihippo` | + giảm điểm đoạn đã bị sửa (cấu hình mặc định) |
-| `vihippo-inherit` | + đoạn sửa đổi kế thừa điểm của đoạn nó sửa |
+| `bm25`, `dense`, `hybrid` | BM25, embedding BGE-M3 mặc định, và RRF hai kết quả |
+| `hybrid+validity` | Lai với cùng bộ lọc hiệu lực của ViHippo |
+| `hipporag1` | Cài đặt lại thuật toán bản 1 trên chỉ mục `orig`; không phải mã gốc. OpenIE và embedding dùng chung với HippoRAG 2 |
+| `hipporag2` | HippoRAG 2 gốc, không lớp văn bản và không lọc hiệu lực |
+| `vihippo` | Đồ thị ba loại nút, trọng số quan hệ, hạt giống tham chiếu, RRF vector và lọc hiệu lực |
+| `vihippo-no-structchunk` | Ablation (a): khối độ dài cố định, ánh xạ kết quả về pid điều/khoản |
+| `vihippo-no-rules` | Ablation (b): bỏ cạnh quan hệ do quy tắc trích xuất |
+| `vihippo-uniform-weights` | Ablation (c): trọng số các cạnh quan hệ bằng 1 |
+| `vihippo-no-validity` | Ablation (d): tắt lọc hiệu lực |
+| `hipporag2-legacy`, `vihippo-doc`, `vihippo-legacy`, `vihippo-inherit` | Các cấu hình demo cũ, dùng chỉ mục legacy |
+
+| Hồ sơ | Prompt | Chuẩn hoá | Phân đoạn | Phương pháp |
+|---|---|---|---|---|
+| `legacy-v1` | VI v1 | Tắt | Điều/khoản | Các phương pháp legacy; identity cũ `vihippo-vi-prompts-v1` |
+| `orig` | Thư viện | Tắt | Điều/khoản | `hipporag1`, `hipporag2` |
+| `v2` | VI v2 | Bật | Điều/khoản | `vihippo` và ablation (b), (c), (d) |
+| `v2-fixed` | VI v2 | Bật | Cố định | Ablation (a) |
+
+Mỗi hồ sơ mới có thư mục và `index_identity` riêng dưới `outputs/hipporag/`; legacy giữ vị trí cũ.
+`VIHIPPO_PROMPT_VERSION=v1|v2` chọn prompt của hồ sơ chuẩn hoá, mặc định `v2`; khi chọn `v1`, thư mục và
+identity cũng tách riêng. `VIHIPPO_NORMALIZE_QUERY=false` tắt chuẩn hoá câu hỏi và hạt giống tham chiếu;
+`VIHIPPO_DOC_SEED_WEIGHT` mặc định 1.0 và chỉ điều chỉnh trên tập dev. Nếu không có hạt giống cụm từ,
+trọng số tham chiếu dùng mốc 1.0 để vẫn chạy PPR.
+
+`VIHIPPO_VALIDITY_MODE` nhận `demote` (mặc định, giữ đoạn không còn hiệu lực ở cuối), `filter` (loại hẳn),
+`penalty` (chỉ giảm điểm đoạn đã sửa), hoặc `off`. Đề cương yêu cầu bỏ văn bản hết hiệu lực; `demote`
+cho phép hỏi về thời điểm trước đây, còn `filter` là cấu hình loại cứng. `VIHIPPO_FUSE_DENSE=false` tắt
+RRF giữa PPR và vector. `VIHIPPO_FIXED_CHUNK_SYLLABLES=0` chọn trung vị độ dài đoạn, còn
+`VIHIPPO_FIXED_CHUNK_OVERLAP=0.1` là tỷ lệ chồng lấn mặc định.
 
 ## Cấu trúc
 
@@ -60,7 +84,10 @@ vihippo/corpus.py         regex: tách Điều/Khoản/Mục, số ký hiệu, n
 vihippo/prompts_vi.py     prompt tiếng Việt: NER + bộ ba (OpenIE), NER câu hỏi, bộ lọc bộ ba, trả lời
 vihippo/engine.py         ViHippoRAG(HippoRAG): lớp văn bản trên đồ thị, hiệu lực sau PPR
 vihippo/text.py           chuẩn hoá NFC, tách âm tiết (dùng cho BM25 và EM/F1)
-vihippo/retrievers/       bm25, dense, hybrid (RRF), hippo (HippoRAG 2 + 3 biến thể ViHippo)
+vihippo/retrievers/       bm25, dense, hybrid, HippoRAG 1/2 và các biến thể ViHippo
+vihippo/validity.py        lọc hiệu lực theo pid
+vihippo/normalize.py       chuẩn hoá và nhận diện tham chiếu văn bản
+vihippo/chunking.py        khối cố định và ánh xạ về pid điều/khoản
 vihippo/eval/metrics.py   Recall@k, nDCG@k, MRR, EM, F1
 vihippo/eval/dataset.py   định dạng ViAdmin-MHQA (JSONL), kiểm tra gold pid có trong kho
 vihippo/eval/runner.py    CLI đánh giá
@@ -71,7 +98,7 @@ data/demo/                19 văn bản hư cấu của bản demo + 3 câu mẫ
 
 ```json
 {"id": "q001", "question": "...", "answers": ["15 ngày làm việc"],
- "gold_pids": ["245/QĐ-ĐHABC#Đ1.K1", "58/TB-ĐHABC#M3"], "source": "graph", "hops": 2, "qtype": "amended"}
+ "gold_pids": ["245/QĐ-ĐHABC#Đ1.K1", "58/TB-ĐHABC#M3"], "source": "graph", "hops": 2, "qtype": "amended", "split": "dev"}
 ```
 
 ## Trạng thái và lộ trình
@@ -79,9 +106,9 @@ data/demo/                19 văn bản hư cấu của bản demo + 3 câu mẫ
 Đã có và đã test (chạy được không cần mạng): metric, BM25, RRF, định dạng dữ liệu, runner chạy đầu-cuối với BM25
 trên kho demo.
 
-Cả 7 phương pháp đã chạy trên kho demo (3 câu). Hạng của mọi gold pid khớp bảng “Hạng của đoạn cần tìm” trong
+Các phương pháp demo legacy đã chạy trên kho demo (3 câu). Hạng của mọi gold pid khớp bảng “Hạng của đoạn cần tìm” trong
 README của bản demo; `tests/test_demo_hippo_ranks.py` giữ các con số đó làm test hồi quy (tự bỏ qua khi chưa cài
-HippoRAG 2 hoặc chưa có `.env`). Muốn chạy mà không gọi lại LLM để lập chỉ mục thì chép `outputs/hipporag/`
+HippoRAG 2 hoặc chưa có `.env`). Muốn chạy legacy mà không gọi lại LLM để lập chỉ mục thì chép `outputs/hipporag/`
 từ bản demo sang.
 
 Kết quả demo (chỉ để kiểm tra code, 3 câu không đủ để kết luận gì):
@@ -91,21 +118,13 @@ Kết quả demo (chỉ để kiểm tra code, 3 câu không đủ để kết l
 | bm25 | 0.444 | 0.274 | 0.215 |
 | dense | 0.667 | 0.615 | 0.456 |
 | hybrid | 0.444 | 0.439 | 0.292 |
-| hipporag2 | 0.889 | 0.523 | 0.389 |
+| hipporag2-legacy | 0.889 | 0.523 | 0.389 |
 | vihippo-doc | 0.889 | 0.479 | 0.333 |
-| vihippo | 0.889 | 0.479 | 0.333 |
+| vihippo-legacy | 0.889 | 0.479 | 0.333 |
 | vihippo-inherit | 0.889 | 0.666 | 0.611 |
 
 Còn phải làm:
-1. **Kho văn bản thật** (khoảng 300 văn bản từ Cổng TTĐT Chính phủ và trang của một số trường): thu thập, chuyển về
-   văn bản thuần, kiểm tra `corpus.py` tách Điều/Khoản/Mục và quan hệ đúng trên văn bản thật (regex hiện chỉ thử trên
-   văn bản hư cấu).
-2. **Baseline HippoRAG (bản 1)**: repo chính chủ đã chuyển sang HippoRAG 2, cần chạy bản 1 từ nhánh/tag cũ, hoặc
-   cấu hình HippoRAG 2 về hành vi bản 1 (chỉ nút cụm từ, không nút đoạn văn). Cần quyết định và ghi rõ trong đề án.
-3. **Thành phần ablation thứ tư**: prompt tiếng Việt cho OpenIE/NER/bộ lọc so với prompt gốc. Thành phần này đổi
-   chỉ mục, nên phải lập chỉ mục thứ hai bằng prompt gốc (`index_identity` khác) rồi chạy cùng runner.
-4. **ViAdmin-MHQA**: đồ thị tham chiếu riêng (không dùng đồ thị của ViHippo), sinh 250 câu, viết 50 câu, gán nhãn,
-   đo Cohen’s κ với một LLM độc lập, người hướng dẫn kiểm 10%.
-5. **EM/F1**: thêm bước sinh câu trả lời (`engine.answer`, top-5) vào runner. Metric đã có trong `metrics.py`.
-6. Thử embedding `AITeamVN/Vietnamese_Embedding` làm biến thể: trên kho thật của GMRAG nó đạt recall@10 0.970,
-   so với 0.896–0.910 của Azure `text-embedding-3-large`.
+1. Thu thập kho văn bản thật và kiểm tra lại regex phân đoạn, quan hệ và ngày hiệu lực trên từng loại văn bản.
+2. Xây dựng ViAdmin-MHQA 300 câu, chia dev/test, gán nhãn và kiểm tra chất lượng theo đề cương.
+3. Lập các chỉ mục mới sau khi xác nhận chi phí, chạy thí nghiệm và kiểm tra hồi quy Hippo trên máy có cấu hình phù hợp.
+4. Thêm bước sinh câu trả lời và đánh giá EM/F1, độ trung thực và độ trễ trong nhiệm vụ tiếp theo.
