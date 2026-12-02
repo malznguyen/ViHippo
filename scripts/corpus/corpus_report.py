@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import shutil
 import sys
 import tempfile
@@ -48,6 +49,42 @@ def longest_chain(keys: set[str], edges: dict[str, set[str]]) -> int:
     return max((depth(k, frozenset()) for k in keys), default=0)
 
 
+def affected_clauses(rows: list[dict], relations: list[dict], reference_date: str) -> set[tuple[str, int, int]]:
+    """Đếm khoản xác định được, duy nhất theo văn bản, điều và khoản.
+
+    Địa chỉ mơ hồ như «một số điều» không được quy đổi thành số khoản. Khi toàn bộ
+    văn bản hết hiệu lực, chỉ đếm các khoản đánh số trong văn bản thực tế.
+    """
+    keys = {r["doc_key"] for r in rows}
+    result: set[tuple[str, int, int]] = set()
+    for rel in relations:
+        if rel.get("kind") not in {"sua_doi", "bo_sung", "bai_bo"}:
+            continue
+        key, loc = rel.get("dst_doc_key"), rel.get("dst_loc") or ""
+        if key not in keys or (rel.get("effective_from") and rel["effective_from"] > reference_date):
+            continue
+        article = re.search(r"\bđiều\s+(\d+)\b", loc, re.IGNORECASE)
+        clause = re.search(r"\bkhoản\s+(\d+(?:\s*(?:,|và)\s*\d+)*)", loc, re.IGNORECASE)
+        if article and clause:
+            result.update((key, int(article[1]), int(n)) for n in re.findall(r"\d+", clause[1]))
+    expired = {r["doc_key"] for r in rows if
+               (r.get("het_hieu_luc_tu") and r["het_hieu_luc_tu"] <= reference_date)
+               or r.get("tinh_trang_theo_nguon") == "Hết hiệu lực"}
+    expired.update(g["dst_doc_key"] for g in relations if g.get("dst_doc_key") in keys
+                   and g.get("kind") in {"thay_the", "bai_bo"} and not g.get("dst_loc")
+                   and g.get("effective_from") and g["effective_from"] <= reference_date)
+    for row in rows:
+        if row["doc_key"] not in expired:
+            continue
+        article = None
+        for line in Path(row["txt_path"]).read_text(encoding="utf-8").splitlines():
+            if m := re.match(r"\s*Điều\s+(\d+)\b", line, re.IGNORECASE):
+                article = int(m[1])
+            elif article is not None and (m := re.match(r"\s*(\d+)\.\s+\S", line)):
+                result.add((row["doc_key"], article, int(m[1])))
+    return result
+
+
 def comparison(man: list[dict], graph: list[dict], formats: set[str], reference_date: str) -> dict:
     rows = [r for r in man if r.get("format", r.get("file_type")) in formats]
     types = Counter({name: 0 for name in ("Quyết định", "Quy chế", "Quy định", "Hướng dẫn", "Kế hoạch",
@@ -81,7 +118,8 @@ def comparison(man: list[dict], graph: list[dict], formats: set[str], reference_
         passages = len(load_corpus(flat, reference_date=reference_date).passages)
     return {"documents": len(rows), "passages": passages, "groups": len(groups), "temporal": temporal_groups,
             "chains": sum(longest_chain(members, edges) >= 3 for members in groups.values()),
-            "affected": len(changed), "types": types,
+            "affected": len(changed), "affected_clauses": len(affected_clauses(rows, relations, reference_date)),
+            "types": types,
             "schools": Counter(r["co_quan"] for r in rows),
             "distractors": sum(r.get("role") == "distractor" for r in rows)}
 
@@ -119,7 +157,8 @@ def main(argv: list[str] | None = None) -> int:
     L += table([(label, plain[key], included[key]) for label, key in (
         ("Văn bản", "documents"), ("Đoạn theo load_corpus", "passages"), ("Nhóm", "groups"),
         ("Nhóm có quan hệ thay đổi hiệu lực", "temporal"), ("Nhóm có chuỗi ≥ 3 văn bản", "chains"),
-        ("Văn bản chịu ảnh hưởng hiệu lực", "affected"))] + [
+        ("Văn bản chịu ảnh hưởng hiệu lực", "affected"),
+        ("Khoản chịu ảnh hưởng hiệu lực", "affected_clauses"))] + [
         ("Văn bản nhiễu", f"{plain['distractors']}/{plain['documents']} ({plain['distractors'] / max(plain['documents'], 1):.1%})",
          f"{included['distractors']}/{included['documents']} ({included['distractors'] / max(included['documents'], 1):.1%})"),
         ("Loại văn bản", distribution(plain["types"], plain["documents"]),
@@ -128,8 +167,10 @@ def main(argv: list[str] | None = None) -> int:
          distribution(included["schools"], included["documents"]))],
         ("Chỉ số", "Chỉ DOCX/PDF", "Kể cả HTML + DOC chuyển đổi" if formats == {
             "docx", "pdf", "html", "doc-converted"} else f"Theo --include-formats ({a.include_formats})"))
-    L += [("Các quan hệ tham chiếu là ứng viên chưa kiểm thủ công. Số chịu ảnh hưởng đếm văn bản, không đếm riêng "
-           "từng khoản; chuỗi ≥ 3 có thể gồm các quan hệ dẫn chiếu hoặc căn cứ."), "",
+    L += [("Các quan hệ tham chiếu là ứng viên chưa kiểm thủ công. Khoản được khử trùng theo văn bản, điều, khoản; "
+           "chỉ đếm địa chỉ xác định trong đồ thị hoặc khoản đánh số của văn bản hết hiệu lực tại ngày tham chiếu. "
+           "Địa chỉ mơ hồ và văn bản ngoài kho không được tính; số này không cộng trực tiếp với số văn bản. "
+           "Chuỗi ≥ 3 có thể gồm các quan hệ dẫn chiếu hoặc căn cứ."), "",
           (f"Định dạng trong cột tổng: "
            f"{distribution(Counter(r.get('format', r.get('file_type', '?')) for r in man), len(man))}."), ""]
     missing_types = [k for k, v in included["types"].items() if not v]

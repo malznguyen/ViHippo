@@ -780,6 +780,25 @@ def test_report_source_domain_keeps_school_for_root_and_subdomain():
     assert corpus_report.source_domain("https://datafiles.chinhphu.vn/file.pdf") == "chinhphu.vn"
 
 
+def test_affected_clauses_deduplicates_and_counts_expired_text(tmp_path):
+    import corpus_report
+
+    path = tmp_path / "expired.txt"
+    path.write_text("Điều 1. Nội dung\n1. Một\n2. Hai\nĐiều 2. Khác\n1. Ba\n", encoding="utf-8")
+    rows = [{"doc_key": "old", "txt_path": str(path)}, {"doc_key": "other", "txt_path": str(path)}]
+    relations = [
+        {"kind": "thay_the", "dst_doc_key": "old", "effective_from": "2025-01-01"},
+        {"kind": "sua_doi", "dst_doc_key": "old", "dst_loc": "Điều 1 khoản 2, 3"},
+        {"kind": "bai_bo", "dst_doc_key": "old", "dst_loc": "điểm a khoản 2 Điều 1"},
+        {"kind": "sua_doi", "dst_doc_key": "other", "dst_loc": "một số điều"},
+        {"kind": "sua_doi", "dst_doc_key": "other", "dst_loc": "khoản 1 Điều 1",
+         "effective_from": "2027-01-01"},
+        {"kind": "sua_doi", "dst_doc_key": None, "dst_loc": "khoản 1 Điều 2"},
+    ]
+    assert corpus_report.affected_clauses(rows, relations, "2026-12-03") == {
+        ("old", 1, 1), ("old", 1, 2), ("old", 1, 3), ("old", 2, 1)}
+
+
 def test_refgraph_extract_has_verbatim_evidence():
     import refgraph_extract as rx
 
