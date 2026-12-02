@@ -1,0 +1,21 @@
+Phụ lục 3:
+HƯỚNG DẪN SẮP XẾP DANH MỤC TÀI LIỆU THAM KHẢO
+1. Tài liệu tham khảo bao gồm những sách, ấn phẩm, tạp chí, bài tạp chí... đã đọc và được trích dẫn hoặc sử dụng về ý tưởng vào khoá luận và phải được chỉ rõ việc sử dụng đó trong khoá luận.
+2. Các tài liệu, tham khảo phải được xếp riêng theo từng khối tiếng (Việt, Nga, Anh, Pháp, Đức...). Tài liệu đã đọc, tham khảo, trích dẫn, sử dụng trong khóa luận bằng thứ tiếng nào thì xếp vào khối thứ tiếng đó. Giữ nguyên văn không dịch, không phiên âm các tài liệu bằng tiếng nước ngoài, kể cả các tài liệu bằng tiếng Trung, Nhật, Lào...
+3. Trình tự sắp xếp danh mục tài liệu tham khảo trong từng khối tiếng theo nguyên tắc thứ tự ABC của họ tên tác giả:
+- Tác giả nước ngoài: xếp thứ tự ABC theo HỌ tác giả. (kể cả các tài liệu đã dịch ra tiếng Việt và xếp ở khối tiếng Việt)
+- Tác giả Việt Nam: xếp thứ tự ABC theo TÊN tác giả mà không đảo lộn trật tự họ tên của tác giả.
+- Tài liệu không có tên tác giả thì xếp thứ tự ABC theo từ đầu của tên tài liệu.
+4. Các tài liệu tham khảo khi liệt kê vào danh mục phải đầy đủ các thông tin cần thiết và theo trình tự sau: Số thứ tự: Họ và tên tác giả, Tên tài liệu (in nghiêng), Nguồn (tên tạp chí, tập, năm, số; hoặc tên Nhà xuất bản, nơi xuất bản), hoặc số trang đối với sách. Số thứ tự ở đây được đánh số liên tục từ 1 đến hết qua tất cả các khối tiếng.
+5. Trích dẫn vào khoá luận: tài liệu tham khảo trích dẫn trong khoá luận cần được trích dẫn theo số thứ tự của tài liệu ở danh mục này và số thứ tự đó được đặt trong ngoặc vuông. Đối với tài liệu là các bài ở tạp chí hay báo cáo trong Kỉ yếu Hội nghị, số trang của bài đó trong danh mục đã được chỉ rõ từ trang nào đến trang nào, thì khi trích dẫn chỉ cần đặt số thứ tự của bài đó trong ngoặc vuông, ví dụ 15. Đối với tài liệu là sách, khi đặt số thứ tự của tài liệu đó cần chỉ rõ đoạn vừa được trích dẫn ở trang nào của sách với số đầu tiên trong ngoặc là số thứ tự của tài liệu, số thứ hai là số trang của đoạn trích dẫn, ví du: 25, 105 hoặc 25, 132-137. Đối với phần được trích dẫn từ nhiều tài liệu khác nhau, số thứ tự của các tài liệu được đặt độc lập trong từng ngoặc vuông, ví du: 15, 16, 23, 42.
+VÍ DỤ VỀ SẮP XẾP TÀI LIỆU THAM KHẢO
+1. X.A. Aruchinov, Ngôn ngữ miền Đông Nam châu A, Những vấn đề về ngôn ngữ học, Quyển 5, NXB ĐHTHCN 1972, 1-13
+2. Võ Bình, Một vài nhận xét về từ ghép song tiết tiếng Việt, Ngôn ngữ 2/1971, 30-34
+3. Đỗ Hữu Châu, Tính cụ thể và tính trừu tượng của từ và từ tiếng Việt, Luận án Phó tiến sĩ, trường ĐH Sư phạm HNI, 1979.
+54. Tìm hiểu ngôn ngữ các dân tộc thiểu số ở Việt Nam, Tập I, Viện Ngôn ngữ học, Hà nội 1979.
+55. M. B. Emeneau, Studies in Vietnamese (Annamese) Grammar, Berkley-Los Angeles, Univ. of California Press, 1951.
+56. W. Bright, International Encyclopedia of Lingguistics, Oxford Univ Press, 1992.
+57. Cao Xuan Hao, The probleme of the phoneme in Vietnamese, Vietnames Studies, N040 (Linguistics Essays), Hanoi 1978, 99-123.
+58. Le Van Ly, Le parler Vietnamien, Imp. ed. Huong Anh, Paris, 1948.
+101. L. C. Thompson, Vietnamese Grammar, Seatle, Univ. of Wasington Press, 1965.
+102. Hoang Tue and Hoang Minh, Remarks on the phonological structure of Vietnames, Vietnamese Studies, N0 40 (Lingguistics Essays), Hanoi 1978, 65-95.

@@ -107,3 +107,5 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Văn Hiến – thông báo tốt nghiệp: xét 5 tệp đạt thể thức; sau gom nhóm tổng tăng từ 191 lên 193, một văn bản mới nối nhóm và 3 ứng viên vượt trần nhiễu.
 
 - Kiểm tra lại 4 tệp có nguồn bổ sung số/ngày đã lưu cache; ba văn bản tạm qua thể thức nhưng sau gom nhóm không làm tăng tổng vì trần nhiễu. Không mở URL mới ở các nguồn hạn chế.
+
+- Trường Nông Lâm, Đại học Huế: 20 tệp từ danh mục công khai được xét; 3 văn bản qua kiểm tra, sau gom nhóm 2 được chọn làm nhiễu và tổng không tăng. Các tệp khác phần lớn là ảnh quét hoặc thiếu số/ngày; một số liên kết tài liệu trên trang đơn vị trỏ Google Docs ngoài phạm vi.
