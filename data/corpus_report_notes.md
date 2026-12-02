@@ -131,3 +131,5 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Khoa Kế toán - Tài chính, Văn Hiến: xét năm tệp quy định và kế hoạch. Quyết định 806/QĐ-ĐHVH và quy định kèm theo có lớp chữ tốt; sau gom nhóm chỉ quy định được chọn làm nhiễu, tổng không tăng. Hai tệp ảnh quét và hai tệp thiếu số/ngày; chưa đo tốc độ giữ đầy đủ.
 
 - Đã sửa bảng tên miền nguồn để giữ đúng miền trường thay vì gộp các miền gốc vào `edu.vn`, và phục hồi URL trong sáu lượt loại trùng để tính tỉ lệ nguồn.
+
+- Đại học Công nghệ Kỹ thuật TP.HCM: một thông báo học bổng sau đại học năm 2026 dẫn Quyết định 409 và 2428 nhưng bản công bố thiếu số/ngày trong lớp chữ, không có nguồn bổ sung kiểm chứng được; chưa nhận. Một số mục văn bản của trường dẫn sang Google Drive ngoài phạm vi.

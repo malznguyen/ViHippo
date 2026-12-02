@@ -1,6 +1,6 @@
 # Báo cáo thu thập kho văn bản hành chính thật
 
-Ngày tham chiếu: 2026-12-02. Tổng: **190 văn bản đạt**, 12 nhóm, 753 lượt xử lý bị từ chối.
+Ngày tham chiếu: 2026-12-02. Tổng: **190 văn bản đạt**, 12 nhóm, 754 lượt xử lý bị từ chối.
 
 ## So sánh theo định dạng
 
@@ -116,8 +116,8 @@ Mẫu là các URL đã xử lý, không phải mẫu ngẫu nhiên. Một tệp
 | haui.edu.vn | 0 | 9 | 0.0% |
 | chinhphu.vn | 2 | 6 | 33.3% |
 | huemed-univ.edu.vn | 2 | 4 | 50.0% |
+| hcmute.edu.vn | 0 | 3 | 0.0% |
 | due.udn.vn | 0 | 2 | 0.0% |
-| hcmute.edu.vn | 0 | 2 | 0.0% |
 | hdu.edu.vn | 0 | 1 | 0.0% |
 
 ## Theo năm ban hành
@@ -179,7 +179,7 @@ Một tệp có thể sinh nhiều văn bản; một phần bị từ chối tro
 | lý do | số lượt |
 |---|---|
 | ảnh quét | 427 |
-| bản chưa ghi số/ngày (không có nguồn bổ sung) | 142 |
+| bản chưa ghi số/ngày (không có nguồn bổ sung) | 143 |
 | cô lập (không thuộc nhóm ≥ 3) | 77 |
 | dữ liệu cá nhân | 40 |
 | khác | 36 |
@@ -338,4 +338,6 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Khoa Kế toán - Tài chính, Văn Hiến: xét năm tệp quy định và kế hoạch. Quyết định 806/QĐ-ĐHVH và quy định kèm theo có lớp chữ tốt; sau gom nhóm chỉ quy định được chọn làm nhiễu, tổng không tăng. Hai tệp ảnh quét và hai tệp thiếu số/ngày; chưa đo tốc độ giữ đầy đủ.
 
 - Đã sửa bảng tên miền nguồn để giữ đúng miền trường thay vì gộp các miền gốc vào `edu.vn`, và phục hồi URL trong sáu lượt loại trùng để tính tỉ lệ nguồn.
+
+- Đại học Công nghệ Kỹ thuật TP.HCM: một thông báo học bổng sau đại học năm 2026 dẫn Quyết định 409 và 2428 nhưng bản công bố thiếu số/ngày trong lớp chữ, không có nguồn bổ sung kiểm chứng được; chưa nhận. Một số mục văn bản của trường dẫn sang Google Drive ngoài phạm vi.
 
