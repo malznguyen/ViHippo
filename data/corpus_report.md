@@ -75,17 +75,21 @@ Kho: 114 văn bản thành viên nhóm + 76 văn bản nhiễu (40%).
 
 | tên miền | số văn bản |
 |---|---|
-| edu.vn | 84 |
+| vhu.edu.vn | 65 |
 | hueuni.edu.vn | 64 |
 | hpu2.edu.vn | 13 |
+| vnu.edu.vn | 11 |
 | iuh.edu.vn | 10 |
 | ntu.edu.vn | 7 |
 | ctu.edu.vn | 5 |
+| husc.edu.vn | 3 |
+| hce.edu.vn | 3 |
+| huemed-univ.edu.vn | 2 |
 | chinhphu.vn | 2 |
 | huaf.edu.vn | 2 |
 | hust.edu.vn | 1 |
+| tnu.edu.vn | 1 |
 | ued.udn.vn | 1 |
-| vnu.edu.vn | 1 |
 
 ## Tỉ lệ theo tên miền trường
 
@@ -93,7 +97,7 @@ Mẫu là các URL đã xử lý, không phải mẫu ngẫu nhiên. Một tệp
 
 | tên miền | tệp có phần được giữ | tệp đã xử lý | tỉ lệ |
 |---|---|---|---|
-| hueuni.edu.vn | 52 | 351 | 14.8% |
+| hueuni.edu.vn | 52 | 354 | 14.7% |
 | vhu.edu.vn | 62 | 132 | 47.0% |
 | ctu.edu.vn | 4 | 70 | 5.7% |
 | ntu.edu.vn | 6 | 70 | 8.6% |
@@ -104,7 +108,7 @@ Mẫu là các URL đã xử lý, không phải mẫu ngẫu nhiên. Một tệp
 | huaf.edu.vn | 2 | 22 | 9.1% |
 | hpu2.edu.vn | 12 | 20 | 60.0% |
 | hce.edu.vn | 2 | 15 | 13.3% |
-| husc.edu.vn | 2 | 14 | 14.3% |
+| husc.edu.vn | 2 | 15 | 13.3% |
 | hust.edu.vn | 1 | 13 | 7.7% |
 | huflis.edu.vn | 0 | 12 | 0.0% |
 | uit.edu.vn | 0 | 12 | 0.0% |
@@ -114,7 +118,6 @@ Mẫu là các URL đã xử lý, không phải mẫu ngẫu nhiên. Một tệp
 | huemed-univ.edu.vn | 2 | 4 | 50.0% |
 | due.udn.vn | 0 | 2 | 0.0% |
 | hcmute.edu.vn | 0 | 2 | 0.0% |
-| ? | 0 | 1 | 0.0% |
 | hdu.edu.vn | 0 | 1 | 0.0% |
 
 ## Theo năm ban hành
@@ -333,4 +336,6 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Trường Đại học Y - Dược, Đại học Huế: Quyết định 5129/QĐ-ĐHYD năm 2025 có lớp chữ tốt và sửa đổi các văn bản 2571 và 2583; được giữ làm nhiễu, thay một văn bản nhiễu cũ nên tổng không tăng. Các bản 2571, 2583 và 1894 ở danh mục trường là ảnh quét. Quyết định 2951 có lớp chữ lỗi mã phông nên loại, không chuyển mã. Đã sửa bộ trích xuất để mệnh đề sửa đổi nêu rõ quyết định thứ hai không bị gán nhầm vào quy chế thứ nhất. Các đích hiện chưa có bản đạt trong kho.
 
 - Khoa Kế toán - Tài chính, Văn Hiến: xét năm tệp quy định và kế hoạch. Quyết định 806/QĐ-ĐHVH và quy định kèm theo có lớp chữ tốt; sau gom nhóm chỉ quy định được chọn làm nhiễu, tổng không tăng. Hai tệp ảnh quét và hai tệp thiếu số/ngày; chưa đo tốc độ giữ đầy đủ.
+
+- Đã sửa bảng tên miền nguồn để giữ đúng miền trường thay vì gộp các miền gốc vào `edu.vn`, và phục hồi URL trong sáu lượt loại trùng để tính tỉ lệ nguồn.
 

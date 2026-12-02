@@ -740,6 +740,14 @@ def test_report_comparison_filters_formats_and_relations(tmp_path):
     assert (full["documents"], full["affected"]) == (2, 1)
 
 
+def test_report_source_domain_keeps_school_for_root_and_subdomain():
+    import corpus_report
+
+    assert corpus_report.source_domain("https://vhu.edu.vn/file.pdf") == "vhu.edu.vn"
+    assert corpus_report.source_domain("https://qldt.vhu.edu.vn/file.pdf") == "vhu.edu.vn"
+    assert corpus_report.source_domain("https://datafiles.chinhphu.vn/file.pdf") == "chinhphu.vn"
+
+
 def test_refgraph_extract_has_verbatim_evidence():
     import refgraph_extract as rx
 

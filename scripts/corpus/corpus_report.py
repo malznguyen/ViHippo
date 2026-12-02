@@ -165,8 +165,7 @@ def main(argv: list[str] | None = None) -> int:
     loai = Counter(r["loai"] for r in man)
     L += ["## Theo loại văn bản", ""] + table([(k, v, f"{v / max(n, 1):.0%}") for k, v in loai.most_common()],
                                                ("loại", "số văn bản", "tỉ lệ"))
-    src = Counter(urlsplit(r["file_url"]).netloc.split(".", 1)[-1] if "chinhphu" not in r["file_url"] else "chinhphu.vn"
-                  for r in man)
+    src = Counter(source_domain(r["file_url"]) for r in man)
     school = Counter(r["co_quan"] for r in man)
     L += ["## Theo cơ quan ban hành", ""] + table(school.most_common(), ("cơ quan", "số văn bản"))
     L += ["## Theo tên miền nguồn", ""] + table(src.most_common(), ("tên miền", "số văn bản"))
