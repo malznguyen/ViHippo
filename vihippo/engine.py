@@ -340,6 +340,7 @@ class ViHippoRAG(HippoRAG):
     def explain(self, query: str, top_k: int = C.TOP_K, variant: str | None = None) -> dict:
         """Trình bày các tầng của cùng pipeline mà retriever sử dụng."""
         from .retrievers.hippo import retrieve_pipeline
+        from .validity import statuses_for_scope
 
         variant = variant or ("vihippo-legacy" if self.profile == "legacy-v1" else
                               "hipporag2" if self.profile == "orig" else "vihippo")
@@ -352,11 +353,16 @@ class ViHippoRAG(HippoRAG):
 
                 ranking = expand_chunk_ranking(ranking, corpus.chunk_to_pids)
                 corpus = corpus.original
-            return [{"pid": pid, "score": score, "status": corpus.passages[pid].status,
+            statuses = statuses_for_scope(corpus, result.time_scope)
+            return [{"pid": pid, "score": score, "status": statuses[pid],
                      "citation": corpus.passages[pid].citation} for pid, score in ranking[:top_k]]
 
+        scope = result.time_scope
+        time_scope = {"kind": scope.kind, "as_of": scope.as_of.isoformat() if scope.as_of else None,
+                      "evidence": scope.evidence}
         return {"query": result.question, "normalized_query": result.normalized_query,
-                "variant": result.variant, "doc_refs": result.doc_refs, "seeds": result.seeds,
+                "variant": result.variant, "time_scope": time_scope,
+                "doc_refs": result.doc_refs, "seeds": result.seeds,
                 "kept": result.kept, "fallback": result.fallback, "ppr": rows(result.ppr_ranking),
                 "vector": rows(result.vector_ranking), "rrf": rows(result.fused_ranking),
                 "passages": rows(result.ranking)}

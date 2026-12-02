@@ -107,15 +107,19 @@ class PipelineResult:
     statuses: dict[str, str]
     fallback: str | None
     ppr_vector: list[float]
+    time_scope: object
 
 
 def retrieve_pipeline(engine, question, variant, graphs=None) -> PipelineResult:
     """Một luồng duy nhất cho truy xuất và giải thích, khôi phục đồ thị kể cả khi có lỗi."""
     from .. import config as C
-    from ..validity import apply_validity
+    from ..temporal import TimeScope, detect_time_scope
+    from ..validity import apply_validity, statuses_for_scope
     from .base import reciprocal_rank_fusion
 
     v = VARIANTS[variant] if isinstance(variant, str) else variant
+    scope = (detect_time_scope(question) if C.TEMPORAL_SCOPE and v.validity not in (None, "off")
+             else TimeScope("current"))
     graphs = graphs or HippoRetriever(engine, v.name)
     eng = engine
     if not eng.ready_to_retrieve:
@@ -158,11 +162,11 @@ def retrieve_pipeline(engine, question, variant, graphs=None) -> PipelineResult:
                  if v.validity is not None and C.FUSE_DENSE and used_ppr else list(ranked))
         if v.validity is not None:
             mode = C.VALIDITY_MODE if v.validity == "configured" else v.validity
-            final = apply_validity(fused, eng.corpus, mode, inherit=v.inherit)
+            final = apply_validity(fused, eng.corpus, mode, inherit=v.inherit, time_scope=scope)
         else:
             legacy_order, legacy_scores = eng.apply_validity(raw, inherit=v.inherit)
             final = [(pid_for(i), float(score)) for i, score in zip(legacy_order, legacy_scores)]
-        statuses = {pid: eng.corpus.passages[pid].status for pid, _ in final}
+        statuses = statuses_for_scope(eng.corpus, scope)
         seeds = []
         reset = getattr(eng, "_last_reset", None) if used_ppr else None
         if reset is not None and hasattr(eng, "_node_info"):
@@ -174,6 +178,6 @@ def retrieve_pipeline(engine, question, variant, graphs=None) -> PipelineResult:
         ppr = getattr(eng, "_last_ppr", None) if used_ppr else None
         return PipelineResult(question, normalized, v.name, refs, seeds, [list(f) for f in top_facts],
                               ppr_ranking, dense, fused, final, statuses, fallback,
-                              [] if ppr is None else np.asarray(ppr, dtype=float).tolist())
+                              [] if ppr is None else np.asarray(ppr, dtype=float).tolist(), scope)
     finally:
         eng.graph, eng.superseded_idx = full_graph, superseded

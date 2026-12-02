@@ -72,3 +72,26 @@ def test_explain_and_retriever_share_all_variants():
         explained = ViHippoRAG.explain(engine, "question", top_k=2, variant=variant)
         assert [(r["pid"], r["score"]) for r in explained["passages"]] == expected
         assert engine.graph.es["weight"] == [1.0, 1.0, 3.0, 0.5]
+
+    import json
+    from pathlib import Path
+
+    from vihippo.corpus import load_corpus
+    from vihippo.retrievers.hippo import retrieve_pipeline
+
+    engine = Fake()
+    engine.corpus = load_corpus(Path(__file__).parent / "fixtures" / "relations", reference_date="2026-06-01")
+    old, new = "1/QĐ-ĐHXYZ#Đ1.K1", "2/QĐ-ĐHXYZ#Đ1.K1"
+    engine.key_to_pid = {"chunk-a": old, "chunk-b": new}
+    question = "Trước ngày 01/01/2025 quy định thế nào?"
+    result = retrieve_pipeline(engine, question, "vihippo")
+    assert result.time_scope.kind == "as_of"
+    assert result.statuses[old] == "valid" and result.statuses[new] == "not_yet"
+    assert result.ranking[0][0] == old
+    trace = ViHippoRAG.explain(engine, question, top_k=2, variant="vihippo")
+    assert trace["time_scope"]["as_of"] == "2024-12-31"
+    assert trace["passages"][0]["status"] == "valid"
+    json.dumps(trace)
+    no_validity = retrieve_pipeline(engine, question, "vihippo-no-validity")
+    assert no_validity.time_scope.kind == "current"
+    assert no_validity.statuses[old] == "doc_expired"

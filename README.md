@@ -74,7 +74,12 @@ trọng số tham chiếu dùng mốc 1.0 để vẫn chạy PPR.
 
 `VIHIPPO_VALIDITY_MODE` nhận `demote` (mặc định, giữ đoạn không còn hiệu lực ở cuối), `filter` (loại hẳn),
 `penalty` (chỉ giảm điểm đoạn đã sửa), hoặc `off`. Đề cương yêu cầu bỏ văn bản hết hiệu lực; `demote`
-cho phép hỏi về thời điểm trước đây, còn `filter` là cấu hình loại cứng. `VIHIPPO_FUSE_DENSE=false` tắt
+cho phép hỏi về thời điểm trước đây, còn `filter` là cấu hình loại cứng. `VIHIPPO_TEMPORAL_SCOPE=false`
+tắt nhận diện mốc trong câu hỏi. Mặc định, "trước ngày D" xét ngày liền trước D; tháng, năm và năm học
+lần lượt lấy ngày 1 của tháng, 01/01 và 01/09 của năm đầu. "đợt tháng m/yyyy" được hiểu là tên đợt,
+không tự đổi mốc hiệu lực. Tín hiệu lịch sử không có mốc giữ cả đoạn đã hết hiệu lực, nhưng loại đoạn chưa
+có hiệu lực. Các quy tắc này dùng chung cho ViHippo và `hybrid+validity`.
+`VIHIPPO_FUSE_DENSE=false` tắt
 RRF giữa PPR và vector. `VIHIPPO_FIXED_CHUNK_SYLLABLES=0` chọn trung vị độ dài đoạn, còn
 `VIHIPPO_FIXED_CHUNK_OVERLAP=0.1` là tỷ lệ chồng lấn mặc định.
 

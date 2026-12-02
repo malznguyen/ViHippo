@@ -34,6 +34,9 @@ PROMPT_VERSION = os.getenv("VIHIPPO_PROMPT_VERSION", "v2")
 NORMALIZE_QUERY = os.getenv("VIHIPPO_NORMALIZE_QUERY", "true").lower() in ("1", "true", "yes", "on")
 DOC_SEED_WEIGHT = float(os.getenv("VIHIPPO_DOC_SEED_WEIGHT", "1.0"))  # Chỉ điều chỉnh trên dev.
 
+# Xét mốc thời gian khi lọc hiệu lực cho cả ViHippo và đối chứng lai.
+TEMPORAL_SCOPE = os.getenv("VIHIPPO_TEMPORAL_SCOPE", "true").lower() in ("1", "true", "yes", "on")
+
 # Lọc hiệu lực (ablation d trong đề cương).
 VALIDITY_MODE = os.getenv("VIHIPPO_VALIDITY_MODE", "demote")
 
