@@ -11,6 +11,7 @@ Dùng regex riêng của script này (không dùng vihippo); đồ thị tham ch
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -20,7 +21,7 @@ from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
-RE_NUM = re.compile(r"(?:số|Số)\s+(\d{1,5}(?:/\d{4})?/[A-ZĐ][\w\-ĐÂ]*)")
+RE_NUM = re.compile(r"(?:số|Số)\s+(\d{1,5}(?:/[A-ZĐ0-9][\w\-ĐÂ]*)+)")
 RE_CITED_DATE = re.compile(r"^\s*,?\s*ngày\s+(\d{1,2})(?:\s+tháng\s+(\d{1,2})\s+năm\s+|/(\d{1,2})/)(\d{4})",
                            re.IGNORECASE)
 DISTRACTOR_GROUP = "distractor"
@@ -157,6 +158,11 @@ def move_files(r: dict, old: str, new: str) -> None:
         i = parts.index(old)
         parts[i] = new
         dst = Path(*parts)
+        if fld in ("txt_path", "appendix_path"):
+            flat = Path("data/corpus_flat") / f"{new}__{src.name}"
+            if max(len(str(dst.resolve())), len(str(flat.resolve()))) > 230:
+                suffix = hashlib.sha256(r["doc_key"].encode()).hexdigest()[:10]
+                dst = dst.with_name(f"{src.stem[:60]}_{suffix}{src.suffix}")
         dst.parent.mkdir(parents=True, exist_ok=True)
         if src.exists() and src != dst:
             # Một tệp gốc có thể sinh cả quyết định lẫn quy chế; giữ bản gốc

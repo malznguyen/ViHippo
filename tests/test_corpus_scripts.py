@@ -183,6 +183,33 @@ def test_build_resume_keeps_existing_catalogue_for_another_batch(tmp_path):
     assert json.loads((out / "corpus_rejected.jsonl").read_text(encoding="utf-8")) == rejected
 
 
+def test_retry_partial_restores_missing_part_without_replacing_existing(tmp_path, monkeypatch):
+    import hashlib
+    import json
+
+    import build_corpus
+
+    out = tmp_path / "data"
+    out.mkdir()
+    original = b"%PDF-test"
+    existing = {"doc_key": "split+1", "sha256": hashlib.sha256(original).hexdigest(), "so_ky_hieu": None,
+                "co_quan": "A", "group_id": "g", "txt_path": "already-there.txt"}
+    (out / "corpus_manifest.jsonl").write_text(json.dumps(existing) + "\n", encoding="utf-8")
+    spec = [{"doc_key": "split", "group_id": "pool", "seq": 90, "slug": "quyet-dinh", "co_quan": "A",
+             "file_url": "https://abc.edu.vn/a.pdf"}]
+    path = tmp_path / "spec.json"
+    path.write_text(json.dumps(spec), encoding="utf-8")
+    monkeypatch.setattr(build_corpus.http_cache, "fetch", lambda client, url: (original, "application/pdf"))
+    monkeypatch.setattr(build_corpus.ctl, "check_file", lambda path: build_corpus.ctl.CheckResult(ok=True))
+    primary = ("TRƯỜNG ĐẠI HỌC ABC\nSố: 2/QĐ-A\nHà Nội, ngày 1 tháng 1 năm 2025\n"
+               "QUYẾT ĐỊNH\nBan hành quy định\n" + BODY)
+    monkeypatch.setattr(build_corpus.convert, "convert_parts", lambda *args: [(primary, None), ("unused", None)])
+    assert build_corpus.main(["--spec", str(path), "--out", str(out), "--resume", "--retry-partial"]) == 0
+    rows = [json.loads(line) for line in (out / "corpus_manifest.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert {r["doc_key"] for r in rows} == {"split", "split+1"}
+    assert next(r for r in rows if r["doc_key"] == "split+1") == existing
+
+
 def test_html_lines_excludes_navigation_and_keeps_table_rows():
     import build_corpus
 
@@ -637,6 +664,18 @@ def test_refgraph_keeps_existing_edges_and_adds_new_targets_for_same_source(tmp_
                     "--keep-hand"]) == 0
     result = [json.loads(line) for line in graph.read_text(encoding="utf-8").splitlines()]
     assert {r["dst_doc_key"] for r in result} == {"b"}
+
+
+def test_citations_with_multiple_slash_segments_resolve_to_full_number():
+    import cluster
+    import refgraph_extract as rx
+
+    man = {"src": _rec("src", "5/MYH26/VHU/TB", ngay="2026-01-01"),
+           "target": _rec("target", "979/2022/VHU/QĐ", ngay="2022-09-27")}
+    texts = {"src": "Căn cứ Quyết định số 979/2022/VHU/QĐ ngày 27/9/2022;", "target": "Nội dung."}
+    assert any(set(group) == {"src", "target"} for group in cluster.components(man, texts).values())
+    edges, _ = rx.extract(man, texts)
+    assert any(edge["dst_doc_key"] == "target" for edge in edges)
 
 
 def test_inline_type_title_line_is_accepted_and_split():

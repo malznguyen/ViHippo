@@ -198,6 +198,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--spec", type=Path, nargs="+", default=sorted(Path("scripts/corpus/specs").glob("*.json")))
     ap.add_argument("--out", type=Path, default=Path("data"))
     ap.add_argument("--resume", action="store_true", help="bỏ qua văn bản đã có trong danh mục")
+    ap.add_argument("--retry-partial", action="store_true", help="thử lại các phần chưa có của tệp đã tách")
     args = ap.parse_args(argv)
     out: Path = args.out
     manifest_path, rejected_path = out / "corpus_manifest.jsonl", out / "corpus_rejected.jsonl"
@@ -219,7 +220,7 @@ def main(argv: list[str] | None = None) -> int:
     today = date.today().isoformat()
     for spec in load_specs(args.spec):
         base = spec["doc_key"]
-        if args.resume and any(k == base or k.startswith(base + "+") for k in done):
+        if args.resume and not args.retry_partial and any(k == base or k.startswith(base + "+") for k in done):
             for k, v in done.items():
                 if k == base or k.startswith(base + "+"):
                     manifest[k] = v
@@ -241,7 +242,8 @@ def main(argv: list[str] | None = None) -> int:
             reject(rejected, spec, {"doc": "tệp .doc cũ"}.get(kind, "định dạng không nhận (không phải PDF/DOCX)"))
             continue
         sha = hashlib.sha256(data).hexdigest()
-        if sha in seen_sha:
+        if sha in seen_sha and not (args.resume and args.retry_partial and
+                                    (seen_sha[sha] == base or seen_sha[sha].startswith(base + "+"))):
             reject(rejected, spec, f"trùng sha256 với {seen_sha[sha]}")
             continue
         raw_dir = out / "corpus_raw" / spec["group_id"]
@@ -314,6 +316,8 @@ def main(argv: list[str] | None = None) -> int:
         for part, (text, appendix) in enumerate(parts):
             meta = meta_from_text(text)
             key = base if part == 0 else f"{base}+{part}"
+            if args.resume and key in done:
+                continue
             attached_from_primary = bool(part and attached_metadata_from_primary(meta, text, primary_meta))
             if (meta["so_ky_hieu"] and QPPL_NUMBER.match(meta["so_ky_hieu"])) or re.search(
                     r"\(Ban hành kèm theo Thông tư\b", text[:1200], re.IGNORECASE):

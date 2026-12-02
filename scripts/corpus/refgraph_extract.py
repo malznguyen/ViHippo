@@ -15,7 +15,7 @@ from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
-SO = r"(\d{1,5}(?:/\d{4})?/[A-ZĐ][\w\-ĐÂ]*)"
+SO = r"(\d{1,5}(?:/[A-ZĐ0-9][\w\-ĐÂ]*)+)"
 KIND_WORD = r"(Quyết định|Quy chế|Quy định|Thông báo|Kế hoạch|Hướng dẫn|Công văn|Thông tư|Nghị định|Nghị quyết|Luật|Pháp lệnh)"
 RE_CITE = re.compile(KIND_WORD + r"[^.;\n]{0,160}?\bsố\s+" + SO)
 RE_CITE_DIRECT = re.compile(KIND_WORD + r"\s+số\s+" + SO + r"(?:\s+ngày\s+\d{1,2}(?:\s+tháng\s+\d{1,2}\s+năm|/\d{1,2}/)\s*\d{4})?")

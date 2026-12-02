@@ -57,3 +57,14 @@ Tỉ lệ theo tệp sau kiểm tra loại, thể thức và sàng lọc dữ li
 - Đại học Bách khoa Hà Nội: 13 tệp ở danh mục quy chế được kiểm tra; 1 quy chế được giữ, 12 tệp bị từ chối chủ yếu vì thiếu số/ngày kiểm chứng được hoặc lỗi mã chữ.
 
 - Lô Văn Hiến, phòng Đào tạo: 5 tệp có lớp chữ sinh 8 văn bản; 5 được giữ sau gom nhóm và trần nhiễu, thay 5 văn bản nhiễu cũ. Trang đào tạo IUH pdt.iuh.edu.vn không xác minh được robots và không tiếp tục tải.
+
+## Lô thu thập có đo thời gian (02/12/2026)
+
+| Nguồn/lô | Tệp đạt kiểm tra / tệp thử | Văn bản giữ sau gom nhóm | Thời gian khảo sát và xử lý | Văn bản giữ/giờ |
+|---|---:|---:|---:|---:|
+| Văn Hiến – thông báo đào tạo | 22/23 | 21 | 4 phút 14 giây | khoảng 298 |
+| IUH – các lượt trước | 10/14 văn bản qua kiểm tra | xem thống kê cơ quan hiện tại | không ghi thời gian | không xác định |
+
+Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37:49 giờ Việt Nam, gồm duyệt 30 trang, tải và gom nhóm; một số trang có sẵn cache, và thời gian xử lý lỗi đường dẫn được tính vào. Không ngoại suy thành tốc độ chung. Các văn bản kèm theo từng tệp có thể làm số văn bản khác số tệp.
+
+- Kiểm tra lại 20 bài HTML Cần Thơ đã cache theo quy tắc không cần dẫn chiếu: 0/20 đạt đầy đủ thể thức và toàn văn; không mở URL Cần Thơ mới.
