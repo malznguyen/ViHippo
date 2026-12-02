@@ -111,3 +111,5 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Trường Nông Lâm, Đại học Huế: 20 tệp từ danh mục công khai được xét; 3 văn bản qua kiểm tra, sau gom nhóm 2 được chọn làm nhiễu và tổng không tăng. Các tệp khác phần lớn là ảnh quét hoặc thiếu số/ngày; một số liên kết tài liệu trên trang đơn vị trỏ Google Docs ngoài phạm vi.
 
 - Trường Đại học Kinh tế, Đại học Huế: quy chế tổ chức kèm Quyết định 1989/QĐ-ĐHH năm 2026 và quyết định ban hành đã nối vào nhóm hiện có. Các bản đào tạo trên danh mục trường phần lớn là ảnh quét; một bản quy định 1538/QĐ-ĐHH trùng văn bản trong kho và được loại. Quy định kèm theo được chống trùng theo số quyết định, cơ quan, ngày, loại và tên.
+
+- Đại học Đà Nẵng: trang chủ www.udn.vn không xác minh được robots; các danh mục của Trường Bách khoa và Trường Kinh tế có thể truy cập. Mười tệp Bách khoa và hai tệp Kinh tế đã kiểm tra không đạt vì ảnh quét, lớp chữ lỗi hoặc thiếu thể thức. Các tệp SharePoint ngoài miền trường không được dùng.

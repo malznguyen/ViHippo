@@ -1,0 +1,28 @@
+[
+  {
+    "doc_key": "DUE-RULE-000",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "due-rule-000",
+    "co_quan": "Trường Đại học Kinh tế, Đại học Đà Nẵng",
+    "file_url": "https://due.udn.vn/Portals/0/Editor/DaoTao/4514_3012_Quy chế tuyển sinh trình độ tiến sĩ_reduced.pdf",
+    "source_page": "https://due.udn.vn/vi-vn/daotao/daotaochitiet/id/16300/cid/5181",
+    "issuer_hosts": [
+      "due.udn.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "DUE-RULE-001",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "due-rule-001",
+    "co_quan": "Đại học Đà Nẵng",
+    "file_url": "https://due.udn.vn/Portals/0/Editor/DaoTao/ĐHĐN_2024.pdf",
+    "source_page": "https://due.udn.vn/vi-vn/daotao/daotaochitiet/id/16301/cid/5181",
+    "issuer_hosts": [
+      "due.udn.vn"
+    ],
+    "pdf_engine": "pypdf"
+  }
+]

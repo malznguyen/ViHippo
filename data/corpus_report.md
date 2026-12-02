@@ -1,6 +1,6 @@
 # Báo cáo thu thập kho văn bản hành chính thật
 
-Ngày tham chiếu: 2026-12-02. Tổng: **196 văn bản đạt**, 12 nhóm, 695 lượt xử lý bị từ chối.
+Ngày tham chiếu: 2026-12-02. Tổng: **196 văn bản đạt**, 12 nhóm, 707 lượt xử lý bị từ chối.
 
 ## So sánh theo định dạng
 
@@ -106,8 +106,10 @@ Mẫu là các URL đã xử lý, không phải mẫu ngẫu nhiên. Một tệp
 | husc.edu.vn | 3 | 15 | 20.0% |
 | hust.edu.vn | 1 | 13 | 7.7% |
 | uit.edu.vn | 0 | 12 | 0.0% |
+| dut.udn.vn | 0 | 10 | 0.0% |
 | haui.edu.vn | 0 | 9 | 0.0% |
 | chinhphu.vn | 2 | 6 | 33.3% |
+| due.udn.vn | 0 | 2 | 0.0% |
 | hcmute.edu.vn | 0 | 2 | 0.0% |
 | huemed-univ.edu.vn | 1 | 2 | 50.0% |
 | hdu.edu.vn | 0 | 1 | 0.0% |
@@ -169,8 +171,8 @@ Một tệp có thể sinh nhiều văn bản; một phần bị từ chối tro
 
 | lý do | số lượt |
 |---|---|
-| ảnh quét | 408 |
-| bản chưa ghi số/ngày (không có nguồn bổ sung) | 128 |
+| ảnh quét | 416 |
+| bản chưa ghi số/ngày (không có nguồn bổ sung) | 132 |
 | cô lập (không thuộc nhóm ≥ 3) | 66 |
 | dữ liệu cá nhân | 39 |
 | khác | 33 |
@@ -309,4 +311,6 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Trường Nông Lâm, Đại học Huế: 20 tệp từ danh mục công khai được xét; 3 văn bản qua kiểm tra, sau gom nhóm 2 được chọn làm nhiễu và tổng không tăng. Các tệp khác phần lớn là ảnh quét hoặc thiếu số/ngày; một số liên kết tài liệu trên trang đơn vị trỏ Google Docs ngoài phạm vi.
 
 - Trường Đại học Kinh tế, Đại học Huế: quy chế tổ chức kèm Quyết định 1989/QĐ-ĐHH năm 2026 và quyết định ban hành đã nối vào nhóm hiện có. Các bản đào tạo trên danh mục trường phần lớn là ảnh quét; một bản quy định 1538/QĐ-ĐHH trùng văn bản trong kho và được loại. Quy định kèm theo được chống trùng theo số quyết định, cơ quan, ngày, loại và tên.
+
+- Đại học Đà Nẵng: trang chủ www.udn.vn không xác minh được robots; các danh mục của Trường Bách khoa và Trường Kinh tế có thể truy cập. Mười tệp Bách khoa và hai tệp Kinh tế đã kiểm tra không đạt vì ảnh quét, lớp chữ lỗi hoặc thiếu thể thức. Các tệp SharePoint ngoài miền trường không được dùng.
 
