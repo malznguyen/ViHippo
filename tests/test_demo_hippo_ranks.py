@@ -29,7 +29,7 @@ EXPECTED = {
     (Q2, "245/QĐ-ĐHABC#Đ1.K2"): (2, 3, 3, 1),
     (Q3, "12/HD-ĐHABC#M2"): (3, 3, 3, 3),
 }
-VARIANTS = ("hipporag2", "vihippo-doc", "vihippo", "vihippo-inherit")
+VARIANTS = ("hipporag2-legacy", "vihippo-doc", "vihippo-legacy", "vihippo-inherit")
 
 
 @pytest.fixture(scope="module")

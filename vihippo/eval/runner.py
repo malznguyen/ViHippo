@@ -11,6 +11,7 @@ Kết quả ghi vào outputs/runs/<thời điểm>/:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 import time
@@ -24,7 +25,10 @@ from .dataset import SOURCES, Question, load_questions, unknown_gold
 from .metrics import gold_ranks, mean, retrieval_scores
 
 METRICS = ("recall@5", "ndcg@10", "mrr")
-HIPPO_METHODS = ("hipporag2", "vihippo-doc", "vihippo", "vihippo-inherit")
+HIPPO_METHODS = ("hipporag1", "hipporag2", "vihippo", "vihippo-no-structchunk", "vihippo-no-rules",
+                 "vihippo-uniform-weights", "vihippo-no-validity", "hipporag2-legacy", "vihippo-doc",
+                 "vihippo-legacy", "vihippo-inherit")
+LEGACY_METHODS = {"hipporag2-legacy", "vihippo-doc", "vihippo-legacy", "vihippo-inherit"}
 METHODS = ("bm25", "dense", "hybrid", "hybrid+validity", *HIPPO_METHODS)
 
 
@@ -33,7 +37,7 @@ def passage_texts(corpus: Corpus) -> dict[str, str]:
     return {pid: p.content for pid, p in corpus.passages.items()}
 
 
-def build_retrievers(names: list[str], corpus: Corpus) -> dict[str, Retriever]:
+def build_retrievers(names: list[str], corpus: Corpus, yes: bool = False) -> dict[str, Retriever]:
     from ..retrievers.bm25 import BM25Retriever
 
     texts = passage_texts(corpus)
@@ -52,14 +56,33 @@ def build_retrievers(names: list[str], corpus: Corpus) -> dict[str, Retriever]:
             cache["bm25"] = BM25Retriever(texts)
         return cache["bm25"]
 
-    def engine():
-        if "engine" not in cache:
+    def engine(profile):
+        if profile not in cache:
             from ..engine import ViHippoRAG
 
-            eng = ViHippoRAG(corpus)
+            index_corpus = corpus
+            if profile == "v2-fixed":
+                from ..chunking import fixed_corpus
+
+                index_corpus = fixed_corpus(corpus)
+            eng = ViHippoRAG(index_corpus, profile=profile)
+            state_paths = [Path(eng.openie_state_path), Path(eng.openie_results_path)]
+            existing = next((p for p in state_paths if p.is_file()), None)
+            known = set()
+            if existing:
+                state = json.loads(existing.read_text(encoding="utf-8"))
+                known = {"chunk-" + hashlib.md5(row["passage"].encode(), usedforsecurity=False).hexdigest()
+                         for row in state["docs"]}
+            required = {"chunk-" + hashlib.md5(p.content.encode(), usedforsecurity=False).hexdigest()
+                        for p in index_corpus.passages.values()}
+            missing = len(required - known)
+            if missing:
+                print(f"Hồ sơ {profile}: {missing} đoạn cần gọi OpenIE.")
+                if not yes and input("Tiếp tục lập chỉ mục? [y/N] ").strip().casefold() not in {"y", "yes"}:
+                    raise RuntimeError("Đã huỷ lập chỉ mục")
             eng.index_corpus()
-            cache["engine"] = eng
-        return cache["engine"]
+            cache[profile] = eng
+        return cache[profile]
 
     factories: dict[str, Callable[[], Retriever]] = {"bm25": bm25, "dense": dense}
     for name in names:
@@ -78,7 +101,14 @@ def build_retrievers(names: list[str], corpus: Corpus) -> dict[str, Retriever]:
         elif name in HIPPO_METHODS:
             from ..retrievers.hippo import HippoRetriever
 
-            built[name] = HippoRetriever(engine(), name)
+            profile = ("legacy-v1" if name in LEGACY_METHODS else "orig" if name in {"hipporag1", "hipporag2"}
+                       else "v2-fixed" if name == "vihippo-no-structchunk" else "v2")
+            if name == "hipporag1":
+                from ..retrievers.hipporag1 import HippoRAG1Retriever
+
+                built[name] = HippoRAG1Retriever(engine(profile))
+            else:
+                built[name] = HippoRetriever(engine(profile), name)
         else:
             raise ValueError(f"unknown method {name!r}; choose from {', '.join(METHODS)}")
     return built
@@ -159,6 +189,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--corpus", type=Path, default=C.CORPUS_DIR)
     parser.add_argument("--methods", default="bm25", help=f"phân tách bằng dấu phẩy: {', '.join(METHODS)}")
     parser.add_argument("--split", choices=("dev", "test", "all"), default="all")
+    parser.add_argument("--yes", action="store_true", help="đồng ý lập chỉ mục cần OpenIE")
     parser.add_argument("--depth", type=int, default=20, help="số pid giữ lại mỗi câu (>= 10 cho nDCG@10)")
     parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args(argv)
@@ -177,7 +208,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     methods = [m.strip() for m in args.methods.split(",") if m.strip()]
-    rows, summary = evaluate(questions, build_retrievers(methods, corpus), depth=args.depth)
+    rows, summary = evaluate(questions, build_retrievers(methods, corpus, yes=args.yes), depth=args.depth)
     out_dir = args.out or C.RUNS_DIR / time.strftime("%Y%m%d-%H%M%S")
     meta = {
         "questions": str(args.questions),

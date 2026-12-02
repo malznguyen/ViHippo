@@ -36,7 +36,8 @@ def test_summary_excludes_unanswerable_and_groups():
     assert "—" in markdown
 
 
-def test_runner_filters_split(tmp_path):
+def test_runner_filters_split(tmp_path, monkeypatch):
+    monkeypatch.setattr("vihippo.eval.runner.C.load_env", lambda: None)
     path = tmp_path / "questions.jsonl"
     path.write_text("\n".join(json.dumps(row(id=split, split=split)) for split in ("dev", "test")),
                     encoding="utf-8")

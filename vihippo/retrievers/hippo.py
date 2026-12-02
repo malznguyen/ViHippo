@@ -25,14 +25,24 @@ class HippoVariant:
     doc_layer: bool
     penalty: bool
     inherit: bool
+    validity: str | None = None
+    graph_mode: str = "full"
 
 
 VARIANTS = {
     v.name: v
     for v in (
+        HippoVariant("hipporag2-legacy", doc_layer=False, penalty=False, inherit=False),
         HippoVariant("hipporag2", doc_layer=False, penalty=False, inherit=False),
         HippoVariant("vihippo-doc", doc_layer=True, penalty=False, inherit=False),
-        HippoVariant("vihippo", doc_layer=True, penalty=True, inherit=False),
+        HippoVariant("vihippo-legacy", doc_layer=True, penalty=True, inherit=False),
+        HippoVariant("vihippo", doc_layer=True, penalty=False, inherit=False, validity="configured"),
+        HippoVariant("vihippo-no-structchunk", doc_layer=True, penalty=False, inherit=False, validity="configured"),
+        HippoVariant("vihippo-no-rules", doc_layer=True, penalty=False, inherit=False,
+                     validity="configured", graph_mode="no-rules"),
+        HippoVariant("vihippo-uniform-weights", doc_layer=True, penalty=False, inherit=False,
+                     validity="configured", graph_mode="uniform"),
+        HippoVariant("vihippo-no-validity", doc_layer=True, penalty=False, inherit=False, validity="off"),
         HippoVariant("vihippo-inherit", doc_layer=True, penalty=True, inherit=True),
     )
 }
@@ -59,12 +69,28 @@ class HippoRetriever:
             self.engine._vihippo_graph_no_docs = cached
         return cached
 
+    def _graph_for_mode(self, mode):
+        key = f"_vihippo_graph_{mode}"
+        cached = getattr(self.engine, key, None)
+        if cached is None:
+            cached = self.engine.graph.copy()
+            relation_edges = [e.index for e in cached.es if e["edge_kind"] not in (None, "thuoc_van_ban")]
+            if mode == "no-rules":
+                cached.delete_edges(relation_edges)
+            else:
+                for index in relation_edges:
+                    cached.es[index]["weight"] = 1.0
+            setattr(self.engine, key, cached)
+        return cached
+
     def ranked_pids(self, question: str) -> list[tuple[str, float]]:
         eng, v = self.engine, self.variant
         full_graph, superseded = eng.graph, eng.superseded_idx
         try:
             if not v.doc_layer:
                 eng.graph = self._graph_without_doc_layer()
+            elif v.graph_mode != "full":
+                eng.graph = self._graph_for_mode(v.graph_mode)
             eng.superseded_idx = superseded if v.penalty else set()
             question = eng.prepare_query(question)
             eng.get_query_embeddings([question])
@@ -87,6 +113,14 @@ class HippoRetriever:
                 ids, scores = eng.dense_passage_retrieval(question)
                 raw = np.zeros(len(eng.passage_node_keys))
                 raw[ids] = scores
+            if v.validity is not None:
+                from .. import config as C
+                from ..validity import apply_validity
+
+                order = np.argsort(raw)[::-1]
+                ranked = [(eng.key_to_pid[eng.passage_node_keys[i]], float(raw[i])) for i in order]
+                mode = C.VALIDITY_MODE if v.validity == "configured" else v.validity
+                return apply_validity(ranked, eng.corpus, mode, inherit=v.inherit)
             order, ordered_scores = eng.apply_validity(raw, inherit=v.inherit)
         finally:
             eng.graph, eng.superseded_idx = full_graph, superseded

@@ -88,26 +88,31 @@ def make_config() -> BaseConfig:
 
 
 class ViHippoRAG(HippoRAG):
-    def __init__(self, corpus: Corpus, global_config: Optional[BaseConfig] = None, normalize_entities=False):
-        cfg = global_config or make_config()
-        prompt_version = C.PROMPT_VERSION if normalize_entities else "v1"
+    def __init__(self, corpus: Corpus, global_config: Optional[BaseConfig] = None,
+                 normalize_entities=False, profile=None):
+        profile = profile or ("v2" if normalize_entities else "legacy-v1")
+        if profile not in ("legacy-v1", "orig", "v2", "v2-fixed"):
+            raise ValueError(f"unknown index profile: {profile}")
+        prompt_version = C.PROMPT_VERSION if profile in ("v2", "v2-fixed") else "v1"
         if prompt_version not in ("v1", "v2"):
             raise ValueError(f"unknown prompt version: {prompt_version}")
-        if normalize_entities:
-            cfg = deepcopy(cfg)
-            cfg.save_dir = str(C.OUTPUT_DIR / f"normalized-{prompt_version}")
-        self.normalize_entities = normalize_entities
+        cfg = deepcopy(global_config or make_config())
+        if profile != "legacy-v1":
+            suffix = profile if profile == "orig" or prompt_version == "v2" else f"{profile}-{prompt_version}"
+            cfg.save_dir = str(C.OUTPUT_DIR / suffix)
+        self.profile = profile
+        self.normalize_entities = profile in ("v2", "v2-fixed")
         self.corpus = corpus
         self._query_refs = []
-        identity = f"vihippo-normalized-{prompt_version}" if normalize_entities else "vihippo-vi-prompts-v1"
+        identity = "vihippo-vi-prompts-v1" if profile == "legacy-v1" else f"vihippo-{suffix}"
         super().__init__(global_config=cfg, index_identity=identity)
-        self.corpus = corpus
-        for mgr in (self.openie.prompt_template_manager, self.prompt_template_manager):
-            mgr.templates["ner"] = P.to_templates(P.NER_TEMPLATE)
-            mgr.templates["triple_extraction"] = P.to_templates(
-                P.TRIPLE_TEMPLATE_V2 if prompt_version == "v2" else P.TRIPLE_TEMPLATE)
-            mgr.templates["ner_query"] = P.to_templates(P.QUERY_NER_TEMPLATE)
-        self.rerank_filter = ViFilter(self)
+        if profile != "orig":
+            for mgr in (self.openie.prompt_template_manager, self.prompt_template_manager):
+                mgr.templates["ner"] = P.to_templates(P.NER_TEMPLATE)
+                mgr.templates["triple_extraction"] = P.to_templates(
+                    P.TRIPLE_TEMPLATE_V2 if prompt_version == "v2" else P.TRIPLE_TEMPLATE)
+                mgr.templates["ner_query"] = P.to_templates(P.QUERY_NER_TEMPLATE)
+            self.rerank_filter = ViFilter(self)
         self._doc_vertex_names: List[str] = []
         self._last_reset = None
         self._last_ppr = None
