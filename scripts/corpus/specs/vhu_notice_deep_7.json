@@ -1,0 +1,93 @@
+[
+  {
+    "doc_key": "VHU-NOTICE-DEEP-007-0",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Thông báo v/v rà soát hồ sơ sinh viên, điểm và các chứng chỉ/chứng nhận đầu ra phục vụ đăng ký xét tốt nghiệp đợt 1 năm 2023 28 tháng 02 năm 2023",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/qldt/MYH23/45MYH23.pdf",
+    "source_page": "https://qldt.vhu.edu.vn/vi/thong-bao-10/thong-bao-v-v-ra-soat-ho-so-sinh-vien-diem-va-cac-chung-chi-chung-nhan-dau-ra-phuc-vu-dang-ky-xet-tot-nghiep-dot-1-nam-2023",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "VHU-NOTICE-DEEP-008-1",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Thông báo v/v triển khai kế hoạch giảng dạy và đăng ký học phần học kỳ tăng cường, năm học 2022 - 2023 21 tháng 02 năm 2023",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/qldt/MYH23/44MYH23.pdf",
+    "source_page": "https://qldt.vhu.edu.vn/vi/thong-bao-10/thong-bao-v-v-trien-khai-ke-hoach-giang-day-va-dang-ky-hoc-phan-hoc-ky-tang-cuong-nam-hoc-2022-2023",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "VHU-NOTICE-DEEP-009-2",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Thông báo Lộ trình xét và công nhận tốt nghiệp năm 2023 12 tháng 01 năm 2023",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/qldt/MYH23/40MYH23.pdf",
+    "source_page": "https://qldt.vhu.edu.vn/vi/thong-bao-10/thong-bao-lo-trinh-xet-va-cong-nhan-tot-nghiep-nam-2023",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "VHU-NOTICE-DEEP-010-3",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Thông báo về việc đăng ký học phần học kỳ 2 năm học 2022 – 2023 10 tháng 11 năm 2022",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/qldt/MYH23/13MYH23.pdf",
+    "source_page": "https://qldt.vhu.edu.vn/vi/thong-bao-10/thong-bao-ve-viec-dang-ky-hoc-phan-hoc-ky-2-nam-hoc-2022-2023",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "VHU-NOTICE-DEEP-011-4",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Thông báo rà soát hồ sơ sinh viên, điểm và các chứng chỉ/chứng nhận đầu ra phục vụ đăng ký xét tốt nghiệp đợt 3 năm 2022 15 tháng 09 năm 2022",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/qldt/2022/185.pdf",
+    "source_page": "https://qldt.vhu.edu.vn/vi/thong-bao-10/thong-bao-ra-soat-ho-so-sinh-vien-diem-va-cac-chung-chi-chung-nhan-dau-ra-phuc-vu-dang-ky-xet-tot-nghiep-dot-3-nam-2022",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "VHU-NOTICE-DEEP-012-5",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Thông báo v/v xử lý học vụ học kỳ 2, năm học 2021 – 2022 08 tháng 09 năm 2022",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/qldt/2022/184.pdf",
+    "source_page": "https://qldt.vhu.edu.vn/vi/thong-bao-10/thong-bao-v-v-xu-ly-hoc-vu-hoc-ky-2-nam-hoc-2021-2022",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "VHU-NOTICE-DEEP-013-6",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Thông báo v/v tổ chức giảng dạy và học tập học kỳ 1 năm học 2022-2023 01 tháng 09 năm 2022",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/qldt/2022/180.pdf",
+    "source_page": "https://qldt.vhu.edu.vn/vi/thong-bao-10/thong-bao-v-v-to-chuc-giang-day-va-hoc-tap-hoc-ky-1-nam-hoc-2022-2023",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  }
+]
