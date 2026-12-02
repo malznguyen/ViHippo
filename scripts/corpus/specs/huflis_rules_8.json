@@ -1,0 +1,106 @@
+[
+  {
+    "doc_key": "HUFLIS-RULE-008-0",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Quy định quản lý sinh viên đi thực tập ở nước ngoài",
+    "co_quan": "Trường Đại học Ngoại ngữ, Đại học Huế",
+    "file_url": "https://huflis.edu.vn/vi/data/2023/8/Quy_định_sinh_viên_đi_thực_tập_nước_ngoài_2023.pdf",
+    "source_page": "https://huflis.edu.vn/vi/index.php/tin-tuc/quy-dinh-quan-ly-sinh-vien-di-thuc-tap-o-nuoc-ngoai",
+    "issuer_hosts": [
+      "huflis.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "HUFLIS-RULE-009-1",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Quy định về xét tốt nghiệp đại học đào tạo theo hệ thống tín chỉ (bổ sung, sửa đổi)",
+    "co_quan": "Trường Đại học Ngoại ngữ, Đại học Huế",
+    "file_url": "https://huflis.edu.vn/vi/data/2023/8/1217_QĐ_sửa_đổi_xét_tốt_nghiệp_chính_quy_từ_K18.pdf",
+    "source_page": "https://huflis.edu.vn/vi/index.php/tin-tuc/quy-dinh-ve-xet-tot-nghiep-dai-hoc-dao-tao-theo-he-thong-tin-chi-bo-sung-sua-doi",
+    "issuer_hosts": [
+      "huflis.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "HUFLIS-RULE-010-2",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Quy định thực hiện Khoá luận tốt nghiệp",
+    "co_quan": "Trường Đại học Ngoại ngữ, Đại học Huế",
+    "file_url": "https://huflis.edu.vn/vi/data/2023/8/1.4._QUY_DINH_KLTN__ĐHNN.pdf",
+    "source_page": "https://huflis.edu.vn/vi/index.php/tin-tuc/quy-dinh-thuc-hien-khoa-luan-tot-nghiep",
+    "issuer_hosts": [
+      "huflis.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "HUFLIS-RULE-011-3",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Quy chế tuyển sinh và đào tạo trình độ Thạc sĩ",
+    "co_quan": "Đại học Huế",
+    "file_url": "https://huflis.edu.vn/vi/data/2023/8/3.1._QD_1538_Tuyen_sinh_dao_tao_Thạc_sĩ_(11.10.2021).pdf",
+    "source_page": "https://huflis.edu.vn/vi/index.php/tin-tuc/quy-che-tuyen-sinh-va-dao-tao-trinh-do-thac-si",
+    "issuer_hosts": [
+      "huflis.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "HUFLIS-RULE-012-4",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Quy chế tuyển sinh và đào tạo trình độ Tiến sĩ",
+    "co_quan": "Đại học Huế",
+    "file_url": "https://huflis.edu.vn/vi/data/2023/8/1528_Quy_che_dao_tao_Tiến_sĩ_(20_10_2021).pdf",
+    "source_page": "https://huflis.edu.vn/vi/index.php/tin-tuc/quy-che-tuyen-sinh-va-dao-tao-trinh-do-tien-si",
+    "issuer_hosts": [
+      "huflis.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "HUFLIS-RULE-013-5",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Quy chế Đào tạo đại học theo hệ thống tín chỉ Trường Đại học Ngoại ngữ",
+    "co_quan": "Trường Đại học Ngoại ngữ, Đại học Huế",
+    "file_url": "https://huflis.edu.vn/vi/data/2023/8/QUY_CHE_DAO_TAO_ĐHNN_QĐ1815_01092021.pdf",
+    "source_page": "https://huflis.edu.vn/vi/index.php/tin-tuc/quy-che-dao-tao-dai-hoc-theo-he-thong-tin-chi-truong-dai-hoc-ngoai-ngu",
+    "issuer_hosts": [
+      "huflis.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "HUFLIS-RULE-014-6",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Hướng dẫn thực hiện học phần",
+    "co_quan": "Trường Đại học Ngoại ngữ, Đại học Huế",
+    "file_url": "https://huflis.edu.vn/vi/data/2023/8/Hướng_dẫn_KT_TT_SP_Tiểu_học.pdf",
+    "source_page": "https://huflis.edu.vn/vi/index.php/tin-tuc/huong-dan-thuc-hien-hoc-phan-kien-tap-thuc-tap-su-pham-trong-dao-tao-theo-hoc-che-tin-chi-danh-cho-sinh-vien-chuyen-nganh-tieng-anh-su-pham-bac-tieu-hoc",
+    "issuer_hosts": [
+      "huflis.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "HUFLIS-RULE-015-7",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Quy định về xét tốt nghiệp đại học đào tạo theo hệ thống tín chỉ",
+    "co_quan": "Trường Đại học Ngoại ngữ, Đại học Huế",
+    "file_url": "https://huflis.edu.vn/vi/data/2023/8/2240-QUY_DINH_XET_TOT_NGHIEP_DH_DT_THEO_HE_THONG_TIN_CHI.pdf",
+    "source_page": "https://huflis.edu.vn/vi/index.php/tin-tuc/quy-dinh-ve-xet-tot-nghiep-dai-hoc-dao-tao-theo-he-thong-tin-chi",
+    "issuer_hosts": [
+      "huflis.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  }
+]

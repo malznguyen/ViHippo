@@ -121,3 +121,5 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Rà trùng: gộp sáu cặp cùng văn bản đã có trong kho, kiểm tra cả phụ lục và chuyển các quan hệ có bằng chứng nguyên văn sang bản được giữ. Sau khi áp dụng lại trần nhiễu, kho còn 190 văn bản. Hai bản của Nha Trang cùng dẫn Quyết định 771 được giữ riêng vì một bản là văn bản hợp nhất sau sửa đổi, không phải bản trùng.
 
 - Văn Hiến – thông báo khảo thí cũ: khảo sát tiếp trang 6–8, chọn các thông báo không phải danh sách kết quả. Năm văn bản ở lô đầu và hai văn bản ở lô sau qua thể thức nhưng không nối nhóm, vượt trần nhiễu nên không làm tăng tổng; các tệp còn lại không tải được hoặc không đạt kiểm tra. Chưa có phép đo thời gian đầy đủ cho cả lô.
+
+- Trường Đại học Ngoại ngữ, Đại học Huế: duyệt danh mục quy chế và 12 tệp công khai; chín tệp là ảnh quét, một tệp thiếu ngày, hai tệp quy chế cấp Đại học Huế trùng văn bản đã có. Không thêm văn bản, chưa đo tốc độ giữ đầy đủ.
