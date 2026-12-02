@@ -160,9 +160,14 @@ def move_files(r: dict, old: str, new: str) -> None:
         dst = Path(*parts)
         if fld in ("txt_path", "appendix_path"):
             flat = Path("data/corpus_flat") / f"{new}__{src.name}"
-            if max(len(str(dst.resolve())), len(str(flat.resolve()))) > 230:
+            group_dir = dst.parent.parent if fld == "appendix_path" else dst.parent
+            longest = group_dir / "appendix" / src.name
+            if max(len(str(longest.resolve())), len(str(flat.resolve()))) > 230:
                 suffix = hashlib.sha256(r["doc_key"].encode()).hexdigest()[:10]
-                dst = dst.with_name(f"{src.stem[:60]}_{suffix}{src.suffix}")
+                prefix = max(len(str((group_dir / "appendix").resolve())) + 1,
+                             len(str(Path("data/corpus_flat").resolve())) + len(new) + 3)
+                stem_size = max(1, min(60, 230 - prefix - len(suffix) - len(src.suffix) - 1))
+                dst = dst.with_name(f"{src.stem[:stem_size]}_{suffix}{src.suffix}")
         dst.parent.mkdir(parents=True, exist_ok=True)
         if src.exists() and src != dst:
             # Một tệp gốc có thể sinh cả quyết định lẫn quy chế; giữ bản gốc

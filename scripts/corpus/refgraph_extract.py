@@ -174,6 +174,11 @@ def main(argv: list[str] | None = None) -> int:
         hand_keys = {(h.get("src_doc_key"), h.get("kind"), h.get("dst"), h.get("evidence")) for h in hand}
         rels = [x for x in rels if (x["src_doc_key"], x["kind"], x["dst"], x["evidence"]) not in hand_keys]
     out = hand + rels
+    # Loại cạnh cũ bị cắt cụt số khi cùng câu đã có cạnh với số đầy đủ hơn.
+    out = [edge for edge in out if not any(
+        other["src_doc_key"] == edge["src_doc_key"] and other["kind"] == edge["kind"]
+        and other["evidence"] == edge["evidence"]
+        and other["dst"].startswith(edge["dst"] + "/") for other in out)]
     a.graph.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in out), encoding="utf-8", newline="\n")
     old_ext = {}
     if a.external.exists():

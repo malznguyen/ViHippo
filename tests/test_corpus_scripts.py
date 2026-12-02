@@ -666,7 +666,9 @@ def test_refgraph_keeps_existing_edges_and_adds_new_targets_for_same_source(tmp_
     assert {r["dst_doc_key"] for r in result} == {"b"}
 
 
-def test_citations_with_multiple_slash_segments_resolve_to_full_number():
+def test_citations_with_multiple_slash_segments_resolve_to_full_number(tmp_path):
+    import json
+
     import cluster
     import refgraph_extract as rx
 
@@ -676,6 +678,37 @@ def test_citations_with_multiple_slash_segments_resolve_to_full_number():
     assert any(set(group) == {"src", "target"} for group in cluster.components(man, texts).values())
     edges, _ = rx.extract(man, texts)
     assert any(edge["dst_doc_key"] == "target" for edge in edges)
+    for key, row in man.items():
+        path = tmp_path / f"{key}.txt"
+        path.write_text(texts[key], encoding="utf-8")
+        row["txt_path"] = str(path)
+    manifest, graph = tmp_path / "manifest.jsonl", tmp_path / "graph.jsonl"
+    manifest.write_text("".join(json.dumps(row) + "\n" for row in man.values()), encoding="utf-8")
+    old = {**edges[0], "dst": "979/2022/VHU", "dst_doc_key": None}
+    graph.write_text(json.dumps(old) + "\n", encoding="utf-8")
+    assert rx.main(["--manifest", str(manifest), "--graph", str(graph), "--external", str(tmp_path / "external"),
+                    "--keep-hand"]) == 0
+    rows = [json.loads(line) for line in graph.read_text(encoding="utf-8").splitlines()]
+    assert len(rows) == 1 and rows[0]["dst"] == "979/2022/VHU/QĐ"
+
+
+def test_cluster_shortens_long_names_consistently_for_appendices(tmp_path, monkeypatch):
+    import cluster
+
+    monkeypatch.chdir(tmp_path)
+    name = "document_" + "a" * 85 + ".txt"
+    src = Path("data/corpus/pool") / name
+    appendix = src.parent / "appendix" / name
+    src.parent.mkdir(parents=True)
+    appendix.parent.mkdir()
+    src.write_text("body", encoding="utf-8")
+    appendix.write_text("appendix", encoding="utf-8")
+    row = {"doc_key": "doc-1", "txt_path": str(src), "appendix_path": str(appendix), "raw_path": None}
+    cluster.move_files(row, "pool", "group-" + "b" * 65)
+    assert Path(row["txt_path"]).read_text(encoding="utf-8") == "body"
+    assert Path(row["appendix_path"]).read_text(encoding="utf-8") == "appendix"
+    assert Path(row["txt_path"]).name == Path(row["appendix_path"]).name
+    assert len(str(Path(row["txt_path"]).resolve())) <= 230
 
 
 def test_inline_type_title_line_is_accepted_and_split():

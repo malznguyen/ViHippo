@@ -68,3 +68,5 @@ Tỉ lệ theo tệp sau kiểm tra loại, thể thức và sàng lọc dữ li
 Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37:49 giờ Việt Nam, gồm duyệt 30 trang, tải và gom nhóm; một số trang có sẵn cache, và thời gian xử lý lỗi đường dẫn được tính vào. Không ngoại suy thành tốc độ chung. Các văn bản kèm theo từng tệp có thể làm số văn bản khác số tệp.
 
 - Kiểm tra lại 20 bài HTML Cần Thơ đã cache theo quy tắc không cần dẫn chiếu: 0/20 đạt đầy đủ thể thức và toàn văn; không mở URL Cần Thơ mới.
+
+- Văn Hiến – khảo thí: 13 tệp được xét, 8 tệp qua kiểm tra và giữ sau gom nhóm, 5 tệp thiếu số/ngày kiểm chứng được. Chưa ghi thời gian riêng cho lô này.
