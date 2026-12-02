@@ -73,3 +73,5 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Văn Hiến – khảo thí: 13 tệp được xét, 8 tệp qua kiểm tra và giữ sau gom nhóm, 5 tệp thiếu số/ngày kiểm chứng được. Chưa ghi thời gian riêng cho lô này.
 
 - Văn Hiến – lưu trữ đào tạo: đo từ 17:46:48 đến 17:50:37 giờ Việt Nam, gồm phân trang, khảo sát 35 bài, tải và gom nhóm; có dùng cache. Hai tệp còn lại là bản thiếu số/ngày và bản ảnh quét.
+
+- Trường Đại học Khoa học, Đại học Huế: 6 tệp mới, gồm quy chế 673/QĐ-ĐHKH, quyết định sửa đổi 1453/QĐ-ĐHKH và 4 kế hoạch/thông báo, đều là PDF ảnh quét; không OCR nên chưa nhận. Thời gian lô chưa được đo trọn từ lúc khảo sát.

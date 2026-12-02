@@ -1,6 +1,6 @@
 # Báo cáo thu thập kho văn bản hành chính thật
 
-Ngày tham chiếu: 2026-12-02. Tổng: **148 văn bản đạt**, 11 nhóm, 615 lượt xử lý bị từ chối.
+Ngày tham chiếu: 2026-12-02. Tổng: **148 văn bản đạt**, 11 nhóm, 621 lượt xử lý bị từ chối.
 
 ## So sánh theo định dạng
 
@@ -94,10 +94,10 @@ Mẫu là các URL đã xử lý, không phải mẫu ngẫu nhiên. Một tệp
 | tnu.edu.vn | 0 | 46 | 0.0% |
 | ued.udn.vn | 0 | 29 | 0.0% |
 | vnu.edu.vn | 5 | 17 | 29.4% |
+| husc.edu.vn | 3 | 15 | 20.0% |
 | iuh.edu.vn | 8 | 14 | 57.1% |
 | hust.edu.vn | 1 | 13 | 7.7% |
 | uit.edu.vn | 1 | 12 | 8.3% |
-| husc.edu.vn | 3 | 10 | 30.0% |
 | haui.edu.vn | 0 | 9 | 0.0% |
 | hpu2.edu.vn | 3 | 8 | 37.5% |
 | chinhphu.vn | 2 | 6 | 33.3% |
@@ -156,7 +156,7 @@ Một tệp có thể sinh nhiều văn bản; một phần bị từ chối tro
 
 | lý do | số lượt |
 |---|---|
-| ảnh quét | 371 |
+| ảnh quét | 377 |
 | bản chưa ghi số/ngày (không có nguồn bổ sung) | 109 |
 | cô lập (không thuộc nhóm ≥ 3) | 64 |
 | dữ liệu cá nhân | 37 |
@@ -257,4 +257,6 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Văn Hiến – khảo thí: 13 tệp được xét, 8 tệp qua kiểm tra và giữ sau gom nhóm, 5 tệp thiếu số/ngày kiểm chứng được. Chưa ghi thời gian riêng cho lô này.
 
 - Văn Hiến – lưu trữ đào tạo: đo từ 17:46:48 đến 17:50:37 giờ Việt Nam, gồm phân trang, khảo sát 35 bài, tải và gom nhóm; có dùng cache. Hai tệp còn lại là bản thiếu số/ngày và bản ảnh quét.
+
+- Trường Đại học Khoa học, Đại học Huế: 6 tệp mới, gồm quy chế 673/QĐ-ĐHKH, quyết định sửa đổi 1453/QĐ-ĐHKH và 4 kế hoạch/thông báo, đều là PDF ảnh quét; không OCR nên chưa nhận. Thời gian lô chưa được đo trọn từ lúc khảo sát.
 
