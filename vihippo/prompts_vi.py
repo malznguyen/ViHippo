@@ -59,6 +59,37 @@ TRIPLE_TEMPLATE = [
     {"role": "user", "content": TRIPLE_FRAME.replace("{passage}", "${passage}").replace("{named_entity_json}", "${named_entity_json}")},
 ]
 
+# Lược đồ quan hệ ưu tiên cho OpenIE tầng 2 (đề cương, Chương 2).
+RELATION_SCHEMA = (
+    "ban hành", "ban hành kèm theo", "căn cứ", "sửa đổi", "bổ sung", "thay thế", "bãi bỏ", "dẫn chiếu",
+    "có hiệu lực từ", "hết hiệu lực từ", "áp dụng cho", "quy định", "có thời hạn", "gồm",
+    "do ... chịu trách nhiệm", "có mức", "yêu cầu",
+)
+TRIPLE_SYSTEM_V2 = TRIPLE_SYSTEM + (
+    "Ưu tiên dùng đúng nhãn quan hệ sau khi phù hợp với ý nghĩa: " + ", ".join(RELATION_SCHEMA) + ". "
+    "Chỉ dùng quan hệ tự do khi không có nhãn phù hợp. Ghi số ký hiệu văn bản đầy đủ; "
+    "giữ nguyên mọi con số, thời hạn và mức tiền."
+)
+TRIPLE_EXAMPLE_V2 = (
+    "Trường Cao đẳng XYZ ban hành Quyết định số 78/QĐ-XYZ sửa đổi Quyết định số 77/QĐ-XYZ; "
+    "Quyết định số 78/QĐ-XYZ có hiệu lực từ ngày 01/03/2025."
+)
+TRIPLE_OUTPUT_V2 = json.dumps({"triples": [
+    ["Trường Cao đẳng XYZ", "ban hành", "78/QĐ-XYZ"],
+    ["78/QĐ-XYZ", "sửa đổi", "77/QĐ-XYZ"],
+    ["78/QĐ-XYZ", "có hiệu lực từ", "01/03/2025"],
+]}, ensure_ascii=False)
+TRIPLE_TEMPLATE_V2 = [
+    {"role": "system", "content": TRIPLE_SYSTEM_V2},
+    {"role": "user", "content": TRIPLE_FRAME.format(
+        passage=TRIPLE_EXAMPLE_V2, named_entity_json='{"named_entities": ["Trường Cao đẳng XYZ", '
+        '"78/QĐ-XYZ", "77/QĐ-XYZ", "01/03/2025"]}')},
+    {"role": "assistant", "content": TRIPLE_OUTPUT_V2},
+    {"role": "user", "content": TRIPLE_FRAME.replace("{passage}", "${passage}").replace(
+        "{named_entity_json}", "${named_entity_json}")},
+]
+
+
 # ------------------------------------------------- NER cho câu hỏi (ner_query)
 QUERY_NER_TEMPLATE = [
     {"role": "system", "content": "Bạn là hệ thống nhận diện thực thể trong câu hỏi tiếng Việt về văn bản hành chính."},

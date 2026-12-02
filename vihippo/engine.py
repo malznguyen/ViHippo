@@ -90,18 +90,22 @@ def make_config() -> BaseConfig:
 class ViHippoRAG(HippoRAG):
     def __init__(self, corpus: Corpus, global_config: Optional[BaseConfig] = None, normalize_entities=False):
         cfg = global_config or make_config()
+        prompt_version = C.PROMPT_VERSION if normalize_entities else "v1"
+        if prompt_version not in ("v1", "v2"):
+            raise ValueError(f"unknown prompt version: {prompt_version}")
         if normalize_entities:
             cfg = deepcopy(cfg)
-            cfg.save_dir = str(C.OUTPUT_DIR / "v2")
+            cfg.save_dir = str(C.OUTPUT_DIR / f"normalized-{prompt_version}")
         self.normalize_entities = normalize_entities
         self.corpus = corpus
         self._query_refs = []
-        identity = "vihippo-v2" if normalize_entities else "vihippo-vi-prompts-v1"
+        identity = f"vihippo-normalized-{prompt_version}" if normalize_entities else "vihippo-vi-prompts-v1"
         super().__init__(global_config=cfg, index_identity=identity)
         self.corpus = corpus
         for mgr in (self.openie.prompt_template_manager, self.prompt_template_manager):
             mgr.templates["ner"] = P.to_templates(P.NER_TEMPLATE)
-            mgr.templates["triple_extraction"] = P.to_templates(P.TRIPLE_TEMPLATE)
+            mgr.templates["triple_extraction"] = P.to_templates(
+                P.TRIPLE_TEMPLATE_V2 if prompt_version == "v2" else P.TRIPLE_TEMPLATE)
             mgr.templates["ner_query"] = P.to_templates(P.QUERY_NER_TEMPLATE)
         self.rerank_filter = ViFilter(self)
         self._doc_vertex_names: List[str] = []
