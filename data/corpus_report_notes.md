@@ -67,6 +67,7 @@ Tỉ lệ theo tệp sau kiểm tra loại, thể thức và sàng lọc dữ li
 | Văn Hiến – lưu trữ khảo thí | 24/24 | 23 | 2 phút 55 giây | khoảng 473 |
 | Văn Hiến – lưu trữ học vụ | 3/4 | 3 | 1 phút 44 giây | khoảng 104 |
 | HPU2 – quy định đào tạo | 4/6 | 4 | 4 phút | khoảng 60 |
+| HPU2 – quy định sinh viên | 5/6 | 5 | 1 phút 31 giây | khoảng 198 |
 | IUH – thông báo chính | 0/12 | 0 | 1 phút 26 giây | 0 |
 | IUH – các lượt trước | 10/14 văn bản qua kiểm tra | xem thống kê cơ quan hiện tại | không ghi thời gian | không xác định |
 
@@ -89,3 +90,5 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Văn Hiến – lưu trữ học vụ: đo 18:07:52–18:09:36 giờ Việt Nam, khảo sát 21 bài, 3/4 tệp được giữ; tệp còn lại thiếu số/ngày kiểm chứng.
 
 - HPU2 – 6 tệp quy định: 4 văn bản được giữ, 1 tệp trùng kho, 1 bản ảnh quét. Đo thời gian từ 18:12:30 đến 18:16:30, gồm tải, sửa nhận diện khoảng trắng từ PDF và gom nhóm; không tính thời gian tìm danh mục. Số/ngày trong hai quy định 1052 và 1542 được lấy trực tiếp từ câu ban hành kèm theo trong tệp.
+
+- HPU2 – quy định sinh viên: đo 18:17:19–18:18:50, giữ 5/6 tệp (gồm một tệp DOC chuyển đổi), một tệp thiếu số/ngày. Tổng kho tăng ròng 2 vì 3 văn bản nhiễu cũ bị thay theo trần 40%; đây là lý do tốc độ giữ theo lô không đồng nghĩa tốc độ tăng kho.

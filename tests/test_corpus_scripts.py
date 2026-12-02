@@ -167,6 +167,8 @@ def test_attached_metadata_handles_pdf_spacing_without_changing_evidence():
          "1052/QĐ-ĐHSPHN2", "2021-07-27"),
         ("(Ban hành kèm theo Quyết định số 1542/QĐ-ĐHSPHN2 ngày 26 tháng 7năm 2023)",
          "1542/QĐ-ĐHSPHN2", "2023-07-26"),
+        ("(Ban hành kèm theo quyết định số 562/QĐ-ĐHSPHN2, ngày 20/11/2009)",
+         "562/QĐ-ĐHSPHN2", "2009-11-20"),
     ]:
         meta = build_corpus.meta_from_text("TRƯỜNG\nQUY ĐỊNH\nĐào tạo\n" + text)
         assert meta["kem_theo_so"] == number and meta["ngay_ban_hanh"] == day
