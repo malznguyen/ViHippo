@@ -90,7 +90,22 @@ def _clean(lines: list[str]) -> list[str]:
         l = re.sub(r"^\(\s*[Kk]èm theo", "(Ban hành kèm theo", l)
         if l:
             cleaned.append(l)
-    return cleaned
+    return _split_loai_lines(cleaned)
+
+
+RE_LOAI_INLINE = re.compile(r"^(QUYẾT ĐỊNH|QUY CHẾ|QUY ĐỊNH|HƯỚNG DẪN|KẾ HOẠCH|THÔNG BÁO|CÔNG VĂN)\s+(?=[A-ZÀ-Ỹ(]|Về|V/v)(.+)$")
+
+
+def _split_loai_lines(lines: list[str]) -> list[str]:
+    """"QUY CHẾ ĐÀO TẠO ..." (tên loại và tên văn bản cùng một dòng, ở phần đầu) -> hai dòng."""
+    out: list[str] = []
+    for i, l in enumerate(lines):
+        m = RE_LOAI_INLINE.match(l) if i < 30 and not any(x in LOAI_VB for x in lines[:i]) else None
+        if m and not re.match(r"^(?:Căn cứ|Điều)", l):
+            out += [m.group(1), m.group(2)]
+        else:
+            out.append(l)
+    return out
 
 
 def _is_upper_title(l: str) -> bool:

@@ -85,3 +85,86 @@ def fetch(client: httpx.Client, url: str) -> tuple[bytes, str]:
     ctype = resp.headers.get("content-type", "")
     meta.write_text(ctype)
     return resp.content, ctype
+
+
+# ---- Bổ sung chứng chỉ trung gian còn thiếu (AIA), không bao giờ verify=False ----------------------------------
+_host_clients: dict[str, httpx.Client] = {}
+CA_DIR = Path("data/corpus_cache/ca")
+
+
+def _leaf_der(host: str, port: int = 443) -> bytes:
+    """Chỉ để đọc chứng chỉ máy chủ (dữ liệu công khai); nội dung trang luôn được tải qua kết nối đã xác minh."""
+    import socket
+    import ssl
+
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    with socket.create_connection((host, port), timeout=20) as sock, ctx.wrap_socket(sock, server_hostname=host) as s:
+        return s.getpeercert(binary_form=True)
+
+
+def _aia_issuers(cert) -> list[str]:
+    from cryptography import x509
+    from cryptography.x509.oid import AuthorityInformationAccessOID, ExtensionOID
+
+    try:
+        aia = cert.extensions.get_extension_for_oid(ExtensionOID.AUTHORITY_INFORMATION_ACCESS).value
+    except x509.ExtensionNotFound:
+        return []
+    return [d.access_location.value for d in aia if d.access_method == AuthorityInformationAccessOID.CA_ISSUERS]
+
+
+def client_with_intermediates(host: str) -> httpx.Client | None:
+    """Tạo client có thêm chứng chỉ trung gian lấy qua AIA; None nếu không dựng được chuỗi hợp lệ."""
+    import ssl
+
+    import certifi
+    from cryptography import x509
+    from cryptography.hazmat.primitives.serialization import Encoding
+
+    if host in _host_clients:
+        return _host_clients[host]
+    pems: list[bytes] = []
+    try:
+        cert = x509.load_der_x509_certificate(_leaf_der(host))
+        for _ in range(3):
+            urls = _aia_issuers(cert)
+            if not urls:
+                break
+            raw = httpx.get(urls[0], timeout=20, headers={"User-Agent": USER_AGENT}).content
+            cert = (x509.load_pem_x509_certificate(raw) if raw.startswith(b"-----")
+                    else x509.load_der_x509_certificate(raw))
+            pems.append(cert.public_bytes(Encoding.PEM))
+        if not pems:
+            return None
+        CA_DIR.mkdir(parents=True, exist_ok=True)
+        (CA_DIR / f"{host}.pem").write_bytes(b"".join(pems))
+        ctx = ssl.create_default_context(cafile=certifi.where())
+        ctx.load_verify_locations(cadata=b"".join(pems).decode())
+        client = httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=40.0, follow_redirects=True, verify=ctx)
+        client.get(f"https://{host}/", timeout=30)  # chuỗi phải xác minh được, nếu không sẽ ném lỗi
+    except Exception:  # noqa: BLE001
+        _host_clients[host] = None  # type: ignore[assignment]
+        return None
+    _host_clients[host] = client
+    return client
+
+
+_orig_fetch = fetch
+
+
+def fetch(client: httpx.Client, url: str) -> tuple[bytes, str]:
+    host = urlsplit(url).netloc
+    if host in _host_clients and _host_clients[host] is not None:
+        return _orig_fetch(_host_clients[host], url)
+    try:
+        return _orig_fetch(client, url)
+    except httpx.ConnectError as exc:
+        if "CERTIFICATE_VERIFY_FAILED" not in str(exc):
+            raise
+        alt = client_with_intermediates(host)
+        if alt is None:
+            raise
+        _robots.pop(f"https://{host}", None)
+        return _orig_fetch(alt, url)

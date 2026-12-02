@@ -32,11 +32,18 @@ def slug_words(text: str, n: int = 8) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--index", type=Path, default=Path("data/corpus_cache/qlvb_hue_index.jsonl"))
+    ap.add_argument("--index", type=Path, nargs="+", default=sorted(Path("data/corpus_cache").glob("qlvb_hue_index*.jsonl")))
     ap.add_argument("--out", type=Path, default=Path("scripts/corpus/specs/hue_auto.json"))
     a = ap.parse_args(argv)
     client = http_cache.make_client()
-    rows = [json.loads(l) for l in a.index.read_text(encoding="utf-8").splitlines() if l.strip()]
+    rows, seen_ids = [], set()
+    for idx in a.index:
+        for line in idx.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                r0 = json.loads(line)
+                if r0["id"] not in seen_ids:
+                    seen_ids.add(r0["id"])
+                    rows.append(r0)
     specs, skipped = [], {"co_quan": 0, "loai": 0, "ca_nhan": 0, "khong_co_tep": 0}
     for r in rows:
         if r["co_quan"] != "Đại học Huế":

@@ -1,0 +1,602 @@
+[
+ {
+  "doc_key": "PROBE-000",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p0",
+  "co_quan": "Đại học Đồng Tháp",
+  "file_url": "https://cmsweb.dthu.edu.vn/Uploads/Files/41398229-b7b5-4b6a-895f-6bd3b2080363.pdf",
+  "source_page": "https://cmsweb.dthu.edu.vn/Uploads/Files/41398229-b7b5-4b6a-895f-6bd3b2080363.pdf",
+  "issuer_hosts": [
+   "cmsweb.dthu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-001",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p1",
+  "co_quan": "Đại học Đồng Tháp",
+  "file_url": "https://qao.dthu.edu.vn/Areas/ad/Upload/file-post/qd2389251642681.pdf",
+  "source_page": "https://qao.dthu.edu.vn/Areas/ad/Upload/file-post/qd2389251642681.pdf",
+  "issuer_hosts": [
+   "qao.dthu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-002",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p2",
+  "co_quan": "Đại học Đồng Tháp",
+  "file_url": "https://cmsweb.dthu.edu.vn/Uploads/TapTin/npmtrungdocument-202491711129.pdf",
+  "source_page": "https://cmsweb.dthu.edu.vn/Uploads/TapTin/npmtrungdocument-202491711129.pdf",
+  "issuer_hosts": [
+   "cmsweb.dthu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-003",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p3",
+  "co_quan": "Đại học Nha Trang",
+  "file_url": "https://pdtdaihoc.ntu.edu.vn/uploads/38/files/van-ban/van-ban-quan-ly/Truong%20DHNT/Quy%20dinh%20so%20197%20ngay%2028-2-2013.pdf",
+  "source_page": "https://pdtdaihoc.ntu.edu.vn/uploads/38/files/van-ban/van-ban-quan-ly/Truong%20DHNT/Quy%20dinh%20so%20197%20ngay%2028-2-2013.pdf",
+  "issuer_hosts": [
+   "pdtdaihoc.ntu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-004",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p4",
+  "co_quan": "Đại học Nha Trang",
+  "file_url": "https://pdtsaudaihoc.ntu.edu.vn/uploads/22/Doc/219/quy-che-dao-tao-thac-si-771-04_7_2022-240422074642.pdf",
+  "source_page": "https://pdtsaudaihoc.ntu.edu.vn/uploads/22/Doc/219/quy-che-dao-tao-thac-si-771-04_7_2022-240422074642.pdf",
+  "issuer_hosts": [
+   "pdtsaudaihoc.ntu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-005",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p5",
+  "co_quan": "Đại học Nha Trang",
+  "file_url": "https://pdtsaudaihoc.ntu.edu.vn/uploads/22/files/pdf/QD%201112_2014%20Quy%20dinh%20dao%20tao%20thac%20si.pdf",
+  "source_page": "https://pdtsaudaihoc.ntu.edu.vn/uploads/22/files/pdf/QD%201112_2014%20Quy%20dinh%20dao%20tao%20thac%20si.pdf",
+  "issuer_hosts": [
+   "pdtsaudaihoc.ntu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-006",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p6",
+  "co_quan": "Đại học Nha Trang",
+  "file_url": "https://pdtsaudaihoc.ntu.edu.vn/uploads/22/TIEN/VBHN Quy che dao tao thac si trương DHNT.pdf",
+  "source_page": "https://pdtsaudaihoc.ntu.edu.vn/uploads/22/TIEN/VBHN Quy che dao tao thac si trương DHNT.pdf",
+  "issuer_hosts": [
+   "pdtsaudaihoc.ntu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-007",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p7",
+  "co_quan": "Đại học Sư phạm Hà Nội 2",
+  "file_url": "https://tuyensinh.hpu2.edu.vn/data/file/17/TS2026/Final_Quy dinh dao tao dai hoc.docx",
+  "source_page": "https://tuyensinh.hpu2.edu.vn/data/file/17/TS2026/Final_Quy dinh dao tao dai hoc.docx",
+  "issuer_hosts": [
+   "tuyensinh.hpu2.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-008",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p8",
+  "co_quan": "Đại học Sư phạm Hà Nội 2",
+  "file_url": "https://tuyensinh.hpu2.edu.vn/uploads/tiensi/2024_06/2sp2_quy-che-ts-2024.pdf",
+  "source_page": "https://tuyensinh.hpu2.edu.vn/uploads/tiensi/2024_06/2sp2_quy-che-ts-2024.pdf",
+  "issuer_hosts": [
+   "tuyensinh.hpu2.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-009",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p9",
+  "co_quan": "Đại học Sư phạm Hà Nội 2",
+  "file_url": "https://philology.hpu2.edu.vn/public/fileupload/source/quy%20dinh%20dao%20t%E1%BA%A1o%20trinh%20do%20dai%20hoc.pdf",
+  "source_page": "https://philology.hpu2.edu.vn/public/fileupload/source/quy%20dinh%20dao%20t%E1%BA%A1o%20trinh%20do%20dai%20hoc.pdf",
+  "issuer_hosts": [
+   "philology.hpu2.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-010",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p10",
+  "co_quan": "Đại học Quốc gia Hà Nội",
+  "file_url": "https://files.vnu.edu.vn/data/upload/2013/03/14302/685 Quyet dinh sua doi, bo sung quy che dao tao dai hoc o Dai hoc Quoc gia Ha Noi.pdf",
+  "source_page": "https://files.vnu.edu.vn/data/upload/2013/03/14302/685 Quyet dinh sua doi, bo sung quy che dao tao dai hoc o Dai hoc Quoc gia Ha Noi.pdf",
+  "issuer_hosts": [
+   "files.vnu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-011",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p11",
+  "co_quan": "Đại học Quốc gia Hà Nội",
+  "file_url": "https://www.vnu.edu.vn/upload/vanban/2013/01/08/1555-Quyche.pdf",
+  "source_page": "https://www.vnu.edu.vn/upload/vanban/2013/01/08/1555-Quyche.pdf",
+  "issuer_hosts": [
+   "www.vnu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-012",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p12",
+  "co_quan": "Trường Đại học VinUni",
+  "file_url": "https://policy.vinuni.edu.vn/wp-content/uploads/2023/05/VU_HT02.VN_Quy-che-dao-tao-Trinh-do-Thac-sy_20.12.2022.pdf",
+  "source_page": "https://policy.vinuni.edu.vn/wp-content/uploads/2023/05/VU_HT02.VN_Quy-che-dao-tao-Trinh-do-Thac-sy_20.12.2022.pdf",
+  "issuer_hosts": [
+   "policy.vinuni.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-013",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p13",
+  "co_quan": "Đại học Công nghiệp TP.HCM",
+  "file_url": "https://ipe.iuh.edu.vn/uploads/2023/10/Quy-che-tuyen-sinh-va-dao-tao-Thac-si-2023.pdf",
+  "source_page": "https://ipe.iuh.edu.vn/uploads/2023/10/Quy-che-tuyen-sinh-va-dao-tao-Thac-si-2023.pdf",
+  "issuer_hosts": [
+   "ipe.iuh.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-014",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p14",
+  "co_quan": "Đại học Văn Hiến",
+  "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/vsdh/VHU.QuyCheTuyenSinhVaDaoTaoTrinhDoThacSi.Final.pdf",
+  "source_page": "https://vhu.edu.vn/Resources/Docs/SubDomain/vsdh/VHU.QuyCheTuyenSinhVaDaoTaoTrinhDoThacSi.Final.pdf",
+  "issuer_hosts": [
+   "vhu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-015",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p15",
+  "co_quan": "Đại học Nguyễn Tất Thành",
+  "file_url": "https://saudaihoc.ntt.edu.vn/wp-content/uploads/2022/07/So_tay_hoc_vu_cao_hoc_2021.pdf",
+  "source_page": "https://saudaihoc.ntt.edu.vn/wp-content/uploads/2022/07/So_tay_hoc_vu_cao_hoc_2021.pdf",
+  "issuer_hosts": [
+   "saudaihoc.ntt.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-016",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p16",
+  "co_quan": "Đại học Khoa học Tự nhiên TP.HCM",
+  "file_url": "https://hcmus.edu.vn/wp-content/uploads/2025/09/KHTN-Qui-dinh-chuong-trinh-dao-tao-TS-tu-khoa-2025-du-thao-1.pdf",
+  "source_page": "https://hcmus.edu.vn/wp-content/uploads/2025/09/KHTN-Qui-dinh-chuong-trinh-dao-tao-TS-tu-khoa-2025-du-thao-1.pdf",
+  "issuer_hosts": [
+   "hcmus.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-017",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p17",
+  "co_quan": "Đại học Sư phạm Kỹ thuật TP.HCM",
+  "file_url": "https://sdh.hcmute.edu.vn/Resources/Docs/SubDomain/sdh/Qui dinh/Qui che TS (da nhap TT 05 vao)-đã chuyển đổi.pdf",
+  "source_page": "https://sdh.hcmute.edu.vn/Resources/Docs/SubDomain/sdh/Qui dinh/Qui che TS (da nhap TT 05 vao)-đã chuyển đổi.pdf",
+  "issuer_hosts": [
+   "sdh.hcmute.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-018",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p18",
+  "co_quan": "Đại học Sư phạm Kỹ thuật TP.HCM",
+  "file_url": "https://sdh.hcmute.edu.vn/Resources/Docs/SubDomain/sdh/HD thuc hen qui che dao tao Tien si.pdf",
+  "source_page": "https://sdh.hcmute.edu.vn/Resources/Docs/SubDomain/sdh/HD thuc hen qui che dao tao Tien si.pdf",
+  "issuer_hosts": [
+   "sdh.hcmute.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-019",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p19",
+  "co_quan": "Đại học Tôn Đức Thắng",
+  "file_url": "https://grad.tdtu.edu.vn/sites/graduate/files/GRAD/Bi%E1%BB%83u%20m%E1%BA%ABu/Vi%E1%BB%87t%20Nam/Ti%E1%BA%BFn%20s%C4%A9/Tr%C3%ADch%20l%C6%B0%E1%BB%A3c%20Quy%20ch%E1%BA%BF%20tuy%E1%BB%83n%20sinh%20v%C3%A0%20%C4%91%C3%A0o%20t%E1%BA%A1o%20tr%C3%ACnh%20%C4%91%E1%BB%99%20Ti%E1%BA%BFn%20s%C4%A9_TDTU.pdf",
+  "source_page": "https://grad.tdtu.edu.vn/sites/graduate/files/GRAD/Bi%E1%BB%83u%20m%E1%BA%ABu/Vi%E1%BB%87t%20Nam/Ti%E1%BA%BFn%20s%C4%A9/Tr%C3%ADch%20l%C6%B0%E1%BB%A3c%20Quy%20ch%E1%BA%BF%20tuy%E1%BB%83n%20sinh%20v%C3%A0%20%C4%91%C3%A0o%20t%E1%BA%A1o%20tr%C3%ACnh%20%C4%91%E1%BB%99%20Ti%E1%BA%BFn%20s%C4%A9_TDTU.pdf",
+  "issuer_hosts": [
+   "grad.tdtu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-020",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p20",
+  "co_quan": "Đại học Cần Thơ",
+  "file_url": "https://www.ctu.edu.vn/images/upload/vbdh/vbct/2013_2979_QD_DHCT.pdf",
+  "source_page": "https://www.ctu.edu.vn/images/upload/vbdh/vbct/2013_2979_QD_DHCT.pdf",
+  "issuer_hosts": [
+   "www.ctu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-021",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p21",
+  "co_quan": "Đại học Cần Thơ",
+  "file_url": "https://dsa.ctu.edu.vn/images/upload/vbanply/2025/MiengiamHP/1838_20_05.pdf",
+  "source_page": "https://dsa.ctu.edu.vn/images/upload/vbanply/2025/MiengiamHP/1838_20_05.pdf",
+  "issuer_hosts": [
+   "dsa.ctu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-022",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p22",
+  "co_quan": "Đại học Cần Thơ",
+  "file_url": "https://dsa.ctu.edu.vn/images/upload/vbanply/2025/MiengiamHP/1844_20_05.pdf",
+  "source_page": "https://dsa.ctu.edu.vn/images/upload/vbanply/2025/MiengiamHP/1844_20_05.pdf",
+  "issuer_hosts": [
+   "dsa.ctu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-023",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p23",
+  "co_quan": "Đại học Kinh tế Quốc dân",
+  "file_url": "https://executivemba.neu.edu.vn/storage/files/Quy%20che%20tuyen%20sinh%20va%20dao%20tao%20tien%20si%20DHKTQD%202021.pdf",
+  "source_page": "https://executivemba.neu.edu.vn/storage/files/Quy%20che%20tuyen%20sinh%20va%20dao%20tao%20tien%20si%20DHKTQD%202021.pdf",
+  "issuer_hosts": [
+   "executivemba.neu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-024",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p24",
+  "co_quan": "Đại học Vinh",
+  "file_url": "https://phonghcth.vinhuni.edu.vn/DATA/48/upload/532/documents/2024/08/cv4606huongdan20242025vegddh.pdf",
+  "source_page": "https://phonghcth.vinhuni.edu.vn/DATA/48/upload/532/documents/2024/08/cv4606huongdan20242025vegddh.pdf",
+  "issuer_hosts": [
+   "phonghcth.vinhuni.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-025",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p25",
+  "co_quan": "Đại học Luật TP.HCM",
+  "file_url": "https://pctsv.hcmulaw.edu.vn/Resources/Docs/SubDomain/pctsv/QUY CHẾ CÔNG TÁC SINH VIÊN 2024.pdf",
+  "source_page": "https://pctsv.hcmulaw.edu.vn/Resources/Docs/SubDomain/pctsv/QUY CHẾ CÔNG TÁC SINH VIÊN 2024.pdf",
+  "issuer_hosts": [
+   "pctsv.hcmulaw.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-026",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p26",
+  "co_quan": "Đại học Bách khoa Hà Nội",
+  "file_url": "https://hust.edu.vn/uploads/sys/quality-assurance/2019/04/cea-06-04-15-decision-no-22-of-hust-on-organization-and-management-in-training.409897.18491.pdf",
+  "source_page": "https://hust.edu.vn/uploads/sys/quality-assurance/2019/04/cea-06-04-15-decision-no-22-of-hust-on-organization-and-management-in-training.409897.18491.pdf",
+  "issuer_hosts": [
+   "hust.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-027",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p27",
+  "co_quan": "Đại học Bách khoa Hà Nội",
+  "file_url": "https://sdh.hust.edu.vn/Upload/19/files/Quyche/2024/10_2%20Quy%20ch%E1%BA%BF%20TCQL%20%C4%90%C3%A0o%20t%E1%BA%A1o_2024_VP%C4%90H_final_%C4%91%C3%A3%20k%C3%BD.pdf",
+  "source_page": "https://sdh.hust.edu.vn/Upload/19/files/Quyche/2024/10_2%20Quy%20ch%E1%BA%BF%20TCQL%20%C4%90%C3%A0o%20t%E1%BA%A1o_2024_VP%C4%90H_final_%C4%91%C3%A3%20k%C3%BD.pdf",
+  "issuer_hosts": [
+   "sdh.hust.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-028",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p28",
+  "co_quan": "Đại học Bách khoa Hà Nội",
+  "file_url": "https://ctt.hust.edu.vn/Upload/Nguyen%20Quoc%20Dat/files/DTDH_QDQC/Hoctap/QCDT%202018-upload.pdf",
+  "source_page": "https://ctt.hust.edu.vn/Upload/Nguyen%20Quoc%20Dat/files/DTDH_QDQC/Hoctap/QCDT%202018-upload.pdf",
+  "issuer_hosts": [
+   "ctt.hust.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-029",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p29",
+  "co_quan": "Đại học Bách khoa Hà Nội",
+  "file_url": "https://ctt.hust.edu.vn/Upload/Nguyen%20Quoc%20Dat/files/DTDH_QDQC/Hocphi/2023-2024/QDHP%20DHBK%2020232-20240124-final.pdf",
+  "source_page": "https://ctt.hust.edu.vn/Upload/Nguyen%20Quoc%20Dat/files/DTDH_QDQC/Hocphi/2023-2024/QDHP%20DHBK%2020232-20240124-final.pdf",
+  "issuer_hosts": [
+   "ctt.hust.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-030",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p30",
+  "co_quan": "Đại học Bách khoa Hà Nội",
+  "file_url": "https://sdh.hust.edu.vn/Upload/19/files/Quyche/HocPhi/2024_2_%20Q%C4%90%20h%E1%BB%8Dc%20ph%C3%AD%20-%202024-2025.pdf",
+  "source_page": "https://sdh.hust.edu.vn/Upload/19/files/Quyche/HocPhi/2024_2_%20Q%C4%90%20h%E1%BB%8Dc%20ph%C3%AD%20-%202024-2025.pdf",
+  "issuer_hosts": [
+   "sdh.hust.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-031",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p31",
+  "co_quan": "Đại học Công nghiệp Hà Nội",
+  "file_url": "https://sict.haui.edu.vn/media/29/uffile-upload-no-title29811.pdf",
+  "source_page": "https://sict.haui.edu.vn/media/29/uffile-upload-no-title29811.pdf",
+  "issuer_hosts": [
+   "sict.haui.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-032",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p32",
+  "co_quan": "Đại học Công nghiệp Hà Nội",
+  "file_url": "https://www.haui.edu.vn/media/24/uftai-ve-tai-day24725.pdf",
+  "source_page": "https://www.haui.edu.vn/media/24/uftai-ve-tai-day24725.pdf",
+  "issuer_hosts": [
+   "www.haui.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-033",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p33",
+  "co_quan": "Đại học Sư phạm TP.HCM",
+  "file_url": "https://panew.hcmue.edu.vn/images/Binh/du-thao-quy-dinh-thi-vlvh.pdf",
+  "source_page": "https://panew.hcmue.edu.vn/images/Binh/du-thao-quy-dinh-thi-vlvh.pdf",
+  "issuer_hosts": [
+   "panew.hcmue.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-034",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p34",
+  "co_quan": "Đại học Thủ Dầu Một",
+  "file_url": "https://bdsdh.tdmu.edu.vn/img/bt3/files/11-18-2024-9-31-45-AM1234.pdf",
+  "source_page": "https://bdsdh.tdmu.edu.vn/img/bt3/files/11-18-2024-9-31-45-AM1234.pdf",
+  "issuer_hosts": [
+   "bdsdh.tdmu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-035",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p35",
+  "co_quan": "Đại học Kinh tế - Kỹ thuật Công nghiệp",
+  "file_url": "https://uneti.edu.vn/wp-content/uploads/2025/01/Quy-che-TS-dao-tao-thac-si.doc",
+  "source_page": "https://uneti.edu.vn/wp-content/uploads/2025/01/Quy-che-TS-dao-tao-thac-si.doc",
+  "issuer_hosts": [
+   "uneti.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-036",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p36",
+  "co_quan": "Đại học Đồng Tháp",
+  "file_url": "https://www.dthu.edu.vn/uploads/Documents/Quy Che Dao Tao/File 1 - Quy che dao tao trinh do thac si.doc",
+  "source_page": "https://www.dthu.edu.vn/uploads/Documents/Quy Che Dao Tao/File 1 - Quy che dao tao trinh do thac si.doc",
+  "issuer_hosts": [
+   "www.dthu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-037",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p37",
+  "co_quan": "Đại học Tây Nguyên",
+  "file_url": "https://www.ttn.edu.vn/attachments/article/1642/QUYDINH DAOTAO THACSI (1).pdf",
+  "source_page": "https://www.ttn.edu.vn/attachments/article/1642/QUYDINH DAOTAO THACSI (1).pdf",
+  "issuer_hosts": [
+   "www.ttn.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-038",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p38",
+  "co_quan": "Đại học Công nghệ Thông tin",
+  "file_url": "https://sdh.uit.edu.vn/sites/default/files/201501/77_qd_dhcntt-_dtsdh-_quyche-dths-uit-2014.pdf",
+  "source_page": "https://sdh.uit.edu.vn/sites/default/files/201501/77_qd_dhcntt-_dtsdh-_quyche-dths-uit-2014.pdf",
+  "issuer_hosts": [
+   "sdh.uit.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-039",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p39",
+  "co_quan": "Đại học Huế",
+  "file_url": "https://qldh.hueuni.edu.vn/data/kyso/2023/12/QD_QuyDinh_DaoTao_SongNganh_DHH_Final22.pdf",
+  "source_page": "https://qldh.hueuni.edu.vn/data/kyso/2023/12/QD_QuyDinh_DaoTao_SongNganh_DHH_Final22.pdf",
+  "issuer_hosts": [
+   "qldh.hueuni.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-040",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p40",
+  "co_quan": "Đại học Huế",
+  "file_url": "https://qldh.hueuni.edu.vn/data/kyso/2026/6/QUYET-DINH-HDCDHH-SUI-NGHIEP-PHAT2111.pdf",
+  "source_page": "https://qldh.hueuni.edu.vn/data/kyso/2026/6/QUYET-DINH-HDCDHH-SUI-NGHIEP-PHAT2111.pdf",
+  "issuer_hosts": [
+   "qldh.hueuni.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-041",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p41",
+  "co_quan": "Đại học Huế",
+  "file_url": "https://husc.edu.vn/IMAGES/files/2026/69e4fe4f5208a_quy_che_dao_tao_ts_nam_2021_dhh.pdf",
+  "source_page": "https://husc.edu.vn/IMAGES/files/2026/69e4fe4f5208a_quy_che_dao_tao_ts_nam_2021_dhh.pdf",
+  "issuer_hosts": [
+   "husc.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-042",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p42",
+  "co_quan": "Đại học Hồng Đức",
+  "file_url": "https://media.hdu.edu.vn//Media/2015_qldtsdh.hdu.edu.vn/FolderFunc/202405/Documents/quy-dinh-ve-ctdt-847-20240514080308-e.pdf",
+  "source_page": "https://media.hdu.edu.vn//Media/2015_qldtsdh.hdu.edu.vn/FolderFunc/202405/Documents/quy-dinh-ve-ctdt-847-20240514080308-e.pdf",
+  "issuer_hosts": [
+   "media.hdu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-043",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p43",
+  "co_quan": "Đại học Hồng Đức",
+  "file_url": "https://media.hdu.edu.vn//Media/1001_hdu_tuyensinh/FolderFunc/202301/Documents/hdu-quy-che-tuyen-sinh-dai-hoc-20230111043301-e.pdf",
+  "source_page": "https://media.hdu.edu.vn//Media/1001_hdu_tuyensinh/FolderFunc/202301/Documents/hdu-quy-che-tuyen-sinh-dai-hoc-20230111043301-e.pdf",
+  "issuer_hosts": [
+   "media.hdu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-044",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p44",
+  "co_quan": "Đại học Hồng Đức",
+  "file_url": "https://media.hdu.edu.vn/Media/2015_qldtsdh.hdu.edu.vn/FolderFunc/202109/Documents/quyd-ts-dt-trinh-do-ths-dhhd-20210917094156-e.pdf",
+  "source_page": "https://media.hdu.edu.vn/Media/2015_qldtsdh.hdu.edu.vn/FolderFunc/202109/Documents/quyd-ts-dt-trinh-do-ths-dhhd-20210917094156-e.pdf",
+  "issuer_hosts": [
+   "media.hdu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-045",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p45",
+  "co_quan": "Đại học Hồng Đức",
+  "file_url": "https://media.hdu.edu.vn//Media/2004_khxh.hdu.edu.vn/FolderFunc/202205/Documents/1-qd-978-quy-dinh-ve-ra-soat-ctdt-20220524031355-e.pdf",
+  "source_page": "https://media.hdu.edu.vn//Media/2004_khxh.hdu.edu.vn/FolderFunc/202205/Documents/1-qd-978-quy-dinh-ve-ra-soat-ctdt-20220524031355-e.pdf",
+  "issuer_hosts": [
+   "media.hdu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-046",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p46",
+  "co_quan": "Đại học Huế",
+  "file_url": "https://tuyensinh.hueuni.edu.vn/News/Download/10573",
+  "source_page": "https://tuyensinh.hueuni.edu.vn/News/Download/10573",
+  "issuer_hosts": [
+   "tuyensinh.hueuni.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-047",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p47",
+  "co_quan": "Đại học Cần Thơ",
+  "file_url": "https://www.ctu.edu.vn/images/upload/vbdh/vbct/QD_2017_3666_QCHV_LT_CQ_co-sua-doi.pdf",
+  "source_page": "https://www.ctu.edu.vn/images/upload/vbdh/vbct/QD_2017_3666_QCHV_LT_CQ_co-sua-doi.pdf",
+  "issuer_hosts": [
+   "www.ctu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-048",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p48",
+  "co_quan": "Đại học Cần Thơ",
+  "file_url": "https://gs.ctu.edu.vn/images/upload/Quydinh-Quytrinh/QuydinhTruong/QD990_QDtuyensinhvadaotaoThS.pdf",
+  "source_page": "https://gs.ctu.edu.vn/images/upload/Quydinh-Quytrinh/QuydinhTruong/QD990_QDtuyensinhvadaotaoThS.pdf",
+  "issuer_hosts": [
+   "gs.ctu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "PROBE-049",
+  "group_id": "probe",
+  "seq": 90,
+  "slug": "p49",
+  "co_quan": "Đại học Cần Thơ",
+  "file_url": "https://gs.ctu.edu.vn/images/upload/vanban-bieumau/Caohoc/1.-QD-5115_Dieu-chinh-khoan-3-Dieu-26-quy-dinh-990-1.pdf",
+  "source_page": "https://gs.ctu.edu.vn/images/upload/vanban-bieumau/Caohoc/1.-QD-5115_Dieu-chinh-khoan-3-Dieu-26-quy-dinh-990-1.pdf",
+  "issuer_hosts": [
+   "gs.ctu.edu.vn"
+  ]
+ }
+]

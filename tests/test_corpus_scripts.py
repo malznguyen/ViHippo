@@ -245,17 +245,22 @@ def _rec(key, so, kem=None, loai="Quyết định", ngay="2022-01-01", ty="x"):
             "trich_yeu": ty, "co_quan": "Trường Đại học ABC", "hieu_luc_tu": ngay}
 
 
-def test_cluster_groups_family_amendment_and_citing_notice():
+def test_cluster_components_any_relation_and_distractors():
     import cluster
 
     man = {"qd": _rec("qd", "1/QĐ-A"), "qc": _rec("qc", None, "1/QĐ-A", "Quy chế"),
-           "sd": _rec("sd", "5/QĐ-A", ty="Sửa đổi quy chế"), "tb": _rec("tb", "9/TB-A", ty="Thông báo"),
-           "lone": _rec("lone", "7/QĐ-A")}
+           "tb": _rec("tb", "9/TB-A", ty="Thông báo"), "lone": _rec("lone", "7/QĐ-A"),
+           "x": _rec("x", "8/QĐ-A"), "y": _rec("y", "6/QĐ-A")}
     texts = {"qd": "Điều 1. Ban hành kèm theo Quyết định này Quy chế.", "qc": "Điều 1. Phạm vi",
-             "sd": "Sửa đổi một số điều của Quy chế ban hành kèm theo Quyết định số 1/QĐ-A ngày 1/1/2022.",
-             "tb": "Thực hiện theo Quy chế ban hành kèm theo Quyết định số 1/QĐ-A.", "lone": "Cấp phép."}
-    root = cluster.cluster(man, texts)
-    assert len({root[k] for k in ("qd", "qc", "sd", "tb")}) == 1 and "lone" not in root
+             "tb": "Thực hiện theo Quy chế ban hành kèm theo Quyết định số 1/QĐ-A.", "lone": "Cấp phép.",
+             "x": "Căn cứ Quyết định số 6/QĐ-A ngày 1/1/2022.", "y": "Khác."}
+    comps = cluster.components(man, texts)
+    sizes = sorted(len(v) for v in comps.values())
+    assert sizes == [1, 2, 3]  # lone | x-y | qd-qc-tb
+    for r in man.values():
+        r["role"] = "member"
+    chosen = cluster.choose_distractors(["lone", "x"], man, 1)
+    assert chosen == ["lone"] or chosen == ["x"]
 
 
 def test_refgraph_extract_has_verbatim_evidence():
@@ -274,3 +279,12 @@ def test_refgraph_extract_has_verbatim_evidence():
     assert any(r["kind"] == "sua_doi" for r in rels)
     assert all(r["evidence"] in text for r in rels)
     assert [e["so_ky_hieu"] for e in ext] == ["23/2021/TT-BGDĐT"]
+
+
+def test_inline_type_title_line_is_accepted_and_split():
+    page = ("ĐẠI HỌC ABC\nQUY CHẾ ĐÀO TẠO TRÌNH ĐỘ THẠC SĨ\n(Ban hành kèm theo Quyết định số 1/QĐ-A ngày 1/1/2020)\n"
+            + BODY)
+    assert ctl.check_text([page]).ok
+    (main, _), = convert.to_corpus_texts_ex(page.splitlines())
+    lines = main.splitlines()
+    assert "QUY CHẾ" in lines and lines[lines.index("QUY CHẾ") + 1] == "ĐÀO TẠO TRÌNH ĐỘ THẠC SĨ"
