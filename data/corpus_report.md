@@ -1,6 +1,6 @@
 # Báo cáo thu thập kho văn bản hành chính thật
 
-Ngày tham chiếu: 2026-12-02. Tổng: **93 văn bản đạt**, 8 nhóm, 517 tệp bị từ chối.
+Ngày tham chiếu: 2026-12-02. Tổng: **93 văn bản đạt**, 8 nhóm, 540 tệp bị từ chối.
 
 ## Quy tắc thu thập và gom nhóm (cho mục 3.1.1)
 
@@ -96,8 +96,8 @@ Kho: 56 văn bản thành viên nhóm + 37 văn bản nhiễu (40%).
 
 | lý do | số tệp |
 |---|---|
-| ảnh quét | 344 |
-| bản chưa ghi số/ngày (không có nguồn bổ sung) | 79 |
+| ảnh quét | 361 |
+| bản chưa ghi số/ngày (không có nguồn bổ sung) | 85 |
 | dữ liệu cá nhân | 37 |
 | cô lập (không thuộc nhóm ≥ 3) | 26 |
 | khác | 10 |
@@ -161,3 +161,4 @@ Tỉ lệ theo tệp; kết quả chỉ là sàng lọc ban đầu, chưa xác n
 - Hồng Đức: đã xem trang không có chữ của hai tệp mẫu. Một trang trống được chấp nhận; tệp còn lại thiếu trang quyết định và một trang nội dung, tạm không nhận.
 - Nha Trang: quyết định 728/QĐ-ĐHNT năm 2015 tại danh mục là PDF ảnh quét; không OCR.
 - Đại học Sư phạm Kỹ thuật TP.HCM: hai tệp mới không đạt lớp chữ hoặc thể thức.
+- Nha Trang: 23 tệp mới từ các danh mục đào tạo không qua kiểm tra lớp chữ hoặc thể thức; tiếp tục tìm nguồn khác.
