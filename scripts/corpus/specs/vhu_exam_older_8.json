@@ -1,0 +1,28 @@
+[
+  {
+    "doc_key": "VHU-EXAM-OLDER-009-0",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Thông Báo Về việc tổ chức kiểm tra xác nhận năng lực ngoại ngữ 27 tháng 07 năm 2021",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://ttktdbcl.vhu.edu.vn/Resources/Docs/SubDomain/ttktdbcl/160.TB.KiemTraNangLucNgoaiNgu.08.08.2021.ĐK.pdf",
+    "source_page": "https://ttktdbcl.vhu.edu.vn/vi/thong-bao-14/thong-bao-ve-viec-to-chuc-kiem-tra-xac-nhan-nang-luc-ngoai-ngu",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "VHU-EXAM-OLDER-014-1",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Thông báo v/v tổ chức thi kết thúc học phần học kỳ 2 năm học 2020 - 2021 đối với các học phần từ ngà",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://ttktdbcl.vhu.edu.vn/Resources/Docs/SubDomain/ttktdbcl/VHU.THONGBAOTHIHK2. 2020-2021. DC-lan 2.19.05.2021-TRÌNH.docx",
+    "source_page": "https://ttktdbcl.vhu.edu.vn/vi/thong-bao-14/thong-bao-v-v-to-chuc-thi-ket-thuc-hoc-phan-hoc-ky-2-nam-hoc-2020-2021-doi-voi-cac-hoc-phan-tu-ngay-10-5-2021-den-ngay-21-5-2021",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  }
+]
