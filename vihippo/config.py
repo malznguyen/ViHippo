@@ -16,6 +16,9 @@ REFERENCE_DATE = os.getenv("VIHIPPO_REFERENCE_DATE", "2026-11-13")
 # đạt recall@10 0.970 (embed-ab, 322 đoạn, 67 câu): nên thử làm biến thể.
 EMBEDDING_MODEL = os.getenv("VIHIPPO_EMBEDDING", "BAAI/bge-m3")
 
+# Lọc hiệu lực (ablation d trong đề cương).
+VALIDITY_MODE = os.getenv("VIHIPPO_VALIDITY_MODE", "demote")
+
 # Tham số truy xuất
 TOP_K = 5  # = qa_top_k mặc định của HippoRAG 2 (paper §4.4); đề cương dùng Recall@5
 SUPERSEDED_FACTOR = float(os.getenv("VIHIPPO_SUPERSEDED_FACTOR", "0.5"))  # giảm điểm đoạn đã bị sửa

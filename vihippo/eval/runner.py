@@ -25,7 +25,7 @@ from .metrics import gold_ranks, mean, retrieval_scores
 
 METRICS = ("recall@5", "ndcg@10", "mrr")
 HIPPO_METHODS = ("hipporag2", "vihippo-doc", "vihippo", "vihippo-inherit")
-METHODS = ("bm25", "dense", "hybrid", *HIPPO_METHODS)
+METHODS = ("bm25", "dense", "hybrid", "hybrid+validity", *HIPPO_METHODS)
 
 
 def passage_texts(corpus: Corpus) -> dict[str, str]:
@@ -65,10 +65,16 @@ def build_retrievers(names: list[str], corpus: Corpus) -> dict[str, Retriever]:
     for name in names:
         if name in factories:
             built[name] = factories[name]()
-        elif name == "hybrid":
+        elif name in ("hybrid", "hybrid+validity"):
             from ..retrievers.hybrid import HybridRetriever
 
-            built[name] = HybridRetriever([bm25(), dense()])
+            hybrid = HybridRetriever([bm25(), dense()])
+            if name == "hybrid+validity":
+                from ..validity import ValidityRetriever
+
+                built[name] = ValidityRetriever(hybrid, corpus, C.VALIDITY_MODE)
+            else:
+                built[name] = hybrid
         elif name in HIPPO_METHODS:
             from ..retrievers.hippo import HippoRetriever
 
