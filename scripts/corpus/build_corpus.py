@@ -272,13 +272,6 @@ def main(argv: list[str] | None = None) -> int:
             if not (check.has_so and check.has_date and check.has_loai):
                 check.ok = False
                 check.reasons.append("HTML thiếu số, ngày hoặc tên loại trong toàn văn")
-            existing_numbers = {r.get("so_ky_hieu") for r in manifest.values()} | {
-                r.get("kem_theo_so") for r in manifest.values()}
-            import cluster
-
-            if not (set(cluster.RE_NUM.findall("\n".join(lines))) & existing_numbers):
-                check.ok = False
-                check.reasons.append("HTML không dẫn chiếu văn bản đã có trong kho")
         elif kind == "pdf" and spec.get("pdf_engine") == "pypdf":
             try:
                 from pypdf import PdfReader

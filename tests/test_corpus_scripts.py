@@ -137,7 +137,7 @@ def test_html_lines_excludes_navigation_and_keeps_table_rows():
         build_corpus.html_lines(b"<article>Uncaptured text<p>Paragraph</p></article>", "article")
 
 
-def test_build_html_requires_a_reference_to_the_existing_corpus(tmp_path, monkeypatch):
+def test_build_html_accepts_complete_text_without_a_corpus_reference(tmp_path, monkeypatch):
     import json
 
     import build_corpus
@@ -153,7 +153,7 @@ def test_build_html_requires_a_reference_to_the_existing_corpus(tmp_path, monkey
     path = tmp_path / "spec.json"
     path.write_text(json.dumps(spec), encoding="utf-8")
     html = ("<article><p>TRƯỜNG ĐẠI HỌC ABC</p><p>Số: 2/TB-A</p><p>Hà Nội, ngày 1 tháng 1 năm 2025</p>"
-            "<p>THÔNG BÁO</p><p>Về việc tổ chức đào tạo</p><p>Căn cứ Quyết định số 1/QĐ-A.</p><p>"
+            "<p>THÔNG BÁO</p><p>Về việc tổ chức đào tạo</p><p>"
             + BODY + "</p></article>").encode()
     monkeypatch.setattr(build_corpus.http_cache, "fetch", lambda client, url: (html, "text/html"))
     assert build_corpus.main(["--spec", str(path), "--out", str(out), "--resume"]) == 0
