@@ -117,3 +117,5 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Chuỗi hiệu lực Đại học Huế: tìm đích 1117/QĐ-ĐHH từ chỉ mục đã cache rồi mở đúng bản chính theo ngoại lệ chuỗi đại học vùng; quyết định được giữ, quy định kèm theo bị từ chối vì phần biểu mẫu chứa tên cá nhân. Quy chế kèm 1989/QĐ-ĐHH bãi bỏ Điều 6 và một số điểm Điều 29 của quy định kèm 1117 từ 01/11/2026; quan hệ ghi đích ngoài kho vì quy định đích không được nhận. Ngày hiệu lực của quyết định 1117 là 01/10/2026 theo chính tệp.
 
 - Đồ thị: loại các cạnh sửa đổi/bổ sung tự trỏ sai do câu trong quy chế nói về việc sửa Luật hoặc Thông tư; bộ trích xuất hiện chỉ gắn đích sửa đổi theo tiêu đề của quyết định sửa đổi, và vẫn ghi riêng bãi bỏ điều khoản khi có bằng chứng. Quan hệ còn lại vẫn cần kiểm thủ công.
+
+- Rà trùng: gộp sáu cặp cùng văn bản đã có trong kho, kiểm tra cả phụ lục và chuyển các quan hệ có bằng chứng nguyên văn sang bản được giữ. Sau khi áp dụng lại trần nhiễu, kho còn 190 văn bản. Hai bản của Nha Trang cùng dẫn Quyết định 771 được giữ riêng vì một bản là văn bản hợp nhất sau sửa đổi, không phải bản trùng.

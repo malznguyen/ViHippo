@@ -318,6 +318,32 @@ def test_different_files_do_not_duplicate_same_attached_regulation(tmp_path, mon
     assert build_corpus.main(["--spec", str(path), "--out", str(out), "--resume"]) == 0
     assert len((out / "corpus_manifest.jsonl").read_text(encoding="utf-8").splitlines()) == 1
     assert "trùng văn bản kèm theo" in (out / "corpus_rejected.jsonl").read_text(encoding="utf-8")
+    consolidated = "Văn bản hợp nhất\n" + source
+    monkeypatch.setattr(build_corpus.convert, "convert_parts", lambda *args: [(consolidated, None)])
+    assert build_corpus.main(["--spec", str(path), "--out", str(out), "--resume"]) == 0
+    assert len((out / "corpus_manifest.jsonl").read_text(encoding="utf-8").splitlines()) == 2
+
+
+def test_same_number_in_different_years_is_not_a_duplicate(tmp_path, monkeypatch):
+    import json
+
+    import build_corpus
+
+    out = tmp_path / "data"
+    out.mkdir()
+    existing = {"doc_key": "old", "sha256": "old", "so_ky_hieu": "286/QĐ-A", "co_quan": "A",
+                "ngay_ban_hanh": "2015-01-01", "group_id": "g", "txt_path": "old.txt"}
+    (out / "corpus_manifest.jsonl").write_text(json.dumps(existing) + "\n", encoding="utf-8")
+    spec = [{"doc_key": "new", "group_id": "pool", "seq": 90, "slug": "quyet-dinh", "co_quan": "A",
+             "file_url": "https://abc.edu.vn/document.pdf"}]
+    path = tmp_path / "spec.json"
+    path.write_text(json.dumps(spec), encoding="utf-8")
+    monkeypatch.setattr(build_corpus.http_cache, "fetch", lambda client, url: (b"%PDF-new", "pdf"))
+    monkeypatch.setattr(build_corpus.ctl, "check_file", lambda path: build_corpus.ctl.CheckResult(ok=True))
+    source = "TRƯỜNG\nSố: 286/QĐ-A\nHà Nội, ngày 1 tháng 1 năm 2022\nQUYẾT ĐỊNH\nBan hành\n" + BODY
+    monkeypatch.setattr(build_corpus.convert, "convert_parts", lambda *args: [(source, None)])
+    assert build_corpus.main(["--spec", str(path), "--out", str(out), "--resume"]) == 0
+    assert len((out / "corpus_manifest.jsonl").read_text(encoding="utf-8").splitlines()) == 2
 
 
 def test_html_lines_excludes_navigation_and_keeps_table_rows():

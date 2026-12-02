@@ -54,6 +54,10 @@ def slugify(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_")
 
 
+def is_consolidated(text: str) -> bool:
+    return bool(re.search(r"văn bản hợp nhất", text[:1000], re.IGNORECASE))
+
+
 def sniff(data: bytes) -> str:
     if data[:4] == b"%PDF" or b"%PDF" in data[:1024]:
         return "pdf"
@@ -213,10 +217,13 @@ def main(argv: list[str] | None = None) -> int:
     manifest: dict[str, dict] = dict(done) if args.resume else {}
     rejected: list[dict] = []
     seen_sha: dict[str, str] = {r["sha256"]: k for k, r in manifest.items()}
-    seen_so: dict[tuple, str] = {(r["so_ky_hieu"], r["co_quan"]): k for k, r in manifest.items()
+    seen_so: dict[tuple, str] = {(r["so_ky_hieu"], r["co_quan"], r.get("ngay_ban_hanh")): k
+                                 for k, r in manifest.items()
                                  if r["so_ky_hieu"]}
     seen_attached = {(r["kem_theo_so"], r["co_quan"], r["ngay_ban_hanh"], r["loai"],
-                      " ".join(r["trich_yeu"].casefold().split())): k for k, r in manifest.items()
+                      " ".join(r["trich_yeu"].casefold().split()),
+                      is_consolidated(Path(r["txt_path"]).read_text(encoding="utf-8"))
+                      if Path(r["txt_path"]).exists() else False): k for k, r in manifest.items()
                      if r.get("kem_theo_so") and r.get("ngay_ban_hanh")}
     used_txt: set[str] = {f"{r['group_id']}/{Path(r['txt_path']).name}" for r in manifest.values()}
     if args.resume and rejected_path.exists():
@@ -350,17 +357,19 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             so = meta["so_ky_hieu"]
             co_quan = spec.get("co_quan") or meta["agency"]
-            if so and (so, co_quan) in seen_so:
-                reject(rejected, spec, f"trùng số ký hiệu và cơ quan với {seen_so[(so, co_quan)]}", sha256=sha)
+            duplicate_so = (seen_so.get((so, co_quan, meta["ngay_ban_hanh"])) or
+                            seen_so.get((so, co_quan, None))) if so else None
+            if duplicate_so:
+                reject(rejected, spec, f"trùng số ký hiệu, cơ quan và ngày với {duplicate_so}", sha256=sha)
                 continue
             attached_id = (meta["kem_theo_so"], co_quan, meta["ngay_ban_hanh"],
                            LOAI_NAME.get(meta["loai_key"], spec.get("loai", "")),
-                           " ".join(meta["trich_yeu"].casefold().split()))
+                           " ".join(meta["trich_yeu"].casefold().split()), is_consolidated(text))
             if meta["kem_theo_so"] and attached_id in seen_attached:
                 reject(rejected, spec, f"trùng văn bản kèm theo với {seen_attached[attached_id]}", sha256=sha)
                 continue
             if so:
-                seen_so[(so, co_quan)] = key
+                seen_so[(so, co_quan, meta["ngay_ban_hanh"])] = key
             if meta["kem_theo_so"]:
                 seen_attached[attached_id] = key
             code = LOAI_CODE.get(meta["loai_key"], "vb")

@@ -706,3 +706,10 @@
 {"url": "https://due.udn.vn/Portals/0/Editor/DaoTao/4514_3012_Quy chế tuyển sinh trình độ tiến sĩ_reduced.pdf", "doc_key": "DUE-RULE-000", "group_id": "pool", "source_page": "https://due.udn.vn/vi-vn/daotao/daotaochitiet/id/16300/cid/5181", "reason": "tỉ lệ ký tự tiếng Việt có dấu quá thấp; thiếu tên loại văn bản viết hoa; thiếu dòng 'Số: ...' (bản dự thảo hoặc chưa ký số); thiếu ngày ban hành đầy đủ (bản dự thảo)", "sha256": "34fc76669746ff2fdbea6a892b54861df289983e4deb7f6b76cd1b3064e129bd"}
 {"url": "https://due.udn.vn/Portals/0/Editor/DaoTao/ĐHĐN_2024.pdf", "doc_key": "DUE-RULE-001", "group_id": "pool", "source_page": "https://due.udn.vn/vi-vn/daotao/daotaochitiet/id/16301/cid/5181", "reason": "không có lớp văn bản (ảnh quét)", "sha256": "8ab1f33789407803344eaf1288c15c22cdae1cdb8fa1611173af0089d58c3e66"}
 {"url": "https://qldh.hueuni.edu.vn/data/kyso/2026/7/QUY_DINH_VE_TDKT_DAI_HOC_HUE_13_07_2026_signed_signed111.pdf", "doc_key": "DHH-1117-2026", "group_id": "pool", "source_page": "https://hueuni.edu.vn/qlvb/index.php/Home/modalVanBan/id/2776", "reason": "dữ liệu cá nhân (họ tên kèm ngày sinh)", "sha256": "fa9580386e39ff97639ed04bd83f87f43038369c2f65506ee7097845d930573b"}
+{"doc_key": "DHH-2406-0", "url": null, "reason": "trùng nội dung với DHH-QD-70-2023"}
+{"doc_key": "DHH-2359-0", "url": null, "reason": "trùng nội dung với DHH-QD-1115-2022"}
+{"doc_key": "DHH-2276-0", "url": null, "reason": "trùng nội dung với DHH-QD-1858-2021"}
+{"doc_key": "DHH-2276-1", "url": null, "reason": "trùng nội dung với DHH-QD-1858-2021+1"}
+{"doc_key": "DHH-2255-1", "url": null, "reason": "trùng nội dung với DHH-QC-TS-1528-2021"}
+{"doc_key": "HUSC-007", "url": null, "reason": "trùng nội dung với HUSC-006"}
+{"url": "https://qldh.hueuni.edu.vn/data/kyso/2023/12/dieu_chinh_Ban_quy_che_KQT_Ban_hanh_signed_signed_signed_signed11.pdf", "doc_key": "DHH-2658-0", "group_id": null, "source_page": "https://hueuni.edu.vn/qlvb/index.php/Home/modalVanBan/id/2658", "reason": "cô lập: không thuộc nhóm ≥ 3 văn bản và vượt hạn mức văn bản nhiễu", "sha256": "9f6b095fc237f4c0ef277efa694eed6a0dd8130894ee72cdd4832c07467467e9"}
