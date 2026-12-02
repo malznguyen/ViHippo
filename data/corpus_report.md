@@ -1,6 +1,6 @@
 # Báo cáo thu thập kho văn bản hành chính thật
 
-Ngày tham chiếu: 2026-12-02. Tổng: **190 văn bản đạt**, 12 nhóm, 739 lượt xử lý bị từ chối.
+Ngày tham chiếu: 2026-12-02. Tổng: **190 văn bản đạt**, 12 nhóm, 744 lượt xử lý bị từ chối.
 
 ## So sánh theo định dạng
 
@@ -97,9 +97,9 @@ Mẫu là các URL đã xử lý, không phải mẫu ngẫu nhiên. Một tệp
 | ctu.edu.vn | 4 | 70 | 5.7% |
 | ntu.edu.vn | 6 | 70 | 8.6% |
 | tnu.edu.vn | 1 | 46 | 2.2% |
+| vnu.edu.vn | 8 | 31 | 25.8% |
 | ued.udn.vn | 1 | 29 | 3.4% |
 | iuh.edu.vn | 10 | 26 | 38.5% |
-| vnu.edu.vn | 8 | 26 | 30.8% |
 | huaf.edu.vn | 2 | 22 | 9.1% |
 | hpu2.edu.vn | 12 | 20 | 60.0% |
 | hce.edu.vn | 2 | 15 | 13.3% |
@@ -174,7 +174,7 @@ Một tệp có thể sinh nhiều văn bản; một phần bị từ chối tro
 | lý do | số lượt |
 |---|---|
 | ảnh quét | 425 |
-| bản chưa ghi số/ngày (không có nguồn bổ sung) | 135 |
+| bản chưa ghi số/ngày (không có nguồn bổ sung) | 140 |
 | cô lập (không thuộc nhóm ≥ 3) | 74 |
 | dữ liệu cá nhân | 40 |
 | khác | 34 |
@@ -325,4 +325,6 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Văn Hiến – thông báo khảo thí cũ: khảo sát tiếp trang 6–8, chọn các thông báo không phải danh sách kết quả. Năm văn bản ở lô đầu và hai văn bản ở lô sau qua thể thức nhưng không nối nhóm, vượt trần nhiễu nên không làm tăng tổng; các tệp còn lại không tải được hoặc không đạt kiểm tra. Chưa có phép đo thời gian đầy đủ cho cả lô.
 
 - Trường Đại học Ngoại ngữ, Đại học Huế: duyệt danh mục quy chế và 12 tệp công khai; chín tệp là ảnh quét, một tệp thiếu ngày, hai tệp quy chế cấp Đại học Huế trùng văn bản đã có. Không thêm văn bản, chưa đo tốc độ giữ đầy đủ.
+
+- Trường Đại học Ngoại ngữ, ĐHQG Hà Nội: năm tệp thông báo có lớp chữ nhưng thiếu số trong văn bản; một tệp còn thiếu ngày. Tên tệp không đủ căn cứ bổ sung số theo quy tắc, nên chưa nhận; chưa đo tốc độ giữ đầy đủ.
 

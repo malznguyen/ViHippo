@@ -123,3 +123,5 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Văn Hiến – thông báo khảo thí cũ: khảo sát tiếp trang 6–8, chọn các thông báo không phải danh sách kết quả. Năm văn bản ở lô đầu và hai văn bản ở lô sau qua thể thức nhưng không nối nhóm, vượt trần nhiễu nên không làm tăng tổng; các tệp còn lại không tải được hoặc không đạt kiểm tra. Chưa có phép đo thời gian đầy đủ cho cả lô.
 
 - Trường Đại học Ngoại ngữ, Đại học Huế: duyệt danh mục quy chế và 12 tệp công khai; chín tệp là ảnh quét, một tệp thiếu ngày, hai tệp quy chế cấp Đại học Huế trùng văn bản đã có. Không thêm văn bản, chưa đo tốc độ giữ đầy đủ.
+
+- Trường Đại học Ngoại ngữ, ĐHQG Hà Nội: năm tệp thông báo có lớp chữ nhưng thiếu số trong văn bản; một tệp còn thiếu ngày. Tên tệp không đủ căn cứ bổ sung số theo quy tắc, nên chưa nhận; chưa đo tốc độ giữ đầy đủ.
