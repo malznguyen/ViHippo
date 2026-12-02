@@ -97,3 +97,5 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Văn Hiến – sau đại học: 5 tệp tạo 6 văn bản đạt và được chọn làm nhiễu, thay 6 văn bản nhiễu cũ; tổng kho không tăng. Một số trang phản hồi quá chậm, đã dừng phần thăm dò đó. Chưa có số đo thời gian đầy đủ cho lô.
 
 - Văn Hiến – chăm sóc người học: đo 18:25:41–18:29:28, 3 tệp được giữ nhưng thay 3 văn bản nhiễu khác, tổng vẫn 180. Một thông báo dẫn Quyết định 537/QĐ-ĐHVH về điểm rèn luyện; chưa tìm được bản gốc. Bài thông báo học phí trên HTML dẫn tài liệu trong kho nhưng thiếu Số và ngày riêng nên không nhận.
+
+- Đã thử lại các tệp từng bị loại vì trần nhiễu bằng cache và chặn mọi URL chưa có cache. Các lô khôi phục làm kho tăng từ 180 lên 191, từ 11 lên 12 nhóm; hai lô tiếp theo không tăng tổng. Quy chế thi đánh giá năng lực 5624/QĐ-ĐHQGHN có tệp công khai nhưng chưa tìm được ngày ban hành trong tệp hoặc danh mục nên chưa nhận.
