@@ -5,7 +5,7 @@ import hashlib
 import time
 import urllib.robotparser
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 import httpx
 
@@ -21,11 +21,22 @@ class Blocked(Exception):
     pass
 
 
+def school_domain(host: str) -> str:
+    host = host.lower().split(":", 1)[0]
+    parts = host.split(".")
+    if len(parts) >= 3 and host.endswith((".edu.vn", ".udn.vn")):
+        return ".".join(parts[-3:])
+    if host.endswith(".chinhphu.vn"):
+        return "chinhphu.vn"
+    return host
+
+
 def _cache_path(url: str) -> Path:
     return CACHE_DIR / (hashlib.sha256(url.encode()).hexdigest() + ".bin")
 
 
 def _wait(host: str) -> None:
+    host = school_domain(host)
     gap = time.monotonic() - _last_hit.get(host, 0.0)
     if gap < MIN_INTERVAL:
         time.sleep(MIN_INTERVAL - gap)
@@ -37,7 +48,7 @@ def _raw_get(client: httpx.Client, url: str, retries: int = 3) -> httpx.Response
     for attempt in range(retries):
         _wait(host)
         try:
-            resp = client.get(url)
+            resp = client.get(url, follow_redirects=False)
             if resp.status_code in (429, 500, 502, 503, 504):
                 raise httpx.HTTPStatusError("retryable", request=resp.request, response=resp)
             return resp
@@ -54,20 +65,39 @@ def allowed(client: httpx.Client, url: str) -> bool:
     if base not in _robots:
         rp = urllib.robotparser.RobotFileParser()
         try:
-            resp = _raw_get(client, base + "/robots.txt")
+            robots_url = base + "/robots.txt"
+            for _ in range(6):
+                resp = _raw_get(client, robots_url)
+                if resp.status_code not in (301, 302, 303, 307, 308):
+                    break
+                target = urljoin(robots_url, resp.headers.get("location", ""))
+                target_parts = urlsplit(target)
+                if (target_parts.scheme not in ("http", "https") or not target_parts.hostname
+                        or school_domain(target_parts.hostname) != school_domain(parts.hostname or "")
+                        or any(term in target_parts.path.lower() for term in ("login", "signin", "captcha"))):
+                    _robots[base] = None
+                    return False
+                robots_url = target
+            else:
+                _robots[base] = None
+                return False
             ctype = resp.headers.get("content-type", "")
             if resp.status_code == 200 and "html" not in ctype.lower():
                 rp.parse(resp.text.splitlines())
+            elif resp.status_code in (404, 410):
+                rp.parse([])
             else:
-                rp.parse([])  # không có robots hợp lệ: cho phép
+                _robots[base] = None
+                return False
         except httpx.HTTPError:
-            rp.parse([])
+            _robots[base] = None
+            return False
         _robots[base] = rp
-    return _robots[base].can_fetch(USER_AGENT, url)
+    return bool(_robots[base] and _robots[base].can_fetch(USER_AGENT, url))
 
 
 def make_client() -> httpx.Client:
-    return httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=40.0, follow_redirects=True)
+    return httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=40.0, follow_redirects=False)
 
 
 def fetch(client: httpx.Client, url: str) -> tuple[bytes, str]:
@@ -76,9 +106,23 @@ def fetch(client: httpx.Client, url: str) -> tuple[bytes, str]:
     meta = path.with_suffix(".ctype")
     if path.exists():
         return path.read_bytes(), (meta.read_text() if meta.exists() else "")
-    if not allowed(client, url):
-        raise Blocked(f"robots.txt cấm: {url}")
-    resp = _raw_get(client, url)
+    current = url
+    original_host = (urlsplit(url).hostname or "").lower()
+    for _ in range(6):
+        if not allowed(client, current):
+            raise Blocked(f"robots.txt cấm hoặc không xác minh được: {current}")
+        resp = _raw_get(client, current)
+        if resp.status_code not in (301, 302, 303, 307, 308):
+            break
+        target = urljoin(current, resp.headers.get("location", ""))
+        parsed = urlsplit(target)
+        if (parsed.scheme not in ("http", "https") or not parsed.hostname
+                or school_domain(parsed.hostname.lower()) != school_domain(original_host)
+                or any(term in parsed.path.lower() for term in ("login", "signin", "captcha"))):
+            raise Blocked(f"chuyển hướng ngoài phạm vi hoặc yêu cầu đăng nhập: {target}")
+        current = target
+    else:
+        raise Blocked(f"quá nhiều chuyển hướng: {url}")
     resp.raise_for_status()
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     path.write_bytes(resp.content)
@@ -87,84 +131,3 @@ def fetch(client: httpx.Client, url: str) -> tuple[bytes, str]:
     return resp.content, ctype
 
 
-# ---- Bổ sung chứng chỉ trung gian còn thiếu (AIA), không bao giờ verify=False ----------------------------------
-_host_clients: dict[str, httpx.Client] = {}
-CA_DIR = Path("data/corpus_cache/ca")
-
-
-def _leaf_der(host: str, port: int = 443) -> bytes:
-    """Chỉ để đọc chứng chỉ máy chủ (dữ liệu công khai); nội dung trang luôn được tải qua kết nối đã xác minh."""
-    import socket
-    import ssl
-
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
-    with socket.create_connection((host, port), timeout=20) as sock, ctx.wrap_socket(sock, server_hostname=host) as s:
-        return s.getpeercert(binary_form=True)
-
-
-def _aia_issuers(cert) -> list[str]:
-    from cryptography import x509
-    from cryptography.x509.oid import AuthorityInformationAccessOID, ExtensionOID
-
-    try:
-        aia = cert.extensions.get_extension_for_oid(ExtensionOID.AUTHORITY_INFORMATION_ACCESS).value
-    except x509.ExtensionNotFound:
-        return []
-    return [d.access_location.value for d in aia if d.access_method == AuthorityInformationAccessOID.CA_ISSUERS]
-
-
-def client_with_intermediates(host: str) -> httpx.Client | None:
-    """Tạo client có thêm chứng chỉ trung gian lấy qua AIA; None nếu không dựng được chuỗi hợp lệ."""
-    import ssl
-
-    import certifi
-    from cryptography import x509
-    from cryptography.hazmat.primitives.serialization import Encoding
-
-    if host in _host_clients:
-        return _host_clients[host]
-    pems: list[bytes] = []
-    try:
-        cert = x509.load_der_x509_certificate(_leaf_der(host))
-        for _ in range(3):
-            urls = _aia_issuers(cert)
-            if not urls:
-                break
-            raw = httpx.get(urls[0], timeout=20, headers={"User-Agent": USER_AGENT}).content
-            cert = (x509.load_pem_x509_certificate(raw) if raw.startswith(b"-----")
-                    else x509.load_der_x509_certificate(raw))
-            pems.append(cert.public_bytes(Encoding.PEM))
-        if not pems:
-            return None
-        CA_DIR.mkdir(parents=True, exist_ok=True)
-        (CA_DIR / f"{host}.pem").write_bytes(b"".join(pems))
-        ctx = ssl.create_default_context(cafile=certifi.where())
-        ctx.load_verify_locations(cadata=b"".join(pems).decode())
-        client = httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=40.0, follow_redirects=True, verify=ctx)
-        client.get(f"https://{host}/", timeout=30)  # chuỗi phải xác minh được, nếu không sẽ ném lỗi
-    except Exception:  # noqa: BLE001
-        _host_clients[host] = None  # type: ignore[assignment]
-        return None
-    _host_clients[host] = client
-    return client
-
-
-_orig_fetch = fetch
-
-
-def fetch(client: httpx.Client, url: str) -> tuple[bytes, str]:
-    host = urlsplit(url).netloc
-    if host in _host_clients and _host_clients[host] is not None:
-        return _orig_fetch(_host_clients[host], url)
-    try:
-        return _orig_fetch(client, url)
-    except httpx.ConnectError as exc:
-        if "CERTIFICATE_VERIFY_FAILED" not in str(exc):
-            raise
-        alt = client_with_intermediates(host)
-        if alt is None:
-            raise
-        _robots.pop(f"https://{host}", None)
-        return _orig_fetch(alt, url)

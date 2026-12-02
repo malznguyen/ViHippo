@@ -17,6 +17,64 @@ GOOD_PAGE = ("TRƯỜNG ĐẠI HỌC ABC\nSố: 100/QĐ-ĐHABC\nHà Nội, ngày
              + BODY)
 
 
+def test_crawler_fails_closed_when_robots_is_forbidden(tmp_path, monkeypatch):
+    import http_cache
+    import httpx
+
+    requested = []
+    def handler(request):
+        requested.append(str(request.url))
+        return httpx.Response(403, request=request)
+
+    monkeypatch.setattr(http_cache, "CACHE_DIR", tmp_path)
+    monkeypatch.setattr(http_cache, "_robots", {})
+    monkeypatch.setattr(http_cache, "_wait", lambda host: None)
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client, pytest.raises(http_cache.Blocked):
+        http_cache.fetch(client, "https://school.edu.vn/document.pdf")
+    assert requested == ["https://school.edu.vn/robots.txt"]
+
+
+def test_crawler_checks_redirect_scope_before_requesting_target(tmp_path, monkeypatch):
+    import http_cache
+    import httpx
+
+    requested = []
+    def handler(request):
+        requested.append(str(request.url))
+        if request.url.path == "/robots.txt":
+            return httpx.Response(404, request=request)
+        return httpx.Response(302, headers={"location": "https://external.example/file.pdf"}, request=request)
+
+    monkeypatch.setattr(http_cache, "CACHE_DIR", tmp_path)
+    monkeypatch.setattr(http_cache, "_robots", {})
+    monkeypatch.setattr(http_cache, "_wait", lambda host: None)
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client, pytest.raises(http_cache.Blocked):
+        http_cache.fetch(client, "https://school.edu.vn/document.pdf")
+    assert all("external.example" not in url for url in requested)
+
+
+def test_crawler_obeys_same_school_robots_redirect(tmp_path, monkeypatch):
+    import http_cache
+    import httpx
+
+    requested = []
+
+    def handler(request):
+        requested.append(request.url.path)
+        if request.url.path == "/robots.txt":
+            return httpx.Response(301, headers={"location": "/vi/robots.txt"}, request=request)
+        if request.url.path == "/vi/robots.txt":
+            return httpx.Response(200, text="User-agent: *\nDisallow: /private", request=request)
+        return httpx.Response(200, content=b"ok", request=request)
+
+    monkeypatch.setattr(http_cache, "CACHE_DIR", tmp_path)
+    monkeypatch.setattr(http_cache, "_robots", {})
+    monkeypatch.setattr(http_cache, "_wait", lambda host: None)
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client, pytest.raises(http_cache.Blocked):
+        http_cache.fetch(client, "https://school.edu.vn/private/document.pdf")
+    assert requested == ["/robots.txt", "/vi/robots.txt"]
+
+
 def _make_pdf(path: Path, texts: list[str | None]) -> None:
     from reportlab.pdfbase import pdfmetrics
     from reportlab.pdfbase.ttfonts import TTFont
