@@ -103,3 +103,5 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Quy chế nội trú ĐHQG Hà Nội kèm Quyết định 430/QĐ-ĐHQGHN: câu trích trên trang ban hành chính thức ghi số, ngày 16/2/2023 và liên kết trực tiếp tệp; chỉ bổ sung metadata sau khi kiểm tra câu trích và phần tháng/năm còn lại trong tệp. Hai tệp khảo sát từ Trường Khoa học Xã hội và Nhân văn không đạt vì thiếu số/ngày hoặc là ảnh quét.
 
 - Khoa Công nghệ thông tin Văn Hiến: 6 tệp khảo sát chưa đạt vì thiếu ngày ban hành hoặc thiếu đầy đủ thể thức; ngày đăng bài không được dùng để đoán ngày ký. Một số trang phản hồi quá chậm nên dừng thăm dò nhánh đó.
+
+- Văn Hiến – thông báo tốt nghiệp: xét 5 tệp đạt thể thức; sau gom nhóm tổng tăng từ 191 lên 193, một văn bản mới nối nhóm và 3 ứng viên vượt trần nhiễu.
