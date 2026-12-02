@@ -1,24 +1,24 @@
 # Báo cáo thu thập kho văn bản hành chính thật
 
-Ngày tham chiếu: 2026-12-02. Tổng: **93 văn bản đạt**, 8 nhóm, 554 lượt xử lý bị từ chối.
+Ngày tham chiếu: 2026-12-02. Tổng: **93 văn bản đạt**, 8 nhóm, 568 lượt xử lý bị từ chối.
 
 ## So sánh theo định dạng
 
 | Chỉ số | Chỉ DOCX/PDF | Kể cả HTML + DOC chuyển đổi |
 |---|---|---|
-| Văn bản | 92 | 93 |
-| Đoạn theo load_corpus | 3279 | 3325 |
+| Văn bản | 93 | 93 |
+| Đoạn theo load_corpus | 3323 | 3323 |
 | Nhóm | 8 | 8 |
 | Nhóm có quan hệ thay đổi hiệu lực | 4 | 4 |
 | Nhóm có chuỗi ≥ 3 văn bản | 5 | 5 |
 | Văn bản chịu ảnh hưởng hiệu lực | 6 | 6 |
-| Văn bản nhiễu | 36/92 (39.1%) | 37/93 (39.8%) |
-| Loại văn bản | Quyết định: 44 (47.8%); Quy định: 26 (28.3%); Quy chế: 12 (13.0%); Thông báo: 8 (8.7%); Hướng dẫn: 2 (2.2%); Kế hoạch: 0 (0.0%); Công văn: 0 (0.0%) | Quyết định: 44 (47.3%); Quy định: 27 (29.0%); Quy chế: 12 (12.9%); Thông báo: 8 (8.6%); Hướng dẫn: 2 (2.2%); Kế hoạch: 0 (0.0%); Công văn: 0 (0.0%) |
-| Cơ quan | Đại học Huế: 64 (69.6%); Trường Đại học Nha Trang: 7 (7.6%); Đại học Văn Hiến: 6 (6.5%); Trường Đại học Cần Thơ: 5 (5.4%); Trường Đại học Khoa học, Đại học Huế: 2 (2.2%); Thủ tướng Chính phủ: 2 (2.2%); Trường Đại học Sư phạm, Đại học Đà Nẵng: 2 (2.2%); Đại học Sư phạm Hà Nội 2: 2 (2.2%); Trường Đại học Công nghệ Thông tin: 1 (1.1%); Đại học Hồng Đức: 1 (1.1%) | Đại học Huế: 64 (68.8%); Trường Đại học Nha Trang: 7 (7.5%); Đại học Văn Hiến: 6 (6.5%); Trường Đại học Cần Thơ: 5 (5.4%); Trường Đại học Khoa học, Đại học Huế: 2 (2.2%); Thủ tướng Chính phủ: 2 (2.2%); Trường Đại học Sư phạm, Đại học Đà Nẵng: 2 (2.2%); Đại học Sư phạm Hà Nội 2: 2 (2.2%); Trường Đại học Công nghệ Thông tin: 1 (1.1%); Đại học Hồng Đức: 1 (1.1%); Đại học Thái Nguyên: 1 (1.1%) |
+| Văn bản nhiễu | 37/93 (39.8%) | 37/93 (39.8%) |
+| Loại văn bản | Quyết định: 44 (47.3%); Quy định: 20 (21.5%); Quy chế: 19 (20.4%); Thông báo: 8 (8.6%); Hướng dẫn: 2 (2.2%); Kế hoạch: 0 (0.0%); Công văn: 0 (0.0%) | Quyết định: 44 (47.3%); Quy định: 20 (21.5%); Quy chế: 19 (20.4%); Thông báo: 8 (8.6%); Hướng dẫn: 2 (2.2%); Kế hoạch: 0 (0.0%); Công văn: 0 (0.0%) |
+| Cơ quan | Đại học Huế: 59 (63.4%); Đại học Công nghiệp TP.HCM: 9 (9.7%); Trường Đại học Nha Trang: 6 (6.5%); Đại học Văn Hiến: 6 (6.5%); Trường Đại học Cần Thơ: 4 (4.3%); Trường Đại học Khoa học, Đại học Huế: 2 (2.2%); Thủ tướng Chính phủ: 2 (2.2%); Đại học Sư phạm Hà Nội 2: 2 (2.2%); Trường Đại học Sư phạm, Đại học Đà Nẵng: 1 (1.1%); Trường Đại học Công nghệ Thông tin: 1 (1.1%); Đại học Hồng Đức: 1 (1.1%) | Đại học Huế: 59 (63.4%); Đại học Công nghiệp TP.HCM: 9 (9.7%); Trường Đại học Nha Trang: 6 (6.5%); Đại học Văn Hiến: 6 (6.5%); Trường Đại học Cần Thơ: 4 (4.3%); Trường Đại học Khoa học, Đại học Huế: 2 (2.2%); Thủ tướng Chính phủ: 2 (2.2%); Đại học Sư phạm Hà Nội 2: 2 (2.2%); Trường Đại học Sư phạm, Đại học Đà Nẵng: 1 (1.1%); Trường Đại học Công nghệ Thông tin: 1 (1.1%); Đại học Hồng Đức: 1 (1.1%) |
 
 Các quan hệ tham chiếu là ứng viên chưa kiểm thủ công. Số chịu ảnh hưởng đếm văn bản, không đếm riêng từng khoản; chuỗi ≥ 3 có thể gồm các quan hệ dẫn chiếu hoặc căn cứ.
 
-Định dạng trong cột tổng: pdf: 91 (97.8%); doc-converted: 1 (1.1%); docx: 1 (1.1%).
+Định dạng trong cột tổng: pdf: 92 (98.9%); docx: 1 (1.1%).
 
 ## Quy tắc thu thập và gom nhóm (cho mục 3.1.1)
 
@@ -35,8 +35,8 @@ Kho: 56 văn bản thành viên nhóm + 37 văn bản nhiễu (40%).
 | loại | số văn bản | tỉ lệ |
 |---|---|---|
 | Quyết định | 44 | 47% |
-| Quy định | 27 | 29% |
-| Quy chế | 12 | 13% |
+| Quy định | 20 | 22% |
+| Quy chế | 19 | 20% |
 | Thông báo | 8 | 9% |
 | Hướng dẫn | 2 | 2% |
 
@@ -44,29 +44,30 @@ Kho: 56 văn bản thành viên nhóm + 37 văn bản nhiễu (40%).
 
 | cơ quan | số văn bản |
 |---|---|
-| Đại học Huế | 64 |
-| Trường Đại học Nha Trang | 7 |
+| Đại học Huế | 59 |
+| Đại học Công nghiệp TP.HCM | 9 |
+| Trường Đại học Nha Trang | 6 |
 | Đại học Văn Hiến | 6 |
-| Trường Đại học Cần Thơ | 5 |
+| Trường Đại học Cần Thơ | 4 |
 | Trường Đại học Khoa học, Đại học Huế | 2 |
 | Thủ tướng Chính phủ | 2 |
-| Trường Đại học Sư phạm, Đại học Đà Nẵng | 2 |
 | Đại học Sư phạm Hà Nội 2 | 2 |
+| Trường Đại học Sư phạm, Đại học Đà Nẵng | 1 |
 | Trường Đại học Công nghệ Thông tin | 1 |
 | Đại học Hồng Đức | 1 |
-| Đại học Thái Nguyên | 1 |
 
 ## Theo tên miền nguồn
 
 | tên miền | số văn bản |
 |---|---|
-| hueuni.edu.vn | 61 |
-| edu.vn | 12 |
-| ntu.edu.vn | 7 |
-| ctu.edu.vn | 5 |
+| hueuni.edu.vn | 56 |
+| edu.vn | 11 |
+| iuh.edu.vn | 9 |
+| ntu.edu.vn | 6 |
+| ctu.edu.vn | 4 |
 | chinhphu.vn | 2 |
-| ued.udn.vn | 2 |
 | hpu2.edu.vn | 2 |
+| ued.udn.vn | 1 |
 | uit.edu.vn | 1 |
 | hdu.edu.vn | 1 |
 
@@ -74,19 +75,16 @@ Kho: 56 văn bản thành viên nhóm + 37 văn bản nhiễu (40%).
 
 | năm | số văn bản |
 |---|---|
-| 2008 | 1 |
-| 2012 | 1 |
 | 2013 | 2 |
-| 2016 | 1 |
-| 2017 | 2 |
+| 2017 | 4 |
 | 2019 | 1 |
-| 2021 | 11 |
+| 2021 | 13 |
 | 2022 | 12 |
-| 2023 | 12 |
+| 2023 | 14 |
 | 2024 | 4 |
-| 2025 | 7 |
+| 2025 | 10 |
 | 2026 | 23 |
-| ? | 16 |
+| ? | 10 |
 
 ## Hiệu lực
 
@@ -121,11 +119,11 @@ Một tệp có thể sinh nhiều văn bản; một phần bị từ chối tro
 
 | lý do | số lượt |
 |---|---|
-| ảnh quét | 363 |
+| ảnh quét | 366 |
 | bản chưa ghi số/ngày (không có nguồn bổ sung) | 90 |
-| cô lập (không thuộc nhóm ≥ 3) | 37 |
+| cô lập (không thuộc nhóm ≥ 3) | 47 |
 | dữ liệu cá nhân | 37 |
-| khác | 15 |
+| khác | 16 |
 | vỡ mã font | 6 |
 | không tải được | 5 |
 | trang có chữ quá ít | 1 |
@@ -137,13 +135,13 @@ Một tệp có thể sinh nhiều văn bản; một phần bị từ chối tro
 | file | 61 |
 | listing_page | 32 |
 
-- Văn bản có phụ lục tách riêng: 19; văn bản có trang ảnh bị bỏ (missing_pages): 11.
+- Văn bản có phụ lục tách riêng: 22; văn bản có trang ảnh bị bỏ (missing_pages): 9.
 
 ## Văn bản parser tách lỗi (vihippo.corpus.load_corpus)
 
-- 0 đoạn: 2: distractor__90_hd_x_huong_dan_viet_va_trinh_bay_luan_van.txt, distractor__90_quy_dinh_121_qd_121_2016_quy_dinh_trinh_bay_luan.txt
-- thiếu Số: 17: dh-hue-dao-tao-tu-xa-trinh-do-dai__90b_quy_dinh_x_quyet_dinh_ve_viec_ban_hanh_quy_dinh_kem_theo.txt, dh-hue-dao-tao-tu-xa-trinh-do-dai__91_quy_dinh_x_quyet_dinh_ve_viec_ban_hanh_quy_dinh.txt, dh-hue-ve-dieu-kien-trinh-tu-thu-tuc__90b_quy_dinh_x_quyet_dinh_ban_hanh_quy_dinh_dieu_kien_kem_theo.txt, dh-hue-ve-dieu-kien-trinh-tu-thu-tuc__90b_quy_dinh_x_quyet_dinh_ban_hanh_quy_dinh_ve_dao_kem_theo.txt, distractor__90_hd_x_huong_dan_viet_va_trinh_bay_luan_van.txt, distractor__90_quy_che_x_quy_che_dao_tao_trinh_do_dai_hoc.txt, distractor__90_quy_che_x_quyet_dinh_990_qd_dhct_ngay_06_4_2022_ve_viec.txt, distractor__90_quy_dinh_x_quy_dinh_dinh_kem.txt, distractor__90b_quy_che_410_p14_kem_theo.txt, distractor__90b_quy_che_x_quyet_dinh_ve_viec_ban_hanh_quy_che_kem_theo.txt, distractor__90b_quy_dinh_897_tai_ve_kem_theo.txt, distractor__90b_quy_dinh_x_quyet_dinh_ban_hanh_quy_dinh_cach_lap_kem_theo.txt ...
-- không có ngày: 16: dh-hue-dao-tao-tu-xa-trinh-do-dai__90b_quy_dinh_x_quyet_dinh_ve_viec_ban_hanh_quy_dinh_kem_theo.txt, dh-hue-dao-tao-tu-xa-trinh-do-dai__91_quy_dinh_x_quyet_dinh_ve_viec_ban_hanh_quy_dinh.txt, dh-hue-ve-dieu-kien-trinh-tu-thu-tuc__90b_quy_dinh_x_quyet_dinh_ban_hanh_quy_dinh_dieu_kien_kem_theo.txt, dh-hue-ve-dieu-kien-trinh-tu-thu-tuc__90b_quy_dinh_x_quyet_dinh_ban_hanh_quy_dinh_ve_dao_kem_theo.txt, distractor__90_quy_che_x_quy_che_dao_tao_trinh_do_dai_hoc.txt, distractor__90_quy_che_x_quyet_dinh_990_qd_dhct_ngay_06_4_2022_ve_viec.txt, distractor__90_quy_dinh_x_quy_dinh_dinh_kem.txt, distractor__90b_quy_che_410_p14_kem_theo.txt, distractor__90b_quy_che_x_quyet_dinh_ve_viec_ban_hanh_quy_che_kem_theo.txt, distractor__90b_quy_dinh_897_tai_ve_kem_theo.txt, distractor__90b_quy_dinh_x_quyet_dinh_ban_hanh_quy_dinh_cach_lap_kem_theo.txt, distractor__90b_quy_dinh_x_quyet_dinh_ban_hanh_quy_dinh_ve_cong_kem_theo.txt ...
+- 0 đoạn: 1: distractor__90_hd_x_huong_dan_viet_va_trinh_bay_luan_van.txt
+- thiếu Số: 10: dh-hue-dao-tao-tu-xa-trinh-do-dai__90b_quy_dinh_x_quyet_dinh_ve_viec_ban_hanh_quy_dinh_kem_theo.txt, dh-hue-dao-tao-tu-xa-trinh-do-dai__91_quy_dinh_x_quyet_dinh_ve_viec_ban_hanh_quy_dinh.txt, dh-hue-ve-dieu-kien-trinh-tu-thu-tuc__90b_quy_dinh_x_quyet_dinh_ban_hanh_quy_dinh_dieu_kien_kem_theo.txt, dh-hue-ve-dieu-kien-trinh-tu-thu-tuc__90b_quy_dinh_x_quyet_dinh_ban_hanh_quy_dinh_ve_dao_kem_theo.txt, distractor__90_hd_x_huong_dan_viet_va_trinh_bay_luan_van.txt, distractor__90_quy_che_x_quyet_dinh_990_qd_dhct_ngay_06_4_2022_ve_viec.txt, distractor__90_quy_che_x_quy_che_dao_tao_trinh_do_dai_hoc.txt, distractor__90b_quy_che_410_p14_kem_theo.txt, distractor__90b_quy_che_x_quyet_dinh_ve_viec_ban_hanh_quy_che_kem_theo.txt, distractor__91_quy_che_x_quyet_dinh_ban_hanh_quy_che_tuyen_sinh.txt
+- không có ngày: 9: dh-hue-dao-tao-tu-xa-trinh-do-dai__90b_quy_dinh_x_quyet_dinh_ve_viec_ban_hanh_quy_dinh_kem_theo.txt, dh-hue-dao-tao-tu-xa-trinh-do-dai__91_quy_dinh_x_quyet_dinh_ve_viec_ban_hanh_quy_dinh.txt, dh-hue-ve-dieu-kien-trinh-tu-thu-tuc__90b_quy_dinh_x_quyet_dinh_ban_hanh_quy_dinh_dieu_kien_kem_theo.txt, dh-hue-ve-dieu-kien-trinh-tu-thu-tuc__90b_quy_dinh_x_quyet_dinh_ban_hanh_quy_dinh_ve_dao_kem_theo.txt, distractor__90_quy_che_x_quyet_dinh_990_qd_dhct_ngay_06_4_2022_ve_viec.txt, distractor__90_quy_che_x_quy_che_dao_tao_trinh_do_dai_hoc.txt, distractor__90b_quy_che_410_p14_kem_theo.txt, distractor__90b_quy_che_x_quyet_dinh_ve_viec_ban_hanh_quy_che_kem_theo.txt, distractor__91_quy_che_x_quyet_dinh_ban_hanh_quy_che_tuyen_sinh.txt
 
 
 ## Mẫu thăm dò 50 tệp (chạy lại)
@@ -186,7 +184,8 @@ Tỉ lệ theo tệp qua kiểm tra thể thức/lớp chữ; chưa loại hết
 - Nha Trang: quyết định 728/QĐ-ĐHNT năm 2015 tại danh mục là PDF ảnh quét; không OCR.
 - Đại học Sư phạm Kỹ thuật TP.HCM: hai tệp mới không đạt lớp chữ hoặc thể thức.
 - Nha Trang: 23 tệp mới từ các danh mục đào tạo không qua kiểm tra lớp chữ hoặc thể thức; tiếp tục tìm nguồn khác.
-- Đã chuyển 9 tệp DOC bằng LibreOffice: 1 quy định đạt và được giữ; 1 quyết định cùng tệp vượt trần nhiễu; 7 tệp khác thiếu thể thức hoặc số/ngày; 1 tệp là QPPL, chỉ ghi danh mục ngoài kho.
+- Đã chuyển 9 tệp DOC bằng LibreOffice: 1 quy định và 1 quyết định cùng tệp qua kiểm tra nhưng sau đó vượt trần nhiễu; 7 tệp khác thiếu thể thức hoặc số/ngày; 1 tệp là QPPL, chỉ ghi danh mục ngoài kho.
 - Đã khảo sát 20 trang HTML ở Cần Thơ; chưa có trang nào đồng thời đủ thể thức và dẫn chiếu văn bản trong kho.
 - Đại học Văn Hiến: đã xét 6 tệp; 5 thông báo và 1 quy chế được chọn làm nhiễu, chưa tìm thấy quan hệ trích dẫn đủ lập nhóm.
 - Đại học Sư phạm Hà Nội 2: 2 quy định được giữ làm nhiễu; 4 tệp khác bị từ chối vì ảnh quét hoặc thiếu số/ngày.
+- Đại học Công nghiệp TP.HCM: 14 tệp được kiểm tra; 10 văn bản qua kiểm tra, 9 được chọn làm nhiễu. Chưa tìm thấy dẫn chiếu đủ để lập nhóm giữa các bản này.
