@@ -24,6 +24,7 @@ from hipporag.utils.config_utils import BaseConfig
 
 from . import config as C
 from .corpus import Corpus, RELATION_LABELS
+from .normalize import find_doc_refs, normalize
 from . import prompts_vi as P
 
 
@@ -87,8 +88,16 @@ def make_config() -> BaseConfig:
 
 
 class ViHippoRAG(HippoRAG):
-    def __init__(self, corpus: Corpus, global_config: Optional[BaseConfig] = None):
-        super().__init__(global_config=global_config or make_config(), index_identity="vihippo-vi-prompts-v1")
+    def __init__(self, corpus: Corpus, global_config: Optional[BaseConfig] = None, normalize_entities=False):
+        cfg = global_config or make_config()
+        if normalize_entities:
+            cfg = deepcopy(cfg)
+            cfg.save_dir = str(C.OUTPUT_DIR / "v2")
+        self.normalize_entities = normalize_entities
+        self.corpus = corpus
+        self._query_refs = []
+        identity = "vihippo-v2" if normalize_entities else "vihippo-vi-prompts-v1"
+        super().__init__(global_config=cfg, index_identity=identity)
         self.corpus = corpus
         for mgr in (self.openie.prompt_template_manager, self.prompt_template_manager):
             mgr.templates["ner"] = P.to_templates(P.NER_TEMPLATE)
@@ -99,6 +108,48 @@ class ViHippoRAG(HippoRAG):
         self._last_reset = None
         self._last_ppr = None
         self._last_raw_doc_scores = None
+
+    def _normalize_openie_rows(self, rows):
+        if self.normalize_entities:
+            for row in rows:
+                row["extracted_entities"] = [normalize(x, self.corpus) for x in row["extracted_entities"]]
+                row["extracted_triples"] = [[normalize(t[0], self.corpus), t[1], normalize(t[2], self.corpus)]
+                                            for t in row["extracted_triples"]]
+        return rows
+
+    def merge_openie_results(self, *args, **kwargs):
+        rows = super().merge_openie_results(*args, **kwargs)
+        return self._normalize_openie_rows(rows)
+
+    def load_existing_openie(self, *args, **kwargs):
+        rows, remaining = super().load_existing_openie(*args, **kwargs)
+        return self._normalize_openie_rows(rows), remaining
+
+    def prepare_query(self, query):
+        if not self.normalize_entities or not C.NORMALIZE_QUERY:
+            self._query_refs = []
+            return query
+        normalized = normalize(query)
+        self._query_refs = find_doc_refs(normalized, self.corpus)
+        return normalized
+
+    def _add_doc_seeds(self, reset_prob):
+        if not self.normalize_entities or not self._query_refs:
+            return reset_prob
+        reset_prob = np.pad(reset_prob, (0, max(0, self.graph.vcount() - len(reset_prob))))
+        phrase_max = max((reset_prob[i] for i in self.entity_node_idxs), default=0)
+        weight = C.DOC_SEED_WEIGHT * (phrase_max if phrase_max > 0 else 1.0)
+        vertex_ids = {v["name"]: v.index for v in self.graph.vs}
+        for ref in self._query_refs:
+            names = [f"doc::{ref.doc_id}"]
+            if ref.dieu is not None:
+                names += [self.pid_to_key[p.pid] for p in self.corpus.passages.values()
+                          if p.doc_id == ref.doc_id and p.dieu == ref.dieu and
+                          (ref.khoan is None or p.khoan == ref.khoan) and p.pid in self.pid_to_key]
+            for name in names:
+                if name in vertex_ids:
+                    reset_prob[vertex_ids[name]] = max(reset_prob[vertex_ids[name]], weight)
+        return reset_prob
 
     # ----------------------------------------------------------- lập chỉ mục
     def index_corpus(self):
@@ -138,6 +189,8 @@ class ViHippoRAG(HippoRAG):
         for pid, key in self.pid_to_key.items():
             add(key, f"doc::{self.corpus.passages[pid].doc_id}", C.BELONG_WEIGHT, "thuoc_van_ban")
         for r in self.corpus.relations:
+            if not self.normalize_entities and r.kind in {"thay_the", "bai_bo", "bo_sung"}:
+                continue  # Hồ sơ legacy giữ nguyên đồ thị cũ.
             src = self.pid_to_key.get(r.src_pid) if r.src_pid else f"doc::{r.src_doc}"
             if r.dst_pid and r.dst_pid in self.pid_to_key:
                 dst = self.pid_to_key[r.dst_pid]
@@ -160,6 +213,7 @@ class ViHippoRAG(HippoRAG):
     # ------------------------------------------ PPR + giảm điểm đoạn đã bị sửa
     def run_ppr(self, reset_prob: np.ndarray, damping: float = 0.5):
         reset_prob = np.where(np.isnan(reset_prob) | (reset_prob < 0), 0, reset_prob)
+        reset_prob = self._add_doc_seeds(reset_prob)
         n = self.graph.vcount()
         if len(reset_prob) < n:  # vector hạt giống của thư viện chưa tính nút văn bản
             reset_prob = np.concatenate([reset_prob, np.zeros(n - len(reset_prob))])
@@ -271,6 +325,8 @@ class ViHippoRAG(HippoRAG):
     def explain(self, query: str, top_k: int = C.TOP_K) -> dict:
         if not self.ready_to_retrieve:
             self.prepare_retrieval_objects()
+        original_query = query
+        query = self.prepare_query(query)
         self.get_query_embeddings([query])
         fact_scores = self.get_fact_scores(query)
         order = np.argsort(fact_scores)[::-1]
@@ -283,9 +339,20 @@ class ViHippoRAG(HippoRAG):
         top_idx, top_facts, _ = self.rerank_facts(query, fact_scores)
         kept = [list(f) for f in top_facts]
         reasons = self.rerank_filter.last_reasons()
-        trace = {"query": query, "candidates": candidates, "kept": kept, "filter_reasons": reasons,
+        trace = {"query": original_query, "normalized_query": query,
+                 "doc_refs": [vars(ref) for ref in self._query_refs], "candidates": candidates, "kept": kept, "filter_reasons": reasons,
                  "filter_raw": self.rerank_filter.last_response}
 
+        if not top_facts and self._query_refs:
+            ids, scores = self.run_ppr(np.zeros(self.graph.vcount()), self.global_config.damping)
+            raw = self._last_raw_doc_scores
+            trace["fallback"] = "Không còn bộ ba; PPR dùng tham chiếu văn bản."
+            trace.update(seeds=[], top_nodes=[], iterations=None, graph=None)
+            for name, inh in (("passages", False), ("passages_inherit", True)):
+                o, sc = self.apply_validity(raw, inherit=inh)
+                trace[name] = [self._passage_row(int(i), score, raw[int(i)]) for i, score in zip(o[:top_k], sc[:top_k])]
+            trace["passages_top10"] = trace["passages"]
+            return trace
         if not top_facts:
             ids, scores = self.dense_passage_retrieval(query)
             trace["fallback"] = "Không còn bộ ba nào sau khi lọc → dùng truy xuất vector (như HippoRAG 2 gốc)."

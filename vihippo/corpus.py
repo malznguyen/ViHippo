@@ -12,17 +12,8 @@ from datetime import date
 from pathlib import Path
 from typing import Dict, List, Optional
 
-DOC_TYPES = {
-    "QUYẾT ĐỊNH": "QĐ",
-    "QUY CHẾ": "Quy chế",
-    "QUY ĐỊNH": "Quy định",
-    "THÔNG BÁO": "TB",
-    "HƯỚNG DẪN": "HD",
-    "KẾ HOẠCH": "KH",
-    "CÔNG VĂN": "CV",
-    "THÔNG TƯ": "Thông tư",
-    "NGHỊ QUYẾT": "Nghị quyết",
-}
+from .normalize import DOC_TYPES
+
 
 # Trọng số cạnh giữa văn bản (sửa đổi > dẫn chiếu > căn cứ), đưa vào đồ thị PPR.
 RELATION_WEIGHTS = {

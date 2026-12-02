@@ -16,6 +16,10 @@ REFERENCE_DATE = os.getenv("VIHIPPO_REFERENCE_DATE", "2026-11-13")
 # đạt recall@10 0.970 (embed-ab, 322 đoạn, 67 câu): nên thử làm biến thể.
 EMBEDDING_MODEL = os.getenv("VIHIPPO_EMBEDDING", "BAAI/bge-m3")
 
+# Chuẩn hoá câu hỏi và hạt giống văn bản (ViHippo theo đề cương).
+NORMALIZE_QUERY = os.getenv("VIHIPPO_NORMALIZE_QUERY", "true").lower() in ("1", "true", "yes", "on")
+DOC_SEED_WEIGHT = float(os.getenv("VIHIPPO_DOC_SEED_WEIGHT", "1.0"))  # Chỉ điều chỉnh trên dev.
+
 # Lọc hiệu lực (ablation d trong đề cương).
 VALIDITY_MODE = os.getenv("VIHIPPO_VALIDITY_MODE", "demote")
 

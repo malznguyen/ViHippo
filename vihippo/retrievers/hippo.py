@@ -66,6 +66,7 @@ class HippoRetriever:
             if not v.doc_layer:
                 eng.graph = self._graph_without_doc_layer()
             eng.superseded_idx = superseded if v.penalty else set()
+            question = eng.prepare_query(question)
             eng.get_query_embeddings([question])
             fact_scores = eng.get_fact_scores(question)
             top_idx, top_facts, _ = eng.rerank_facts(question, fact_scores)
@@ -78,6 +79,9 @@ class HippoRetriever:
                     top_idx,
                     eng.global_config.passage_node_weight,
                 )
+                raw = eng._last_raw_doc_scores
+            elif eng._query_refs:
+                eng.run_ppr(np.zeros(eng.graph.vcount()), eng.global_config.damping)
                 raw = eng._last_raw_doc_scores
             else:  # không còn bộ ba sau khi lọc: HippoRAG 2 rơi về truy xuất vector
                 ids, scores = eng.dense_passage_retrieval(question)
