@@ -115,3 +115,5 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Đại học Đà Nẵng: trang chủ www.udn.vn không xác minh được robots; các danh mục của Trường Bách khoa và Trường Kinh tế có thể truy cập. Mười tệp Bách khoa và hai tệp Kinh tế đã kiểm tra không đạt vì ảnh quét, lớp chữ lỗi hoặc thiếu thể thức. Các tệp SharePoint ngoài miền trường không được dùng.
 
 - Chuỗi hiệu lực Đại học Huế: tìm đích 1117/QĐ-ĐHH từ chỉ mục đã cache rồi mở đúng bản chính theo ngoại lệ chuỗi đại học vùng; quyết định được giữ, quy định kèm theo bị từ chối vì phần biểu mẫu chứa tên cá nhân. Quy chế kèm 1989/QĐ-ĐHH bãi bỏ Điều 6 và một số điểm Điều 29 của quy định kèm 1117 từ 01/11/2026; quan hệ ghi đích ngoài kho vì quy định đích không được nhận. Ngày hiệu lực của quyết định 1117 là 01/10/2026 theo chính tệp.
+
+- Đồ thị: loại các cạnh sửa đổi/bổ sung tự trỏ sai do câu trong quy chế nói về việc sửa Luật hoặc Thông tư; bộ trích xuất hiện chỉ gắn đích sửa đổi theo tiêu đề của quyết định sửa đổi, và vẫn ghi riêng bãi bỏ điều khoản khi có bằng chứng. Quan hệ còn lại vẫn cần kiểm thủ công.

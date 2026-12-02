@@ -105,7 +105,9 @@ def extract(manifest: dict[str, dict], texts: dict[str, str]):
         elif r.get("kem_so_tu_van_ban_nguon") and (m := RE_KEM_BLANK.search(text[:900])):
             add(key, "ban_hanh_kem_theo", r["kem_theo_so"], m.group(0), "tiêu đề")
         title = " ".join(text.splitlines()[5:8])
-        amend_target = (m.group(1) if (m := RE_TITLE_KEM.search(title)) else None)
+        amend_target = (m.group(1) if r.get("loai") == "Quyết định"
+                        and re.search(r"sửa đổi|bổ sung|bãi bỏ", title, re.IGNORECASE)
+                        and (m := RE_TITLE_KEM.search(title)) else None)
         # căn cứ (phần đầu)
         for line in head.splitlines():
             if not line.startswith("Căn cứ"):
@@ -179,6 +181,13 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             item = json.loads(line)
             if item.get("src_doc_key") not in manifest:
+                continue
+            source = manifest[item["src_doc_key"]]
+            own = source.get("so_ky_hieu") or source.get("kem_theo_so") or ""
+            if (source.get("loai") in ("Quy chế", "Quy định")
+                    and item.get("kind") in ("sua_doi", "bo_sung", "bai_bo")
+                    and own and item.get("dst", "").split("/")[0] == own.split("/")[0]
+                    and re.search(r"luật|thông tư", item.get("evidence", ""), re.IGNORECASE)):
                 continue
             if item.get("dst_doc_key") and item["dst_doc_key"] not in manifest:
                 if item["kind"] in ("can_cu", "dan_chieu"):

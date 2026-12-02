@@ -191,6 +191,30 @@ def test_effective_date_in_words_and_repeal_of_unavailable_attached_rule():
     assert repeal["evidence"] in body
 
 
+def test_attached_rule_does_not_amend_itself_when_citing_a_law(tmp_path):
+    import json
+
+    import refgraph_extract as rx
+
+    row = _rec("rule", None, "1052/QĐ-ĐHSPHN2", "Quy định", ngay="2021-07-27")
+    text = ("TRƯỜNG\n\nQUY ĐỊNH\nĐÀO TẠO\n"
+            "(Ban hành kèm theo Quyết định số 1052/QĐ-ĐHSPHN2 ngày 27/7/2021)\n"
+            "Điều 1. Áp dụng Luật sửa đổi, bổ sung một số điều của Luật Giáo dục đại học.")
+    edges, _ = rx.extract({"rule": row}, {"rule": text})
+    assert not any(edge["kind"] in ("sua_doi", "bo_sung") for edge in edges)
+    path = tmp_path / "rule.txt"
+    path.write_text(text, encoding="utf-8")
+    row["txt_path"] = str(path)
+    manifest, graph = tmp_path / "manifest.jsonl", tmp_path / "graph.jsonl"
+    manifest.write_text(json.dumps(row) + "\n", encoding="utf-8")
+    old = {"src_doc_key": "rule", "dst_doc_key": None, "kind": "sua_doi", "dst": "1052/QĐ-ĐHSPHN2",
+           "evidence": "sửa đổi, bổ sung một số điều của Luật Giáo dục đại học"}
+    graph.write_text(json.dumps(old) + "\n", encoding="utf-8")
+    assert rx.main(["--manifest", str(manifest), "--graph", str(graph), "--external", str(tmp_path / "external"),
+                    "--keep-hand"]) == 0
+    assert not any(json.loads(line)["kind"] == "sua_doi" for line in graph.read_text(encoding="utf-8").splitlines())
+
+
 def test_old_doc_is_rejected(tmp_path):
     f = tmp_path / "a.doc"
     f.write_bytes(b"x")
