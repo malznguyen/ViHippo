@@ -1,0 +1,41 @@
+[
+  {
+    "doc_key": "VHU-SERVICES-000",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "thong-bao-ve-viec-thay-doi-don-vi-quan-ly-sinh-vien-1400",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/csnh/2026/VHU.TB%20Phan%20cong%20don%20vi%20QLSV%2004.11.2026%202.pdf",
+    "source_page": "https://csnh.vhu.edu.vn/vi/thong-bao-15/thong-bao-ve-viec-thay-doi-don-vi-quan-ly-sinh-vien-1400",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "VHU-SERVICES-001",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "thong-bao-ve-viec-tiep-nhan-ho-so-xet-hoc-bong-va-cac-chinh-sach-mien-giam-hoc-phi-nam-hoc-2026-2027",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/csnh/H%E1%BB%8Dc%20B%E1%BB%95ng/VHE%20TT.CSNH%20TB.Hoc%20bong%202026-2027.Final%203.pdf",
+    "source_page": "https://csnh.vhu.edu.vn/vi/thong-bao-15/thong-bao-ve-viec-tiep-nhan-ho-so-xet-hoc-bong-va-cac-chinh-sach-mien-giam-hoc-phi-nam-hoc-2026-2027",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "VHU-SERVICES-002",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "thong-bao-ve-viec-to-chuc-danh-gia-diem-ren-luyen-hoc-ky-02-nam-hoc-2025-2026",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/csnh/VHE%20TTCSNH%20TB%20DRL%20HK2NH2025-2026%20trinhkydongdau%201.pdf",
+    "source_page": "https://csnh.vhu.edu.vn/vi/thong-bao-15/thong-bao-ve-viec-to-chuc-danh-gia-diem-ren-luyen-hoc-ky-02-nam-hoc-2025-2026",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  }
+]

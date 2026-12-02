@@ -1,13 +1,13 @@
 # Báo cáo thu thập kho văn bản hành chính thật
 
-Ngày tham chiếu: 2026-12-02. Tổng: **180 văn bản đạt**, 11 nhóm, 652 lượt xử lý bị từ chối.
+Ngày tham chiếu: 2026-12-02. Tổng: **180 văn bản đạt**, 11 nhóm, 655 lượt xử lý bị từ chối.
 
 ## So sánh theo định dạng
 
 | Chỉ số | Chỉ DOCX/PDF | Kể cả HTML + DOC chuyển đổi |
 |---|---|---|
 | Văn bản | 179 | 180 |
-| Đoạn theo load_corpus | 4250 | 4258 |
+| Đoạn theo load_corpus | 4244 | 4252 |
 | Nhóm | 11 | 11 |
 | Nhóm có quan hệ thay đổi hiệu lực | 4 | 4 |
 | Nhóm có chuỗi ≥ 3 văn bản | 6 | 6 |
@@ -86,7 +86,7 @@ Mẫu là các URL đã xử lý, không phải mẫu ngẫu nhiên. Một tệp
 | tên miền | tệp có phần được giữ | tệp đã xử lý | tỉ lệ |
 |---|---|---|---|
 | hueuni.edu.vn | 44 | 353 | 12.5% |
-| vhu.edu.vn | 82 | 101 | 81.2% |
+| vhu.edu.vn | 82 | 104 | 78.8% |
 | ctu.edu.vn | 4 | 70 | 5.7% |
 | ntu.edu.vn | 5 | 70 | 7.1% |
 | tnu.edu.vn | 0 | 46 | 0.0% |
@@ -114,9 +114,9 @@ Mẫu là các URL đã xử lý, không phải mẫu ngẫu nhiên. Một tệp
 | 2021 | 19 |
 | 2022 | 19 |
 | 2023 | 22 |
-| 2024 | 16 |
-| 2025 | 35 |
-| 2026 | 52 |
+| 2024 | 14 |
+| 2025 | 34 |
+| 2026 | 55 |
 | ? | 8 |
 
 ## Hiệu lực
@@ -157,7 +157,7 @@ Một tệp có thể sinh nhiều văn bản; một phần bị từ chối tro
 |---|---|
 | ảnh quét | 390 |
 | bản chưa ghi số/ngày (không có nguồn bổ sung) | 111 |
-| cô lập (không thuộc nhóm ≥ 3) | 73 |
+| cô lập (không thuộc nhóm ≥ 3) | 76 |
 | dữ liệu cá nhân | 37 |
 | khác | 23 |
 | không tải được | 10 |
@@ -252,6 +252,7 @@ Tỉ lệ theo tệp sau kiểm tra loại, thể thức và sàng lọc dữ li
 | Văn Hiến – lưu trữ học vụ | 3/4 | 3 | 1 phút 44 giây | khoảng 104 |
 | HPU2 – quy định đào tạo | 4/6 | 4 | 4 phút | khoảng 60 |
 | HPU2 – quy định sinh viên | 5/6 | 5 | 1 phút 31 giây | khoảng 198 |
+| Văn Hiến – chăm sóc người học | 3/3 | 3 | 3 phút 47 giây | khoảng 48 |
 | IUH – thông báo chính | 0/12 | 0 | 1 phút 26 giây | 0 |
 | IUH – các lượt trước | 10/14 văn bản qua kiểm tra | xem thống kê cơ quan hiện tại | không ghi thời gian | không xác định |
 
@@ -278,4 +279,6 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - HPU2 – quy định sinh viên: đo 18:17:19–18:18:50, giữ 5/6 tệp (gồm một tệp DOC chuyển đổi), một tệp thiếu số/ngày. Tổng kho tăng ròng 2 vì 3 văn bản nhiễu cũ bị thay theo trần 40%; đây là lý do tốc độ giữ theo lô không đồng nghĩa tốc độ tăng kho.
 
 - Văn Hiến – sau đại học: 5 tệp tạo 6 văn bản đạt và được chọn làm nhiễu, thay 6 văn bản nhiễu cũ; tổng kho không tăng. Một số trang phản hồi quá chậm, đã dừng phần thăm dò đó. Chưa có số đo thời gian đầy đủ cho lô.
+
+- Văn Hiến – chăm sóc người học: đo 18:25:41–18:29:28, 3 tệp được giữ nhưng thay 3 văn bản nhiễu khác, tổng vẫn 180. Một thông báo dẫn Quyết định 537/QĐ-ĐHVH về điểm rèn luyện; chưa tìm được bản gốc. Bài thông báo học phí trên HTML dẫn tài liệu trong kho nhưng thiếu Số và ngày riêng nên không nhận.
 
