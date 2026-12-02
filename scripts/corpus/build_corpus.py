@@ -32,7 +32,8 @@ LOAI_NAME = {"QUYẾT ĐỊNH": "Quyết định", "QUY CHẾ": "Quy chế", "QU
              "KẾ HOẠCH": "Kế hoạch", "THÔNG BÁO": "Thông báo", "CÔNG VĂN": "Công văn"}
 RE_SO = re.compile(r"^Số:\s*(\S+)", re.MULTILINE)
 RE_NGAY = re.compile(r"ngày (\d{1,2}) tháng (\d{1,2}) năm (\d{4})")
-RE_KEM = re.compile(r"Ban hành\s+(?:kèm\s+)?theo Quyết định số:?\s+(\S+?) ngày (\d{1,2})/(\d{1,2})/(\d{4})",
+RE_KEM = re.compile(r"Ban hành\s+(?:kèm\s+)?theo Quyết định số:?\s+(\d+(?:\s*/\s*[\wĐ-]+)+)\s+"
+                    r"ngày\s+(\d{1,2})(?:/|\s+tháng\s+)(\d{1,2})(?:/|\s*năm\s*)(\d{4})",
                     re.IGNORECASE)
 RE_KEM_BLANK = re.compile(r"\(Ban hành\s+(?:kèm\s+)?theo Quyết định số:?\s*(/[\w\-Đ]+)\s+ngày\s*(\d{1,2})?\s*"
                            r"tháng\s*(\d{1,2})?\s*năm\s*(\d{4})", re.IGNORECASE)
@@ -121,7 +122,7 @@ def meta_from_text(text: str) -> dict:
     m = RE_NGAY.search(head)
     ngay = iso(*m.groups()) if m else None
     kem = RE_KEM.search(text[:1200])
-    kem_so = kem.group(1) if kem else None
+    kem_so = re.sub(r"\s*/\s*", "/", kem.group(1)) if kem else None
     if not ngay and kem:
         ngay = iso(kem.group(2), kem.group(3), kem.group(4))
     hl_m = RE_HL.search(text)

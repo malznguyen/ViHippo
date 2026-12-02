@@ -158,6 +158,21 @@ def test_quy_che_attached_without_so_is_accepted():
     assert ctl.check_text([page]).ok
 
 
+def test_attached_metadata_handles_pdf_spacing_without_changing_evidence():
+    import build_corpus
+    import refgraph_extract
+
+    for text, number, day in [
+        ("(Ban hành kèm theo Quyết định số 1052/ QĐ-ĐHSPHN2 ngày 27/7/2021)",
+         "1052/QĐ-ĐHSPHN2", "2021-07-27"),
+        ("(Ban hành kèm theo Quyết định số 1542/QĐ-ĐHSPHN2 ngày 26 tháng 7năm 2023)",
+         "1542/QĐ-ĐHSPHN2", "2023-07-26"),
+    ]:
+        meta = build_corpus.meta_from_text("TRƯỜNG\nQUY ĐỊNH\nĐào tạo\n" + text)
+        assert meta["kem_theo_so"] == number and meta["ngay_ban_hanh"] == day
+        assert refgraph_extract.RE_KEM.search(text).group(0) == text
+
+
 def test_old_doc_is_rejected(tmp_path):
     f = tmp_path / "a.doc"
     f.write_bytes(b"x")
@@ -690,6 +705,20 @@ def test_citations_with_multiple_slash_segments_resolve_to_full_number(tmp_path)
                     "--keep-hand"]) == 0
     rows = [json.loads(line) for line in graph.read_text(encoding="utf-8").splitlines()]
     assert len(rows) == 1 and rows[0]["dst"] == "979/2022/VHU/QĐ"
+
+
+def test_cluster_matches_citation_with_pdf_spacing_around_hyphen():
+    import cluster
+    import refgraph_extract
+
+    man = {"src": _rec("src", "2/QĐ-A", ngay="2021-09-17"),
+           "rule": {**_rec("rule", None, ngay="2021-07-27"), "kem_theo_so": "1052/QĐ-ĐHSPHN2"}}
+    texts = {"src": "Điều 1. Theo Quy định đào tạo (Ban hành kèm theo Quyết định số 1052/QĐ - ĐHSPHN2 "
+                    "ngày 27 tháng 7 năm 2021)",
+             "rule": "Nội dung."}
+    assert any(set(group) == {"src", "rule"} for group in cluster.components(man, texts).values())
+    edges, _ = refgraph_extract.extract(man, texts)
+    assert any(edge["dst_doc_key"] == "rule" and edge["evidence"] in texts["src"] for edge in edges)
 
 
 def test_cluster_shortens_long_names_consistently_for_appendices(tmp_path, monkeypatch):

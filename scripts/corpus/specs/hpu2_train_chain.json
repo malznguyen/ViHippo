@@ -1,0 +1,80 @@
+[
+  {
+    "doc_key": "HPU2-TRAIN-CHAIN-000",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "hpu2-training-000",
+    "co_quan": "Đại học Sư phạm Hà Nội 2",
+    "file_url": "https://quanly.hpu2.edu.vn/center_data/hpu2.edu.vn/ps_cms_articles/file/Final_Quy_dinh_dao_tao_dai_hoc(1).docx",
+    "source_page": "https://hpu2.edu.vn/vi-VN/hpu2-bai-viet/van-ban-bieu-mau/van-ban-bieu-mau-danh-cho-nguoi-hoc",
+    "issuer_hosts": [
+      "hpu2.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "HPU2-TRAIN-CHAIN-001",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "hpu2-training-001",
+    "co_quan": "Đại học Sư phạm Hà Nội 2",
+    "file_url": "https://quanly.hpu2.edu.vn/center_data/hpu2.edu.vn/ps_cms_articles/file/Quy_dinh_dao_tao_lien_thong.docx",
+    "source_page": "https://hpu2.edu.vn/vi-VN/hpu2-bai-viet/van-ban-bieu-mau/van-ban-bieu-mau-danh-cho-nguoi-hoc",
+    "issuer_hosts": [
+      "hpu2.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "HPU2-TRAIN-CHAIN-002",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "hpu2-training-002",
+    "co_quan": "Đại học Sư phạm Hà Nội 2",
+    "file_url": "https://quanly.hpu2.edu.vn/center_data/hpu2.edu.vn/ps_cms_articles/file/CTDT/CQ/DH.pdf",
+    "source_page": "https://hpu2.edu.vn/vi-VN/hpu2-bai-viet/van-ban-bieu-mau/van-ban-bieu-mau-danh-cho-nguoi-hoc",
+    "issuer_hosts": [
+      "hpu2.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "HPU2-TRAIN-CHAIN-003",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "hpu2-training-003",
+    "co_quan": "Đại học Sư phạm Hà Nội 2",
+    "file_url": "https://quanly.hpu2.edu.vn/center_data/hpu2.edu.vn/ps_cms_articles/file/CTDT/CQ/SP2_Quy_dinh_dao_tao_dai_hoc.pdf",
+    "source_page": "https://hpu2.edu.vn/vi-VN/hpu2-bai-viet/van-ban-bieu-mau/van-ban-bieu-mau-danh-cho-nguoi-hoc",
+    "issuer_hosts": [
+      "hpu2.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "HPU2-TRAIN-CHAIN-004",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "hpu2-training-004",
+    "co_quan": "Đại học Sư phạm Hà Nội 2",
+    "file_url": "https://quanly.hpu2.edu.vn/center_data/hpu2.edu.vn/ps_cms_articles/file/CTDT/CQ/1._Quy_dinh_dao_tao_Dai_hoc_sua_doi.pdf",
+    "source_page": "https://hpu2.edu.vn/vi-VN/hpu2-bai-viet/van-ban-bieu-mau/van-ban-bieu-mau-danh-cho-nguoi-hoc",
+    "issuer_hosts": [
+      "hpu2.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "HPU2-TRAIN-CHAIN-005",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "hpu2-training-005",
+    "co_quan": "Đại học Sư phạm Hà Nội 2",
+    "file_url": "https://quanly.hpu2.edu.vn/center_data/hpu2.edu.vn/ps_cms_articles/file/CTDT/CQ/Quy_dinh_hoc_nganh_2.pdf",
+    "source_page": "https://hpu2.edu.vn/vi-VN/hpu2-bai-viet/van-ban-bieu-mau/van-ban-bieu-mau-danh-cho-nguoi-hoc",
+    "issuer_hosts": [
+      "hpu2.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  }
+]

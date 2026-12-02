@@ -35,7 +35,8 @@ def slugify(s: str) -> str:
 
 
 def norm_text(t: str) -> str:
-    return re.sub(r"(/[A-ZĐ]+)-\s+(?=[A-ZĐ])", r"\1-", t)
+    t = re.sub(r"(?<=\d)/\s+(?=[A-ZĐ])", "/", t)
+    return re.sub(r"(/[A-ZĐ][\wĐ]*)\s*-\s*(?=[A-ZĐ])", r"\1-", t)
 
 
 class DSU:

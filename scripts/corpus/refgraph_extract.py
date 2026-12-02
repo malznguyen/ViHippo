@@ -15,7 +15,7 @@ from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
-SO = r"(\d{1,5}(?:/[A-ZĐ0-9][\w\-ĐÂ]*)+)"
+SO = r"(\d{1,5}(?:/\s*[A-ZĐ0-9][\wĐÂ]*(?:\s*-\s*[\wĐÂ]+)*)+)"
 KIND_WORD = r"(Quyết định|Quy chế|Quy định|Thông báo|Kế hoạch|Hướng dẫn|Công văn|Thông tư|Nghị định|Nghị quyết|Luật|Pháp lệnh)"
 RE_CITE = re.compile(KIND_WORD + r"[^.;\n]{0,160}?\bsố\s+" + SO)
 RE_CITE_DIRECT = re.compile(KIND_WORD + r"\s+số\s+" + SO + r"(?:\s+ngày\s+\d{1,2}(?:\s+tháng\s+\d{1,2}\s+năm|/\d{1,2}/)\s*\d{4})?")
@@ -28,7 +28,7 @@ RE_KEM_BLANK = re.compile(r"\(Ban hành\s+(?:kèm\s+)?theo Quyết định số:
 RE_TITLE_KEM = re.compile(r"ban hành kèm theo Quyết định số\s+" + SO, re.IGNORECASE)
 QPPL_SO = re.compile(r"/(?:TT|NĐ|NQ|UBTVQH|PL|QH|L)\b|/TT-|/NĐ-CP|/QH\d*|/NQ-|TTLT|/VBHN", re.IGNORECASE)
 QPPL_KIND = {"Thông tư", "Nghị định", "Nghị quyết", "Luật", "Pháp lệnh"}
-RE_DATE = re.compile(r"ngày\s+(\d{1,2})(?:\s+tháng\s+(\d{1,2})\s+năm\s+|/(\d{1,2})/)(\d{4})", re.IGNORECASE)
+RE_DATE = re.compile(r"ngày\s+(\d{1,2})(?:\s+tháng\s+(\d{1,2})\s*năm\s*|/(\d{1,2})/)(\d{4})", re.IGNORECASE)
 
 
 def clip(s: str, n: int = 38) -> str:
@@ -53,6 +53,8 @@ def extract(manifest: dict[str, dict], texts: dict[str, str]):
     ext: dict[str, dict] = {}
 
     def add(src_key, kind, dst_so, evidence, src_loc, dst_loc=None, eff=None, dst_is_attached=False):
+        dst_so = re.sub(r"/\s*", "/", dst_so)
+        dst_so = re.sub(r"\s*-\s*", "-", dst_so)
         src = manifest[src_key]
         src_id = src["so_ky_hieu"] or (f"{src['kem_theo_so']}#kem" if src["kem_theo_so"] else src_key)
         def resolve(options: list[str]) -> str | None:
@@ -136,8 +138,14 @@ def extract(manifest: dict[str, dict], texts: dict[str, str]):
                     if key not in ext[so]["cited_by"]:
                         ext[so]["cited_by"].append(key)
                 else:
-                    add(key, "dan_chieu", so, c.group(0), "thân văn bản", None, None,
-                        dst_is_attached=kind_w in ("Quy chế", "Quy định") and so in by_kem)
+                    normalized_so = re.sub(r"\s*-\s*", "-", re.sub(r"/\s*", "/", so))
+                    prefix = line[:c.start()]
+                    attached_context = re.search(r"Quy (?:chế|định)[^.;]{0,180}\(Ban hành kèm theo\s*$",
+                                                 prefix, re.IGNORECASE)
+                    attached = normalized_so in by_kem and (
+                        kind_w in ("Quy chế", "Quy định") or bool(attached_context))
+                    evidence = line[attached_context.start():c.end()] if attached_context else c.group(0)
+                    add(key, "dan_chieu", so, evidence, "thân văn bản", None, None, dst_is_attached=attached)
     seen, uniq = set(), []
     for x in rels:
         k = (x["src_doc_key"], x["kind"], x["dst"], x["evidence"])

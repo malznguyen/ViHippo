@@ -1,34 +1,34 @@
 # Báo cáo thu thập kho văn bản hành chính thật
 
-Ngày tham chiếu: 2026-12-02. Tổng: **174 văn bản đạt**, 11 nhóm, 640 lượt xử lý bị từ chối.
+Ngày tham chiếu: 2026-12-02. Tổng: **178 văn bản đạt**, 11 nhóm, 642 lượt xử lý bị từ chối.
 
 ## So sánh theo định dạng
 
 | Chỉ số | Chỉ DOCX/PDF | Kể cả HTML + DOC chuyển đổi |
 |---|---|---|
-| Văn bản | 174 | 174 |
-| Đoạn theo load_corpus | 3874 | 3874 |
+| Văn bản | 178 | 178 |
+| Đoạn theo load_corpus | 3991 | 3991 |
 | Nhóm | 11 | 11 |
 | Nhóm có quan hệ thay đổi hiệu lực | 4 | 4 |
 | Nhóm có chuỗi ≥ 3 văn bản | 6 | 6 |
 | Văn bản chịu ảnh hưởng hiệu lực | 7 | 7 |
-| Văn bản nhiễu | 66/174 (37.9%) | 66/174 (37.9%) |
-| Loại văn bản | Thông báo: 84 (48.3%); Quyết định: 46 (26.4%); Quy định: 21 (12.1%); Quy chế: 20 (11.5%); Hướng dẫn: 3 (1.7%); Kế hoạch: 0 (0.0%); Công văn: 0 (0.0%) | Thông báo: 84 (48.3%); Quyết định: 46 (26.4%); Quy định: 21 (12.1%); Quy chế: 20 (11.5%); Hướng dẫn: 3 (1.7%); Kế hoạch: 0 (0.0%); Công văn: 0 (0.0%) |
-| Cơ quan | Trường Đại học Văn Hiến: 81 (46.6%); Đại học Huế: 53 (30.5%); Đại học Công nghiệp TP.HCM: 8 (4.6%); Đại học Quốc gia Hà Nội: 7 (4.0%); Trường Đại học Nha Trang: 6 (3.4%); Đại học Văn Hiến: 6 (3.4%); Trường Đại học Cần Thơ: 4 (2.3%); Đại học Sư phạm Hà Nội 2: 3 (1.7%); Trường Đại học Khoa học, Đại học Huế: 2 (1.1%); Thủ tướng Chính phủ: 2 (1.1%); Trường Đại học Công nghệ Thông tin: 1 (0.6%); Đại học Bách khoa Hà Nội: 1 (0.6%) | Trường Đại học Văn Hiến: 81 (46.6%); Đại học Huế: 53 (30.5%); Đại học Công nghiệp TP.HCM: 8 (4.6%); Đại học Quốc gia Hà Nội: 7 (4.0%); Trường Đại học Nha Trang: 6 (3.4%); Đại học Văn Hiến: 6 (3.4%); Trường Đại học Cần Thơ: 4 (2.3%); Đại học Sư phạm Hà Nội 2: 3 (1.7%); Trường Đại học Khoa học, Đại học Huế: 2 (1.1%); Thủ tướng Chính phủ: 2 (1.1%); Trường Đại học Công nghệ Thông tin: 1 (0.6%); Đại học Bách khoa Hà Nội: 1 (0.6%) |
+| Văn bản nhiễu | 70/178 (39.3%) | 70/178 (39.3%) |
+| Loại văn bản | Thông báo: 84 (47.2%); Quyết định: 46 (25.8%); Quy định: 25 (14.0%); Quy chế: 20 (11.2%); Hướng dẫn: 3 (1.7%); Kế hoạch: 0 (0.0%); Công văn: 0 (0.0%) | Thông báo: 84 (47.2%); Quyết định: 46 (25.8%); Quy định: 25 (14.0%); Quy chế: 20 (11.2%); Hướng dẫn: 3 (1.7%); Kế hoạch: 0 (0.0%); Công văn: 0 (0.0%) |
+| Cơ quan | Trường Đại học Văn Hiến: 81 (45.5%); Đại học Huế: 53 (29.8%); Đại học Công nghiệp TP.HCM: 8 (4.5%); Đại học Sư phạm Hà Nội 2: 7 (3.9%); Đại học Quốc gia Hà Nội: 7 (3.9%); Trường Đại học Nha Trang: 6 (3.4%); Đại học Văn Hiến: 6 (3.4%); Trường Đại học Cần Thơ: 4 (2.2%); Trường Đại học Khoa học, Đại học Huế: 2 (1.1%); Thủ tướng Chính phủ: 2 (1.1%); Trường Đại học Công nghệ Thông tin: 1 (0.6%); Đại học Bách khoa Hà Nội: 1 (0.6%) | Trường Đại học Văn Hiến: 81 (45.5%); Đại học Huế: 53 (29.8%); Đại học Công nghiệp TP.HCM: 8 (4.5%); Đại học Sư phạm Hà Nội 2: 7 (3.9%); Đại học Quốc gia Hà Nội: 7 (3.9%); Trường Đại học Nha Trang: 6 (3.4%); Đại học Văn Hiến: 6 (3.4%); Trường Đại học Cần Thơ: 4 (2.2%); Trường Đại học Khoa học, Đại học Huế: 2 (1.1%); Thủ tướng Chính phủ: 2 (1.1%); Trường Đại học Công nghệ Thông tin: 1 (0.6%); Đại học Bách khoa Hà Nội: 1 (0.6%) |
 
 Các quan hệ tham chiếu là ứng viên chưa kiểm thủ công. Số chịu ảnh hưởng đếm văn bản, không đếm riêng từng khoản; chuỗi ≥ 3 có thể gồm các quan hệ dẫn chiếu hoặc căn cứ.
 
-Định dạng trong cột tổng: pdf: 173 (99.4%); docx: 1 (0.6%).
+Định dạng trong cột tổng: pdf: 176 (98.9%); docx: 2 (1.1%).
 
 ## Khoảng cách tới mục tiêu
 
-- Văn bản: còn thiếu ít nhất 76 để đạt ngưỡng 250; vượt ngưỡng 320 là 0.
+- Văn bản: còn thiếu ít nhất 72 để đạt ngưỡng 250; vượt ngưỡng 320 là 0.
 - Nhóm: còn thiếu ít nhất 9 để đạt 20 nhóm.
 - Nhóm có quan hệ thay đổi hiệu lực: còn thiếu ít nhất 6 để đạt 10 nhóm.
 - Văn bản chịu ảnh hưởng hiệu lực: còn thiếu ít nhất 23 để đạt 30.
 - Nhóm có chuỗi ≥ 3 văn bản: còn thiếu 9 so với mốc tham khảo 15.
 - Loại chưa có: Kế hoạch, Công văn.
-- Cân bằng loại: cần thêm ít nhất 36 văn bản thuộc loại khác để loại phổ biến nhất không vượt 40%, nếu số của loại đó không tăng.
+- Cân bằng loại: cần thêm ít nhất 32 văn bản thuộc loại khác để loại phổ biến nhất không vượt 40%, nếu số của loại đó không tăng.
 
 ## Quy tắc thu thập và gom nhóm (cho mục 3.1.1)
 
@@ -38,15 +38,15 @@ Các quan hệ tham chiếu là ứng viên chưa kiểm thủ công. Số chị
 - Văn bản nhiễu (`role: distractor`): văn bản đơn lẻ đã đạt kiểm tra, tối đa 40% kho; ưu tiên loại văn bản hiếm rồi văn bản mới. Phần dư bị loại. Câu hỏi chỉ sinh từ nhóm; văn bản nhiễu tăng độ khó truy xuất theo thiết lập distractor của HotpotQA/MuSiQue.
 - Phụ lục và biểu mẫu tách sang `appendix/`, không đưa vào `corpus_flat`.
 
-Kho: 108 văn bản thành viên nhóm + 66 văn bản nhiễu (38%).
+Kho: 108 văn bản thành viên nhóm + 70 văn bản nhiễu (39%).
 
 ## Theo loại văn bản
 
 | loại | số văn bản | tỉ lệ |
 |---|---|---|
-| Thông báo | 84 | 48% |
+| Thông báo | 84 | 47% |
 | Quyết định | 46 | 26% |
-| Quy định | 21 | 12% |
+| Quy định | 25 | 14% |
 | Quy chế | 20 | 11% |
 | Hướng dẫn | 3 | 2% |
 
@@ -57,11 +57,11 @@ Kho: 108 văn bản thành viên nhóm + 66 văn bản nhiễu (38%).
 | Trường Đại học Văn Hiến | 81 |
 | Đại học Huế | 53 |
 | Đại học Công nghiệp TP.HCM | 8 |
+| Đại học Sư phạm Hà Nội 2 | 7 |
 | Đại học Quốc gia Hà Nội | 7 |
 | Trường Đại học Nha Trang | 6 |
 | Đại học Văn Hiến | 6 |
 | Trường Đại học Cần Thơ | 4 |
-| Đại học Sư phạm Hà Nội 2 | 3 |
 | Trường Đại học Khoa học, Đại học Huế | 2 |
 | Thủ tướng Chính phủ | 2 |
 | Trường Đại học Công nghệ Thông tin | 1 |
@@ -74,9 +74,9 @@ Kho: 108 văn bản thành viên nhóm + 66 văn bản nhiễu (38%).
 | edu.vn | 99 |
 | hueuni.edu.vn | 50 |
 | iuh.edu.vn | 8 |
+| hpu2.edu.vn | 7 |
 | ntu.edu.vn | 6 |
 | ctu.edu.vn | 4 |
-| hpu2.edu.vn | 3 |
 | chinhphu.vn | 2 |
 | uit.edu.vn | 1 |
 | hust.edu.vn | 1 |
@@ -96,10 +96,10 @@ Mẫu là các URL đã xử lý, không phải mẫu ngẫu nhiên. Một tệp
 | iuh.edu.vn | 8 | 26 | 30.8% |
 | vnu.edu.vn | 5 | 22 | 22.7% |
 | husc.edu.vn | 3 | 15 | 20.0% |
+| hpu2.edu.vn | 7 | 14 | 50.0% |
 | hust.edu.vn | 1 | 13 | 7.7% |
 | uit.edu.vn | 1 | 12 | 8.3% |
 | haui.edu.vn | 0 | 9 | 0.0% |
-| hpu2.edu.vn | 3 | 8 | 37.5% |
 | chinhphu.vn | 2 | 6 | 33.3% |
 | hcmute.edu.vn | 0 | 2 | 0.0% |
 | huemed-univ.edu.vn | 1 | 2 | 50.0% |
@@ -113,12 +113,12 @@ Mẫu là các URL đã xử lý, không phải mẫu ngẫu nhiên. Một tệp
 | 2017 | 3 |
 | 2019 | 2 |
 | 2020 | 1 |
-| 2021 | 18 |
+| 2021 | 20 |
 | 2022 | 18 |
-| 2023 | 22 |
+| 2023 | 23 |
 | 2024 | 18 |
 | 2025 | 33 |
-| 2026 | 49 |
+| 2026 | 50 |
 | ? | 8 |
 
 ## Hiệu lực
@@ -157,7 +157,7 @@ Một tệp có thể sinh nhiều văn bản; một phần bị từ chối tro
 
 | lý do | số lượt |
 |---|---|
-| ảnh quét | 389 |
+| ảnh quét | 390 |
 | bản chưa ghi số/ngày (không có nguồn bổ sung) | 110 |
 | cô lập (không thuộc nhóm ≥ 3) | 64 |
 | dữ liệu cá nhân | 37 |
@@ -165,12 +165,13 @@ Một tệp có thể sinh nhiều văn bản; một phần bị từ chối tro
 | không tải được | 10 |
 | vỡ mã font | 6 |
 | trang có chữ quá ít | 1 |
+| trùng | 1 |
 
 ## Nguồn của số/ngày ban hành
 
 | nguồn | số văn bản |
 |---|---|
-| file | 137 |
+| file | 141 |
 | listing_page | 37 |
 
 - Văn bản có phụ lục tách riêng: 21; văn bản có trang ảnh bị bỏ (missing_pages): 7.
@@ -180,8 +181,8 @@ Một tệp có thể sinh nhiều văn bản; một phần bị từ chối tro
 Kiểm tra từng tệp độc lập; văn bản kèm theo có thể không có Số riêng theo thể thức.
 
 - 0 đoạn: 8: dh-quoc-gia-ha-noi-quan-ly-tai-san-tri-tue-o-2021__90_hd_581_581_hd_dhqghn_i_4_581_hd_tam_thoi_thanh_lap_doanh_nghiep_trong_dhqghn.txt, dh-van-hien-dao-tao-trinh-do-dai-hoc-theo-2022__90_tb_104_thong_bao_v_v_xu_ly_hoc_vu_hoc_ky_1_nam_hoc_2024_2025.txt, dh-van-hien-dao-tao-trinh-do-dai-hoc-theo-2022__90_tb_167_thong_bao_v_v_xu_ly_hoc_vu_hoc_ky_2_nam_hoc_2022_2023.txt, dh-van-hien-dao-tao-trinh-do-dai-hoc-theo-2022__90_tb_16_thong_bao_v_v_xu_ly_hoc_vu_nam_hoc_2023_2024.txt, dh-van-hien-dao-tao-trinh-do-dai-hoc-theo-2022__90_tb_280_thong_bao_ve_viec_xu_ly_hoc_vu_hoc_ky_2_nam_hoc_2025_2026.txt, dh-van-hien-dao-tao-trinh-do-dai-hoc-theo-2022__90_tb_91_thong_bao_v_v_xu_ly_hoc_vu_hoc_ky_1_nam_hoc_2025_2026.txt, distractor__90_hd_x_huong_dan_viet_va_trinh_bay_luan_van.txt, distractor__90_tb_1291_thong_bao_ve_viec_xu_ly_hoc_vu_hoc_ky_3_nam_hoc_2018_2019_3212.txt
-- thiếu Số: 42: dh-hue-dao-tao-tu-xa-trinh-do-dai__90b_quy_dinh_x_quyet_dinh_ve_viec_ban_hanh_quy_dinh_kem_theo.txt, dh-hue-dao-tao-tu-xa-trinh-do-dai__91_quy_dinh_x_quyet_dinh_ve_viec_ban_hanh_quy_dinh.txt, dh-hue-tuyen-sinh-va-dao-tao-trinh-do-2021__01b_quy_dinh_1858_quy_dinh_du_bi_tien_si.txt, dh-hue-tuyen-sinh-va-dao-tao-trinh-do-2021__02_quy_che_1528_quy_che_tuyen_sinh_dao_tao_tien_si.txt, dh-hue-tuyen-sinh-va-dao-tao-trinh-do-2021__90b_quy_dinh_1817_quyet_dinh_ban_hanh_quy_dinh_quy_trinh_kem_theo.txt, dh-hue-tuyen-sinh-va-dao-tao-trinh-do-2021__90b_quy_dinh_1860_quyet_dinh_ve_viec_ban_hanh_quy_dinh_kem_theo.txt, dh-hue-tuyen-sinh-va-dao-tao-trinh-do-2021__91_quy_che_1528_quyet_dinh_ban_hanh_quy_che_tuyen_sinh.txt, dh-hue-tuyen-sinh-va-dao-tao-trinh-do-2021__91_quy_che_1538_quyet_dinh_ve_viec_ban_hanh_quy_che.txt, dh-hue-tuyen-sinh-va-dao-tao-trinh-do-2021__91_quy_dinh_1858_quyet_dinh_ve_viec_ban_hanh_quy_dinh.txt, dh-hue-tuyen-sinh-va-dao-tao-trinh-do-2021__91_quy_dinh_424_quyet_dinh_ve_viec_ban_hanh_quy_dinh.txt, dh-hue-ve-dieu-kien-trinh-tu-thu-tuc__90b_quy_dinh_x_quyet_dinh_ban_hanh_quy_dinh_dieu_kien_kem_theo.txt, dh-hue-ve-dieu-kien-trinh-tu-thu-tuc__90b_quy_dinh_x_quyet_dinh_ban_hanh_quy_dinh_ve_dao_kem_theo.txt, dh-quoc-gia-ha-noi-ban-hanh-chien-luoc-khoa-hoc-cong-2022__90b_quy_dinh_3888_3888_qd_dhqghn_i_18_3888_cn_nv_cua_vp_va_cac_ban_chuc_nang_kem_theo_vnu_more_005_1.txt, dh-quoc-gia-ha-noi-quan-ly-tai-san-tri-tue-o-2021__90b_quy_dinh_3416_3416_qd_dhqghn_i_8_3416_quy_dinh_quan_ly_tstt_o_dhqghn_kem_theo_vnu_more_011_1.txt, dh-van-hien-dao-tao-trinh-do-dai-hoc-theo-2022__90b_quy_che_979_quyet_dinh_ban_hanh_quy_che_dao_tao_trinh_do_af62aea1fe.txt, dh-van-hien-dao-tao-trinh-do-dai-hoc-theo-2022__90b_quy_dinh_1131_quy_dinh_tuyen_sinh_va_dao_tao_lien_thong_trinh_do_dai_hoc_tai_truong_dai_hoc_van_hien_kem_theo.txt, distractor__04_quy_che_770_quy_che_dao_tao_tien_si_2022.txt, distractor__90_hd_x_huong_dan_viet_va_trinh_bay_luan_van.txt, distractor__90_quy_che_1052_quy_che_tuyen_sinh_va_dao_tao_thac_si_2023.txt, distractor__90_quy_che_1053_quy_che_tuyen_sinh_va_dao_tao_tien_si_2023.txt, distractor__90_quy_che_1357_20250520_qd1357_ban_hanh_qc_ts_dang_web.txt, distractor__90_quy_che_1469_quy_che_tuyen_sinh_va_dao_tao_thac_si_iuh_2021_final2_1.txt, distractor__90_quy_che_1470_quy_che_tuyen_sinh_va_dao_tao_tien_si_iuh_2021_final2_1.txt, distractor__90_quy_che_1533_20250606_qd1533_ban_hanh_qc_ths_dang_web.txt, distractor__90_quy_che_3095_quy_che_dao_tao_nam_2021.txt, distractor__90_quy_che_3177_quy_che_tien_si_iuh_2017_final2_1.txt, distractor__90_quy_che_771_quy_che_dao_tao_thac_si_771_04.txt, distractor__90_quy_che_771_vbhn_quy_che_dao_tao_thac_si_truong.txt, distractor__90_quy_che_x_quy_dinh_tuyen_sinh_va_dao_tao_trinh.txt, distractor__90_quy_che_x_quyet_dinh_990_qd_dhct_ngay_06_4_2022_ve_viec.txt, distractor__90_quy_dinh_1126_p8.txt, distractor__90_quy_dinh_1548_quy_che_quy_dinh_0.txt, distractor__90_quy_dinh_1976_quy_dinh_nop_hoc_phi_sdh_2025_1.txt, distractor__90b_quy_che_410_p14_kem_theo.txt, distractor__90b_quy_che_505_quy_che_tuyen_sinh_2025_kem_theo.txt, distractor__90b_quy_dinh_1132_quy_dinh_cong_nhan_ket_qua_hoc_tap_va_chuyen_doi_tin_chi_trong_dao_tao_lien_thong_trinh_do_dai_hoc_tai_truong_dai_hoc_van_hien_2645_kem_theo.txt, distractor__90b_quy_dinh_123_quyet_dinh_ve_viec_ban_hanh_quy_dinh_kem_theo.txt, distractor__90b_quy_dinh_1426_quyet_dinh_ban_hanh_quy_dinh_chuc_nang_kem_theo.txt, distractor__90b_quy_dinh_3595_quyet_dinh_ban_hanh_quy_dinh_luu_tru_ho_so_bai_thi_danh_gia_ket_thuc_kem_theo.txt, distractor__91_quy_che_x_quyet_dinh_ban_hanh_quy_che_tuyen_sinh.txt, nha-trang-tien-si__01b_quy_dinh_780_quy_dinh_dao_tao_tien_si_2013_kem_theo.txt, nha-trang-tien-si__02_quy_dinh_597_quy_dinh_dao_tao_tien_si_2017.txt
-- không có ngày: 12: dh-hue-dao-tao-tu-xa-trinh-do-dai__90b_quy_dinh_x_quyet_dinh_ve_viec_ban_hanh_quy_dinh_kem_theo.txt, dh-hue-dao-tao-tu-xa-trinh-do-dai__91_quy_dinh_x_quyet_dinh_ve_viec_ban_hanh_quy_dinh.txt, dh-hue-ve-dieu-kien-trinh-tu-thu-tuc__90b_quy_dinh_x_quyet_dinh_ban_hanh_quy_dinh_dieu_kien_kem_theo.txt, dh-hue-ve-dieu-kien-trinh-tu-thu-tuc__90b_quy_dinh_x_quyet_dinh_ban_hanh_quy_dinh_ve_dao_kem_theo.txt, dh-quoc-gia-ha-noi-ban-hanh-chien-luoc-khoa-hoc-cong-2022__90b_quy_dinh_3888_3888_qd_dhqghn_i_18_3888_cn_nv_cua_vp_va_cac_ban_chuc_nang_kem_theo_vnu_more_005_1.txt, dh-quoc-gia-ha-noi-quan-ly-tai-san-tri-tue-o-2021__90b_quy_dinh_3416_3416_qd_dhqghn_i_8_3416_quy_dinh_quan_ly_tstt_o_dhqghn_kem_theo_vnu_more_011_1.txt, distractor__90_quy_che_x_quy_dinh_tuyen_sinh_va_dao_tao_trinh.txt, distractor__90_quy_che_x_quyet_dinh_990_qd_dhct_ngay_06_4_2022_ve_viec.txt, distractor__90b_quy_che_410_p14_kem_theo.txt, distractor__90b_quy_che_505_quy_che_tuyen_sinh_2025_kem_theo.txt, distractor__90b_quy_dinh_1132_quy_dinh_cong_nhan_ket_qua_hoc_tap_va_chuyen_doi_tin_chi_trong_dao_tao_lien_thong_trinh_do_dai_hoc_tai_truong_dai_hoc_van_hien_2645_kem_theo.txt, distractor__91_quy_che_x_quyet_dinh_ban_hanh_quy_che_tuyen_sinh.txt
+- thiếu Số: 46: dh-hue-dao-tao-tu-xa-trinh-do-dai__90b_quy_dinh_x_quyet_dinh_ve_viec_ban_hanh_quy_dinh_kem_theo.txt, dh-hue-dao-tao-tu-xa-trinh-do-dai__91_quy_dinh_x_quyet_dinh_ve_viec_ban_hanh_quy_dinh.txt, dh-hue-tuyen-sinh-va-dao-tao-trinh-do-2021__01b_quy_dinh_1858_quy_dinh_du_bi_tien_si.txt, dh-hue-tuyen-sinh-va-dao-tao-trinh-do-2021__02_quy_che_1528_quy_che_tuyen_sinh_dao_tao_tien_si.txt, dh-hue-tuyen-sinh-va-dao-tao-trinh-do-2021__90b_quy_dinh_1817_quyet_dinh_ban_hanh_quy_dinh_quy_trinh_kem_theo.txt, dh-hue-tuyen-sinh-va-dao-tao-trinh-do-2021__90b_quy_dinh_1860_quyet_dinh_ve_viec_ban_hanh_quy_dinh_kem_theo.txt, dh-hue-tuyen-sinh-va-dao-tao-trinh-do-2021__91_quy_che_1528_quyet_dinh_ban_hanh_quy_che_tuyen_sinh.txt, dh-hue-tuyen-sinh-va-dao-tao-trinh-do-2021__91_quy_che_1538_quyet_dinh_ve_viec_ban_hanh_quy_che.txt, dh-hue-tuyen-sinh-va-dao-tao-trinh-do-2021__91_quy_dinh_1858_quyet_dinh_ve_viec_ban_hanh_quy_dinh.txt, dh-hue-tuyen-sinh-va-dao-tao-trinh-do-2021__91_quy_dinh_424_quyet_dinh_ve_viec_ban_hanh_quy_dinh.txt, dh-hue-ve-dieu-kien-trinh-tu-thu-tuc__90b_quy_dinh_x_quyet_dinh_ban_hanh_quy_dinh_dieu_kien_kem_theo.txt, dh-hue-ve-dieu-kien-trinh-tu-thu-tuc__90b_quy_dinh_x_quyet_dinh_ban_hanh_quy_dinh_ve_dao_kem_theo.txt, dh-quoc-gia-ha-noi-ban-hanh-chien-luoc-khoa-hoc-cong-2022__90b_quy_dinh_3888_3888_qd_dhqghn_i_18_3888_cn_nv_cua_vp_va_cac_ban_chuc_nang_kem_theo_vnu_more_005_1.txt, dh-quoc-gia-ha-noi-quan-ly-tai-san-tri-tue-o-2021__90b_quy_dinh_3416_3416_qd_dhqghn_i_8_3416_quy_dinh_quan_ly_tstt_o_dhqghn_kem_theo_vnu_more_011_1.txt, dh-van-hien-dao-tao-trinh-do-dai-hoc-theo-2022__90b_quy_che_979_quyet_dinh_ban_hanh_quy_che_dao_tao_trinh_do_af62aea1fe.txt, dh-van-hien-dao-tao-trinh-do-dai-hoc-theo-2022__90b_quy_dinh_1131_quy_dinh_tuyen_sinh_va_dao_tao_lien_thong_trinh_do_dai_hoc_tai_truong_dai_hoc_van_hien_kem_theo.txt, distractor__04_quy_che_770_quy_che_dao_tao_tien_si_2022.txt, distractor__90_hd_x_huong_dan_viet_va_trinh_bay_luan_van.txt, distractor__90_quy_che_1052_quy_che_tuyen_sinh_va_dao_tao_thac_si_2023.txt, distractor__90_quy_che_1053_quy_che_tuyen_sinh_va_dao_tao_tien_si_2023.txt, distractor__90_quy_che_1357_20250520_qd1357_ban_hanh_qc_ts_dang_web.txt, distractor__90_quy_che_1469_quy_che_tuyen_sinh_va_dao_tao_thac_si_iuh_2021_final2_1.txt, distractor__90_quy_che_1470_quy_che_tuyen_sinh_va_dao_tao_tien_si_iuh_2021_final2_1.txt, distractor__90_quy_che_1533_20250606_qd1533_ban_hanh_qc_ths_dang_web.txt, distractor__90_quy_che_3095_quy_che_dao_tao_nam_2021.txt, distractor__90_quy_che_3177_quy_che_tien_si_iuh_2017_final2_1.txt, distractor__90_quy_che_771_quy_che_dao_tao_thac_si_771_04.txt, distractor__90_quy_che_771_vbhn_quy_che_dao_tao_thac_si_truong.txt, distractor__90_quy_che_x_quy_dinh_tuyen_sinh_va_dao_tao_trinh.txt, distractor__90_quy_che_x_quyet_dinh_990_qd_dhct_ngay_06_4_2022_ve_viec.txt, distractor__90_quy_dinh_1052_hpu2_training_003.txt, distractor__90_quy_dinh_1126_p8.txt, distractor__90_quy_dinh_1380_hpu2_training_005.txt, distractor__90_quy_dinh_1542_hpu2_training_004.txt, distractor__90_quy_dinh_1548_quy_che_quy_dinh_0.txt, distractor__90_quy_dinh_1549_hpu2_training_001.txt, distractor__90_quy_dinh_1976_quy_dinh_nop_hoc_phi_sdh_2025_1.txt, distractor__90b_quy_che_410_p14_kem_theo.txt, distractor__90b_quy_che_505_quy_che_tuyen_sinh_2025_kem_theo.txt, distractor__90b_quy_dinh_1132_quy_dinh_cong_nhan_ket_qua_hoc_tap_va_chuyen_doi_tin_chi_trong_dao_tao_lien_thong_trinh_do_dai_hoc_tai_truong_dai_hoc_van_hien_2645_kem_theo.txt, distractor__90b_quy_dinh_123_quyet_dinh_ve_viec_ban_hanh_quy_dinh_kem_theo.txt, distractor__90b_quy_dinh_1426_quyet_dinh_ban_hanh_quy_dinh_chuc_nang_kem_theo.txt, distractor__90b_quy_dinh_3595_quyet_dinh_ban_hanh_quy_dinh_luu_tru_ho_so_bai_thi_danh_gia_ket_thuc_kem_theo.txt, distractor__91_quy_che_x_quyet_dinh_ban_hanh_quy_che_tuyen_sinh.txt, nha-trang-tien-si__01b_quy_dinh_780_quy_dinh_dao_tao_tien_si_2013_kem_theo.txt, nha-trang-tien-si__02_quy_dinh_597_quy_dinh_dao_tao_tien_si_2017.txt
+- không có ngày: 14: dh-hue-dao-tao-tu-xa-trinh-do-dai__90b_quy_dinh_x_quyet_dinh_ve_viec_ban_hanh_quy_dinh_kem_theo.txt, dh-hue-dao-tao-tu-xa-trinh-do-dai__91_quy_dinh_x_quyet_dinh_ve_viec_ban_hanh_quy_dinh.txt, dh-hue-ve-dieu-kien-trinh-tu-thu-tuc__90b_quy_dinh_x_quyet_dinh_ban_hanh_quy_dinh_dieu_kien_kem_theo.txt, dh-hue-ve-dieu-kien-trinh-tu-thu-tuc__90b_quy_dinh_x_quyet_dinh_ban_hanh_quy_dinh_ve_dao_kem_theo.txt, dh-quoc-gia-ha-noi-ban-hanh-chien-luoc-khoa-hoc-cong-2022__90b_quy_dinh_3888_3888_qd_dhqghn_i_18_3888_cn_nv_cua_vp_va_cac_ban_chuc_nang_kem_theo_vnu_more_005_1.txt, dh-quoc-gia-ha-noi-quan-ly-tai-san-tri-tue-o-2021__90b_quy_dinh_3416_3416_qd_dhqghn_i_8_3416_quy_dinh_quan_ly_tstt_o_dhqghn_kem_theo_vnu_more_011_1.txt, distractor__90_quy_che_x_quy_dinh_tuyen_sinh_va_dao_tao_trinh.txt, distractor__90_quy_che_x_quyet_dinh_990_qd_dhct_ngay_06_4_2022_ve_viec.txt, distractor__90_quy_dinh_1052_hpu2_training_003.txt, distractor__90_quy_dinh_1542_hpu2_training_004.txt, distractor__90b_quy_che_410_p14_kem_theo.txt, distractor__90b_quy_che_505_quy_che_tuyen_sinh_2025_kem_theo.txt, distractor__90b_quy_dinh_1132_quy_dinh_cong_nhan_ket_qua_hoc_tap_va_chuyen_doi_tin_chi_trong_dao_tao_lien_thong_trinh_do_dai_hoc_tai_truong_dai_hoc_van_hien_2645_kem_theo.txt, distractor__91_quy_che_x_quyet_dinh_ban_hanh_quy_che_tuyen_sinh.txt
 
 Các ghi chú dưới đây ghi lại kết quả các lô trước; số văn bản hiện được giữ xem bảng thống kê ở trên.
 
@@ -251,6 +252,7 @@ Tỉ lệ theo tệp sau kiểm tra loại, thể thức và sàng lọc dữ li
 | Văn Hiến – lưu trữ đào tạo | 19/21 | 19 | 3 phút 49 giây | khoảng 299 |
 | Văn Hiến – lưu trữ khảo thí | 24/24 | 23 | 2 phút 55 giây | khoảng 473 |
 | Văn Hiến – lưu trữ học vụ | 3/4 | 3 | 1 phút 44 giây | khoảng 104 |
+| HPU2 – quy định đào tạo | 4/6 | 4 | 4 phút | khoảng 60 |
 | IUH – thông báo chính | 0/12 | 0 | 1 phút 26 giây | 0 |
 | IUH – các lượt trước | 10/14 văn bản qua kiểm tra | xem thống kê cơ quan hiện tại | không ghi thời gian | không xác định |
 
@@ -271,4 +273,6 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Văn Hiến – lưu trữ khảo thí: đo 18:02:24–18:05:19 giờ Việt Nam, xét 25 bài và 24 tệp có lớp chữ; một tệp bị loại vì nội dung tệp không khớp tiêu đề trang công bố. Dữ liệu phân trang đã có sẵn cache.
 
 - Văn Hiến – lưu trữ học vụ: đo 18:07:52–18:09:36 giờ Việt Nam, khảo sát 21 bài, 3/4 tệp được giữ; tệp còn lại thiếu số/ngày kiểm chứng.
+
+- HPU2 – 6 tệp quy định: 4 văn bản được giữ, 1 tệp trùng kho, 1 bản ảnh quét. Đo thời gian từ 18:12:30 đến 18:16:30, gồm tải, sửa nhận diện khoảng trắng từ PDF và gom nhóm; không tính thời gian tìm danh mục. Số/ngày trong hai quy định 1052 và 1542 được lấy trực tiếp từ câu ban hành kèm theo trong tệp.
 
