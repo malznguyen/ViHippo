@@ -240,6 +240,8 @@ def _is_appendix_heading(l: str) -> bool:
     if not RE_PHU_LUC.match(l):
         return False
     words = l.split()
+    if re.match(r"^(?:Phụ lục|PHỤ LỤC)\s+[IVXLC\d]+\s*\(Ban hành kèm theo\b", l, re.IGNORECASE):
+        return True
     if re.match(r"^(?:Phụ lục|PHỤ LỤC)\s+[IVXLC\d]+(?:\s|$)", l) and len(words) <= 18:
         return not _PL_SENTENCE.search(l)
     if l.isupper() and len(words) <= 14:

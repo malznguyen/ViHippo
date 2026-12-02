@@ -86,6 +86,8 @@ def html_lines(data: bytes, selector: str) -> list[str]:
         unwanted.decompose()
     out = []
     for el in article.select("p,li,tr,h1,h2,h3,h4,div"):
+        if el.name != "tr" and el.find_parent("tr"):
+            continue
         if el.name != "tr" and el.select_one("p,li,tr,h1,h2,h3,h4,div"):
             continue
         if el.name == "tr":
@@ -94,6 +96,11 @@ def html_lines(data: bytes, selector: str) -> list[str]:
             value = el.get_text(" ", strip=True)
         if value:
             out.append(value)
+    def compact(value: str) -> str:
+        return re.sub(r"[\s|]+", "", unicodedata.normalize("NFC", value))
+
+    if not out or compact(article.get_text(" ", strip=True)) != compact(" ".join(out)):
+        raise ValueError("không trích được toàn văn HTML theo đúng thứ tự")
     return out
 
 

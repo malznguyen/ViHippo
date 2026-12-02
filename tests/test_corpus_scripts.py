@@ -133,6 +133,8 @@ def test_html_lines_excludes_navigation_and_keeps_table_rows():
     assert build_corpus.html_lines(html.encode(), "article") == ["THÔNG BÁO", "Nội dung chính", "Mục | Nội dung"]
     with pytest.raises(ValueError):
         build_corpus.html_lines(html.encode(), "#missing")
+    with pytest.raises(ValueError):
+        build_corpus.html_lines(b"<article>Uncaptured text<p>Paragraph</p></article>", "article")
 
 
 def test_build_html_requires_a_reference_to_the_existing_corpus(tmp_path, monkeypatch):
@@ -340,6 +342,15 @@ def test_appendix_title_with_description_precedes_later_articles():
     (main, appendix), = convert.to_corpus_texts_ex(raw)
     assert "LÝ LỊCH HỌC SINH" not in main
     assert appendix.startswith("Phụ lục I") and "Điều 2." in appendix
+
+
+def test_appendix_title_may_include_issuing_decision():
+    body = ["Điều 1. Phạm vi", "Nội dung văn bản.",
+            "Phụ lục I (Ban hành kèm theo Quyết định số 1053/QĐ-ĐHCN ngày 19 tháng 6 năm 2023)",
+            "Họ và tên nghiên cứu sinh:"]
+    main, appendix = convert._split_appendix(body)
+    assert "Họ và tên" not in " ".join(main)
+    assert "Họ và tên" in " ".join(appendix)
 
 
 def test_text_check_reports_missing_pages_and_draft():
