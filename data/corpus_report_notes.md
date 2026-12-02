@@ -125,3 +125,5 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Trường Đại học Ngoại ngữ, Đại học Huế: duyệt danh mục quy chế và 12 tệp công khai; chín tệp là ảnh quét, một tệp thiếu ngày, hai tệp quy chế cấp Đại học Huế trùng văn bản đã có. Không thêm văn bản, chưa đo tốc độ giữ đầy đủ.
 
 - Trường Đại học Ngoại ngữ, ĐHQG Hà Nội: năm tệp thông báo có lớp chữ nhưng thiếu số trong văn bản; một tệp còn thiếu ngày. Tên tệp không đủ căn cứ bổ sung số theo quy tắc, nên chưa nhận; chưa đo tốc độ giữ đầy đủ.
+
+- Trường Đại học Y - Dược, Đại học Huế: Quyết định 5129/QĐ-ĐHYD năm 2025 có lớp chữ tốt và sửa đổi các văn bản 2571 và 2583; được giữ làm nhiễu, thay một văn bản nhiễu cũ nên tổng không tăng. Các bản 2571, 2583 và 1894 ở danh mục trường là ảnh quét. Quyết định 2951 có lớp chữ lỗi mã phông nên loại, không chuyển mã. Đã sửa bộ trích xuất để mệnh đề sửa đổi nêu rõ quyết định thứ hai không bị gán nhầm vào quy chế thứ nhất. Các đích hiện chưa có bản đạt trong kho.

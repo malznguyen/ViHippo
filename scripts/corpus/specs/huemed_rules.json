@@ -1,0 +1,28 @@
+[
+  {
+    "doc_key": "HUEMED-5129-2025",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Quyết định số 5129/QĐ-ĐHYD ngày 29/9/2025 của Hiệu trưởng Trường Đại học Y - Dược, Đại học Huế",
+    "co_quan": "Trường Đại học Y - Dược, Đại học Huế",
+    "file_url": "https://huemed-univ.edu.vn/uploads/Daotao/Chuandaura/5129-QD SUA DOI BO SUNG 2571 VA 2583 thang 29_18.9",
+    "source_page": "https://huemed-univ.edu.vn/dao-tao/quy-che",
+    "issuer_hosts": [
+      "huemed-univ.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "HUEMED-2951-2021",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Quy chế tuyển sinh và đào tạo trình độ tiến sĩ tại Trường Đại học Y - Dược, Đại học Huế",
+    "co_quan": "Trường Đại học Y - Dược, Đại học Huế",
+    "file_url": "https://huemed-univ.edu.vn/uploads/Daotao/Chuandaura/2951-QĐ-ĐHYD-2021 Quy định đào tạo tiến sĩ của Trường ĐHYD_15.pdf",
+    "source_page": "https://huemed-univ.edu.vn/dao-tao/quy-che",
+    "issuer_hosts": [
+      "huemed-univ.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  }
+]

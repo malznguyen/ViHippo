@@ -758,6 +758,21 @@ def test_refgraph_extract_has_verbatim_evidence():
     assert [e["so_ky_hieu"] for e in ext] == ["23/2021/TT-BGDĐT"]
 
 
+def test_refgraph_amends_explicit_second_decision_not_first_rule():
+    import refgraph_extract as rx
+
+    text = ("TRƯỜNG ĐẠI HỌC ABC\nSố: 5/QĐ-A\nHà Nội, ngày 1 tháng 3 năm 2025\n\nQUYẾT ĐỊNH\n"
+            "Sửa đổi Quy chế ban hành kèm theo Quyết định số 1/QĐ-A\n\nHIỆU TRƯỞNG\n"
+            "QUYẾT ĐỊNH:\nĐiều 1. Sửa đổi khoản 2 Điều 18 như sau: abc\n"
+            "Điều 2. Sửa đổi khoản 2, Điều 1 của Quyết định số 2/QĐ-A sửa đổi Điều 15 của Quy định cũ.")
+    man = {"a": _rec("a", "5/QĐ-A"), "b": _rec("b", "2/QĐ-A")}
+    rels, _ = rx.extract(man, {"a": text, "b": "x"})
+    changes = [r for r in rels if r["kind"] == "sua_doi"]
+    assert {(r["dst"], r["dst_loc"]) for r in changes} == {
+        ("1/QĐ-A#kem", "khoản 2 Điều 18"), ("2/QĐ-A", "khoản 2, Điều 1")}
+    assert all(r["evidence"] in text for r in changes)
+
+
 def test_refgraph_does_not_resolve_reused_number_to_wrong_date():
     import refgraph_extract as rx
 

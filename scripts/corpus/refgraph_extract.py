@@ -131,11 +131,21 @@ def extract(manifest: dict[str, dict], texts: dict[str, str]):
                 add(key, kind, c.group(3), c.group(0), "Điều hiệu lực/thi hành", None, eff,
                     dst_is_attached=c.group(2) in ("Quy chế", "Quy định"))
             if amend_target:
+                previous_amend = False
                 for c in RE_AMEND.finditer(line):
+                    # A later amendment phrase in the same sentence can describe the
+                    # earlier decision, rather than introduce another operative change.
+                    if previous_amend:
+                        continue
+                    previous_amend = True
                     kind = "bai_bo" if c.group(1).lower().startswith("bãi") else (
                         "bo_sung" if c.group(1).lower().startswith("bổ") else "sua_doi")
-                    add(key, kind, amend_target, clip(line[c.start():c.end() + 40]), "khoản sửa đổi", c.group(2),
-                        eff, dst_is_attached=True)
+                    explicit = re.match(r"\s+của\s+Quyết định\s+số\s+" + SO,
+                                        line[c.end():], re.IGNORECASE)
+                    target = explicit.group(1) if explicit else amend_target
+                    end = c.end() + (explicit.end() if explicit else 40)
+                    add(key, kind, target, clip(line[c.start():end]), "khoản sửa đổi", c.group(2),
+                        eff, dst_is_attached=not explicit)
             for c in RE_CITE_DIRECT.finditer(line):
                 kind_w, so = c.group(1), c.group(2)
                 if RE_REPLACE.search(line[max(0, c.start() - 30):c.end()]):
