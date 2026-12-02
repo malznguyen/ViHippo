@@ -1,6 +1,6 @@
 # Báo cáo thu thập kho văn bản hành chính thật
 
-Ngày tham chiếu: 2026-12-02. Tổng: **93 văn bản đạt**, 8 nhóm, 456 tệp bị từ chối.
+Ngày tham chiếu: 2026-12-02. Tổng: **93 văn bản đạt**, 8 nhóm, 514 tệp bị từ chối.
 
 ## Quy tắc thu thập và gom nhóm (cho mục 3.1.1)
 
@@ -16,8 +16,8 @@ Kho: 56 văn bản thành viên nhóm + 37 văn bản nhiễu (40%).
 
 | loại | số văn bản | tỉ lệ |
 |---|---|---|
-| Quyết định | 50 | 54% |
-| Quy định | 27 | 29% |
+| Quyết định | 49 | 53% |
+| Quy định | 28 | 30% |
 | Quy chế | 11 | 12% |
 | Thông báo | 3 | 3% |
 | Hướng dẫn | 2 | 2% |
@@ -26,9 +26,9 @@ Kho: 56 văn bản thành viên nhóm + 37 văn bản nhiễu (40%).
 
 | cơ quan | số văn bản |
 |---|---|
-| Đại học Huế | 75 |
+| Đại học Huế | 73 |
 | Trường Đại học Nha Trang | 7 |
-| Trường Đại học Cần Thơ | 4 |
+| Trường Đại học Cần Thơ | 6 |
 | Trường Đại học Khoa học, Đại học Huế | 2 |
 | Thủ tướng Chính phủ | 2 |
 | Trường Đại học Sư phạm, Đại học Đà Nẵng | 2 |
@@ -38,10 +38,10 @@ Kho: 56 văn bản thành viên nhóm + 37 văn bản nhiễu (40%).
 
 | tên miền | số văn bản |
 |---|---|
-| hueuni.edu.vn | 72 |
+| hueuni.edu.vn | 70 |
 | ntu.edu.vn | 7 |
+| ctu.edu.vn | 6 |
 | edu.vn | 5 |
-| ctu.edu.vn | 4 |
 | chinhphu.vn | 2 |
 | ued.udn.vn | 2 |
 | uit.edu.vn | 1 |
@@ -58,9 +58,9 @@ Kho: 56 văn bản thành viên nhóm + 37 văn bản nhiễu (40%).
 | 2021 | 11 |
 | 2022 | 11 |
 | 2023 | 12 |
-| 2024 | 4 |
-| 2025 | 11 |
-| 2026 | 17 |
+| 2024 | 3 |
+| 2025 | 10 |
+| 2026 | 19 |
 | ? | 21 |
 
 ## Hiệu lực
@@ -94,10 +94,10 @@ Kho: 56 văn bản thành viên nhóm + 37 văn bản nhiễu (40%).
 
 | lý do | số tệp |
 |---|---|
-| ảnh quét | 304 |
-| bản chưa ghi số/ngày (không có nguồn bổ sung) | 62 |
-| dữ liệu cá nhân | 36 |
-| cô lập (không thuộc nhóm ≥ 3) | 23 |
+| ảnh quét | 343 |
+| bản chưa ghi số/ngày (không có nguồn bổ sung) | 78 |
+| dữ liệu cá nhân | 37 |
+| cô lập (không thuộc nhóm ≥ 3) | 25 |
 | khác | 10 |
 | .doc cũ | 9 |
 | vỡ mã font | 6 |
@@ -108,8 +108,8 @@ Kho: 56 văn bản thành viên nhóm + 37 văn bản nhiễu (40%).
 
 | nguồn | số văn bản |
 |---|---|
-| file | 55 |
-| listing_page | 38 |
+| file | 57 |
+| listing_page | 36 |
 
 - Văn bản có phụ lục tách riêng: 17; văn bản có trang ảnh bị bỏ (missing_pages): 10.
 
@@ -155,3 +155,4 @@ Tỉ lệ theo tệp; kết quả chỉ là sàng lọc ban đầu, chưa xác n
 
 - Các mục gắn cờ dữ liệu cá nhân theo tiêu đề hoặc nội dung cần kiểm tra thủ công; không tính vào kho.
 - HaUI: 9 PDF tại danh mục sau đại học là ảnh quét; không OCR. Cần tìm bản có lớp chữ ở nguồn chính thức khác.
+- Cần Thơ: 57 tệp từ trang văn bản; phần lớn là ảnh quét hoặc thiếu số/ngày, hai văn bản từ cùng một PDF được nhận sau kiểm tra.
