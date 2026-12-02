@@ -10,7 +10,7 @@ from pathlib import Path
 LOAI_VB = ["QUYẾT ĐỊNH", "QUY CHẾ", "QUY ĐỊNH", "HƯỚNG DẪN", "KẾ HOẠCH", "THÔNG BÁO", "CÔNG VĂN"]
 RE_QUOC_HIEU = re.compile(r"C[ỘO]NG\s+H[OÒ][AÀ]\s+X[ÃA]\s+H[ỘO]I\s+CH[ỦU]\s+NGH[ĨI]A\s+VI[ỆE]T\s+NAM", re.IGNORECASE)
 RE_TIEU_NGU = re.compile(r"Độc\s+lập\s*-\s*Tự\s+do\s*-\s*Hạnh\s+phúc", re.IGNORECASE)
-RE_SO_LINE = re.compile(r"^(?:(?P<pre>.*?)\s+)?Số\s*:\s*(?P<so>\S*)\s*(?P<rest>.*)$")
+RE_SO_LINE = re.compile(r"^(?:(?P<pre>.*?)\s+)?Số\s*:\s*(?P<so>\S*(?:\s*/\s*[\wĐđÂâ-]+)*)\s*(?P<rest>.*)$")
 RE_NGAY_FULL = re.compile(r"(?P<place>[^\d,]*?),?\s*ngày\s+(?P<d>\d{1,2})\s+tháng\s+(?P<m>\d{1,2})\s+năm\s+(?P<y>\d{4})")
 RE_NGAY_SLASH = re.compile(r"(?P<place>[^\d,]*?),?\s*ngày\s+(?P<d>\d{1,2})/(?P<m>\d{1,2})/(?P<y>\d{4})")
 RE_NEW_ITEM = re.compile(
@@ -165,7 +165,7 @@ def _extract_header(lines: list[str], so_override: str | None = None,
     for l in lines[:loai_idx]:
         m = RE_SO_LINE.match(l)
         if m and so is None:
-            so = m.group("so")
+            so = re.sub(r"\s*/\s*", "/", m.group("so"))
             if m.group("pre"):
                 agency.append(m.group("pre"))
             rest = m.group("rest")

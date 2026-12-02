@@ -429,6 +429,29 @@ def test_build_can_use_pypdf_text_engine(tmp_path, monkeypatch):
     assert record["format"] == "pdf" and record["so_ky_hieu"] == "100/QĐ-ĐHABC"
 
 
+@needs_font
+def test_build_excludes_a_reviewed_unreadable_part(tmp_path, monkeypatch):
+    import json
+
+    import build_corpus
+
+    pdf = tmp_path / "source.pdf"
+    _make_pdf(pdf, [GOOD_PAGE])
+    spec = [{"doc_key": "pdf", "group_id": "pool", "seq": 90, "slug": "van-ban", "co_quan": "A",
+             "file_url": "https://abc.edu.vn/document.pdf", "pdf_engine": "pypdf",
+             "exclude_parts": {"1": "lớp chữ mất ký tự"}}]
+    path = tmp_path / "spec.json"
+    path.write_text(json.dumps(spec), encoding="utf-8")
+    monkeypatch.setattr(build_corpus.http_cache, "fetch", lambda client, url: (pdf.read_bytes(), "application/pdf"))
+    monkeypatch.setattr(build_corpus.convert, "to_corpus_texts_ex", lambda *args: [(GOOD_PAGE, None), (GOOD_PAGE, None)])
+    out = tmp_path / "data"
+    assert build_corpus.main(["--spec", str(path), "--out", str(out)]) == 0
+    records = (out / "corpus_manifest.jsonl").read_text(encoding="utf-8").splitlines()
+    rejected = json.loads((out / "corpus_rejected.jsonl").read_text(encoding="utf-8"))
+    assert len(records) == 1 and rejected["doc_key"] == "pdf+1"
+    assert rejected["reason"] == "lớp chữ mất ký tự"
+
+
 def _make_docx(path: Path) -> None:
     import docx
 
@@ -738,6 +761,15 @@ def test_report_comparison_filters_formats_and_relations(tmp_path):
     full = corpus_report.comparison(rows, graph, {"pdf", "docx", "html"}, "2026-12-02")
     assert (plain["documents"], plain["affected"]) == (1, 0)
     assert (full["documents"], full["affected"]) == (2, 1)
+
+
+def test_number_with_space_before_slash_is_retained():
+    import check_text_layer as ctl
+    import convert
+
+    assert ctl.RE_SO.search("Số: 1002 /QĐ-ĐHVH")
+    head, _ = convert._extract_header(["TRƯỜNG ĐẠI HỌC", "Số: 1002 /QĐ-ĐHVH", "QUYẾT ĐỊNH"])
+    assert "Số: 1002/QĐ-ĐHVH" in head
 
 
 def test_report_source_domain_keeps_school_for_root_and_subdomain():

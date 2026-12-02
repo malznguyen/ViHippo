@@ -330,6 +330,9 @@ def main(argv: list[str] | None = None) -> int:
             key = base if part == 0 else f"{base}+{part}"
             if args.resume and key in done:
                 continue
+            if reason := spec.get("exclude_parts", {}).get(str(part)):
+                reject(rejected, {**spec, "doc_key": key}, reason, sha256=sha)
+                continue
             attached_from_primary = bool(part and attached_metadata_from_primary(meta, text, primary_meta))
             if (part == 0 and not meta["so_ky_hieu"] and not meta["kem_theo_so"]
                     and spec.get("so_ngay") and RE_KEM_BLANK.search(text[:1600])):

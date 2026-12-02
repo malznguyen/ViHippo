@@ -20,7 +20,7 @@ VIET_ACCENTED = set(
     "àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ"
 )
 LOAI_VB = ("QUYẾT ĐỊNH", "QUY CHẾ", "QUY ĐỊNH", "HƯỚNG DẪN", "KẾ HOẠCH", "THÔNG BÁO", "CÔNG VĂN")
-RE_SO = re.compile(r"^(?:.{0,60}\s)?Số\s*:\s*(\d+[\w.\-ĐđÂâ]*/[\w\-ĐđÂâ]+)", re.MULTILINE)
+RE_SO = re.compile(r"^(?:.{0,60}\s)?Số\s*:\s*(\d+[\w.\-ĐđÂâ]*\s*/\s*[\w\-ĐđÂâ]+)", re.MULTILINE)
 # dòng địa danh - ngày ở phần đầu ("Hà Nội, ngày 15 tháng 8 năm 2023"); không nhận ngày nằm trong trích yếu
 RE_NGAY = re.compile(
     r"^(?:.{0,60}\s)?[^\d,\n]{1,40},\s*ngày\s+\d{1,2}\s+tháng\s+\d{1,2}\s+năm\s+\d{4}\s*$"

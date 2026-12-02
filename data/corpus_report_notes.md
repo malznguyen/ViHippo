@@ -135,3 +135,5 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Đại học Công nghệ Kỹ thuật TP.HCM: một thông báo học bổng sau đại học năm 2026 dẫn Quyết định 409 và 2428 nhưng bản công bố thiếu số/ngày trong lớp chữ, không có nguồn bổ sung kiểm chứng được; chưa nhận. Một số mục văn bản của trường dẫn sang Google Drive ngoài phạm vi.
 
 - Trường Đại học Khoa học Tự nhiên, ĐHQG Hà Nội: liên kết bản Quy chế 5115/2014 đã hỏng; tệp gắn với Công văn 221/ĐHQGHN-HTPT chỉ là phụ lục có lớp chữ lỗi mã; Quyết định 4616 là ảnh quét. Chưa nhận ba tệp này. Danh mục ĐHQGHN ghi số, ngày cho nhiều văn bản cũ nhưng trang danh mục không thay thế được toàn văn.
+
+- Văn Hiến – chuỗi cũ: thông báo 58/2021 dẫn Quyết định 806/2018. Danh mục đào tạo trang 2 cung cấp Quyết định 1002/2016 được nhiều thông báo khác dẫn; phần quyết định đọc được và được giữ, nhưng quy chế kèm theo mất ký tự nên loại riêng. Sửa kiểm tra và chuẩn hóa khoảng trắng trước dấu `/` trong số văn bản, không sửa mã phông. Khôi phục các thông báo đạt đã lưu cache sau khi có đích dẫn chiếu; kho tăng từ 190 lên 203, hai nhóm Văn Hiến nối lại thành một nhóm.
