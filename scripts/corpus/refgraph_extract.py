@@ -160,7 +160,17 @@ def main(argv: list[str] | None = None) -> int:
     rels, ext = extract(manifest, texts)
     hand: list[dict] = []
     if a.keep_hand and a.graph.exists():
-        hand = [json.loads(l) for l in a.graph.read_text(encoding="utf-8").splitlines() if l.strip()]
+        for line in a.graph.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            item = json.loads(line)
+            if item.get("src_doc_key") not in manifest:
+                continue
+            if item.get("dst_doc_key") and item["dst_doc_key"] not in manifest:
+                if item["kind"] in ("can_cu", "dan_chieu"):
+                    continue
+                item["dst_doc_key"] = None
+            hand.append(item)
         hand_keys = {(h.get("src_doc_key"), h.get("kind"), h.get("dst"), h.get("evidence")) for h in hand}
         rels = [x for x in rels if (x["src_doc_key"], x["kind"], x["dst"], x["evidence"]) not in hand_keys]
     out = hand + rels
@@ -171,6 +181,8 @@ def main(argv: list[str] | None = None) -> int:
     for e in ext:
         old = old_ext.setdefault(e["so_ky_hieu"], e)
         old["cited_by"] = sorted(set(old.get("cited_by", [])) | set(e["cited_by"]))
+    for old in old_ext.values():
+        old["cited_by"] = [key for key in old.get("cited_by", []) if key in manifest]
     a.external.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in old_ext.values()),
                           encoding="utf-8", newline="\n")
     print(f"{len(out)} quan hệ ({len(hand)} lập tay), {len(old_ext)} văn bản QPPL ngoài kho")

@@ -258,10 +258,13 @@ def main(argv: list[str] | None = None) -> int:
             if not d.ngay_ban_hanh:
                 bad["không có ngày"].append(d.file)
         L += ["## Văn bản parser tách lỗi (vihippo.corpus.load_corpus)", ""]
-        L += [f"- {k}: {len(v)}" + (": " + ", ".join(v[:12]) + (" ..." if len(v) > 12 else "") if v else "")
+        L += [f"- {k}: {len(v)}" + (": " + ", ".join(v) if v else "")
               for k, v in bad.items() if k != "không có hiệu lực"] + [""]
         if temporary:
             temporary.cleanup()
+    notes = a.data / "corpus_report_notes.md"
+    if notes.exists():
+        L += [notes.read_text(encoding="utf-8").strip(), ""]
     a.out.write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
     print(f"ghi {a.out}: {n} văn bản, {len(by_group)} nhóm")
     return 0

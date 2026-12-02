@@ -631,6 +631,12 @@ def test_refgraph_keeps_existing_edges_and_adds_new_targets_for_same_source(tmp_
                     "--keep-hand"]) == 0
     result = [json.loads(line) for line in graph.read_text(encoding="utf-8").splitlines()]
     assert {r["dst_doc_key"] for r in result} == {"a", "b"}
+    manifest.write_text("".join(json.dumps(man[k], ensure_ascii=False) + "\n" for k in ("src", "b")),
+                        encoding="utf-8")
+    assert rx.main(["--manifest", str(manifest), "--graph", str(graph), "--external", str(tmp_path / "external"),
+                    "--keep-hand"]) == 0
+    result = [json.loads(line) for line in graph.read_text(encoding="utf-8").splitlines()]
+    assert {r["dst_doc_key"] for r in result} == {"b"}
 
 
 def test_inline_type_title_line_is_accepted_and_split():

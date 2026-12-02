@@ -1,0 +1,59 @@
+Các ghi chú dưới đây ghi lại kết quả các lô trước; số văn bản hiện được giữ xem bảng thống kê ở trên.
+
+## Mẫu thăm dò 50 tệp (chạy lại)
+
+Tỉ lệ theo tệp sau kiểm tra loại, thể thức và sàng lọc dữ liệu cá nhân; mẫu nhỏ, không đại diện. Hai tệp Hồng Đức có trang ảnh đã được xem thủ công: một trang trắng và một tệp thiếu nội dung. Chưa kiểm thủ công toàn bộ quan hệ.
+
+| Cơ sở | Tệp đạt / tệp thăm dò |
+|---|---:|
+| Trường Đại học VinUni | 0/1 |
+| Đại học Bách khoa Hà Nội | 1/5 |
+| Đại học Công nghiệp Hà Nội | 1/2 |
+| Đại học Công nghiệp TP.HCM | 1/1 |
+| Đại học Công nghệ Thông tin | 0/1 |
+| Đại học Cần Thơ | 2/6 |
+| Đại học Huế | 1/4 |
+| Đại học Hồng Đức | 1/4 |
+| Đại học Khoa học Tự nhiên TP.HCM | 0/1 |
+| Đại học Kinh tế - Kỹ thuật Công nghiệp | 0/1 |
+| Đại học Kinh tế Quốc dân | 0/1 |
+| Đại học Luật TP.HCM | 0/1 |
+| Đại học Nguyễn Tất Thành | 0/1 |
+| Đại học Nha Trang | 3/4 |
+| Đại học Quốc gia Hà Nội | 1/2 |
+| Đại học Sư phạm Hà Nội 2 | 2/3 |
+| Đại học Sư phạm Kỹ thuật TP.HCM | 1/2 |
+| Đại học Sư phạm TP.HCM | 0/1 |
+| Đại học Thủ Dầu Một | 0/1 |
+| Đại học Tây Nguyên | 0/1 |
+| Đại học Tôn Đức Thắng | 0/1 |
+| Đại học Vinh | 0/1 |
+| Đại học Văn Hiến | 1/1 |
+| Đại học Đồng Tháp | 0/4 |
+
+## Cần quyết định
+
+- Các mục gắn cờ dữ liệu cá nhân theo tiêu đề hoặc nội dung cần kiểm tra thủ công; không tính vào kho.
+- HaUI: 9 PDF tại danh mục sau đại học là ảnh quét; không OCR. Cần tìm bản có lớp chữ ở nguồn chính thức khác.
+- Cần Thơ: 57 tệp từ trang văn bản; phần lớn là ảnh quét hoặc thiếu số/ngày, hai văn bản từ cùng một PDF được nhận sau kiểm tra.
+- Hồng Đức: đã xem trang không có chữ của hai tệp mẫu. Một trang cuối là trang trắng; bản này từng được nhận nhưng hiện vượt hạn mức nhiễu. Tệp còn lại thiếu trang quyết định và một trang nội dung, tạm không nhận.
+- Nha Trang: quyết định 728/QĐ-ĐHNT năm 2015 tại danh mục là PDF ảnh quét; không OCR.
+- Đại học Sư phạm Kỹ thuật TP.HCM: hai tệp mới không đạt lớp chữ hoặc thể thức.
+- Nha Trang: 23 tệp mới từ các danh mục đào tạo không qua kiểm tra lớp chữ hoặc thể thức; tiếp tục tìm nguồn khác.
+- Đã chuyển 9 tệp DOC bằng LibreOffice: 1 quy định và 1 quyết định cùng tệp qua kiểm tra nhưng sau đó vượt trần nhiễu; 7 tệp khác thiếu thể thức hoặc số/ngày; 1 tệp là QPPL, chỉ ghi danh mục ngoài kho.
+- Đã khảo sát 20 trang HTML ở Cần Thơ; chưa có trang nào đồng thời đủ thể thức và dẫn chiếu văn bản trong kho.
+- Đại học Văn Hiến: đã xét 6 tệp; 5 thông báo và 1 quy chế được chọn làm nhiễu, chưa tìm thấy quan hệ trích dẫn đủ lập nhóm.
+- Đại học Sư phạm Hà Nội 2: Hai quy định ban đầu được giữ làm nhiễu; các tệp khác bị từ chối vì ảnh quét hoặc thiếu số/ngày.
+- Đại học Công nghiệp TP.HCM: 14 tệp được kiểm tra; 10 văn bản qua kiểm tra và hiện được chọn làm nhiễu. Chưa tìm thấy dẫn chiếu đủ để lập nhóm giữa các bản này.
+- Bốn văn bản Huế được viện dẫn trong quan hệ thay thế (1697, 1721, 1795, 1466) chỉ tìm thấy bản ảnh quét trong chỉ mục đã khảo sát; không OCR.
+- HPU2: quyết định 505/QĐ-ĐHSPHN2 ghi rõ thay thế quyết định 2789/QĐ-ĐHSPHN2; bản cũ công khai đã gặp là ảnh quét. Quyết định mới đủ chữ và số/ngày được kiểm chứng từ trang trường; quyết định vượt trần nhiễu, còn quy chế kèm theo được giữ với nguồn số/ngày ghi trong manifest.
+- ĐHQG Hà Nội: cùng số 286/QĐ-ĐHQGHN xuất hiện ở năm 2015 và 2022; ghép tham chiếu theo ngày và không nối khi mơ hồ. Hai nhóm ba văn bản đã được hình thành từ danh mục chính thức.
+- Hướng dẫn 3115/HD-ĐHQGHN: ngày trong tệp là 22/10/2020, danh mục ghi 22/10/2022; tạm loại và cần kiểm tra nguồn gốc.
+- Kiểm tra lại quan hệ cũ phát hiện hai văn bản Huế năm 2026 dẫn số 899/QĐ-ĐHH năm 2026 nhưng từng bị nối tới bản năm 2023; đã loại các cạnh nhầm.
+- Hai văn bản Chính phủ đã có được giữ lại theo yêu cầu; các thành phần không còn liên thông sau khi xét ngày được tính lại vào hạn mức nhiễu.
+- Với quy định kèm Quyết định 3416/QĐ-ĐHQGHN, nguyên văn để trống số/ngày; manifest lấy số/ngày của quyết định cùng tệp đã đối chiếu với danh mục trường. Câu bằng chứng trong đồ thị giữ nguyên dòng văn bản gốc.
+- Tệp DOC về thông tin tuyển sinh HPU2 năm 2026 không có tên loại văn bản theo thể thức và đã bị từ chối.
+- Quy định kèm Quyết định 3888/QĐ-ĐHQGHN được tách từ cùng tệp; câu gốc dùng “ban hành theo” và để trống số/ngày, được đối chiếu với quyết định cùng tệp và danh mục chính thức.
+- Đại học Bách khoa Hà Nội: 13 tệp ở danh mục quy chế được kiểm tra; 1 quy chế được giữ, 12 tệp bị từ chối chủ yếu vì thiếu số/ngày kiểm chứng được hoặc lỗi mã chữ.
+
+- Lô Văn Hiến, phòng Đào tạo: 5 tệp có lớp chữ sinh 8 văn bản; 5 được giữ sau gom nhóm và trần nhiễu, thay 5 văn bản nhiễu cũ. Trang đào tạo IUH pdt.iuh.edu.vn không xác minh được robots và không tiếp tục tải.
