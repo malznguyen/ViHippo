@@ -1,0 +1,67 @@
+[
+  {
+    "doc_key": "VHU-SDH-ARCH-000",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "danh-muc-hoc-phan-du-kien-to-chuc-trong-hoc-ky-1-nam-hoc-2026-2027",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/vsdh/2026/Thong%20bao%20HD/Thong%20bao%20dang%20ky%20hoc%20phan%20hoc%20ky%201%20nam%20hoc%202026%20-%202027_trinh%20do%20thac%20si.pdf",
+    "source_page": "https://vsdh.vhu.edu.vn/vi/thong-tin-chung/danh-muc-hoc-phan-du-kien-to-chuc-trong-hoc-ky-1-nam-hoc-2026-2027",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "VHU-SDH-ARCH-001",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "thong-bao-dang-ky-hoc-phan-hoc-ky-tang-cuong-nam-hoc-2025-2026",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/vsdh/2026/Thong%20bao%20dang%20ky%20hoc%20phan%20hoc%20ky%20tang%20cuong,%20nam%20hoc%202025%20-%202026_Web.pdf",
+    "source_page": "https://vsdh.vhu.edu.vn/vi/thong-tin-chung/thong-bao-dang-ky-hoc-phan-hoc-ky-tang-cuong-nam-hoc-2025-2026",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "VHU-SDH-ARCH-002",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "thong-bao-dang-ky-hoc-phan-hoc-ky-1-nam-hoc-2025-2026",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/vsdh/2025/Thong%20bao%20dang%20ky%20hoc%20phan%20hoc%20ky%201%20NH%202025%20-%202026_Web.pdf",
+    "source_page": "https://vsdh.vhu.edu.vn/vi/thong-tin-chung/thong-bao-dang-ky-hoc-phan-hoc-ky-1-nam-hoc-2025-2026",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "VHU-SDH-ARCH-003",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "thong-bao-dang-ky-hoc-phan-hoc-ky-2-nam-hoc-2024-2025-0758",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/vsdh/2025/Thong%20bao%20dang%20ky%20hoc%20phan%20hoc%20ky%202%20NH%202024%20-%202025.pdf",
+    "source_page": "https://vsdh.vhu.edu.vn/vi/thong-tin-chung/thong-bao-dang-ky-hoc-phan-hoc-ky-2-nam-hoc-2024-2025-0758",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "VHU-SDH-ARCH-004",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "quy-che-tuyen-sinh-va-dao-tao-trinh-do-tien-si-1408",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/vsdh/VHU.QuyCheTuyenSinhVaDaoTaoTrinhDoTienSi.Final.pdf",
+    "source_page": "https://vsdh.vhu.edu.vn/vi/thong-tin-chung/quy-che-tuyen-sinh-va-dao-tao-trinh-do-tien-si-1408",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  }
+]

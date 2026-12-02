@@ -92,3 +92,5 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - HPU2 – 6 tệp quy định: 4 văn bản được giữ, 1 tệp trùng kho, 1 bản ảnh quét. Đo thời gian từ 18:12:30 đến 18:16:30, gồm tải, sửa nhận diện khoảng trắng từ PDF và gom nhóm; không tính thời gian tìm danh mục. Số/ngày trong hai quy định 1052 và 1542 được lấy trực tiếp từ câu ban hành kèm theo trong tệp.
 
 - HPU2 – quy định sinh viên: đo 18:17:19–18:18:50, giữ 5/6 tệp (gồm một tệp DOC chuyển đổi), một tệp thiếu số/ngày. Tổng kho tăng ròng 2 vì 3 văn bản nhiễu cũ bị thay theo trần 40%; đây là lý do tốc độ giữ theo lô không đồng nghĩa tốc độ tăng kho.
+
+- Văn Hiến – sau đại học: 5 tệp tạo 6 văn bản đạt và được chọn làm nhiễu, thay 6 văn bản nhiễu cũ; tổng kho không tăng. Một số trang phản hồi quá chậm, đã dừng phần thăm dò đó. Chưa có số đo thời gian đầy đủ cho lô.
