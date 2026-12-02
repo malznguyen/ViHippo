@@ -1,0 +1,74 @@
+[
+ {
+  "doc_key": "VHU-CORE-014",
+  "group_id": "pool",
+  "seq": 90,
+  "slug": "p14",
+  "co_quan": "Đại học Văn Hiến",
+  "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/vsdh/VHU.QuyCheTuyenSinhVaDaoTaoTrinhDoThacSi.Final.pdf",
+  "source_page": "https://vhu.edu.vn/Resources/Docs/SubDomain/vsdh/VHU.QuyCheTuyenSinhVaDaoTaoTrinhDoThacSi.Final.pdf",
+  "issuer_hosts": [
+   "vhu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "VHU-MORE-000",
+  "group_id": "pool",
+  "seq": 90,
+  "slug": "thong bao tuyen sinh 0",
+  "co_quan": "Đại học Văn Hiến",
+  "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/HomePage/2026/THANG 11/VHU TT.TVTS TB Tuyen sinh Thac si Dot4.2026 1 (1).pdf",
+  "source_page": "https://vhu.edu.vn/vi/thong-bao-3/thong-bao-tuyen-sinh-thac-si-dot-04-nam-2026",
+  "issuer_hosts": [
+   "vhu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "VHU-MORE-001",
+  "group_id": "pool",
+  "seq": 90,
+  "slug": "thong bao tuyen sinh 1",
+  "co_quan": "Đại học Văn Hiến",
+  "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/HomePage/2026/THANG 11/VHU TT.TVTS TB Tuyen sinh Tien si Dot4.2026 1 (1).pdf",
+  "source_page": "https://vhu.edu.vn/vi/thong-bao-3/thong-bao-tuyen-sinh-trinh-do-tien-si-dot-04-nam-2026",
+  "issuer_hosts": [
+   "vhu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "VHU-MORE-002",
+  "group_id": "pool",
+  "seq": 90,
+  "slug": "thong bao tuyen sinh 2",
+  "co_quan": "Đại học Văn Hiến",
+  "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/HomePage/2026/THANG 11/02. VHU_TB tuyen sinh VB2 D4.2026 F (2).pdf",
+  "source_page": "https://vhu.edu.vn/vi/thong-bao-3/thong-bao-tuyen-sinh-van-bang-2-dai-hoc-chinh-quy-dot-4-nam-2026",
+  "issuer_hosts": [
+   "vhu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "VHU-MORE-003",
+  "group_id": "pool",
+  "seq": 90,
+  "slug": "thong bao tuyen sinh 3",
+  "co_quan": "Đại học Văn Hiến",
+  "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/HomePage/2026/THANG 11/VHU_Thong bao tuyen sinh song nganh D4.2026  1 (1).pdf",
+  "source_page": "https://vhu.edu.vn/vi/thong-bao-3/thong-bao-tuyen-sinh-chuong-trinh-song-nganh-trinh-do-dai-hoc-he-chinh-quy-dot-04-nam-2026",
+  "issuer_hosts": [
+   "vhu.edu.vn"
+  ]
+ },
+ {
+  "doc_key": "VHU-MORE-004",
+  "group_id": "pool",
+  "seq": 90,
+  "slug": "thong bao tuyen sinh 4",
+  "co_quan": "Đại học Văn Hiến",
+  "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/HomePage/2026/THANG 11/02. VHU_TB tuyen sinh lien thong D4.2026 1 (2).pdf",
+  "source_page": "https://vhu.edu.vn/vi/thong-bao-3/thong-bao-tuyen-sinh-lien-thong-chinh-quy-dot-04-nam-2026",
+  "issuer_hosts": [
+   "vhu.edu.vn"
+  ]
+ }
+]
