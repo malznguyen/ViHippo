@@ -71,4 +71,25 @@ def find_doc_refs(question: str, corpus) -> list[DocRef]:
             ref = DocRef(doc_id)
         if ref not in refs:
             refs.append(ref)
-    return refs
+    # "Quy chế ... ban hành kèm QĐ X, Điều ..." nói về quy chế, không phải QĐ.
+    for issuing in list(refs):
+        if issuing.dieu is None:
+            continue
+        issue_doc = corpus.docs[issuing.doc_id]
+        if not issue_doc.so:
+            continue
+        issue_positions = [start for start, _, doc_id in matches if doc_id == issuing.doc_id]
+        for attached in list(refs):
+            attached_doc = corpus.docs[attached.doc_id]
+            if attached.dieu is not None or attached_doc.kem_theo != issue_doc.so:
+                continue
+            for pos in issue_positions:
+                ends = [end for _, end, doc_id in matches if doc_id == attached.doc_id and end <= pos]
+                if ends and re.search(r"ban\s+hành\s+kèm(?:\s+theo)?", question[max(ends):pos], re.IGNORECASE):
+                    refs[refs.index(attached)] = DocRef(attached.doc_id, issuing.dieu, issuing.khoan)
+                    refs[refs.index(issuing)] = DocRef(issuing.doc_id)
+                    break
+            else:
+                continue
+            break
+    return list(dict.fromkeys(refs))

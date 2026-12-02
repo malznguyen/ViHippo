@@ -39,6 +39,10 @@ def test_new_demo_questions_cover_refs_and_historical():
     for qid, doc_id in (("demo_q4_doc_245", "245/QĐ-ĐHABC"), ("demo_q5_doc_100", "100/QĐ-ĐHABC")):
         assert questions[qid].split == "dev"
         assert doc_id in {ref.doc_id for ref in find_doc_refs(questions[qid].question, data)}
+    refs = find_doc_refs(questions["demo_q5_doc_100"].question, data)
+    regulation = next(ref for ref in refs if ref.doc_id == "Quy chế|Đào tạo trình độ thạc sĩ")
+    assert (regulation.dieu, regulation.khoan) == (2, 1)
+    assert next(ref for ref in refs if ref.doc_id == "100/QĐ-ĐHABC").dieu is None
     historical = questions["demo_q6_previous"]
     assert data.passages[historical.gold_pids[0]].status == "amended"
     no_answer = questions["demo_q7_unanswerable"]
