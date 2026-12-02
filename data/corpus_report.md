@@ -1,6 +1,6 @@
 # Báo cáo thu thập kho văn bản hành chính thật
 
-Ngày tham chiếu: 2026-12-02. Tổng: **148 văn bản đạt**, 11 nhóm, 626 lượt xử lý bị từ chối.
+Ngày tham chiếu: 2026-12-02. Tổng: **148 văn bản đạt**, 11 nhóm, 638 lượt xử lý bị từ chối.
 
 ## So sánh theo định dạng
 
@@ -93,9 +93,9 @@ Mẫu là các URL đã xử lý, không phải mẫu ngẫu nhiên. Một tệp
 | vhu.edu.vn | 59 | 68 | 86.8% |
 | tnu.edu.vn | 0 | 46 | 0.0% |
 | ued.udn.vn | 0 | 29 | 0.0% |
+| iuh.edu.vn | 8 | 26 | 30.8% |
 | vnu.edu.vn | 5 | 22 | 22.7% |
 | husc.edu.vn | 3 | 15 | 20.0% |
-| iuh.edu.vn | 8 | 14 | 57.1% |
 | hust.edu.vn | 1 | 13 | 7.7% |
 | uit.edu.vn | 1 | 12 | 8.3% |
 | haui.edu.vn | 0 | 9 | 0.0% |
@@ -156,7 +156,7 @@ Một tệp có thể sinh nhiều văn bản; một phần bị từ chối tro
 
 | lý do | số lượt |
 |---|---|
-| ảnh quét | 377 |
+| ảnh quét | 389 |
 | bản chưa ghi số/ngày (không có nguồn bổ sung) | 109 |
 | cô lập (không thuộc nhóm ≥ 3) | 64 |
 | dữ liệu cá nhân | 37 |
@@ -248,6 +248,7 @@ Tỉ lệ theo tệp sau kiểm tra loại, thể thức và sàng lọc dữ li
 |---|---:|---:|---:|---:|
 | Văn Hiến – thông báo đào tạo | 22/23 | 21 | 4 phút 14 giây | khoảng 298 |
 | Văn Hiến – lưu trữ đào tạo | 19/21 | 19 | 3 phút 49 giây | khoảng 299 |
+| IUH – thông báo chính | 0/12 | 0 | 1 phút 26 giây | 0 |
 | IUH – các lượt trước | 10/14 văn bản qua kiểm tra | xem thống kê cơ quan hiện tại | không ghi thời gian | không xác định |
 
 Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37:49 giờ Việt Nam, gồm duyệt 30 trang, tải và gom nhóm; một số trang có sẵn cache, và thời gian xử lý lỗi đường dẫn được tính vào. Không ngoại suy thành tốc độ chung. Các văn bản kèm theo từng tệp có thể làm số văn bản khác số tệp.
@@ -261,4 +262,6 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Trường Đại học Khoa học, Đại học Huế: 6 tệp mới, gồm quy chế 673/QĐ-ĐHKH, quyết định sửa đổi 1453/QĐ-ĐHKH và 4 kế hoạch/thông báo, đều là PDF ảnh quét; không OCR nên chưa nhận. Thời gian lô chưa được đo trọn từ lúc khảo sát.
 
 - ĐHQG Hà Nội qua danh mục Trường Đại học Khoa học Tự nhiên: 5 liên kết tệp không tải được; kiểm tra một liên kết trả HTTP 404. Trang trường dẫn một số văn bản qua Google Drive, ngoài phạm vi máy chủ trường nên chưa dùng. Chưa ghi thời gian riêng.
+
+- IUH – thông báo chính: đo từ 17:59:51 đến 18:01:17 giờ Việt Nam, 12 tệp đều là ảnh quét, không OCR. Hai bài HTML sau đại học dẫn chiếu quy chế 1533/QĐ-ĐHCN nhưng không có đủ loại, Số và ngày, nên không nhận.
 
