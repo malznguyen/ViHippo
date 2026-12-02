@@ -27,12 +27,18 @@ DOC_TYPES = {
 # Trọng số cạnh giữa văn bản (sửa đổi > dẫn chiếu > căn cứ), đưa vào đồ thị PPR.
 RELATION_WEIGHTS = {
     "sua_doi": 3.0,
+    "thay_the": 3.0,
+    "bai_bo": 3.0,
+    "bo_sung": 3.0,
     "ban_hanh": 2.0,
     "dan_chieu": 2.0,
     "can_cu": 1.0,
 }
 RELATION_LABELS = {
     "sua_doi": "sửa đổi",
+    "thay_the": "thay thế",
+    "bai_bo": "bãi bỏ",
+    "bo_sung": "bổ sung",
     "ban_hanh": "ban hành kèm theo",
     "dan_chieu": "dẫn chiếu",
     "can_cu": "căn cứ",
@@ -68,6 +74,8 @@ class Passage:
     content: str = ""  # văn bản đưa vào HippoRAG (có tiêu đề ngữ cảnh)
     superseded_by: Optional[str] = None  # pid của đoạn sửa đổi
     superseded_note: Optional[str] = None
+    status: str = "valid"
+    status_note: str = ""
 
 
 @dataclass
@@ -84,6 +92,9 @@ class Document:
     is_core: bool = False
     raw: str = ""
     passages: List[str] = field(default_factory=list)
+    status: str = "valid"
+    status_note: str = ""
+    het_hieu_luc: str | None = None
 
     @property
     def short(self) -> str:
@@ -171,8 +182,14 @@ def parse_document(path: Path) -> tuple[Document, List[Passage], List[str]]:
     so, ngay, loai, trich_yeu, kem_theo, can_cu = _parse_header(raw, lines, start)
     doc_id = so or f"{DOC_TYPES.get(loai, loai)}|{trich_yeu}"
     hl = (_iso(*m.groups()) if (m := RE_HIEU_LUC.search(raw)) else None)
+    expiry_match = re.search(
+        r"hết\s+hiệu\s+lực(?:\s+thi\s+hành)?\s+(?:kể\s+)?từ\s+ngày\s+"
+        r"(\d{1,2})(?:\s*/\s*|\s+tháng\s+)(\d{1,2})(?:\s*/\s*|\s+năm\s+)(\d{4})",
+        raw, re.IGNORECASE,
+    )
     doc = Document(doc_id=doc_id, file=path.name, loai=loai, so=so, trich_yeu=trich_yeu,
-                   ngay_ban_hanh=ngay, hieu_luc=hl, kem_theo=kem_theo, raw=raw)
+                   ngay_ban_hanh=ngay, hieu_luc=hl, kem_theo=kem_theo, raw=raw,
+                   het_hieu_luc=_iso(*expiry_match.groups()) if expiry_match else None)
 
     passages: List[Passage] = []
     body = [l.strip() for l in lines[start:] if l.strip()]
@@ -318,6 +335,78 @@ def load_corpus(corpus_dir: Path, core_files: Optional[set] = None, reference_da
                     if not t.external and norm(f"{t.loai} {t.trich_yeu}") == name and t.doc_id != d.doc_id:
                         relations.append(Relation("dan_chieu", d.doc_id, t.doc_id, src_pid=pid, evidence=m.group(0)))
 
+    # Chỉ nhận cấu trúc có đối tượng pháp lý rõ ràng, tránh bắt "bổ sung hồ sơ".
+    doc_ref = (r"(?:quyết\s+định|thông\s+báo|hướng\s+dẫn|kế\s+hoạch|công\s+văn)"
+               r"\s+(?:số\s+)?(?P<so>\d+(?:/\d{4})?/[^\s,;.)]+)")
+    target_ref = (r"(?:(?P<attached>quy\s+(?:chế|định)\b[^.;\n]*?"
+                  r"ban\s+hành\s+kèm\s+theo\s+))?" + doc_ref)
+    rules = [
+        ("thay_the", re.compile(r"\bthay\s+thế\s+(?P<attached>quy\s+(?:chế|định)\b[^.;\n]*?"
+                                 r"ban\s+hành\s+kèm\s+theo\s+)" + doc_ref, re.IGNORECASE)),
+        ("thay_the", re.compile(r"\bthay\s+thế\s+" + doc_ref, re.IGNORECASE)),
+        ("bai_bo", re.compile(r"\bbãi\s+bỏ\s+(?:(?:khoản\s+(?P<khoan>\d+)\s+)?"
+                              r"điều\s+(?P<dieu>\d+)\s+của\s+)?" + target_ref, re.IGNORECASE)),
+        ("bo_sung", re.compile(r"\bbổ\s+sung\s+(?:khoản\s+(?P<khoan>\d+)\s+vào\s+"
+                               r"điều\s+(?P<dieu>\d+)\s+của\s+|điều\s+(?P<dieu_only>\d+)"
+                               r"\s+vào\s+(?:của\s+)?)" + target_ref, re.IGNORECASE)),
+    ]
+    for doc in list(docs.values()):
+        if doc.external:
+            continue
+        for pid in doc.passages:
+            passage_text = passages[pid].text
+            for kind, pattern in rules:
+                for match in pattern.finditer(passage_text):
+                    if kind == "bo_sung" and re.search(r"sửa\s+đổi\s*,\s*$",
+                                                       passage_text[:match.start()], re.IGNORECASE):
+                        continue
+                    groups = match.groupdict()
+                    so = groups["so"]
+                    target = (by_kem_theo.get(so) if groups.get("attached") else None) or resolve_so(so)
+                    if not target or target == doc.doc_id:
+                        continue
+                    dieu = groups.get("dieu") or groups.get("dieu_only")
+                    khoan = groups.get("khoan")
+                    targets = [p for p in docs[target].passages if passages[p].dieu == int(dieu) and
+                               (not khoan or passages[p].khoan == int(khoan))] if dieu else []
+                    # Một điều/khoản không tìm thấy không được làm hết hiệu lực toàn văn bản.
+                    if dieu and not targets and kind != "bo_sung":
+                        continue
+                    for dest in targets or [None]:
+                        relations.append(Relation(kind, doc.doc_id, target, pid, dest, match.group(0)))
+                    if (groups.get("attached") and kind == "thay_the" and resolve_so(so)
+                            and target != resolve_so(so)):
+                        relations.append(Relation(kind, doc.doc_id, resolve_so(so), pid, None, match.group(0)))
+
+    for doc in docs.values():
+        if doc.hieu_luc and doc.hieu_luc > reference_date:
+            doc.status, doc.status_note = "not_yet", f"có hiệu lực từ {doc.hieu_luc}"
+        elif doc.het_hieu_luc and doc.het_hieu_luc <= reference_date:
+            doc.status, doc.status_note = "expired", f"hết hiệu lực từ {doc.het_hieu_luc}"
+    for relation in relations:
+        source = docs[relation.src_doc]
+        if source.status == "not_yet" or not source.hieu_luc or source.hieu_luc > reference_date:
+            continue
+        if relation.kind in ("thay_the", "bai_bo"):
+            if relation.dst_pid:
+                target = passages[relation.dst_pid]
+                target.status, target.status_note = "repealed", f"{relation.kind}: {source.short}"
+            else:
+                target_doc = docs[relation.dst_doc]
+                target_doc.status, target_doc.status_note = "expired", f"{relation.kind}: {source.short}"
+    # Quy chế kèm theo không còn hiệu lực khi quyết định ban hành hết hiệu lực.
+    for doc in docs.values():
+        issuing = docs.get(by_so.get(doc.kem_theo)) if doc.kem_theo else None
+        if issuing and issuing.status == "expired":
+            doc.status = "expired"
+            doc.status_note = f"văn bản ban hành kèm theo {issuing.short} hết hiệu lực: {issuing.status_note}"
+    for passage in passages.values():
+        doc = docs[passage.doc_id]
+        if doc.status == "expired":
+            passage.status, passage.status_note = "doc_expired", doc.status_note
+        elif doc.status == "not_yet":
+            passage.status, passage.status_note = "not_yet", doc.status_note
+
     # Hiệu lực: đoạn bị sửa đổi KHÔNG bị xoá, chỉ gắn nhãn (và bị giảm điểm ở bước truy xuất)
     for r in relations:
         if r.kind == "sua_doi" and r.dst_pid:
@@ -325,6 +414,8 @@ def load_corpus(corpus_dir: Path, core_files: Optional[set] = None, reference_da
             if src_doc.hieu_luc and src_doc.hieu_luc <= reference_date:
                 tgt = passages[r.dst_pid]
                 src = passages[r.src_pid]
+                if tgt.status == "valid":
+                    tgt.status, tgt.status_note = "amended", f"sửa đổi: {src_doc.short}"
                 tgt.superseded_by = r.src_pid
                 hl = date.fromisoformat(src_doc.hieu_luc).strftime("%d/%m/%Y")
                 tgt.superseded_note = f"đã bị sửa bởi {src.citation} (hiệu lực {hl})"
