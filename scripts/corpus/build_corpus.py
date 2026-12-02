@@ -142,6 +142,7 @@ def main(argv: list[str] | None = None) -> int:
     rejected: list[dict] = []
     seen_sha: dict[str, str] = {}
     seen_so: dict[tuple, str] = {}
+    used_txt: set[str] = set()
     client = http_cache.make_client()
     today = date.today().isoformat()
     for spec in load_specs(args.spec):
@@ -166,7 +167,7 @@ def main(argv: list[str] | None = None) -> int:
             continue
         raw_dir = out / "corpus_raw" / spec["group_id"]
         raw_dir.mkdir(parents=True, exist_ok=True)
-        raw_path = raw_dir / f"{spec['seq']:02d}_{slugify(spec['slug'])}.{kind}"
+        raw_path = raw_dir / f"{spec['seq']:02d}_{slugify(spec['slug'])[:60]}_{slugify(base)}.{kind}"
         raw_path.write_bytes(data)
         check = ctl.check_file(raw_path)
         so_override = ngay_override = None
@@ -206,6 +207,9 @@ def main(argv: list[str] | None = None) -> int:
             slug = slugify(spec["slug"] if part == 0 else spec.get("attached_slug", spec["slug"] + "_kem_theo"))
             seq = spec["seq"] + (part * 0.5)
             name = f"{int(seq * 10) // 10:02d}{'b' if part else ''}_{code}_{so_short}_{slug}.txt"
+            if f"{spec['group_id']}/{name}" in used_txt:
+                name = name.replace(".txt", f"_{slugify(base)}.txt")
+            used_txt.add(f"{spec['group_id']}/{name}")
             txt_path = out / "corpus" / spec["group_id"] / name
             txt_path.parent.mkdir(parents=True, exist_ok=True)
             txt_path.write_text(text, encoding="utf-8", newline=NL)

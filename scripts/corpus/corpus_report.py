@@ -1,0 +1,134 @@
+"""Báo cáo cuối thu thập kho: số liệu cho mục 3.1.1 và 3.1.3 của đề án. Ghi data/corpus_report.md."""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+from urllib.parse import urlsplit
+
+
+def jl(p: Path) -> list[dict]:
+    return [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()] if p.exists() else []
+
+
+def table(rows: list[tuple], head: tuple[str, ...]) -> list[str]:
+    out = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+    out += ["| " + " | ".join(str(c) for c in r) + " |" for r in rows]
+    return out + [""]
+
+
+def longest_chain(keys: set[str], edges: dict[str, set[str]]) -> int:
+    memo: dict[str, int] = {}
+
+    def depth(k: str, stack: frozenset) -> int:
+        if k in memo:
+            return memo[k]
+        best = 1
+        for nxt in edges.get(k, ()):
+            if nxt in keys and nxt not in stack:
+                best = max(best, 1 + depth(nxt, stack | {k}))
+        memo[k] = best
+        return best
+
+    return max((depth(k, frozenset()) for k in keys), default=0)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--data", type=Path, default=Path("data"))
+    ap.add_argument("--flat", type=Path, default=Path("data/corpus_flat"))
+    ap.add_argument("--reference-date", default="2026-12-02")
+    ap.add_argument("--out", type=Path, default=Path("data/corpus_report.md"))
+    a = ap.parse_args(argv)
+    man = jl(a.data / "corpus_manifest.jsonl")
+    rej = jl(a.data / "corpus_rejected.jsonl")
+    graph = jl(a.data / "reference_graph.jsonl")
+    n = len(man)
+    by_group = defaultdict(list)
+    for r in man:
+        by_group[r["group_id"]].append(r)
+    L = ["# Báo cáo thu thập kho văn bản hành chính thật", "",
+         (f"Ngày tham chiếu: {a.reference_date}. Tổng: **{n} văn bản đạt**, {len(by_group)} nhóm, "
+         f"{len(rej)} tệp bị từ chối."), ""]
+    loai = Counter(r["loai"] for r in man)
+    L += ["## Theo loại văn bản", ""] + table([(k, v, f"{v / max(n, 1):.0%}") for k, v in loai.most_common()],
+                                               ("loại", "số văn bản", "tỉ lệ"))
+    src = Counter(urlsplit(r["file_url"]).netloc.split(".", 1)[-1] if "chinhphu" not in r["file_url"] else "chinhphu.vn"
+                  for r in man)
+    school = Counter(r["co_quan"] for r in man)
+    L += ["## Theo cơ quan ban hành", ""] + table(school.most_common(), ("cơ quan", "số văn bản"))
+    L += ["## Theo tên miền nguồn", ""] + table(src.most_common(), ("tên miền", "số văn bản"))
+    year = Counter((r["ngay_ban_hanh"] or "?")[:4] for r in man)
+    L += ["## Theo năm ban hành", ""] + table(sorted(year.items()), ("năm", "số văn bản"))
+    # hiệu lực
+    superseded, amended = set(), set()
+    edges: dict[str, set[str]] = defaultdict(set)
+    for g in graph:
+        s, d = g.get("src_doc_key"), g.get("dst_doc_key")
+        if not (s and d):
+            continue
+        edges[d].add(s)  # chiều thời gian: văn bản gốc -> văn bản tác động
+        if g["kind"] in ("thay_the", "bai_bo"):
+            superseded.add(d)
+        elif g["kind"] in ("sua_doi", "bo_sung"):
+            amended.add(d)
+    expired_src = {r["doc_key"] for r in man if r.get("het_hieu_luc_tu") or r["tinh_trang_theo_nguon"] == "Hết hiệu lực"}
+    hl = superseded | amended | expired_src
+    L += ["## Hiệu lực", "",
+          (f"- Đã hết hiệu lực hoặc có khoản bị sửa/bãi bỏ/thay thế (theo đồ thị tham chiếu và nguồn): **{len(hl)}** "
+          f"(bị thay thế/bãi bỏ {len(superseded)}, có khoản bị sửa đổi/bổ sung {len(amended - superseded)}, "
+          f"nguồn ghi hết hiệu lực {len(expired_src)}). Mục tiêu ≥ 30."), ""]
+    chain = Counter()
+    for g, rows in by_group.items():
+        chain[longest_chain({r["doc_key"] for r in rows}, edges)] += 1
+    L += ["## Nhóm: kích thước và độ dài chuỗi quan hệ", "",
+          f"- Số nhóm: {len(by_group)} (mục tiêu 25–40; yêu cầu đã duyệt ≥ 20).",
+          (f"- Nhóm ≥ 4 văn bản: {sum(1 for v in by_group.values() if len(v) >= 4)}; ≥ 3 văn bản: "
+          f"{sum(1 for v in by_group.values() if len(v) >= 3)}."),
+          f"- Nhóm có chuỗi ≥ 3 văn bản nối tiếp: {sum(v for k, v in chain.items() if k >= 3)} (mục tiêu ≥ 15).", ""]
+    L += table(sorted(chain.items()), ("độ dài chuỗi dài nhất", "số nhóm"))
+    L += table(sorted(((g, len(v)) for g, v in by_group.items()), key=lambda x: -x[1]), ("group_id", "số văn bản"))
+    reasons = Counter()
+    for r in rej:
+        t = r["reason"]
+        key = ("ảnh quét" if "ảnh quét" in t else "vỡ mã font" if "vỡ mã" in t else ".doc cũ" if ".doc" in t else
+               "dữ liệu cá nhân" if "cá nhân" in t else "trùng" if "trùng" in t else
+               "bản chưa ghi số/ngày (không có nguồn bổ sung)" if "thiếu dòng 'Số" in t or "thiếu ngày" in t else
+               "trang có chữ quá ít" if "số trang có chữ" in t or "ký tự/trang" in t else
+               "cô lập (không thuộc nhóm ≥ 3)" if "cô lập" in t else "không tải được" if "không tải được" in t else
+               "dự thảo" if "DỰ THẢO" in t else "khác")
+        reasons[key] += 1
+    L += ["## Tệp bị từ chối theo lý do", ""] + table(reasons.most_common(), ("lý do", "số tệp"))
+    nguon = Counter(r["so_ngay_nguon"].split(":")[0] for r in man)
+    L += ["## Nguồn của số/ngày ban hành", ""] + table(nguon.most_common(), ("nguồn", "số văn bản"))
+    miss = [r["doc_key"] for r in man if r["missing_pages"]]
+    app = sum(1 for r in man if r["has_appendix"])
+    L += [f"- Văn bản có phụ lục tách riêng: {app}; văn bản có trang ảnh bị bỏ (missing_pages): {len(miss)}.", ""]
+    # parser
+    fails = ["0 đoạn", "thiếu Số", "không có ngày", "không có hiệu lực"]
+    bad: dict[str, list[str]] = {f: [] for f in fails}
+    if a.flat.exists():
+        from vihippo.corpus import load_corpus
+
+        corpus = load_corpus(a.flat, reference_date=a.reference_date)
+        for d in corpus.docs.values():
+            if d.external:
+                continue
+            if not d.passages:
+                bad["0 đoạn"].append(d.file)
+            if not d.so and not d.kem_theo:
+                bad["thiếu Số"].append(d.file)
+            if not d.ngay_ban_hanh:
+                bad["không có ngày"].append(d.file)
+        L += ["## Văn bản parser tách lỗi (vihippo.corpus.load_corpus)", ""]
+        L += [f"- {k}: {len(v)}" + (": " + ", ".join(v[:12]) + (" ..." if len(v) > 12 else "") if v else "")
+              for k, v in bad.items() if k != "không có hiệu lực"] + [""]
+    a.out.write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
+    print(f"ghi {a.out}: {n} văn bản, {len(by_group)} nhóm")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

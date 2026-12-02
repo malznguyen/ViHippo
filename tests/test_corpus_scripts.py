@@ -238,3 +238,39 @@ def test_text_check_reports_missing_pages_and_draft():
     assert res.missing_pages == [2] and res.ok
     draft = ctl.check_text(["DỰ THẢO\n" + GOOD_PAGE])
     assert not draft.ok and ctl.REASON_DRAFT in draft.reasons
+
+
+def _rec(key, so, kem=None, loai="Quyết định", ngay="2022-01-01", ty="x"):
+    return {"doc_key": key, "so_ky_hieu": so, "kem_theo_so": kem, "loai": loai, "ngay_ban_hanh": ngay,
+            "trich_yeu": ty, "co_quan": "Trường Đại học ABC", "hieu_luc_tu": ngay}
+
+
+def test_cluster_groups_family_amendment_and_citing_notice():
+    import cluster
+
+    man = {"qd": _rec("qd", "1/QĐ-A"), "qc": _rec("qc", None, "1/QĐ-A", "Quy chế"),
+           "sd": _rec("sd", "5/QĐ-A", ty="Sửa đổi quy chế"), "tb": _rec("tb", "9/TB-A", ty="Thông báo"),
+           "lone": _rec("lone", "7/QĐ-A")}
+    texts = {"qd": "Điều 1. Ban hành kèm theo Quyết định này Quy chế.", "qc": "Điều 1. Phạm vi",
+             "sd": "Sửa đổi một số điều của Quy chế ban hành kèm theo Quyết định số 1/QĐ-A ngày 1/1/2022.",
+             "tb": "Thực hiện theo Quy chế ban hành kèm theo Quyết định số 1/QĐ-A.", "lone": "Cấp phép."}
+    root = cluster.cluster(man, texts)
+    assert len({root[k] for k in ("qd", "qc", "sd", "tb")}) == 1 and "lone" not in root
+
+
+def test_refgraph_extract_has_verbatim_evidence():
+    import refgraph_extract as rx
+
+    text = ("TRƯỜNG ĐẠI HỌC ABC\nSố: 5/QĐ-A\nHà Nội, ngày 1 tháng 3 năm 2025\n\nQUYẾT ĐỊNH\n"
+            "Về việc sửa đổi Quy chế ban hành kèm theo Quyết định số 1/QĐ-A\n\nHIỆU TRƯỞNG\n"
+            "Căn cứ Thông tư số 23/2021/TT-BGDĐT ngày 30 tháng 8 năm 2021 của Bộ;\n"
+            "Căn cứ Quyết định số 1/QĐ-A ngày 1 tháng 1 năm 2022 của Hiệu trưởng;\nQUYẾT ĐỊNH:\n"
+            "Điều 1. Sửa đổi khoản 2 Điều 5 như sau: abc\n"
+            "Điều 2. Quyết định này thay thế Quyết định số 3/QĐ-A ngày 2 tháng 2 năm 2020.")
+    man = {"a": {**_rec("a", "5/QĐ-A"), "hieu_luc_tu": "2025-03-01"}, "b": _rec("b", "1/QĐ-A")}
+    rels, ext = rx.extract(man, {"a": text, "b": "x"})
+    kinds = {(r["kind"], r["dst"]) for r in rels}
+    assert ("can_cu", "1/QĐ-A") in kinds and ("thay_the", "3/QĐ-A") in kinds
+    assert any(r["kind"] == "sua_doi" for r in rels)
+    assert all(r["evidence"] in text for r in rels)
+    assert [e["so_ky_hieu"] for e in ext] == ["23/2021/TT-BGDĐT"]
