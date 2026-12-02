@@ -1,0 +1,132 @@
+[
+  {
+    "doc_key": "HCE-GRAD-000",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "hce-graduate-000",
+    "co_quan": "Đại học Huế",
+    "file_url": "https://hce.edu.vn//uploads/DT/Quychedaotao/QuycheTS_DHH_2021.pdf",
+    "source_page": "https://daotao.hce.edu.vn/#/detail/contentschild/quy-che-quy-dinh/31312/2424",
+    "issuer_hosts": [
+      "hce.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "HCE-GRAD-001",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "hce-graduate-001",
+    "co_quan": "Đại học Huế",
+    "file_url": "https://hce.edu.vn//uploads/DT/Biểu mẫu/Tiensi/Quy_dinh_Liem_chinh_khoa_hoc_final_signed11.pdf",
+    "source_page": "https://daotao.hce.edu.vn/#/detail/contentschild/quy-che-quy-dinh/31312/2424",
+    "issuer_hosts": [
+      "hce.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "HCE-GRAD-002",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "hce-graduate-002",
+    "co_quan": "Trường Đại học Kinh tế, Đại học Huế",
+    "file_url": "https://hce.edu.vn//uploads/DT/Quychedaotao/QDTS_DHKT2022.pdf",
+    "source_page": "https://daotao.hce.edu.vn/#/detail/contentschild/quy-che-quy-dinh/31312/2424",
+    "issuer_hosts": [
+      "hce.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "HCE-GRAD-003",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "hce-graduate-003",
+    "co_quan": "Trường Đại học Kinh tế, Đại học Huế",
+    "file_url": "https://hce.edu.vn//uploads/DT/Quychedaotao/2023_QD Dubitiensi.pdf",
+    "source_page": "https://daotao.hce.edu.vn/#/detail/contentschild/quy-che-quy-dinh/31312/2424",
+    "issuer_hosts": [
+      "hce.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "HCE-GRAD-004",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "hce-graduate-004",
+    "co_quan": "Đại học Huế",
+    "file_url": "https://hce.edu.vn//uploads/DT/Quychedaotao/QuycheThacsi_DHH_2021.pdf",
+    "source_page": "https://daotao.hce.edu.vn/#/detail/contentschild/quy-che-quy-dinh/31313/2425",
+    "issuer_hosts": [
+      "hce.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "HCE-GRAD-005",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "hce-graduate-005",
+    "co_quan": "Trường Đại học Kinh tế, Đại học Huế",
+    "file_url": "https://hce.edu.vn//uploads/DT/Quychedaotao/848_QD_DHKT_241230153755.pdf",
+    "source_page": "https://daotao.hce.edu.vn/#/detail/contentschild/quy-che-quy-dinh/31313/2425",
+    "issuer_hosts": [
+      "hce.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "HCE-GRAD-006",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "hce-graduate-006",
+    "co_quan": "Đại học Huế",
+    "file_url": "https://hce.edu.vn//uploads/DT/Quychedaotao/Quy_dinh_lien_thong_kem_theo.pdf",
+    "source_page": "https://daotao.hce.edu.vn/#/detail/contentschild/quy-che-quy-dinh/31313/2425",
+    "issuer_hosts": [
+      "hce.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "HCE-GRAD-007",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "hce-graduate-007",
+    "co_quan": "Đại học Huế",
+    "file_url": "https://hce.edu.vn//uploads/DT/Quychedaotao/899_QD_DHH_Chungchingoaingu.pdf",
+    "source_page": "https://daotao.hce.edu.vn/#/detail/contentschild/quy-che-quy-dinh/31313/2425",
+    "issuer_hosts": [
+      "hce.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "HCE-GRAD-008",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "hce-graduate-008",
+    "co_quan": "Trường Đại học Kinh tế, Đại học Huế",
+    "file_url": "https://hce.edu.vn//uploads/DT/Quychedaotao/QĐ HP THUC TAP.pdf",
+    "source_page": "https://daotao.hce.edu.vn/#/detail/contentschild/quy-che-quy-dinh/31313/2425",
+    "issuer_hosts": [
+      "hce.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "HCE-GRAD-009",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "hce-graduate-009",
+    "co_quan": "Trường Đại học Kinh tế, Đại học Huế",
+    "file_url": "https://hce.edu.vn//uploads/DT/Quychedaotao/QĐ HP DE AN.pdf",
+    "source_page": "https://daotao.hce.edu.vn/#/detail/contentschild/quy-che-quy-dinh/31313/2425",
+    "issuer_hosts": [
+      "hce.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  }
+]

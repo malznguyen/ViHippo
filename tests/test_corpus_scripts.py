@@ -255,6 +255,31 @@ def test_attached_document_can_use_verified_issuer_listing_for_blank_number(tmp_
     assert row["so_ngay_trich"] == evidence and Path(row["txt_path"]).read_text(encoding="utf-8") == source
 
 
+def test_different_files_do_not_duplicate_same_attached_regulation(tmp_path, monkeypatch):
+    import json
+
+    import build_corpus
+
+    out = tmp_path / "data"
+    out.mkdir()
+    existing = {"doc_key": "existing", "sha256": "different", "so_ky_hieu": None, "co_quan": "A",
+                "kem_theo_so": "1538/QĐ-ĐHH", "ngay_ban_hanh": "2021-10-11", "loai": "Quy định",
+                "trich_yeu": "Tuyển sinh và đào tạo trình độ thạc sĩ", "group_id": "g", "txt_path": "old.txt"}
+    (out / "corpus_manifest.jsonl").write_text(json.dumps(existing) + "\n", encoding="utf-8")
+    spec = [{"doc_key": "duplicate", "group_id": "pool", "seq": 90, "slug": "quy-dinh", "co_quan": "A",
+             "file_url": "https://abc.edu.vn/document.pdf"}]
+    path = tmp_path / "spec.json"
+    path.write_text(json.dumps(spec), encoding="utf-8")
+    monkeypatch.setattr(build_corpus.http_cache, "fetch", lambda client, url: (b"%PDF-other", "pdf"))
+    monkeypatch.setattr(build_corpus.ctl, "check_file", lambda path: build_corpus.ctl.CheckResult(ok=True))
+    source = ("ĐẠI HỌC HUẾ\nQUY ĐỊNH\nTuyển sinh và đào tạo trình độ thạc sĩ\n"
+              "(Ban hành kèm theo Quyết định số 1538/QĐ-ĐHH ngày 11/10/2021)\n" + BODY)
+    monkeypatch.setattr(build_corpus.convert, "convert_parts", lambda *args: [(source, None)])
+    assert build_corpus.main(["--spec", str(path), "--out", str(out), "--resume"]) == 0
+    assert len((out / "corpus_manifest.jsonl").read_text(encoding="utf-8").splitlines()) == 1
+    assert "trùng văn bản kèm theo" in (out / "corpus_rejected.jsonl").read_text(encoding="utf-8")
+
+
 def test_html_lines_excludes_navigation_and_keeps_table_rows():
     import build_corpus
 

@@ -214,6 +214,9 @@ def main(argv: list[str] | None = None) -> int:
     seen_sha: dict[str, str] = {r["sha256"]: k for k, r in manifest.items()}
     seen_so: dict[tuple, str] = {(r["so_ky_hieu"], r["co_quan"]): k for k, r in manifest.items()
                                  if r["so_ky_hieu"]}
+    seen_attached = {(r["kem_theo_so"], r["co_quan"], r["ngay_ban_hanh"], r["loai"],
+                      " ".join(r["trich_yeu"].casefold().split())): k for k, r in manifest.items()
+                     if r.get("kem_theo_so") and r.get("ngay_ban_hanh")}
     used_txt: set[str] = {f"{r['group_id']}/{Path(r['txt_path']).name}" for r in manifest.values()}
     if args.resume and rejected_path.exists():
         rejected = [json.loads(line) for line in rejected_path.read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -349,8 +352,16 @@ def main(argv: list[str] | None = None) -> int:
             if so and (so, co_quan) in seen_so:
                 reject(rejected, spec, f"trùng số ký hiệu và cơ quan với {seen_so[(so, co_quan)]}", sha256=sha)
                 continue
+            attached_id = (meta["kem_theo_so"], co_quan, meta["ngay_ban_hanh"],
+                           LOAI_NAME.get(meta["loai_key"], spec.get("loai", "")),
+                           " ".join(meta["trich_yeu"].casefold().split()))
+            if meta["kem_theo_so"] and attached_id in seen_attached:
+                reject(rejected, spec, f"trùng văn bản kèm theo với {seen_attached[attached_id]}", sha256=sha)
+                continue
             if so:
                 seen_so[(so, co_quan)] = key
+            if meta["kem_theo_so"]:
+                seen_attached[attached_id] = key
             code = LOAI_CODE.get(meta["loai_key"], "vb")
             so_short = (so or meta["kem_theo_so"] or "x").split("/")[0].lstrip("0") or "0"
             slug = slugify(spec["slug"] if part == 0 else spec.get("attached_slug", spec["slug"] + "_kem_theo"))

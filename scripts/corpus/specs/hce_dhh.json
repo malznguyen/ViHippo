@@ -1,0 +1,15 @@
+[
+  {
+    "doc_key": "DHH-HCE-1989",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "dhh-quy-che-to-chuc-hoat-dong-1989",
+    "co_quan": "Đại học Huế",
+    "file_url": "https://hce.edu.vn//uploads/11-2026/QuyCheHoatDongDHH/1989_QD_DHH_11.2026.pdf",
+    "source_page": "https://hce.edu.vn/#/detail/noticeboard/Quy-che-to-chuc-va-hoat-dong-cua-Dai-hoc-Hue/9027/63",
+    "issuer_hosts": [
+      "hce.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  }
+]
