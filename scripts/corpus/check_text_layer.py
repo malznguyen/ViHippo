@@ -95,7 +95,8 @@ def formality(text: str, kem_theo_ok: bool) -> tuple[bool, bool, bool]:
     return has_so, has_date, has_loai
 
 
-def check_text(pages: list[str], quy_che_kem_theo: bool | None = None) -> CheckResult:
+def check_text(pages: list[str], quy_che_kem_theo: bool | None = None,
+               min_single_page_chars: int = MIN_CHARS_PER_PAGE) -> CheckResult:
     full = "\n".join(pages)
     n = len(pages)
     counts = [len(re.sub(r"\s", "", p)) for p in pages]
@@ -106,7 +107,7 @@ def check_text(pages: list[str], quy_che_kem_theo: bool | None = None) -> CheckR
     if n == 0 or cpp < 20:
         reasons.append("không có lớp văn bản (ảnh quét)")
     else:
-        if cpp < MIN_CHARS_PER_PAGE and n > 1 or cpp < MIN_CHARS_PER_PAGE and n == 1 and cpp < 150:
+        if cpp < (min_single_page_chars if n == 1 else MIN_CHARS_PER_PAGE):
             reasons.append(f"trung bình {cpp:.0f} ký tự/trang < {MIN_CHARS_PER_PAGE}")
         if frac < MIN_PAGE_FRACTION:
             reasons.append(f"chỉ {frac:.0%} số trang có chữ")
@@ -148,7 +149,7 @@ def check_file(path: Path) -> CheckResult:
         pseudo = max(1, round(len(text) / 3000))
         size = max(len(text) // pseudo, 1)
         pages = [text[i * size:(i + 1) * size] for i in range(pseudo)]
-        res = check_text(pages)
+        res = check_text(pages, min_single_page_chars=150)
         res.pages = pseudo
         return res
     if suffix == ".doc":

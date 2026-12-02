@@ -63,8 +63,8 @@ def main(argv: list[str] | None = None) -> int:
           "nguồn chính thức kiểm chứng được (ghi ở `so_ngay_nguon`)."),
           ("- Nhóm hợp lệ: ≥ 3 văn bản liên thông qua bất kỳ quan hệ trong kho (ban hành kèm theo, sửa đổi, bổ sung, "
           "thay thế, bãi bỏ, căn cứ, dẫn chiếu), role `member`."),
-          ("- Văn bản nhiễu (`role: distractor`): văn bản đơn lẻ đã đạt kiểm tra, tối đa 25% kho; ưu tiên loại văn bản "
-          "hiếm rồi văn bản mới. Phần dư bị loại."),
+          ("- Văn bản nhiễu (`role: distractor`): văn bản đơn lẻ đã đạt kiểm tra, tối đa 40% kho; ưu tiên loại văn bản "
+          "hiếm rồi văn bản mới. Phần dư bị loại. Câu hỏi chỉ sinh từ nhóm; văn bản nhiễu tăng độ khó truy xuất theo thiết lập distractor của HotpotQA/MuSiQue."),
           "- Phụ lục và biểu mẫu tách sang `appendix/`, không đưa vào `corpus_flat`.", "",
           (f"Kho: {n - n_distr} văn bản thành viên nhóm + {n_distr} văn bản nhiễu "
           f"({n_distr / max(n, 1):.0%})."), ""]
@@ -148,3 +148,4 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

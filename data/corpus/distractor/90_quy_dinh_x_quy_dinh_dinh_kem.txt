@@ -1,0 +1,124 @@
+BỘ GIÁO DỤC VÀ ĐÀO TẠO
+TRƯỜNG ĐẠI HỌC CẦN THƠ
+
+QUY ĐỊNH
+HƯỚNG DẪN RÀ SOÁT, ĐÁNH GIÁ VÀ CẢI TIẾN CHẤT LƯỢNG CHƯƠNG TRÌNH ĐÀO TẠO CỦA TRƯỜNG ĐẠI HỌC CẦN THƠ
+(Ban hành kèm theo Quyết định số ngày tháng năm 2024 của Hiệu trưởng Trường Đại học Cần Thơ)
+
+Điều 1. Phạm vi điều chỉnh và đối tượng áp dụng
+1. Quy định này quy định việc rà soát, đánh giá, cập nhật, cải tiến và nâng cao chất lượng chương trình đào tạo (CTĐT) các trình độ của giáo dục đại học (GDĐH) của Trường Đại học Cần Thơ (gọi tắt là Trường).
+2. Quy định này áp dụng cho hoạt động bảo đảm chất lượng giáo dục CTĐT các trình độ của GDĐH theo hình thức giáo dục chính quy và thường xuyên.
+Điều 2. Giải thích từ ngữ Trong Quy định này, các từ ngữ dưới đây được hiểu như sau:
+1. Rà soát CTĐT (programme review) là quá trình xem xét lại toàn bộ một cách kỹ lưỡng, bao gồm xem xét, đối chiếu, đánh giá mức độ đáp ứng các quy định về CTĐT của CTĐT được rà soát nhằm phát hiện các tồn tại và đề xuất cải thiện.
+2. Đánh giá chất lượng CTĐT (programme assessment) là việc thu thập, xử lý thông tin, đưa ra những nhận định về hệ thống bảo đảm chất lượng bên trong được xây dựng trên cơ sở các tiêu chuẩn, hướng dẫn và kiểm soát toàn bộ nội dung, các thành phần và các hoạt động liên quan đến CTĐT của cơ sở đào tạo, bao gồm: mục tiêu và chuẩn đầu ra (CĐR) của CTĐT; cấu trúc và nội dung CTĐT; hoạt động dạy và học; đánh giá kết quả học tập; đội ngũ giảng viên, nghiên cứu viên (nếu có); đội ngũ nhân lực và các dịch vụ hỗ trợ người học; cơ sở hạ tầng và trang thiết bị; đầu ra và kết quả đầu ra.
+3. Tự đánh giá (TĐG) chất lượng CTĐT (programme self assessment) là quá trình đơn vị đào tạo dựa trên các tiêu chuẩn đánh giá chất lượng CTĐT, tự xem xét để báo cáo về thực trạng xây dựng và vận hành hệ thống bảo đảm chất lượng bên trong về các vấn đề liên quan thuộc CTĐT để đơn vị đào tạo làm căn cứ tiến hành điều chỉnh các nguồn lực và quá trình thực hiện nhằm đạt tiêu chuẩn chất lượng giáo dục.
+4. Cải tiến CTĐT (programme improvement) là các can thiệp, tác động được lập kế hoạch dựa trên kết quả đánh giá CTĐT nhằm bảo đảm CTĐT, các chính sách và quy định thực hiện CTĐT, chương trình dạy học, đơn vị đào tạo và Trường hoạt động theo định hướng và tạo ra các kết quả đáng mong đợi.
+5. Bản mô tả CTĐT (programme specification) là tài liệu được sử dụng cho nhiều mục đích trong các giai đoạn thiết kế, triển khai, phát triển CTĐT và cung cấp thông tin về CTĐT của đơn vị đào tạo và Trường. Bản mô tả CTĐT có các nội dung chính sau: mục tiêu đào tạo, CĐR, cấu trúc CTĐT, ma trận thể hiện sự đóng góp của các học phần vào việc đạt được CĐR của CTĐT, tóm tắt nội dung chính của các học phần, phương pháp dạy và học, phương pháp đánh giá kết quả học tập, điều kiện tốt nghiệp, ngày tháng ban hành/điều chỉnh bản mô tả CTĐT.
+6. Mục tiêu của CTĐT (programme educational objectives) là các tuyên bố tổng quát mô tả những gì người tốt nghiệp có thể đạt được một thời gian sau khi tốt nghiệp. Các mục tiêu đào tạo được xây dựng theo nhu cầu của các bên liên quan đối với CTĐT và được thể hiện chủ yếu ở kết quả học tập của người học (CĐR).
+7. Giáo dục dựa trên đầu ra (Outcome-Based Education, OBE) là phương thức tiếp cận, xây dựng và vận hành chương trình dựa trên những kiến thức, kỹ năng mà người học sẽ tiếp thu và thể hiện thành công khi tốt nghiệp. OBE chú trọng vào các kết quả học tập, đảm bảo các kiến thức, kỹ năng, mức độ tự chủ và trách nhiệm được xác định rõ ràng và chuyển tải thành CĐR.
+8. CĐR của CTĐT (programme learning outcomes, PLO) là yêu cầu cần đạt về phẩm chất và năng lực của người học sau khi hoàn thành một CTĐT, gồm cả yêu cầu tối thiểu về kiến thức, kỹ năng, mức độ tự chủ và trách nhiệm của người học khi tốt nghiệp.
+9. Triết lý giáo dục (educational philosophy) là quan điểm cốt lõi định hướng mục tiêu giáo dục, nội dung và phương pháp dạy học, vai trò của giảng viên và người học trong hoạt động giáo dục.
+10. Mức độ đạt được CĐR của CTĐT (level of achievement of programme learning outcomes) là mức độ đáp ứng yêu cầu cần đạt về phẩm chất và năng lực của người học sau khi hoàn thành một CTĐT, gồm cả yêu cầu tối thiểu về kiến thức, kỹ năng, mức độ tự chủ và trách nhiệm của người học khi tốt nghiệp.
+11. Phục vụ cộng đồng (community engagement and services) là các hoạt động của đơn vị đào tạo nhằm góp phần vào việc giải quyết những vấn đề cụ thể của cộng đồng, mang lại lợi ích cho xã hội, cho cộng đồng.
+12. Tính hiệu quả của CTĐT (programme efficiency) là khả năng tạo ra kết quả mong đợi của CTĐT, đảm bảo CTĐT hỗ trợ đạt được mục tiêu và chuẩn đầu ra của
+CTĐT.
+13. Chu trình PDCA (PDCA Cycle) là chu trình gồm các bước lập kế hoạch (Plan), thực hiện kế hoạch (Do), kiểm tra kết quả thực hiện (Check) và hành động (Act) để cải thiện việc thực hiện hướng tới cải thiện kết quả thực hiện.
+Điều 3. Nguyên tắc rà soát, đánh giá và cải tiến chất lượng chương trình đào tạo
+1. Rà soát, đánh giá, cập nhật và cải tiến chất lượng CTĐT trên cơ sở quy định của Khung trình độ quốc gia Việt Nam, quy định về chuẩn CTĐT các trình độ của GDĐH, quy định về kiểm định chất lượng CTĐT, hướng dẫn đánh giá chất lượng cấp CTĐT của tổ chức kiểm định chất lượng giáo dục có liên quan, quy định và hướng dẫn của Trường, các quy định hiện hành khác.
+2. CTĐT được rà soát, đánh giá, cập nhật và cải tiến tối thiểu 2 năm 1 lần; chu kỳ đánh giá tổng thể CTĐT tối đa là 05 (năm) năm; quy trình đánh giá tổng thể tương tự với quy trình xây dựng mới CTĐT của Trường.
+3. Rà soát, đánh giá, cập nhật, cải tiến và nâng cao chất lượng CTĐT được thực hiện theo chu trình PDCA.
+4. Bảo đảm minh chứng đối với việc rà soát, đánh giá, cập nhật và cải tiến chất lượng CTĐT.
+5. Xác định rõ thẩm quyền, nhiệm vụ và trách nhiệm của cá nhân, đơn vị tham gia rà soát, đánh giá, cập nhật và cải tiến chất lượng CTĐT.
+6. Việc đánh giá chất lượng CTĐT trước khi khóa đầu tiên tốt nghiệp thực hiện theo quy định về mở ngành đào tạo tại Luật GDĐH phải đáp ứng các yêu cầu theo quy định về chuẩn CTĐT các trình độ của GDĐH.
+Điều 4. Mục tiêu của chương trình đào tạo
+1. Sự thể hiện rõ kỳ vọng của Trường về năng lực và triển vọng nghề nghiệp của người tốt nghiệp CTĐT.
+2. Sự thể hiện định hướng đào tạo: định hướng nghiên cứu, định hướng ứng dụng; sự đáp ứng nhu cầu của nhà tuyển dụng và các bên liên quan khác.
+3. Sự phù hợp và gắn kết với sứ mạng, tầm nhìn, chiến lược phát triển của Trường, nhu cầu của xã hội; sự phù hợp với mục tiêu của GDĐH theo quy định tại Luật GDĐH và mô tả trình độ theo Khung trình độ quốc gia Việt Nam.
+4. Sự đáp ứng quy định hiện hành khác, quy định và hướng dẫn cụ thể cũng như đặc thù liên quan đến mục tiêu của CĐR của Trường.
+Điều 5. Chuẩn đầu ra của chương trình đào tạo
+1. Sự rõ ràng và thiết thực, sự thể hiện kết quả học tập mà người tốt nghiệp cần đạt được về hiểu biết chung và năng lực cốt lõi ở trình độ đào tạo, những yêu cầu riêng của lĩnh vực, ngành đào tạo.
+2. Sự đo lường, đánh giá được theo các cấp độ tư duy làm căn cứ thiết kế, thực hiện và cải tiến nội dung và phương pháp giảng dạy; kiểm tra, đánh giá kết quả học tập và cấp văn bằng cho người học.
+3. Sự nhất quán với mục tiêu của CTĐT, thể hiện được sự đóng góp rõ nét đồng thời phản ánh được những yêu cầu mang tính đại diện cao của nhà tuyển dụng và các bên liên quan khác.
+4. Sự chỉ rõ bậc trình độ cụ thể và đáp ứng CĐR về kiến thức, kỹ năng, mức độ tự chủ và trách nhiệm, năng lực cần thiết theo quy định cho bậc trình độ tương ứng theo Khung trình độ quốc gia Việt Nam.
+5. Sự bảo đảm tính liên thông với chuẩn đầu vào của trình độ đào tạo cao hơn (nếu có), và tạo cơ hội liên thông ngang giữa các chương trình cùng trình độ đào tạo, nhất là giữa các chương trình thuộc cùng nhóm ngành hoặc cùng lĩnh vực.
+6. Sự cụ thể hóa đầy đủ và rõ nét trong CĐR của các học phần và thành phần trong CTĐT, đồng thời được thực hiện một cách có hệ thống qua liên kết giữa các học phần và các thành phần.
+7. Sự đảm bảo tính khả thi, phù hợp với khối lượng chương trình để phần lớn người học đã đáp ứng chuẩn đầu vào có khả năng hoàn thành của CTĐT trong thời gian tiêu chuẩn.
+8. Sự đáp ứng quy định hiện hành khác, quy định và hướng dẫn cụ thể cũng như đặc thù liên quan đến CĐR của CTĐT của Trường.
+Điều 6. Chuẩn đầu vào của chương trình đào tạo
+1. Sự xác định rõ những yêu cầu tối thiểu về trình độ, năng lực, kinh nghiệm phù hợp với từng trình độ, ngành và định hướng đào tạo mà người học cần đáp ứng để có thể học tập thành công và hoàn thành tốt CTĐT.
+2. Sự đáp ứng yêu cầu đối với chuẩn đầu vào của CTĐT đại học và CTĐT chuyên sâu đặc thù trình độ bậc 7, CTĐT thạc sĩ, CTĐT tiến sĩ được quy định.
+3. Sự đáp ứng quy định hiện hành khác, quy định và hướng dẫn cụ thể cũng như đặc thù liên quan đến chuẩn đầu vào của Trường.
+Điều 7. Khối lượng học tập
+1. Sự đáp ứng quy định về khối lượng học tập của CTĐT, của mỗi thành phần hoặc của mỗi học phần trong CTĐT được xác định bằng số tín chỉ.
+2. Sự đáp ứng quy định về khối lượng học tập tối thiểu của một CTĐT (đại học, chuyên sâu đặc thù trình độ bậc 7, thạc sĩ, tiến sĩ) phù hợp với yêu cầu của Khung trình độ quốc gia Việt Nam.
+3. Sự đáp ứng quy định khối lượng học tập tối thiểu đối với các CTĐT song ngành, CTĐT ngành chính - ngành phụ.
+4. Sự đáp ứng quy định hiện hành khác, quy định và hướng dẫn cụ thể cũng như đặc thù liên quan đến khối lượng học tập của Trường.
+Điều 8. Cấu trúc và nội dung chương trình đào tạo
+1. Sự thể hiện rõ vai trò của từng thành phần, học phần, sự liên kết logic và bổ trợ lẫn nhau giữa các thành phần, học phần đảm bảo thực hiện mục tiêu, yêu cầu tổng thể của CTĐT.
+2. Sự thể hiện rõ đặc điểm và yêu cầu chung về chuyên môn, nghề nghiệp trong lĩnh vực, nhóm ngành ở trình độ đào tạo, tạo điều kiện thực hiện liên thông giữa các ngành và trình độ đào tạo; đồng thời thể hiện những đặc điểm và yêu cầu riêng của ngành đào tạo;
+3. Sự quy định rõ những thành phần chính yếu, bắt buộc đối với tất cả người học; đồng thời đưa ra các thành phần bổ trợ, tự chọn để người học lựa chọn học phù hợp với định hướng nghề nghiệp của bản thân;
+4. Sự định hướng cho người học và đảm bảo tính mềm dẻo, tạo điều kiện cho người học xây dựng kế hoạch học tập cá nhân theo tiến độ và trình tự phù hợp với năng lực, điều kiện của bản thân.
+5. Sự bảo đảm mỗi thành phần, học phần của CTĐT có được quy định mục tiêu, yêu cầu đầu vào và đầu ra, số tín chỉ và nội dung, đặc điểm chuyên môn; đóng góp rõ nét trong thực hiện mục tiêu và CĐR của CTĐT.
+6. Sự đáp ứng yêu cầu đối với CTĐT đại học và CTĐT chuyên sâu đặc thù trình độ bậc 7 về giáo dục đại cương bắt buộc; về cấu trúc để thể hiện rõ những thành phần chung và những phần riêng theo từng ngành đối với các CTĐT song ngành, ngành chính
+- ngành phụ, về yêu cầu khối lượng thực tập tối thiểu 8 tín chỉ đối với CTĐT chuyên sâu đặc thù trình độ bậc 7.
+7. Sự đáp ứng yêu cầu đối với CTĐT thạc sĩ về khối lượng nghiên cứu khoa học đối với CTĐT định hướng nghiên cứu, về thực tập và học phần tốt nghiệp đối với CTĐT định hướng ứng dụng.
+8. Sự đáp ứng yêu cầu đối với CTĐT tiến sĩ về tỷ lệ nghiên cứu khoa học và luận án tiến sĩ; số tính chỉ tối đa của các học phần, môn học bắt buộc hoặc tự chọn đối với đầu vào trình độ thạc sĩ; số tín chỉ tối thiểu của các học phần, môn học bắt buộc hoặc tự chọn đối với đầu vào trình độ đại học.
+9. Sự đầy đủ thông tin, cập nhật, phê duyệt và công bố của Bản mô tả CTĐT và đề cương các học phần.
+10. Sự đáp ứng quy định hiện hành khác, quy định và hướng dẫn cụ thể cũng đặc thù liên quan đến cấu trúc và nội dung CTĐT của Trường.
+Điều 9. Phương pháp giảng dạy và đánh giá kết quả học tập
+1. Sự đáp ứng yêu cầu phương pháp giảng dạy được thiết kế theo cách tiếp cận lấy người học làm trung tâm và chủ thể của quá trình đào tạo, thúc đẩy người học phát huy chủ động và nỗ lực tham gia các hoạt động học tập; định hướng hiệu quả để người học đạt được CĐR của mỗi học phần, mỗi thành phần và của cả CTĐT.
+2. Sự đáp ứng yêu cầu đánh giá kết quả học tập của người học phải dựa trên CĐR, phải làm rõ mức độ đạt được của người học theo các cấp độ tư duy quy định trong CĐR của mỗi học phần, mỗi thành phần và CTĐT; dựa trên đánh giá quá trình và đánh giá tổng kết, làm cơ sở để kịp thời điều chỉnh hoạt động giảng dạy và học tập, thúc đẩy nỗ lực và hỗ trợ tiến bộ của người học, cải tiến CTĐT và tổ chức thực hiện CTĐT.
+3. Sự chuyển tải triết lý giáo dục của Trường vào các hoạt động dạy học; sự cải tiến quá trình dạy học để đáp ứng yêu cầu của thị trường lao động và thúc đẩy việc học tập.
+4. Sự đáp ứng quy định hiện hành khác, quy định và hướng dẫn cụ thể cũng như đặc thù liên quan đến phương pháp giảng dạy và đánh giá kết quả học tập của Trường.
+Điều 10. Đội ngũ giảng viên và nhân lực hỗ trợ
+1. Sự đáp ứng quy định tối thiểu về số lượng, cơ cấu, trình độ, năng lực, kinh nghiệm của đội ngũ giảng viên và nhân lực hỗ trợ để tổ chức giảng dạy và hỗ trợ người học nhằm đạt được CĐR của CTĐT.
+2. Sự đáp ứng yêu cầu đối với đội ngũ giảng viên giảng dạy chương trình đại học, giảng dạy CTĐT chuyên sâu đặc thù trình độ bậc 7, chương trình thạc sĩ, chương trình tiến sĩ về trình độ, năng lực nghiên cứu, số lượng, chuyên môn phù hợp, đảm bảo tỷ lệ học viên/nghiên cứu sinh trên một người hướng dẫn.
+3. Sự thực hiện kế hoạch phát triển đội ngũ giảng viên, nghiên cứu viên tham gia CTĐT; sự đo lường và giám sát khối lượng công việc của đội ngũ giảng viên, nghiên cứu viên tham gia CTĐT để cải tiến chất lượng.
+4. Sự đáp ứng yêu cầu cụ thể về đội ngũ giảng viên, về đội ngũ nhân lực hỗ trợ đào tạo của chuẩn chương trình cho các ngành, nhóm ngành tương ứng, chuẩn cơ sở GDĐH, quy định kiểm định chất lượng CTĐT và của quy định và hướng dẫn của Trường.
+Điều 11. Các dịch vụ hỗ trợ người học
+1. Sự đáp ứng yêu cầu xác định chính sách, tiêu chí và quy trình tuyển sinh.
+2. Sự đáp ứng yêu cầu xây dựng, triển khai thực hiện và đánh giá các kế hoạch ngắn hạn và dài hạn đối với dịch vụ hỗ trợ người học (học thuật và phi học thuật).
+3. Sự áp ứng yêu cầu đánh giá, đối sánh và cải tiến chất lượng định kỳ các dịch vụ hỗ trợ người học
+Điều 12. Cơ sở vật chất, công nghệ và học liệu
+1. Sự đáp ứng các yêu cầu tối thiểu về cơ sở hạ tầng, trang thiết bị thực hành, thí nghiệm, công nghệ thông tin, thư viện, học liệu, hệ thống quản lý hỗ trợ học tập, quản lý đào tạo, để giúp người học đạt được CĐR của CTĐT, phù hợp với đặc điểm của từng ngành, nhóm ngành hoặc lĩnh vực đào tạo.
+2. Sự đáp ứng các quy định chuẩn cơ sở GDĐH, quy định kiểm định chất lượng CTĐT, quy định và hướng dẫn cụ thể cũng như đặc thù liên quan đến cơ sở vật chất, công nghệ và học liệu của Trường.
+Điều 13. Đầu ra và kết quả đầu ra Sự đáp ứng yêu cầu xác lập, giám sát và đối sánh các chỉ số để cải tiến đối với tỷ lệ tốt nghiệp, thôi học, thời gian tốt nghiệp trung bình, tỷ lệ việc làm, dữ liệu về mức độ người học đạt CĐR của CTĐT, mức độ hài lòng của các bên liên quan.
+Điều 14. Đánh giá chương trình đào tạo
+1. Sự đánh giá CTĐT dựa trên kết quả đánh giá mức độ đạt CĐR của CTĐT đối với mỗi khoá học và phản hồi của các bên liên quan như nhà sử dụng lao động, người học, giảng viên, tổ chức nghề nghiệp v.v.
+2. Mỗi CĐR của CTĐT được đánh giá tối thiểu hai lần trong chu kỳ đánh giá CTĐT 5 năm.
+3. Việc đánh giá CTĐT làm rõ tính hiệu quả của CTĐT đang thực hiện (đáp ứng so với CĐR và mục tiêu đã xác định; sự thống nhất và gắn kết giữa nội dung chương trình, phương pháp giảng dạy, kiểm tra đánh giá, nguồn tài liệu phục vụ học tập và giảng dạy, các cơ sở vật chất liên quan).
+Điều 15. Đề xuất cập nhật, điều chỉnh, cải tiến và nâng cao chất lượng chương trình đào tạo
+1. Sự đáp ứng yêu cầu đưa ra đề xuất cập nhật, điều chỉnh, cải tiến và nâng cao chất lượng CTĐT sau rà soát, đánh giá CTĐT.
+2. Sự đáp ứng yêu cầu công khai kết quả đánh giá CTĐT trên trang thông tin điện tử của Trường và của đơn vị quản lý đào tạo thuộc trường.
+Điều 16. Nội dung làm cơ sở thực hiện cải tiến, cập nhật và nâng cao chất lượng chương trình đào tạo Các CTĐT phải được thực hiện cải tiến, cập nhật, điều chỉnh và nâng cao chất lượng phải trên cơ sở kết quả của hoạt động rà soát, đánh giá và tập trung vào việc nâng cao khả năng thực hiện các yêu cầu chất lượng.
+Điều 17. Khắc phục tồn tại và thực hiện khuyến nghị Kết quả rà soát, đánh giá thường xuyên, đánh giá tổng thể theo chu kỳ được quy định của CTĐT bao gồm các nội dung cải tiến (các tồn tại) được xác định qua đánh giá thường xuyên, TĐG và các nội dung được khuyến nghị cải tiến qua đánh giá ngoài (ĐGN) được sử dụng để cải tiến, cập nhật, điều chỉnh và nâng cao chất lượng CTĐT.
+Điều 18. Lập và triển khai kế hoạch cải tiến, cập nhật và nâng cao chất lượng chương trình đào tạo
+Căn cứ vào kết quả rà soát, đánh giá thường xuyên hoặc tổng thể theo chu kỳ của CTĐT, đơn vị đào tạo (Trường, Khoa, Viện) lập và triển khai thực hiện kế hoạch cải tiến, cập nhật nâng cao chất lượng CTĐT đối với các hành động khắc phục điểm tồn tại, bao gồm các hành động phát huy các điểm mạnh đã được xác định qua rà soát, đánh giá.
+Điều 19. Công bố chương trình đào tạo Hiệu trưởng Trường quyết định công bố CTĐT mới hoặc CTĐT được điều chỉnh sau khi được cập nhật, điều chỉnh hoặc cải tiến chất lượng.
+Điều 20. Công khai kết quả cải tiến, cập nhật, điều chỉnh và nâng cao chất lượng chương trình đào tạo Kết quả cải tiến, điều chỉnh và nâng cao chất lượng CTĐT được công khai trên trang thông tin điện tử của Trường và của đơn vị quản lý đào tạo thuộc trường.
+Điều 21. Bảo đảm minh chứng hoạt động cải tiến, cập nhật, điều chỉnh và nâng cao chất lượng chương trình đào tạo Các đơn vị đào tạo và các đơn vị chức năng có liên quan khác có trách nhiệm bảo đảm minh chứng cho các hoạt động cải tiến, cập nhật, điều chỉnh và nâng cao chất lượng theo từng CTĐT được phân công quản lý.
+Điều 22. Các bước điều chỉnh chương trình đào tạo trình độ đại học
+1. Việc điều chỉnh CTĐT trình độ đại học được thực hiện theo các bước sau đây: Bước 1. Thành lập các bộ phận điều chỉnh CTĐT. Bước 2. Lập kế hoạch và dự thảo các văn bản hướng dẫn điều chỉnh CTĐT. Bước 3. Họp về chủ trương và kế hoạch điều chỉnh CTĐT. Bước 4. Ban hành kế hoạch điều chỉnh CTĐT và các văn bản chỉ đạo, hướng dẫn điều chỉnh CTĐT. Bước 5. Ban hành văn bản phân công thẩm định điều chỉnh CTĐT. Bước 6. Tập huấn hướng dẫn điều chỉnh CTĐT và đề cương chi tiết học phần. Bước 7. Đánh giá và đề xuất nội dung điều chỉnh CTĐT Bước 8. Xem xét đề xuất điều chỉnh CTĐT Bước 9. Gửi hồ sơ điều chỉnh CTĐT để thẩm định Bước 10. Thẩm định đề xuất điều chỉnh CTĐT Bước 11. Hiệu chỉnh CTĐT theo đề nghị Bước 12. Kiểm tra và xác nhận nội dung hiệu chỉnh CTĐT Bước 13. Gửi hồ sơ điều chỉnh CTĐT đã thẩm định Bước 14. Hoàn chỉnh hồ sơ điều chỉnh CTĐT Bước 15. Phê duyệt CTĐT Bước 16. Công bố và cập nhật CTĐT vào phần mềm quản lý trực tuyến của Trường. Bước 17. Biên soạn đề cương chi tiết học phần. Bước 18. Phê duyệt, công bố đề cương chi tiết học phần Bước 19. Lập kế hoạch và triển khai hoạt động đào tạo.
+2. Trình tự, thủ tục thực hiện cụ thể các bước điều chỉnh CTĐT trình độ đại học theo hướng dẫn của Trường.
+Điều 23. Các bước điều chỉnh chương trình đào tạo trình độ thạc sĩ và tiến sĩ
+1. Việc điều chỉnh CTĐT trình độ thạc sĩ và tiến sĩ được thực hiện theo các bước sau đây: Bước 1. Trình công văn kế hoạch điều chỉnh, xây dựng CTĐT. Bước 2. Triển khai kế hoạch điều chỉnh, xây dựng CTĐT. Bước 3. Triển khai văn bản và hướng dẫn điều chỉnh, xây dựng CTĐT. Bước 4. Giới thiệu nhân sự tham gia các bộ phận điều chỉnh, xây dựng CTĐT. Bước 5. Thành lập các bộ phận điều chỉnh, xây dựng CTĐT. Bước 6. Lấy ý kiến các bên liên quan; đánh giá, điều chỉnh và xây dựng CTĐT. Bước 7. Thành lập bộ phận thẩm định CTĐT. Bước 8. Gửi hồ sơ đến bộ phận thẩm định để thẩm định CTĐT. Bước 9. Thẩm định CTĐT. Bước 10. Chỉnh sửa CTĐT theo đề nghị của bộ phận thẩm định CTĐT. Bước 11. Kiểm tra, hoàn chỉnh hồ sơ CTĐT. Bước 12. Thông qua Thường trực Hội đồng KH&ĐT hồ sơ CTĐT. Bước 13. Quyết định ban hành CTĐT. Bước 14. Công bố và cập nhật CTĐT đã xây dựng mới và hệ thống quản lý của Trường; phát hành CTĐT về đơn vị đào tạo và đơn vị có liên quan. Bước 15. Biên soạn đề cương chi tiết học phần; Bước 16. Phê duyệt, công bố đề cương chi tiết học phần Bước 17. Lập kế hoạch và triển khai hoạt động đào tạo.
+2. Trình tự, thủ tục thực hiện cụ thể các bước điều chỉnh CTĐT trình độ thạc sĩ và tiến sĩ theo hướng dẫn của Trường.
+Điều 24. Các bước tự đánh giá chương trình đào tạo tổng thể theo chu kỳ kiểm định chất lượng.
+1. Việc TĐG CTĐT được thực hiện theo các bước sau đây: Bước 1. Thành lập hội đồng tự đánh giá. Bước 2. Lập kế hoạch TĐG. Bước 3. Thu thập, phân tích và xử lý thông tin, minh chứng. Bước 4. Tự đánh giá mức đạt của các tiêu chí. Bước 5. Viết báo cáo tự đánh giá. Bước 6. Lưu trữ và sử dụng báo cáo TĐG. Bước 7. Triển khai các hoạt động sau khi hoàn thành báo cáo TĐG.
+2. Trình tự, thủ tục thực hiện cụ thể TĐG CTĐT theo hướng dẫn của Trường.
+Điều 25. Các bước cải tiến và nâng cao chất lượng chương trình đào tạo sau đánh giá
+1. Việc TĐG CTĐT được thực hiện theo các bước sau đây: Bước 1. Lập kế hoạch cải tiến, nâng cao chất lượng CTĐT (căn cứ vào kết quả đánh giá). Bước 2. Xem xét và phê duyệt kế hoạch cải tiến, nâng cao chất lượng CTĐT. Bước 3. Thực hiện kế hoạch cải tiến, nâng cao chất lượng CTĐT và theo dõi, hỗ trợ, chỉ đạo thực hiện. Bước 4. Báo cáo và phê duyệt kết quả cải tiến, nâng cao chất lượng CTĐT. Bước 5. Công bố kết quả cải tiến, nâng cao chất lượng CTĐT được phê duyệt.
+2. Trình tự, thủ tục thực hiện cụ thể cải tiến, nâng cao chất lượng CTĐT theo hướng dẫn của Trường.
+Điều 26. Chỉ đạo, điều hành và thực hiện rà soát, đánh giá, cập nhật, điều chỉnh, cải tiến và nâng cao chất lượng chương trình đào tạo
+1. Hiệu trưởng chỉ đạo, điều hành công tác tổ chức và hoạt động rà soát, đánh giá, cập nhật, điều chỉnh và cải tiến chất lượng CTĐT; kiểm tra và giải quyết các vướng mắc, phát sinh trong qua trình thực hiện các quy định và kế hoạch tổ chức và thực hiện.
+2. Hội đồng Khoa học và Đào tạo cấp trường và cấp đơn vị đào tạo trực thuộc trường tư vấn cho Hiệu trưởng và trưởng đơn vị đào tạo về báo cáo rà soát, đánh giá và kết quả cải tiến, cập nhật và điều chỉnh và nâng cao chất lượng CTĐT.
+3. Phòng Đào tạo, Khoa Sau đại học, Trung tâm Liên kết đào tạo, trong phạm vi chức năng và nhiệm vụ được giao, tham mưu, giúp Hiệu trưởng quy định, lập và triển khai kế hoạch, hướng dẫn rà soát, đánh giá, cải tiến, cập nhật, điều chỉnh và nâng cao chất lượng CTĐT định kỳ.
+4. Trung tâm Quản lý chất lượng, trong phạm vi chức năng và nhiệm vụ được giao, tham mưu, giúp Hiệu trưởng quy định, lập và triển khai kế hoạch, hướng dẫn đánh giá, cải tiến CTĐT theo chu kỳ kiểm định chất lượng; tư vấn, theo dõi và hỗ trợ các đơn vị quản lý đào tạo, các đơn vị đào tạo trong quá trình thực hiện rà soát, đánh giá, cải tiến, cập nhật, điều chỉnh và nâng cao chất lượng CTĐT.
+5. Đơn vị đào tạo (Trường, Khoa, Viện) thực hiện rà soát, đánh giá CTĐT các trình độ theo quy định, kế hoạch và hướng dẫn của Trường; lập và triển khai thực hiện cải tiến, cập nhật, điều chỉnh và nâng cao chất lượng CTĐT sau rà soát, đánh giá.
+6. Các cá nhân, đơn vị và bộ phận liên quan khác, trong phạm vi quản lý và nhiệm vụ được giao, có trách nhiệm tham gia và hỗ trợ thực hiện việc rà soát, đánh giá, cải tiến, cập nhật và điều chỉnh CTĐT.
+Điều 27. Lưu trữ hồ sơ rà soát, đánh giá, cập nhật, điều chỉnh và cải tiến chất lượng chương trình đào tạo
+1. Các đơn vị tham gia rà soát, đánh giá và cải tiến CTĐT có trách nhiệm lưu trữ hồ sơ có liên quan đến tổ chức và hoạt động rà soát, đánh giá và cải tiến, các báo cáo và các minh chứng liên quan rà soát, đánh giá và cải tiến CTĐT.
+2. Đơn vị đào tạo bảo quản hồ sơ rà soát, đánh giá và cải tiến và các sản phẩm liên quan đến cải tiến CTĐT theo từng CTĐT phục vụ cho công tác kiểm định chất lượng CTĐT.
+Điều 28. Kinh phí thực hiện
+1. Kinh phí tổ chức và hoạt động rà soát, đánh giá, cập nhật, điều chỉnh và cải tiến CTĐT được dự trù trên cơ sở kế hoạch thực hiện rà soát, đánh giá, cập nhật, điều chỉnh và cải tiến chất lượng CTĐT được Hiệu trưởng phê duyệt.
+2. Phòng Tài chính hướng dẫn các cá nhân, đơn vị về lập dự trù kinh phí và thực hiện thủ tục thanh toán./.

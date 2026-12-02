@@ -67,6 +67,13 @@ def test_pdf_mostly_empty_pages_is_rejected(tmp_path):
     assert not res.ok
 
 
+def test_single_page_below_300_characters_is_rejected():
+    page = "TRƯỜNG ĐẠI HỌC ABC\nSố: 1/QĐ-A\nHà Nội, ngày 1 tháng 1 năm 2023\nQUYẾT ĐỊNH\n" + "Quy định đào tạo. " * 8
+    result = ctl.check_text([page])
+    assert not result.ok
+    assert any("ký tự/trang" in reason for reason in result.reasons)
+
+
 def test_tcvn3_garbled_text_is_rejected():
     garbled = ("Tr¬êng §¹i häc C«ng nghiÖp Hµ Néi ®µo t¹o ngµnh c¬ khÝ vµ ®iÖn tö ¸p dông cho sinh viªn " * 12)
     res = ctl.check_text(["Sè: 12/Q§-§HCN\n" + garbled] * 3)

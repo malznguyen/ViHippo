@@ -5,7 +5,7 @@ Quy tắc (đã được học viên duyệt):
     ban hành kèm theo, sửa đổi, bổ sung, thay thế, bãi bỏ, căn cứ, dẫn chiếu. Chỉ tính văn bản có trong kho.
   - Nhóm hợp lệ = thành phần liên thông có ≥ --min-size văn bản (mặc định 3). Văn bản trong nhóm có role "member".
   - Văn bản còn lại (đơn lẻ hoặc thành phần nhỏ) đã đạt kiểm tra có thể làm văn bản nhiễu, role "distractor", tối đa
-    --max-distractor-ratio của toàn kho (mặc định 25%); ưu tiên loại văn bản hiếm, rồi văn bản mới. Phần dư bị loại.
+    --max-distractor-ratio của toàn kho (mặc định 40%); ưu tiên loại văn bản hiếm, rồi văn bản mới. Phần dư bị loại.
 Dùng regex riêng của script này (không dùng vihippo); đồ thị tham chiếu được lập riêng bằng refgraph_extract.py.
 """
 from __future__ import annotations
@@ -111,12 +111,17 @@ def move_files(r: dict, old: str, new: str) -> None:
         dst = Path(*parts)
         dst.parent.mkdir(parents=True, exist_ok=True)
         if src.exists() and src != dst:
-            shutil.move(str(src), str(dst))
+            # Một tệp gốc có thể sinh cả quyết định lẫn quy chế; giữ bản gốc
+            # cho các bản ghi khác khi hai văn bản chuyển sang nhóm khác nhau.
+            if fld == "raw_path":
+                shutil.copy2(src, dst)
+            else:
+                shutil.move(str(src), str(dst))
         r[fld] = dst.as_posix()
 
 
 def drop_files(r: dict) -> None:
-    for p in (r["txt_path"], r.get("appendix_path"), r["raw_path"]):
+    for p in (r["txt_path"], r.get("appendix_path")):
         if p and Path(p).exists():
             Path(p).unlink()
 
@@ -125,7 +130,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--data", type=Path, default=Path("data"))
     ap.add_argument("--min-size", type=int, default=3)
-    ap.add_argument("--max-distractor-ratio", type=float, default=0.25)
+    ap.add_argument("--max-distractor-ratio", type=float, default=0.40)
     ap.add_argument("--pool", default="pool")
     a = ap.parse_args(argv)
     mpath, rpath = a.data / "corpus_manifest.jsonl", a.data / "corpus_rejected.jsonl"
@@ -188,3 +193,4 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
