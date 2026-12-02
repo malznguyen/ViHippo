@@ -6,3 +6,6 @@ __pycache__/
 .ruff_cache/
 outputs/
 third_party/
+data/corpus_raw/
+data/corpus_cache/
+data/corpus_flat/
