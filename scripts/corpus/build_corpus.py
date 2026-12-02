@@ -32,8 +32,9 @@ LOAI_NAME = {"QUYẾT ĐỊNH": "Quyết định", "QUY CHẾ": "Quy chế", "QU
              "KẾ HOẠCH": "Kế hoạch", "THÔNG BÁO": "Thông báo", "CÔNG VĂN": "Công văn"}
 RE_SO = re.compile(r"^Số:\s*(\S+)", re.MULTILINE)
 RE_NGAY = re.compile(r"ngày (\d{1,2}) tháng (\d{1,2}) năm (\d{4})")
-RE_KEM = re.compile(r"Ban hành kèm theo Quyết định số:?\s+(\S+?) ngày (\d{1,2})/(\d{1,2})/(\d{4})")
-RE_KEM_BLANK = re.compile(r"\(Ban hành kèm theo Quyết định số:?\s*(/[\w\-Đ]+)\s+ngày\s*(\d{1,2})?\s*"
+RE_KEM = re.compile(r"Ban hành\s+(?:kèm\s+)?theo Quyết định số:?\s+(\S+?) ngày (\d{1,2})/(\d{1,2})/(\d{4})",
+                    re.IGNORECASE)
+RE_KEM_BLANK = re.compile(r"\(Ban hành\s+(?:kèm\s+)?theo Quyết định số:?\s*(/[\w\-Đ]+)\s+ngày\s*(\d{1,2})?\s*"
                            r"tháng\s*(\d{1,2})?\s*năm\s*(\d{4})", re.IGNORECASE)
 RE_HL = re.compile(r"có hiệu lực(?: thi hành)?(?: kể)? từ ngày (\d{1,2})/(\d{1,2})/(\d{4})")
 RE_HL_KY = re.compile(r"có hiệu lực (?:kể )?từ ngày ký")

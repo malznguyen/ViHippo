@@ -23,8 +23,8 @@ RE_REPLACE = re.compile(r"(thay thế|bãi bỏ)(?: cho)?\s+" + KIND_WORD + r"\s
                         + r"(?:\s+ngày\s+\d{1,2}(?:\s+tháng\s+\d{1,2}\s+năm|/\d{1,2}/)\s*\d{4})?", re.IGNORECASE)
 RE_AMEND = re.compile(r"(Sửa đổi, bổ sung|Sửa đổi|Bổ sung|Bãi bỏ)\s+((?:điểm\s+\w\s+)?(?:khoản\s+[\d, và]+\s+)?"
                       r"(?:Điều\s+\d+(?:\s*,\s*\d+)*)|một số điều|một số nội dung)", re.IGNORECASE)
-RE_KEM = re.compile(r"\(Ban hành kèm theo Quyết định số:?\s+" + SO + r"[^\n)]*\)?")
-RE_KEM_BLANK = re.compile(r"\(Ban hành kèm theo Quyết định số:?\s*/[\w\-Đ]+[^\n)]*\)?", re.IGNORECASE)
+RE_KEM = re.compile(r"\(Ban hành\s+(?:kèm\s+)?theo Quyết định số:?\s+" + SO + r"[^\n)]*\)?", re.IGNORECASE)
+RE_KEM_BLANK = re.compile(r"\(Ban hành\s+(?:kèm\s+)?theo Quyết định số:?\s*/[\w\-Đ]+[^\n)]*\)?", re.IGNORECASE)
 RE_TITLE_KEM = re.compile(r"ban hành kèm theo Quyết định số\s+" + SO, re.IGNORECASE)
 QPPL_SO = re.compile(r"/(?:TT|NĐ|NQ|UBTVQH|PL|QH|L)\b|/TT-|/NĐ-CP|/QH\d*|/NQ-|TTLT|/VBHN", re.IGNORECASE)
 QPPL_KIND = {"Thông tư", "Nghị định", "Nghị quyết", "Luật", "Pháp lệnh"}

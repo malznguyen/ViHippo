@@ -224,7 +224,7 @@ def _drop_headings(body: list[str]) -> list[str]:
 def split_attached(lines: list[str]) -> list[list[str]]:
     """Quyết định kèm quy chế/quy định trong cùng một tệp: tách thành [quyết định, văn bản ban hành kèm theo]."""
     for i, l in enumerate(lines):
-        if i > 12 and l.startswith("(Ban hành kèm theo"):
+        if i > 12 and re.match(r"^\(Ban hành\s+(?:kèm\s+)?theo\b", l, re.IGNORECASE):
             for j in range(i - 1, max(i - 6, 0), -1):
                 if lines[j] in LOAI_VB and lines[j] != "QUYẾT ĐỊNH":
                     agency = next((x for x in lines[:3] if x not in LOAI_VB and not x.startswith("BỘ ")), "")

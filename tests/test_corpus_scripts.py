@@ -598,6 +598,9 @@ def test_blank_attached_number_uses_verified_parent_without_changing_evidence():
     primary = {"so_ky_hieu": "3416/QĐ-A", "ngay_ban_hanh": "2021-11-02"}
     assert build_corpus.attached_metadata_from_primary(meta, text, primary)
     assert meta["kem_theo_so"] == "3416/QĐ-A" and "3416/QĐ-A" not in text
+    variant = text.replace("Ban hành kèm theo", "Ban hành theo")
+    assert build_corpus.attached_metadata_from_primary(build_corpus.meta_from_text(variant), variant, primary)
+    assert ctl.RE_KEM_THEO.search(variant)
     mismatch = build_corpus.meta_from_text(text)
     assert not build_corpus.attached_metadata_from_primary(mismatch, text, {**primary, "ngay_ban_hanh": "2022-01-01"})
     partial = text.replace("ngày tháng năm 2021", "ngày tháng 11 năm 2021")
@@ -614,3 +617,15 @@ def test_blank_attached_number_uses_verified_parent_without_changing_evidence():
     relations, _ = refgraph_extract.extract(man, texts)
     edge = next(r for r in relations if r["src_doc_key"] == "attached" and r["kind"] == "ban_hanh_kem_theo")
     assert edge["dst_doc_key"] == "decision" and edge["evidence"] in text
+
+
+def test_decision_splits_attached_regulation_written_ban_hanh_theo():
+    raw = ["ĐẠI HỌC ABC", "Số: 1/QĐ-A", "Hà Nội, ngày 1 tháng 1 năm 2023", "QUYẾT ĐỊNH", "Ban hành quy định",
+           "GIÁM ĐỐC", *[f"Căn cứ văn bản số {n}/QĐ-A;" for n in range(2, 9)], "QUYẾT ĐỊNH:",
+           "Điều 1. Ban hành quy định.", "Điều 2. Hiệu lực.", "QUY ĐỊNH", "Về quản lý hoạt động",
+           "(Ban hành theo Quyết định số: /QĐ-A ngày tháng năm 2023 của Giám đốc)",
+           "Điều 1. Phạm vi", "1. Nội dung quy định."]
+    parts = convert.to_corpus_texts_ex(raw)
+    assert len(parts) == 2
+    assert "(Ban hành theo Quyết định số: /QĐ-A" in parts[1][0]
+    assert "Điều 1. Phạm vi" in parts[1][0]

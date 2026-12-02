@@ -28,7 +28,7 @@ RE_NGAY = re.compile(
 REASON_NO_SO = "thiếu dòng 'Số: ...' (bản dự thảo hoặc chưa ký số)"
 REASON_NO_DATE = "thiếu ngày ban hành đầy đủ (bản dự thảo)"
 REASON_DRAFT = "bản dự thảo (có chữ DỰ THẢO)"
-RE_KEM_THEO = re.compile(r"\((?:[Bb]an hành )?[Kk]èm theo")
+RE_KEM_THEO = re.compile(r"\((?:ban hành\s+(?:kèm\s+)?theo|kèm theo)\b", re.IGNORECASE)
 
 
 @dataclass
