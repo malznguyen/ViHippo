@@ -105,3 +105,5 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Khoa Công nghệ thông tin Văn Hiến: 6 tệp khảo sát chưa đạt vì thiếu ngày ban hành hoặc thiếu đầy đủ thể thức; ngày đăng bài không được dùng để đoán ngày ký. Một số trang phản hồi quá chậm nên dừng thăm dò nhánh đó.
 
 - Văn Hiến – thông báo tốt nghiệp: xét 5 tệp đạt thể thức; sau gom nhóm tổng tăng từ 191 lên 193, một văn bản mới nối nhóm và 3 ứng viên vượt trần nhiễu.
+
+- Kiểm tra lại 4 tệp có nguồn bổ sung số/ngày đã lưu cache; ba văn bản tạm qua thể thức nhưng sau gom nhóm không làm tăng tổng vì trần nhiễu. Không mở URL mới ở các nguồn hạn chế.
