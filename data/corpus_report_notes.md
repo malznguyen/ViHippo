@@ -65,6 +65,7 @@ Tỉ lệ theo tệp sau kiểm tra loại, thể thức và sàng lọc dữ li
 | Văn Hiến – thông báo đào tạo | 22/23 | 21 | 4 phút 14 giây | khoảng 298 |
 | Văn Hiến – lưu trữ đào tạo | 19/21 | 19 | 3 phút 49 giây | khoảng 299 |
 | Văn Hiến – lưu trữ khảo thí | 24/24 | 23 | 2 phút 55 giây | khoảng 473 |
+| Văn Hiến – lưu trữ học vụ | 3/4 | 3 | 1 phút 44 giây | khoảng 104 |
 | IUH – thông báo chính | 0/12 | 0 | 1 phút 26 giây | 0 |
 | IUH – các lượt trước | 10/14 văn bản qua kiểm tra | xem thống kê cơ quan hiện tại | không ghi thời gian | không xác định |
 
@@ -83,3 +84,5 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - IUH – thông báo chính: đo từ 17:59:51 đến 18:01:17 giờ Việt Nam, 12 tệp đều là ảnh quét, không OCR. Hai bài HTML sau đại học dẫn chiếu quy chế 1533/QĐ-ĐHCN nhưng không có đủ loại, Số và ngày, nên không nhận.
 
 - Văn Hiến – lưu trữ khảo thí: đo 18:02:24–18:05:19 giờ Việt Nam, xét 25 bài và 24 tệp có lớp chữ; một tệp bị loại vì nội dung tệp không khớp tiêu đề trang công bố. Dữ liệu phân trang đã có sẵn cache.
+
+- Văn Hiến – lưu trữ học vụ: đo 18:07:52–18:09:36 giờ Việt Nam, khảo sát 21 bài, 3/4 tệp được giữ; tệp còn lại thiếu số/ngày kiểm chứng.

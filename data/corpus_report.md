@@ -1,34 +1,34 @@
 # Báo cáo thu thập kho văn bản hành chính thật
 
-Ngày tham chiếu: 2026-12-02. Tổng: **171 văn bản đạt**, 11 nhóm, 639 lượt xử lý bị từ chối.
+Ngày tham chiếu: 2026-12-02. Tổng: **174 văn bản đạt**, 11 nhóm, 640 lượt xử lý bị từ chối.
 
 ## So sánh theo định dạng
 
 | Chỉ số | Chỉ DOCX/PDF | Kể cả HTML + DOC chuyển đổi |
 |---|---|---|
-| Văn bản | 171 | 171 |
-| Đoạn theo load_corpus | 3862 | 3862 |
+| Văn bản | 174 | 174 |
+| Đoạn theo load_corpus | 3874 | 3874 |
 | Nhóm | 11 | 11 |
 | Nhóm có quan hệ thay đổi hiệu lực | 4 | 4 |
 | Nhóm có chuỗi ≥ 3 văn bản | 6 | 6 |
 | Văn bản chịu ảnh hưởng hiệu lực | 7 | 7 |
-| Văn bản nhiễu | 63/171 (36.8%) | 63/171 (36.8%) |
-| Loại văn bản | Thông báo: 81 (47.4%); Quyết định: 46 (26.9%); Quy định: 21 (12.3%); Quy chế: 20 (11.7%); Hướng dẫn: 3 (1.8%); Kế hoạch: 0 (0.0%); Công văn: 0 (0.0%) | Thông báo: 81 (47.4%); Quyết định: 46 (26.9%); Quy định: 21 (12.3%); Quy chế: 20 (11.7%); Hướng dẫn: 3 (1.8%); Kế hoạch: 0 (0.0%); Công văn: 0 (0.0%) |
-| Cơ quan | Trường Đại học Văn Hiến: 78 (45.6%); Đại học Huế: 53 (31.0%); Đại học Công nghiệp TP.HCM: 8 (4.7%); Đại học Quốc gia Hà Nội: 7 (4.1%); Trường Đại học Nha Trang: 6 (3.5%); Đại học Văn Hiến: 6 (3.5%); Trường Đại học Cần Thơ: 4 (2.3%); Đại học Sư phạm Hà Nội 2: 3 (1.8%); Trường Đại học Khoa học, Đại học Huế: 2 (1.2%); Thủ tướng Chính phủ: 2 (1.2%); Trường Đại học Công nghệ Thông tin: 1 (0.6%); Đại học Bách khoa Hà Nội: 1 (0.6%) | Trường Đại học Văn Hiến: 78 (45.6%); Đại học Huế: 53 (31.0%); Đại học Công nghiệp TP.HCM: 8 (4.7%); Đại học Quốc gia Hà Nội: 7 (4.1%); Trường Đại học Nha Trang: 6 (3.5%); Đại học Văn Hiến: 6 (3.5%); Trường Đại học Cần Thơ: 4 (2.3%); Đại học Sư phạm Hà Nội 2: 3 (1.8%); Trường Đại học Khoa học, Đại học Huế: 2 (1.2%); Thủ tướng Chính phủ: 2 (1.2%); Trường Đại học Công nghệ Thông tin: 1 (0.6%); Đại học Bách khoa Hà Nội: 1 (0.6%) |
+| Văn bản nhiễu | 66/174 (37.9%) | 66/174 (37.9%) |
+| Loại văn bản | Thông báo: 84 (48.3%); Quyết định: 46 (26.4%); Quy định: 21 (12.1%); Quy chế: 20 (11.5%); Hướng dẫn: 3 (1.7%); Kế hoạch: 0 (0.0%); Công văn: 0 (0.0%) | Thông báo: 84 (48.3%); Quyết định: 46 (26.4%); Quy định: 21 (12.1%); Quy chế: 20 (11.5%); Hướng dẫn: 3 (1.7%); Kế hoạch: 0 (0.0%); Công văn: 0 (0.0%) |
+| Cơ quan | Trường Đại học Văn Hiến: 81 (46.6%); Đại học Huế: 53 (30.5%); Đại học Công nghiệp TP.HCM: 8 (4.6%); Đại học Quốc gia Hà Nội: 7 (4.0%); Trường Đại học Nha Trang: 6 (3.4%); Đại học Văn Hiến: 6 (3.4%); Trường Đại học Cần Thơ: 4 (2.3%); Đại học Sư phạm Hà Nội 2: 3 (1.7%); Trường Đại học Khoa học, Đại học Huế: 2 (1.1%); Thủ tướng Chính phủ: 2 (1.1%); Trường Đại học Công nghệ Thông tin: 1 (0.6%); Đại học Bách khoa Hà Nội: 1 (0.6%) | Trường Đại học Văn Hiến: 81 (46.6%); Đại học Huế: 53 (30.5%); Đại học Công nghiệp TP.HCM: 8 (4.6%); Đại học Quốc gia Hà Nội: 7 (4.0%); Trường Đại học Nha Trang: 6 (3.4%); Đại học Văn Hiến: 6 (3.4%); Trường Đại học Cần Thơ: 4 (2.3%); Đại học Sư phạm Hà Nội 2: 3 (1.7%); Trường Đại học Khoa học, Đại học Huế: 2 (1.1%); Thủ tướng Chính phủ: 2 (1.1%); Trường Đại học Công nghệ Thông tin: 1 (0.6%); Đại học Bách khoa Hà Nội: 1 (0.6%) |
 
 Các quan hệ tham chiếu là ứng viên chưa kiểm thủ công. Số chịu ảnh hưởng đếm văn bản, không đếm riêng từng khoản; chuỗi ≥ 3 có thể gồm các quan hệ dẫn chiếu hoặc căn cứ.
 
-Định dạng trong cột tổng: pdf: 170 (99.4%); docx: 1 (0.6%).
+Định dạng trong cột tổng: pdf: 173 (99.4%); docx: 1 (0.6%).
 
 ## Khoảng cách tới mục tiêu
 
-- Văn bản: còn thiếu ít nhất 79 để đạt ngưỡng 250; vượt ngưỡng 320 là 0.
+- Văn bản: còn thiếu ít nhất 76 để đạt ngưỡng 250; vượt ngưỡng 320 là 0.
 - Nhóm: còn thiếu ít nhất 9 để đạt 20 nhóm.
 - Nhóm có quan hệ thay đổi hiệu lực: còn thiếu ít nhất 6 để đạt 10 nhóm.
 - Văn bản chịu ảnh hưởng hiệu lực: còn thiếu ít nhất 23 để đạt 30.
 - Nhóm có chuỗi ≥ 3 văn bản: còn thiếu 9 so với mốc tham khảo 15.
 - Loại chưa có: Kế hoạch, Công văn.
-- Cân bằng loại: cần thêm ít nhất 32 văn bản thuộc loại khác để loại phổ biến nhất không vượt 40%, nếu số của loại đó không tăng.
+- Cân bằng loại: cần thêm ít nhất 36 văn bản thuộc loại khác để loại phổ biến nhất không vượt 40%, nếu số của loại đó không tăng.
 
 ## Quy tắc thu thập và gom nhóm (cho mục 3.1.1)
 
@@ -38,23 +38,23 @@ Các quan hệ tham chiếu là ứng viên chưa kiểm thủ công. Số chị
 - Văn bản nhiễu (`role: distractor`): văn bản đơn lẻ đã đạt kiểm tra, tối đa 40% kho; ưu tiên loại văn bản hiếm rồi văn bản mới. Phần dư bị loại. Câu hỏi chỉ sinh từ nhóm; văn bản nhiễu tăng độ khó truy xuất theo thiết lập distractor của HotpotQA/MuSiQue.
 - Phụ lục và biểu mẫu tách sang `appendix/`, không đưa vào `corpus_flat`.
 
-Kho: 108 văn bản thành viên nhóm + 63 văn bản nhiễu (37%).
+Kho: 108 văn bản thành viên nhóm + 66 văn bản nhiễu (38%).
 
 ## Theo loại văn bản
 
 | loại | số văn bản | tỉ lệ |
 |---|---|---|
-| Thông báo | 81 | 47% |
-| Quyết định | 46 | 27% |
+| Thông báo | 84 | 48% |
+| Quyết định | 46 | 26% |
 | Quy định | 21 | 12% |
-| Quy chế | 20 | 12% |
+| Quy chế | 20 | 11% |
 | Hướng dẫn | 3 | 2% |
 
 ## Theo cơ quan ban hành
 
 | cơ quan | số văn bản |
 |---|---|
-| Trường Đại học Văn Hiến | 78 |
+| Trường Đại học Văn Hiến | 81 |
 | Đại học Huế | 53 |
 | Đại học Công nghiệp TP.HCM | 8 |
 | Đại học Quốc gia Hà Nội | 7 |
@@ -71,7 +71,7 @@ Kho: 108 văn bản thành viên nhóm + 63 văn bản nhiễu (37%).
 
 | tên miền | số văn bản |
 |---|---|
-| edu.vn | 96 |
+| edu.vn | 99 |
 | hueuni.edu.vn | 50 |
 | iuh.edu.vn | 8 |
 | ntu.edu.vn | 6 |
@@ -88,7 +88,7 @@ Mẫu là các URL đã xử lý, không phải mẫu ngẫu nhiên. Một tệp
 | tên miền | tệp có phần được giữ | tệp đã xử lý | tỉ lệ |
 |---|---|---|---|
 | hueuni.edu.vn | 44 | 353 | 12.5% |
-| vhu.edu.vn | 82 | 92 | 89.1% |
+| vhu.edu.vn | 85 | 96 | 88.5% |
 | ctu.edu.vn | 4 | 70 | 5.7% |
 | ntu.edu.vn | 5 | 70 | 7.1% |
 | tnu.edu.vn | 0 | 46 | 0.0% |
@@ -110,9 +110,10 @@ Mẫu là các URL đã xử lý, không phải mẫu ngẫu nhiên. Một tệp
 | năm | số văn bản |
 |---|---|
 | 2013 | 2 |
-| 2017 | 2 |
+| 2017 | 3 |
 | 2019 | 2 |
-| 2021 | 17 |
+| 2020 | 1 |
+| 2021 | 18 |
 | 2022 | 18 |
 | 2023 | 22 |
 | 2024 | 18 |
@@ -157,7 +158,7 @@ Một tệp có thể sinh nhiều văn bản; một phần bị từ chối tro
 | lý do | số lượt |
 |---|---|
 | ảnh quét | 389 |
-| bản chưa ghi số/ngày (không có nguồn bổ sung) | 109 |
+| bản chưa ghi số/ngày (không có nguồn bổ sung) | 110 |
 | cô lập (không thuộc nhóm ≥ 3) | 64 |
 | dữ liệu cá nhân | 37 |
 | khác | 23 |
@@ -169,7 +170,7 @@ Một tệp có thể sinh nhiều văn bản; một phần bị từ chối tro
 
 | nguồn | số văn bản |
 |---|---|
-| file | 134 |
+| file | 137 |
 | listing_page | 37 |
 
 - Văn bản có phụ lục tách riêng: 21; văn bản có trang ảnh bị bỏ (missing_pages): 7.
@@ -249,6 +250,7 @@ Tỉ lệ theo tệp sau kiểm tra loại, thể thức và sàng lọc dữ li
 | Văn Hiến – thông báo đào tạo | 22/23 | 21 | 4 phút 14 giây | khoảng 298 |
 | Văn Hiến – lưu trữ đào tạo | 19/21 | 19 | 3 phút 49 giây | khoảng 299 |
 | Văn Hiến – lưu trữ khảo thí | 24/24 | 23 | 2 phút 55 giây | khoảng 473 |
+| Văn Hiến – lưu trữ học vụ | 3/4 | 3 | 1 phút 44 giây | khoảng 104 |
 | IUH – thông báo chính | 0/12 | 0 | 1 phút 26 giây | 0 |
 | IUH – các lượt trước | 10/14 văn bản qua kiểm tra | xem thống kê cơ quan hiện tại | không ghi thời gian | không xác định |
 
@@ -267,4 +269,6 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - IUH – thông báo chính: đo từ 17:59:51 đến 18:01:17 giờ Việt Nam, 12 tệp đều là ảnh quét, không OCR. Hai bài HTML sau đại học dẫn chiếu quy chế 1533/QĐ-ĐHCN nhưng không có đủ loại, Số và ngày, nên không nhận.
 
 - Văn Hiến – lưu trữ khảo thí: đo 18:02:24–18:05:19 giờ Việt Nam, xét 25 bài và 24 tệp có lớp chữ; một tệp bị loại vì nội dung tệp không khớp tiêu đề trang công bố. Dữ liệu phân trang đã có sẵn cache.
+
+- Văn Hiến – lưu trữ học vụ: đo 18:07:52–18:09:36 giờ Việt Nam, khảo sát 21 bài, 3/4 tệp được giữ; tệp còn lại thiếu số/ngày kiểm chứng.
 
