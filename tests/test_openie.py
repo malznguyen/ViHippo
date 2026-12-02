@@ -55,3 +55,8 @@ def test_retry_bypasses_cache_and_exhaustion_is_recorded(tmp_path):
     wrapper2.save_failures()
     assert json.loads((tmp_path / "openie_failures.json").read_text(encoding="utf-8"))["count"] == 1
     assert llm2.retry_count == 2
+
+
+def test_truncated_entity_object_is_not_accepted_as_bare_array():
+    with pytest.raises(ValueError):
+        parse_response('{"entities": ["x"]', "ner")

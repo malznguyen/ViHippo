@@ -62,7 +62,7 @@ def test_explain_matches_new_variants_when_indexes_exist():
     from vihippo.corpus import load_corpus
     from vihippo.eval.runner import build_retrievers
 
-    profiles = ("orig", "v2", "v2-fixed/sentence-v1")
+    profiles = ("orig", "v2/idempotent-v1", "v2-fixed/sentence-v1")
     if any(not list((C.OUTPUT_DIR / profile).rglob("openie_state.json")) for profile in profiles):
         pytest.skip("new profile indexes are not present")
     C.load_env()
@@ -84,7 +84,7 @@ def test_uniform_weights_change_demo_ppr():
     from vihippo.eval.runner import build_retrievers
     from vihippo.retrievers.hippo import retrieve_pipeline
 
-    if not list((C.OUTPUT_DIR / "v2").glob("*/openie_state.json")):
+    if not list((C.OUTPUT_DIR / "v2/idempotent-v1").glob("*/openie_state.json")):
         pytest.skip("v2 index is not present")
     C.load_env()
     corpus = load_corpus(C.DEMO_CORPUS_DIR, reference_date=C.REFERENCE_DATE)

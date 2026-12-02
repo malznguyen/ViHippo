@@ -26,7 +26,7 @@ def parse_response(response, stage):
             continue
         if isinstance(value, dict):
             value = next((value[k] for k in fields if k in value), None)
-        elif stage != "ner":
+        elif stage != "ner" or "{" in response[:index]:
             continue
         if not isinstance(value, list):
             continue

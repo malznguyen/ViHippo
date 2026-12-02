@@ -22,6 +22,12 @@ _PREFIX = re.compile(rf"\b(?:{_TYPES}|TT)\s+(?:số\s+)?(?=\d+(?:/\d{{4}})?/)", 
 def normalize(text: str, corpus=None) -> str:
     text = unicodedata.normalize("NFC", text).translate(str.maketrans("–—−‘’“”", "---''\"\""))
     text = " ".join(text.split())
+    if corpus:
+        canonical = [d.short for d in corpus.docs.values() if not d.so and text.casefold() in {
+            d.short.casefold(), _PREFIX.sub("", d.short).casefold()
+        }]
+        if len(canonical) == 1:
+            return canonical[0]
     text = _DATE.sub(lambda m: f"{int(m[1]):02d}/{int(m[2]):02d}/{m[3]}", text)
     text = _LOC1.sub(lambda m: f"Điều {int(m[2])} Khoản {int(m[1])}", text)
     text = _LOC2.sub(lambda m: f"Điều {int(m[1])}" + (f" Khoản {int(m[2])}" if m[2] else ""), text)

@@ -98,6 +98,8 @@ class ViHippoRAG(HippoRAG):
             suffix = profile if profile == "orig" or prompt_version == "v2" else f"{profile}-{prompt_version}"
             if profile == "v2-fixed":
                 suffix += "/sentence-v1"
+            elif profile == "v2":
+                suffix += "/idempotent-v1"
             cfg.save_dir = str(C.OUTPUT_DIR / suffix)
         self.profile = profile
         self.normalize_entities = profile in ("v2", "v2-fixed")

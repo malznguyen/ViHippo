@@ -57,3 +57,13 @@ def test_openie_and_seed_hooks_without_llm():
     engine.pid_to_key = {"1/QĐ-ĐHXYZ#Đ1.K1": "chunk-1"}
     assert engine._add_doc_seeds(np.array([0.7, 0.0, 0.0])).tolist() == [0.7, 0.7, 0.7]
     assert engine._add_doc_seeds(np.zeros(3)).tolist() == [0.0, 1.0, 1.0]
+
+
+def test_normalization_of_attached_short_names_is_idempotent():
+    corpus = load_corpus(Path(__file__).parent / "fixtures" / "relations", reference_date="2024-01-01")
+    doc = corpus.docs["Quy chế|Đào tạo số 8"]
+    short = doc.short
+    assert normalize(short, corpus) == short
+    once = normalize("Quy chế Đào tạo số 8", corpus)
+    assert once == short
+    assert normalize(once, corpus) == once

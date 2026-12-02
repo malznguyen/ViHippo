@@ -66,6 +66,7 @@ trung bình Recall@5, nDCG@10 và MRR; báo cáo tách `all`, `graph`, `manual`,
 | `v2-fixed` | VI v2 | Bật | Cố định | Ablation (a) |
 
 Mỗi hồ sơ mới có thư mục và `index_identity` riêng dưới `outputs/hipporag/`; legacy giữ vị trí cũ.
+Hồ sơ `v2` dùng `v2/idempotent-v1`, còn `v2-fixed` dùng `v2-fixed/sentence-v1` để tách chỉ mục cũ.
 `VIHIPPO_PROMPT_VERSION=v1|v2` chọn prompt của hồ sơ chuẩn hoá, mặc định `v2`; khi chọn `v1`, thư mục và
 identity cũng tách riêng. `VIHIPPO_NORMALIZE_QUERY=false` tắt chuẩn hoá câu hỏi và hạt giống tham chiếu;
 `VIHIPPO_DOC_SEED_WEIGHT` mặc định 1.0 và chỉ điều chỉnh trên tập dev. Nếu không có hạt giống cụm từ,

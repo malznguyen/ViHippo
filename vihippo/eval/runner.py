@@ -85,12 +85,15 @@ def build_retrievers(names: list[str], corpus: Corpus, yes: bool = False,
                     and eng.chunk_embedding_store.get_all_ids()):
                 eng.global_config.force_index_from_scratch = True
             started = time.perf_counter()
-            eng.index_corpus()
+            reused = not missing and getattr(eng, "_graph_state_available", False)
+            if not reused:
+                eng.index_corpus()
             elapsed = time.perf_counter() - started
             openie = getattr(eng, "openie", None)
             if openie is not None:
                 openie.save_failures()
-            info = {"elapsed_seconds": round(elapsed, 3), "openie_chunks": missing,
+            info = {"elapsed_seconds": round(elapsed, 3), "reused_existing_index": reused,
+                    "openie_chunks": missing,
                     "openie_failures": len(getattr(openie, "failures", {})),
                     "llm_calls": dict(getattr(openie, "counts", {"cache_hit": 0, "cache_miss": 0}))}
             if index_stats is not None:
