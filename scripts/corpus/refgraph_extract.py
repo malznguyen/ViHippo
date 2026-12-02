@@ -11,6 +11,8 @@ import argparse
 import json
 import re
 import sys
+from collections import defaultdict
+from datetime import date
 from pathlib import Path
 
 SO = r"(\d{1,5}(?:/\d{4})?/[A-ZĐ][\w\-ĐÂ]*)"
@@ -25,6 +27,7 @@ RE_KEM = re.compile(r"\(Ban hành kèm theo Quyết định số:?\s+" + SO + r"
 RE_TITLE_KEM = re.compile(r"ban hành kèm theo Quyết định số\s+" + SO, re.IGNORECASE)
 QPPL_SO = re.compile(r"/(?:TT|NĐ|NQ|UBTVQH|PL|QH|L)\b|/TT-|/NĐ-CP|/QH\d*|/NQ-|TTLT|/VBHN", re.IGNORECASE)
 QPPL_KIND = {"Thông tư", "Nghị định", "Nghị quyết", "Luật", "Pháp lệnh"}
+RE_DATE = re.compile(r"ngày\s+(\d{1,2})(?:\s+tháng\s+(\d{1,2})\s+năm\s+|/(\d{1,2})/)(\d{4})", re.IGNORECASE)
 
 
 def clip(s: str, n: int = 38) -> str:
@@ -38,15 +41,46 @@ def head_body(text: str) -> tuple[str, str]:
 
 
 def extract(manifest: dict[str, dict], texts: dict[str, str]):
-    by_so = {r["so_ky_hieu"]: k for k, r in manifest.items() if r["so_ky_hieu"]}
-    by_kem = {r["kem_theo_so"]: k for k, r in manifest.items() if r["kem_theo_so"]}
+    by_so: dict[str, list[str]] = defaultdict(list)
+    by_kem: dict[str, list[str]] = defaultdict(list)
+    for k, r in manifest.items():
+        if r["so_ky_hieu"]:
+            by_so[r["so_ky_hieu"]].append(k)
+        if r["kem_theo_so"]:
+            by_kem[r["kem_theo_so"]].append(k)
     rels: list[dict] = []
     ext: dict[str, dict] = {}
 
     def add(src_key, kind, dst_so, evidence, src_loc, dst_loc=None, eff=None, dst_is_attached=False):
         src = manifest[src_key]
         src_id = src["so_ky_hieu"] or (f"{src['kem_theo_so']}#kem" if src["kem_theo_so"] else src_key)
-        dst_key = (by_kem.get(dst_so) if dst_is_attached else None) or by_so.get(dst_so)
+        def resolve(options: list[str]) -> str | None:
+            candidates = [k for k in options if k != src_key]
+            cited_dates = set()
+            date_matches = []
+            if m := RE_DATE.search(evidence):
+                date_matches.append(m)
+            else:
+                for mention in re.finditer(re.escape(dst_so), texts[src_key]):
+                    tail = texts[src_key][mention.end():mention.end() + 80].lstrip(" ,")
+                    if m := RE_DATE.match(tail):
+                        date_matches.append(m)
+            for m in date_matches:
+                try:
+                    cited_dates.add(date(int(m[4]), int(m[2] or m[3]), int(m[1])).isoformat())
+                except ValueError:
+                    return None
+            if len(cited_dates) > 1:
+                return None
+            if cited_dates:
+                candidates = [k for k in candidates if manifest[k].get("ngay_ban_hanh") in cited_dates]
+            src_date = src.get("ngay_ban_hanh")
+            candidates = [k for k in candidates if not src_date or not manifest[k].get("ngay_ban_hanh")
+                          or src_date >= manifest[k]["ngay_ban_hanh"]]
+            identities = {(manifest[k].get("co_quan"), manifest[k].get("ngay_ban_hanh")) for k in candidates}
+            return candidates[0] if len(identities) == 1 and candidates else None
+
+        dst_key = (resolve(by_kem.get(dst_so, [])) if dst_is_attached else None) or resolve(by_so.get(dst_so, []))
         if dst_key == src_key:
             return
         in_kho = dst_key is not None

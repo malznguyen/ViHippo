@@ -332,6 +332,17 @@ def test_supplement_requires_evidence_in_source():
             supplement.verify(bad, fetch_text=lambda u: page, doc_text=lambda k: None, issuer_hosts=["hueuni.edu.vn"])
 
 
+def test_supplement_accepts_partially_padded_official_date():
+    import supplement
+
+    evidence = "3888/QĐ-ĐHQGHN 3/01/2022 Văn bản của trường"
+    block = {"so": "3888/QĐ-ĐHQGHN", "ngay": "2022-01-03",
+             "nguon": "listing_page:https://vnu.edu.vn/list", "trich": evidence}
+    result = supplement.verify(block, fetch_text=lambda url: evidence, doc_text=lambda key: None,
+                               issuer_hosts=["vnu.edu.vn"])
+    assert result.ngay == "2022-01-03"
+
+
 def test_supplement_cited_by_document_in_corpus():
     import supplement
 
@@ -402,6 +413,20 @@ def test_cluster_components_any_relation_and_distractors():
     assert chosen == ["lone"] or chosen == ["x"]
 
 
+def test_cluster_does_not_link_reused_number_from_a_different_year():
+    import cluster
+
+    man = {"old_citation": _rec("old_citation", "10/QĐ-A", ngay="2021-11-30"),
+           "new": _rec("new", "286/QĐ-A", ngay="2022-02-08"),
+           "other": _rec("other", "12/QĐ-A", ngay="2023-01-01")}
+    texts = {"old_citation": ("Căn cứ Quyết định số 286/QĐ-A ngày 16 tháng 01 năm 2015. "
+                              "Theo Quyết định số 286/QĐ-A."), "new": "Nội dung.",
+             "other": "Căn cứ Quyết định số 286/QĐ-A ngày 08 tháng 02 năm 2022."}
+    parts = list(cluster.components(man, texts).values())
+    assert any(set(part) == {"new", "other"} for part in parts)
+    assert any(part == ["old_citation"] for part in parts)
+
+
 def test_cluster_preserves_records_of_excluded_formats(tmp_path):
     import json
 
@@ -421,6 +446,51 @@ def test_cluster_preserves_records_of_excluded_formats(tmp_path):
     result = [json.loads(line) for line in manifest.read_text(encoding="utf-8").splitlines()]
     excluded = next(r for r in result if r["doc_key"] == "b")
     assert excluded["group_id"] == "pool" and Path(excluded["txt_path"]).exists()
+
+
+def test_cluster_splits_disconnected_parts_of_an_existing_group(tmp_path):
+    import json
+
+    import cluster
+
+    records = []
+    for n in range(1, 7):
+        path = tmp_path / "corpus" / "old" / f"{n}.txt"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        cite = 1 if n in (2, 3) else 4
+        path.write_text(f"Căn cứ Quyết định số {cite}/QĐ-A." if n not in (1, 4) else "Nội dung.",
+                        encoding="utf-8")
+        records.append({**_rec(str(n), f"{n}/QĐ-A"), "group_id": "old", "role": "member", "file_type": "pdf",
+                        "txt_path": str(path), "raw_path": str(tmp_path / "corpus_raw" / "old" / str(n)),
+                        "file_url": f"https://example.edu.vn/{n}", "source_page": None, "sha256": str(n)})
+    manifest = tmp_path / "corpus_manifest.jsonl"
+    manifest.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records), encoding="utf-8")
+    assert cluster.main(["--data", str(tmp_path)]) == 0
+    result = [json.loads(line) for line in manifest.read_text(encoding="utf-8").splitlines()]
+    assert len({r["group_id"] for r in result}) == 2
+    assert all(r["role"] == "member" for r in result)
+
+
+def test_cluster_keeps_existing_government_documents_within_limit(tmp_path):
+    import json
+
+    import cluster
+
+    records = []
+    for n in range(1, 6):
+        group = "pool" if n <= 3 else "chinhphu-quy-hoach-vung-2026"
+        path = tmp_path / "corpus" / group / f"{n}.txt"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("Căn cứ Quyết định số 1/QĐ-A." if n in (2, 3) else "Nội dung.", encoding="utf-8")
+        records.append({**_rec(str(n), f"{n}/QĐ-A"), "group_id": group, "file_type": "pdf", "txt_path": str(path),
+                        "raw_path": str(tmp_path / "corpus_raw" / group / str(n)),
+                        "file_url": f"https://example.edu.vn/{n}", "source_page": None, "sha256": str(n)})
+    manifest = tmp_path / "corpus_manifest.jsonl"
+    manifest.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records), encoding="utf-8")
+    assert cluster.main(["--data", str(tmp_path)]) == 0
+    result = [json.loads(line) for line in manifest.read_text(encoding="utf-8").splitlines()]
+    protected = [r for r in result if r["group_id"] == "chinhphu-quy-hoach-vung-2026"]
+    assert len(protected) == 2 and all(r["role"] == "distractor" for r in protected)
 
 
 def test_report_comparison_filters_formats_and_relations(tmp_path):
@@ -455,6 +525,20 @@ def test_refgraph_extract_has_verbatim_evidence():
     assert any(r["kind"] == "sua_doi" for r in rels)
     assert all(r["evidence"] in text for r in rels)
     assert [e["so_ky_hieu"] for e in ext] == ["23/2021/TT-BGDĐT"]
+
+
+def test_refgraph_does_not_resolve_reused_number_to_wrong_date():
+    import refgraph_extract as rx
+
+    man = {"old_citation": _rec("old_citation", "10/QĐ-A", ngay="2021-11-30"),
+           "new": _rec("new", "286/QĐ-A", ngay="2022-02-08"),
+           "other": _rec("other", "12/QĐ-A", ngay="2023-01-01")}
+    texts = {"old_citation": ("Căn cứ Quyết định số 286/QĐ-A ngày 16 tháng 01 năm 2015;\n"
+                              "Căn cứ Quyết định số 286/QĐ-A;"),
+             "new": "Nội dung.", "other": "Căn cứ Quyết định số 286/QĐ-A ngày 08 tháng 02 năm 2022;"}
+    relations, _ = rx.extract(man, texts)
+    assert not any(r["src_doc_key"] == "old_citation" for r in relations)
+    assert any(r["src_doc_key"] == "other" and r["dst_doc_key"] == "new" for r in relations)
 
 
 def test_inline_type_title_line_is_accepted_and_split():

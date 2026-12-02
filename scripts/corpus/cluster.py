@@ -17,10 +17,14 @@ import shutil
 import sys
 import unicodedata
 from collections import Counter, defaultdict
+from datetime import date
 from pathlib import Path
 
 RE_NUM = re.compile(r"(?:số|Số)\s+(\d{1,5}(?:/\d{4})?/[A-ZĐ][\w\-ĐÂ]*)")
+RE_CITED_DATE = re.compile(r"^\s*,?\s*ngày\s+(\d{1,2})(?:\s+tháng\s+(\d{1,2})\s+năm\s+|/(\d{1,2})/)(\d{4})",
+                           re.IGNORECASE)
 DISTRACTOR_GROUP = "distractor"
+PROTECTED_GROUPS = {"chinhphu-quy-hoach-vung-2026"}
 
 
 def slugify(s: str) -> str:
@@ -61,11 +65,47 @@ def components(manifest: dict[str, dict], texts: dict[str, str]) -> dict[str, li
         dsu.find(k)
     for k, t in texts.items():
         own = manifest[k]["so_ky_hieu"]
-        for so in set(RE_NUM.findall(norm_text(t))):
+        normalized = norm_text(t)
+        for match in RE_NUM.finditer(normalized):
+            so = match.group(1)
             if so == own:
                 continue
-            for other in by_so.get(so, ()):
+            options = [other for other in by_so.get(so, ()) if other != k]
+            cited = RE_CITED_DATE.match(normalized[match.end():])
+            cited_date = None
+            if cited:
+                try:
+                    cited_date = date(int(cited[4]), int(cited[2] or cited[3]), int(cited[1])).isoformat()
+                except ValueError:
+                    continue
+            else:
+                dates = set()
+                for mention in RE_NUM.finditer(normalized):
+                    if mention.group(1) != so:
+                        continue
+                    observed = RE_CITED_DATE.match(normalized[mention.end():])
+                    if observed:
+                        try:
+                            dates.add(date(int(observed[4]), int(observed[2] or observed[3]),
+                                           int(observed[1])).isoformat())
+                        except ValueError:
+                            continue
+                if len(dates) > 1:
+                    continue
+                cited_date = next(iter(dates), None)
+            if cited_date:
+                options = [other for other in options if manifest[other]["ngay_ban_hanh"] == cited_date]
+                if len({manifest[other]["co_quan"] for other in options}) > 1:
+                    continue
+            else:
+                identities = {(manifest[other]["co_quan"], manifest[other]["ngay_ban_hanh"]) for other in options}
+                if len(identities) > 1:
+                    continue
+            for other in options:
                 if other != k:
+                    src_date, dst_date = manifest[k]["ngay_ban_hanh"], manifest[other]["ngay_ban_hanh"]
+                    if src_date and dst_date and src_date < dst_date:
+                        continue
                     dsu.union(k, other)
     out: dict[str, list[str]] = defaultdict(list)
     for k in manifest:
@@ -134,6 +174,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--pool", default="pool")
     ap.add_argument("--include-formats", default="docx,pdf,html,doc-converted")
     a = ap.parse_args(argv)
+    if not 0 <= a.max_distractor_ratio <= 0.4:
+        ap.error("--max-distractor-ratio phải nằm trong khoảng từ 0 đến 0.4")
     mpath, rpath = a.data / "corpus_manifest.jsonl", a.data / "corpus_rejected.jsonl"
     all_manifest = {r["doc_key"]: r for r in map(json.loads, mpath.read_text(encoding="utf-8").splitlines()) if r}
     formats = {x.strip() for x in a.include_formats.split(",")}
@@ -146,17 +188,20 @@ def main(argv: list[str] | None = None) -> int:
                 if rpath.exists() else [])
     comps = components(manifest, texts)
     used = {r["group_id"] for r in manifest.values() if r["group_id"] not in (a.pool, DISTRACTOR_GROUP)}
+    assigned: set[str] = set()
     cands: list[str] = []
     for keys in comps.values():
         keys.sort(key=lambda k: (manifest[k]["ngay_ban_hanh"] or "", k))
         existing = sorted({manifest[k]["group_id"] for k in keys} - {a.pool, DISTRACTOR_GROUP})
         if len(keys) >= a.min_size:
-            name = existing[0] if existing else group_name(keys, manifest)
-            if not existing:
+            available = [name for name in existing if name not in assigned]
+            name = available[0] if available else group_name(keys, manifest)
+            if not available:
                 base, i = name, 2
                 while name in used:
                     name, i = f"{base}-{i}", i + 1
                 used.add(name)
+            assigned.add(name)
             for k in keys:
                 r = manifest[k]
                 r["role"] = "member"
@@ -166,7 +211,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             for k in keys:
                 manifest[k]["role"] = "distractor"
-                if manifest[k]["group_id"] in (a.pool, DISTRACTOR_GROUP):
+                if manifest[k]["group_id"] not in PROTECTED_GROUPS:
                     cands.append(k)
     members = sum(1 for r in manifest.values() if r["role"] == "member")
     kept = sum(1 for k, r in manifest.items() if r["role"] == "distractor" and k not in cands)

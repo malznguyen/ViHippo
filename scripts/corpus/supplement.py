@@ -33,7 +33,8 @@ def squash(s: str) -> str:
 def date_forms(iso: str) -> list[str]:
     y, m, d = iso.split("-")
     di, mi = int(d), int(m)
-    return [iso, f"{d}-{m}-{y}", f"{d}/{m}/{y}", f"{di}/{mi}/{y}", f"{di:02d}/{mi:02d}/{y}",
+    slash = [f"{day}/{month}/{y}" for day in {str(di), d} for month in {str(mi), m}]
+    return [iso, f"{d}-{m}-{y}", *slash,
             f"ngày {di} tháng {mi} năm {y}", f"ngày {di:02d} tháng {mi:02d} năm {y}"]
 
 
