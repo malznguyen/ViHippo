@@ -8,10 +8,14 @@ import argparse
 import hashlib
 import json
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import unicodedata
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).parent))
 
@@ -20,6 +24,7 @@ import convert
 import http_cache
 import pdf_meta
 import supplement
+from bs4 import BeautifulSoup
 
 LOAI_CODE = {"QUYẾT ĐỊNH": "qd", "QUY CHẾ": "quy_che", "QUY ĐỊNH": "quy_dinh", "HƯỚNG DẪN": "hd",
              "KẾ HOẠCH": "kh", "THÔNG BÁO": "tb", "CÔNG VĂN": "cv"}
@@ -27,10 +32,12 @@ LOAI_NAME = {"QUYẾT ĐỊNH": "Quyết định", "QUY CHẾ": "Quy chế", "QU
              "KẾ HOẠCH": "Kế hoạch", "THÔNG BÁO": "Thông báo", "CÔNG VĂN": "Công văn"}
 RE_SO = re.compile(r"^Số:\s*(\S+)", re.MULTILINE)
 RE_NGAY = re.compile(r"ngày (\d{1,2}) tháng (\d{1,2}) năm (\d{4})")
-RE_KEM = re.compile(r"Ban hành kèm theo Quyết định số (\S+?) ngày (\d{1,2})/(\d{1,2})/(\d{4})")
+RE_KEM = re.compile(r"Ban hành kèm theo Quyết định số:?\s+(\S+?) ngày (\d{1,2})/(\d{1,2})/(\d{4})")
 RE_HL = re.compile(r"có hiệu lực(?: thi hành)?(?: kể)? từ ngày (\d{1,2})/(\d{1,2})/(\d{4})")
 RE_HL_KY = re.compile(r"có hiệu lực (?:kể )?từ ngày ký")
 PERSONAL = re.compile(r"Ngày sinh|Họ và tên\s*\|", re.IGNORECASE)
+NAMED_PERSON = re.compile(r"\b(?:[Ôô]ng|[Bb]à)\s+(?:[A-ZÀ-Ỹ][a-zà-ỹ]+\s+){1,3}[A-ZÀ-Ỹ][a-zà-ỹ]+")
+QPPL_NUMBER = re.compile(r"^\d+/\d{4}/QĐ-(?:TTg|B[A-ZĐ]+|UBND)$", re.IGNORECASE)
 
 
 NL = chr(10)
@@ -52,6 +59,44 @@ def sniff(data: bytes) -> str:
     return "other"
 
 
+def convert_legacy_doc(raw: Path, output_dir: Path) -> Path:
+    """Chỉ chuyển định dạng .doc; không nhận kết quả nếu LibreOffice không chạy thành công."""
+    executable = shutil.which("soffice") or shutil.which("libreoffice")
+    local = Path(__file__).resolve().parents[2] / "data/corpus_cache/tools/libreoffice/program/soffice.exe"
+    if not executable and local.is_file():
+        executable = str(local)
+    if not executable:
+        raise RuntimeError("không tìm thấy LibreOffice")
+    profile = (output_dir / "profile").resolve().as_uri()
+    result = subprocess.run([executable, f"-env:UserInstallation={profile}", "--headless", "--convert-to", "docx",
+                             "--outdir", str(output_dir), str(raw)], capture_output=True, timeout=120, check=False)
+    converted = output_dir / f"{raw.stem}.docx"
+    if result.returncode or not converted.is_file():
+        raise RuntimeError("LibreOffice không chuyển được tệp .doc")
+    return converted
+
+
+def html_lines(data: bytes, selector: str) -> list[str]:
+    """Chỉ lấy phần toàn văn được chỉ định, không ghép menu hoặc nội dung trang bên cạnh."""
+    soup = BeautifulSoup(data, "html.parser")
+    article = soup.select_one(selector)
+    if article is None:
+        raise ValueError("không tìm thấy phần toàn văn")
+    for unwanted in article.select("script,style,nav,footer"):
+        unwanted.decompose()
+    out = []
+    for el in article.select("p,li,tr,h1,h2,h3,h4,div"):
+        if el.name != "tr" and el.select_one("p,li,tr,h1,h2,h3,h4,div"):
+            continue
+        if el.name == "tr":
+            value = " | ".join(cell.get_text(" ", strip=True) for cell in el.select("th,td"))
+        else:
+            value = el.get_text(" ", strip=True)
+        if value:
+            out.append(value)
+    return out
+
+
 def iso(d, m, y) -> str:
     return date(int(y), int(m), int(d)).isoformat()
 
@@ -70,7 +115,7 @@ def meta_from_text(text: str) -> dict:
     if not ngay and kem:
         ngay = iso(kem.group(2), kem.group(3), kem.group(4))
     hl_m = RE_HL.search(text)
-    hl = iso(hl_m.group(3), hl_m.group(2), hl_m.group(1)) if hl_m else None
+    hl = iso(*hl_m.groups()) if hl_m else None
     if not hl and RE_HL_KY.search(text):
         hl = ngay
     return {"loai_key": loai, "trich_yeu": trich_yeu, "so_ky_hieu": so, "ngay_ban_hanh": ngay,
@@ -138,11 +183,14 @@ def main(argv: list[str] | None = None) -> int:
             if line.strip():
                 r = json.loads(line)
                 done[r["doc_key"]] = r
-    manifest: dict[str, dict] = {}
+    manifest: dict[str, dict] = dict(done) if args.resume else {}
     rejected: list[dict] = []
-    seen_sha: dict[str, str] = {}
-    seen_so: dict[tuple, str] = {}
-    used_txt: set[str] = set()
+    seen_sha: dict[str, str] = {r["sha256"]: k for k, r in manifest.items()}
+    seen_so: dict[tuple, str] = {(r["so_ky_hieu"], r["co_quan"]): k for k, r in manifest.items()
+                                 if r["so_ky_hieu"]}
+    used_txt: set[str] = {f"{r['group_id']}/{Path(r['txt_path']).name}" for r in manifest.values()}
+    if args.resume and rejected_path.exists():
+        rejected = [json.loads(line) for line in rejected_path.read_text(encoding="utf-8").splitlines() if line.strip()]
     client = http_cache.make_client()
     today = date.today().isoformat()
     for spec in load_specs(args.spec):
@@ -152,13 +200,20 @@ def main(argv: list[str] | None = None) -> int:
                 if k == base or k.startswith(base + "+"):
                     manifest[k] = v
             continue
+        if args.resume:
+            rejected = [r for r in rejected if r.get("doc_key") != base
+                        and not str(r.get("doc_key", "")).startswith(base + "+")]
         try:
             data, _ = http_cache.fetch(client, spec["file_url"])
         except Exception as exc:  # noqa: BLE001
             reject(rejected, spec, f"không tải được: {type(exc).__name__}")
             continue
-        kind = sniff(data)
-        if kind != "pdf" and kind != "docx":
+        kind = "html" if spec.get("format") == "html" else sniff(data)
+        if kind == "html" and (not (urlsplit(spec["file_url"]).hostname or "").endswith(".edu.vn")
+                               or not spec.get("content_selector")):
+            reject(rejected, spec, "HTML không có tên miền trường hoặc vùng toàn văn được chỉ định")
+            continue
+        if kind not in ("pdf", "docx", "doc", "html"):
             reject(rejected, spec, {"doc": "tệp .doc cũ"}.get(kind, "định dạng không nhận (không phải PDF/DOCX)"))
             continue
         sha = hashlib.sha256(data).hexdigest()
@@ -169,12 +224,43 @@ def main(argv: list[str] | None = None) -> int:
         raw_dir.mkdir(parents=True, exist_ok=True)
         raw_path = raw_dir / f"{spec['seq']:02d}_{slugify(spec['slug'])[:60]}_{slugify(base)}.{kind}"
         raw_path.write_bytes(data)
-        check = ctl.check_file(raw_path)
+        temp = None
+        working_path = raw_path
+        if kind == "doc":
+            temp = tempfile.TemporaryDirectory()
+            try:
+                working_path = convert_legacy_doc(raw_path.resolve(), Path(temp.name))
+            except (RuntimeError, OSError, subprocess.TimeoutExpired) as exc:
+                temp.cleanup()
+                raw_path.unlink()
+                reject(rejected, spec, f"không chuyển được tệp .doc: {type(exc).__name__}", sha256=sha)
+                continue
+        lines = []
+        if kind == "html":
+            try:
+                lines = html_lines(data, spec["content_selector"])
+            except ValueError as exc:
+                raw_path.unlink()
+                reject(rejected, spec, str(exc), sha256=sha)
+                continue
+            check = ctl.check_text(["\n".join(lines)], quy_che_kem_theo=False)
+            if not (check.has_so and check.has_date and check.has_loai):
+                check.ok = False
+                check.reasons.append("HTML thiếu số, ngày hoặc tên loại trong toàn văn")
+            existing_numbers = {r.get("so_ky_hieu") for r in manifest.values()} | {
+                r.get("kem_theo_so") for r in manifest.values()}
+            import cluster
+
+            if not (set(cluster.RE_NUM.findall("\n".join(lines))) & existing_numbers):
+                check.ok = False
+                check.reasons.append("HTML không dẫn chiếu văn bản đã có trong kho")
+        else:
+            check = ctl.check_file(working_path)
         so_override = ngay_override = None
         nguon = trich = None
         rescuable = {ctl.REASON_NO_SO, ctl.REASON_NO_DATE}
         if not check.ok and check.reasons and set(check.reasons) <= rescuable:
-            sup, why = rescue(client, spec, raw_path, kind, check, manifest, done, out)
+            sup, why = rescue(client, spec, working_path, kind, check, manifest, done, out)
             if sup is None:
                 check.reasons.append(why)
             else:
@@ -182,17 +268,35 @@ def main(argv: list[str] | None = None) -> int:
                 nguon, trich = sup.nguon, sup.trich
                 check.ok = True
         if not check.ok:
+            if temp:
+                temp.cleanup()
             raw_path.unlink()
             if not any(raw_dir.iterdir()):
                 raw_dir.rmdir()
             reject(rejected, spec, "; ".join(check.reasons), sha256=sha)
             continue
-        parts = convert.convert_parts(raw_path, so_override, ngay_override)
+        parts = (convert.to_corpus_texts_ex(lines) if kind == "html"
+                 else convert.convert_parts(working_path, so_override, ngay_override))
+        if temp:
+            temp.cleanup()
         seen_sha[sha] = base
         for part, (text, appendix) in enumerate(parts):
             meta = meta_from_text(text)
             key = base if part == 0 else f"{base}+{part}"
-            if PERSONAL.search(text) and len(PERSONAL.findall(text)) >= 3:
+            if (meta["so_ky_hieu"] and QPPL_NUMBER.match(meta["so_ky_hieu"])) or re.search(
+                    r"\(Ban hành kèm theo Thông tư\b", text[:1200], re.IGNORECASE):
+                reject(rejected, spec, "văn bản quy phạm pháp luật (chỉ ghi danh mục ngoài kho)", sha256=sha)
+                continue
+            if (not meta["loai_key"] or not meta["ngay_ban_hanh"] or
+                    not meta["so_ky_hieu"] and not (meta["loai_key"] in ("QUY CHẾ", "QUY ĐỊNH")
+                                                     and meta["kem_theo_so"])):
+                reject(rejected, spec, "văn bản sau chuyển đổi thiếu loại, số hoặc ngày kiểm chứng được", sha256=sha)
+                continue
+            if kind == "html" and meta["loai_key"] not in ("THÔNG BÁO", "KẾ HOẠCH", "HƯỚNG DẪN", "CÔNG VĂN"):
+                reject(rejected, spec, "HTML không thuộc loại văn bản được phép", sha256=sha)
+                continue
+            full_text = text + "\n" + (appendix or "")
+            if NAMED_PERSON.search(full_text) or len(PERSONAL.findall(full_text)) >= 3:
                 reject(rejected, spec, "dữ liệu cá nhân (họ tên kèm ngày sinh)", sha256=sha)
                 continue
             so = meta["so_ky_hieu"]
@@ -231,7 +335,7 @@ def main(argv: list[str] | None = None) -> int:
                 "tinh_trang_theo_nguon": spec.get("tinh_trang_theo_nguon", "không ghi"),
                 "kem_theo_so": meta["kem_theo_so"],
                 "source_page": spec.get("source_page"), "file_url": spec["file_url"], "accessed_at": today,
-                "file_type": kind, "sha256": sha,
+                "file_type": kind, "format": "doc-converted" if kind == "doc" else kind, "sha256": sha,
                 "raw_path": raw_path.as_posix(), "txt_path": txt_path.as_posix(),
                 "so_ngay_nguon": (nguon if part == 0 and nguon else "file"),
                 "so_ngay_trich": (trich if part == 0 and trich else file_trich),

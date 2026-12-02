@@ -132,9 +132,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--min-size", type=int, default=3)
     ap.add_argument("--max-distractor-ratio", type=float, default=0.40)
     ap.add_argument("--pool", default="pool")
+    ap.add_argument("--include-formats", default="docx,pdf,html,doc-converted")
     a = ap.parse_args(argv)
     mpath, rpath = a.data / "corpus_manifest.jsonl", a.data / "corpus_rejected.jsonl"
-    manifest = {r["doc_key"]: r for r in map(json.loads, mpath.read_text(encoding="utf-8").splitlines()) if r}
+    all_manifest = {r["doc_key"]: r for r in map(json.loads, mpath.read_text(encoding="utf-8").splitlines()) if r}
+    formats = {x.strip() for x in a.include_formats.split(",")}
+    if not formats or not formats <= {"docx", "pdf", "html", "doc-converted"}:
+        ap.error("--include-formats chỉ nhận docx,pdf,html,doc-converted")
+    manifest = {k: r for k, r in all_manifest.items() if r.get("format", r.get("file_type")) in formats}
+    excluded = {k: r for k, r in all_manifest.items() if k not in manifest}
     texts = {k: Path(r["txt_path"]).read_text(encoding="utf-8") for k, r in manifest.items()}
     rejected = ([json.loads(line) for line in rpath.read_text(encoding="utf-8").splitlines() if line.strip()]
                 if rpath.exists() else [])
@@ -180,11 +186,12 @@ def main(argv: list[str] | None = None) -> int:
                              "sha256": r["sha256"]})
             del manifest[k]
             dropped += 1
-    mpath.write_text("".join(json.dumps(v, ensure_ascii=False) + "\n" for v in manifest.values()),
+    mpath.write_text("".join(json.dumps(v, ensure_ascii=False) + "\n" for v in (*excluded.values(), *manifest.values())),
                      encoding="utf-8", newline="\n")
     rpath.write_text("".join(json.dumps(v, ensure_ascii=False) + "\n" for v in rejected), encoding="utf-8", newline="\n")
-    for d in (a.data / "corpus", a.data / "corpus_raw"):
-        shutil.rmtree(d / a.pool, ignore_errors=True)
+    if not any(r["group_id"] == a.pool for r in excluded.values()):
+        for d in (a.data / "corpus", a.data / "corpus_raw"):
+            shutil.rmtree(d / a.pool, ignore_errors=True)
     sizes = Counter(r["group_id"] for r in manifest.values() if r["role"] == "member")
     print(f"{len(manifest)} văn bản: {members} thành viên nhóm ({len(sizes)} nhóm), "
           f"{len(manifest) - members} nhiễu; loại {dropped} văn bản cô lập vượt hạn mức")

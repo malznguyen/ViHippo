@@ -15,7 +15,7 @@ RE_NGAY_FULL = re.compile(r"(?P<place>[^\d,]*?),?\s*ngày\s+(?P<d>\d{1,2})\s+th�
 RE_NGAY_SLASH = re.compile(r"(?P<place>[^\d,]*?),?\s*ngày\s+(?P<d>\d{1,2})/(?P<m>\d{1,2})/(?P<y>\d{4})")
 RE_NEW_ITEM = re.compile(
     r"^(?:Điều\s+\d+\.|Chương\s+[IVXLC\d]+|Mục\s+\d+|\d+\.\s|\d+\.\d+\.?\s|[a-zđ]\)\s|[-•–]\s|"
-    r"Căn cứ\b|Theo đề nghị|Xét đề nghị|Xét\s|QUYẾT ĐỊNH\s*:|[IVX]+\.\s|Nơi nhận)"
+    r"Căn cứ\b|Theo đề nghị|Xét đề nghị|Xét\s|QUYẾT ĐỊNH\s*:|[IVX]+\.\s|Nơi nhận|Phụ lục\b|PHỤ LỤC\b)"
 )
 RE_ONLY_NUM = re.compile(r"^\s*(?:-\s*)?\d{1,3}\s*(?:-)?\s*$|^\s*Trang\s+\d+(?:\s*/\s*\d+)?\s*$", re.IGNORECASE)
 RE_CHUONG = re.compile(r"^(?:Chương|CHƯƠNG)\s+[IVXLC\d]+\b.*$")
@@ -240,6 +240,8 @@ def _is_appendix_heading(l: str) -> bool:
     if not RE_PHU_LUC.match(l):
         return False
     words = l.split()
+    if re.match(r"^(?:Phụ lục|PHỤ LỤC)\s+[IVXLC\d]+(?:\s|$)", l) and len(words) <= 18:
+        return not _PL_SENTENCE.search(l)
     if l.isupper() and len(words) <= 14:
         return True
     return len(words) <= 8 and not _PL_SENTENCE.search(l)
@@ -247,13 +249,13 @@ def _is_appendix_heading(l: str) -> bool:
 
 def _split_appendix(body: list[str]) -> tuple[list[str], list[str]]:
     """Tách phụ lục và biểu mẫu (từ dòng tiêu đề "PHỤ LỤC ..." đầu tiên nằm sau điều khoản cuối) khỏi thân văn bản."""
-    last_dieu = max((i for i, l in enumerate(body) if RE_NEW_ITEM.match(l) and l.startswith("Điều")), default=0)
-    for i in range(last_dieu, len(body)):
+    first_dieu = next((i for i, l in enumerate(body) if RE_NEW_ITEM.match(l) and l.startswith("Điều")), 0)
+    for i in range(first_dieu, len(body)):
         if _is_appendix_heading(body[i]):
             return _trim_signature(body[:i]), body[i:]
         # PDF hay dán tiêu đề phụ lục (ở góc phải trang) vào cuối dòng trước: "... Nguyễn Quang Linh Phụ lục I"
         m = RE_PL_TAIL.search(body[i])
-        if m and (i > last_dieu or m.start() > 0):
+        if m and (i > first_dieu or m.start() > 0):
             prefix = body[i][:m.start()].strip()
             head = body[:i] + ([prefix] if prefix else [])
             return _trim_signature(head), [body[i][m.start():]] + body[i + 1:]
@@ -318,7 +320,8 @@ def to_corpus_text_from_clean(lines: list[str], so: str | None = None,
     if body and body[0].startswith("(Ban hành"):
         kem = body[0]
         k = 1
-        while not kem.rstrip().endswith(")") and k < len(body):
+        while (not kem.rstrip().endswith(")") and k < len(body)
+               and not RE_NEW_ITEM.match(body[k]) and not RE_CHUONG.match(body[k])):
             kem += " " + body[k]
             k += 1
         kem = re.sub(r"ngày\s+(\d{1,2})\s+tháng\s+(\d{1,2})\s+năm\s+(\d{4})",

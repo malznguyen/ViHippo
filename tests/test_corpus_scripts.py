@@ -106,6 +106,87 @@ def test_old_doc_is_rejected(tmp_path):
     assert ctl.check_file(f).reasons == ["tệp .doc cũ"]
 
 
+def test_build_resume_keeps_existing_catalogue_for_another_batch(tmp_path):
+    import json
+
+    import build_corpus
+
+    out = tmp_path / "data"
+    out.mkdir()
+    existing = {"doc_key": "old", "sha256": "abc", "so_ky_hieu": "1/QĐ-A", "co_quan": "A",
+                "group_id": "group", "txt_path": "data/corpus/group/old.txt"}
+    rejected = {"doc_key": "bad", "url": "https://example.edu.vn/bad", "reason": "ảnh quét"}
+    (out / "corpus_manifest.jsonl").write_text(json.dumps(existing) + "\n", encoding="utf-8")
+    (out / "corpus_rejected.jsonl").write_text(json.dumps(rejected) + "\n", encoding="utf-8")
+    spec = tmp_path / "spec.json"
+    spec.write_text("[]", encoding="utf-8")
+    assert build_corpus.main(["--spec", str(spec), "--out", str(out), "--resume"]) == 0
+    assert json.loads((out / "corpus_manifest.jsonl").read_text(encoding="utf-8")) == existing
+    assert json.loads((out / "corpus_rejected.jsonl").read_text(encoding="utf-8")) == rejected
+
+
+def test_html_lines_excludes_navigation_and_keeps_table_rows():
+    import build_corpus
+
+    html = ("<nav>Không thuộc văn bản</nav><article><h2>THÔNG BÁO</h2><p>Nội dung chính</p>"
+            "<table><tr><td>Mục</td><td>Nội dung</td></tr></table></article>")
+    assert build_corpus.html_lines(html.encode(), "article") == ["THÔNG BÁO", "Nội dung chính", "Mục | Nội dung"]
+    with pytest.raises(ValueError):
+        build_corpus.html_lines(html.encode(), "#missing")
+
+
+def test_build_html_requires_a_reference_to_the_existing_corpus(tmp_path, monkeypatch):
+    import json
+
+    import build_corpus
+
+    out = tmp_path / "data"
+    out.mkdir()
+    old = {"doc_key": "old", "sha256": "abc", "so_ky_hieu": "1/QĐ-A", "kem_theo_so": None,
+           "co_quan": "A", "group_id": "g", "txt_path": "data/corpus/g/old.txt"}
+    (out / "corpus_manifest.jsonl").write_text(json.dumps(old) + "\n", encoding="utf-8")
+    spec = [{"doc_key": "html-1", "group_id": "pool", "seq": 90, "slug": "thong-bao",
+             "co_quan": "A", "file_url": "https://abc.edu.vn/full", "source_page": "https://abc.edu.vn/full",
+             "format": "html", "content_selector": "article"}]
+    path = tmp_path / "spec.json"
+    path.write_text(json.dumps(spec), encoding="utf-8")
+    html = ("<article><p>TRƯỜNG ĐẠI HỌC ABC</p><p>Số: 2/TB-A</p><p>Hà Nội, ngày 1 tháng 1 năm 2025</p>"
+            "<p>THÔNG BÁO</p><p>Về việc tổ chức đào tạo</p><p>Căn cứ Quyết định số 1/QĐ-A.</p><p>"
+            + BODY + "</p></article>").encode()
+    monkeypatch.setattr(build_corpus.http_cache, "fetch", lambda client, url: (html, "text/html"))
+    assert build_corpus.main(["--spec", str(path), "--out", str(out), "--resume"]) == 0
+    records = [json.loads(line) for line in (out / "corpus_manifest.jsonl").read_text(encoding="utf-8").splitlines()]
+    added = next(r for r in records if r["doc_key"] == "html-1")
+    assert added["format"] == "html" and Path(added["raw_path"]).read_bytes() == html
+
+
+def test_legacy_doc_conversion_preserves_original_format(tmp_path, monkeypatch):
+    import json
+    from types import SimpleNamespace
+
+    import build_corpus
+
+    out = tmp_path / "data"
+    spec = [{"doc_key": "legacy", "group_id": "pool", "seq": 90, "slug": "quyet-dinh",
+             "co_quan": "A", "file_url": "https://abc.edu.vn/old.doc"}]
+    path = tmp_path / "spec.json"
+    path.write_text(json.dumps(spec), encoding="utf-8")
+    original = bytes.fromhex("D0CF11E0A1B11AE1") + b"sample"
+    monkeypatch.setattr(build_corpus.http_cache, "fetch", lambda client, url: (original, "application/msword"))
+    monkeypatch.setattr(build_corpus.shutil, "which", lambda name: "soffice")
+
+    def fake_convert(args, **kwargs):
+        output_dir = Path(args[args.index("--outdir") + 1])
+        _make_docx(output_dir / f"{Path(args[-1]).stem}.docx")
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(build_corpus.subprocess, "run", fake_convert)
+    assert build_corpus.main(["--spec", str(path), "--out", str(out)]) == 0
+    record = json.loads((out / "corpus_manifest.jsonl").read_text(encoding="utf-8"))
+    assert record["format"] == "doc-converted" and Path(record["raw_path"]).read_bytes() == original
+    assert record["hieu_luc_tu"] == "2025-04-01"
+
+
 def _make_docx(path: Path) -> None:
     import docx
 
@@ -166,6 +247,17 @@ def test_flatten_prefixes_group_id(tmp_path):
     (tmp_path / "src" / "g1" / "01_a.txt").write_text("x", encoding="utf-8")
     n = flatten.flatten(tmp_path / "src", tmp_path / "flat")
     assert n == 1 and (tmp_path / "flat" / "g1__01_a.txt").exists()
+
+
+def test_flatten_limits_to_manifest_paths(tmp_path):
+    src = tmp_path / "src" / "g1"
+    src.mkdir(parents=True)
+    selected = src / "one.txt"
+    selected.write_text("one", encoding="utf-8")
+    (src / "two.txt").write_text("two", encoding="utf-8")
+    assert flatten.flatten(src.parent, tmp_path / "flat", paths={selected.resolve()}) == 1
+    assert (tmp_path / "flat" / "g1__one.txt").exists()
+    assert not (tmp_path / "flat" / "g1__two.txt").exists()
 
 
 def test_pdf_meta_reads_freetext_annotation(tmp_path):
@@ -240,6 +332,16 @@ def test_appendix_split_and_signature_trim():
     assert appendix.startswith("Phụ lục I") and "PHỤ LỤC II" in appendix
 
 
+def test_appendix_title_with_description_precedes_later_articles():
+    raw = ["TRƯỜNG ĐẠI HỌC ABC", "QUY ĐỊNH", "Công tác học viên",
+           "(Ban hành kèm theo Quyết định số 1/QĐ-A ngày 1/1/2020)",
+           "Điều 1. Phạm vi", "1. Quy định này được áp dụng.", "Phụ lục I LÝ LỊCH HỌC SINH SINH VIÊN",
+           "Mẫu khai thông tin", "Điều 2. Nội dung biểu mẫu"]
+    (main, appendix), = convert.to_corpus_texts_ex(raw)
+    assert "LÝ LỊCH HỌC SINH" not in main
+    assert appendix.startswith("Phụ lục I") and "Điều 2." in appendix
+
+
 def test_text_check_reports_missing_pages_and_draft():
     res = ctl.check_text([GOOD_PAGE, "", GOOD_PAGE, BODY, GOOD_PAGE, GOOD_PAGE])
     assert res.missing_pages == [2] and res.ok
@@ -270,6 +372,43 @@ def test_cluster_components_any_relation_and_distractors():
     assert chosen == ["lone"] or chosen == ["x"]
 
 
+def test_cluster_preserves_records_of_excluded_formats(tmp_path):
+    import json
+
+    import cluster
+
+    records = []
+    for name, fmt in (("a", "pdf"), ("b", "html")):
+        path = tmp_path / "corpus" / "pool" / f"{name}.txt"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("Điều 1. Nội dung.", encoding="utf-8")
+        records.append({**_rec(name, f"1/QĐ-{name.upper()}"), "group_id": "pool", "format": fmt,
+                        "txt_path": str(path), "raw_path": str(tmp_path / "corpus_raw" / "pool" / name),
+                        "file_url": "https://example.edu.vn/" + name, "source_page": None, "sha256": name})
+    manifest = tmp_path / "corpus_manifest.jsonl"
+    manifest.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records), encoding="utf-8")
+    assert cluster.main(["--data", str(tmp_path), "--min-size", "1", "--include-formats", "pdf"]) == 0
+    result = [json.loads(line) for line in manifest.read_text(encoding="utf-8").splitlines()]
+    excluded = next(r for r in result if r["doc_key"] == "b")
+    assert excluded["group_id"] == "pool" and Path(excluded["txt_path"]).exists()
+
+
+def test_report_comparison_filters_formats_and_relations(tmp_path):
+    import corpus_report
+
+    rows = []
+    for key, fmt in (("a", "pdf"), ("b", "html")):
+        path = tmp_path / f"{key}.txt"
+        path.write_text(GOOD_PAGE, encoding="utf-8")
+        rows.append({**_rec(key, f"1/QĐ-{key.upper()}"), "group_id": "g", "role": "distractor",
+                     "txt_path": str(path), "format": fmt})
+    graph = [{"src_doc_key": "b", "dst_doc_key": "a", "kind": "sua_doi"}]
+    plain = corpus_report.comparison(rows, graph, {"pdf", "docx"}, "2026-12-02")
+    full = corpus_report.comparison(rows, graph, {"pdf", "docx", "html"}, "2026-12-02")
+    assert (plain["documents"], plain["affected"]) == (1, 0)
+    assert (full["documents"], full["affected"]) == (2, 1)
+
+
 def test_refgraph_extract_has_verbatim_evidence():
     import refgraph_extract as rx
 
@@ -295,3 +434,16 @@ def test_inline_type_title_line_is_accepted_and_split():
     (main, _), = convert.to_corpus_texts_ex(page.splitlines())
     lines = main.splitlines()
     assert "QUY CHẾ" in lines and lines[lines.index("QUY CHẾ") + 1] == "ĐÀO TẠO TRÌNH ĐỘ THẠC SĨ"
+
+
+def test_attached_header_without_closing_parenthesis_does_not_consume_body():
+    import build_corpus
+    import refgraph_extract
+
+    lines = ["TRƯỜNG ĐẠI HỌC ABC", "QUY ĐỊNH", "Về công tác đào tạo",
+             "(Ban hành kèm theo Quyết định số: 897/QĐ-ĐHTN ngày 20 tháng 8 năm 2012 của Giám đốc",
+             "Chương I", "Điều 1. Phạm vi điều chỉnh", "1. Văn bản quy định nội dung đào tạo."]
+    (text, _), = convert.to_corpus_texts_ex(lines)
+    assert "Điều 1. Phạm vi điều chỉnh" in text.splitlines()
+    assert build_corpus.meta_from_text(text)["kem_theo_so"] == "897/QĐ-ĐHTN"
+    assert refgraph_extract.RE_KEM.search(text).group(0) in text

@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import sys
+import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -35,14 +37,57 @@ def longest_chain(keys: set[str], edges: dict[str, set[str]]) -> int:
     return max((depth(k, frozenset()) for k in keys), default=0)
 
 
+def comparison(man: list[dict], graph: list[dict], formats: set[str], reference_date: str) -> dict:
+    rows = [r for r in man if r.get("format", r.get("file_type")) in formats]
+    types = Counter({name: 0 for name in ("Quyết định", "Quy chế", "Quy định", "Hướng dẫn", "Kế hoạch",
+                                          "Thông báo", "Công văn")})
+    types.update(r["loai"] for r in rows)
+    keys = {r["doc_key"] for r in rows}
+    groups: dict[str, set[str]] = defaultdict(set)
+    for r in rows:
+        if r.get("role") == "member":
+            groups[r["group_id"]].add(r["doc_key"])
+    groups = {k: v for k, v in groups.items() if len(v) >= 3}
+    relations = [g for g in graph if g.get("src_doc_key") in keys and g.get("dst_doc_key") in keys]
+    edges: dict[str, set[str]] = defaultdict(set)
+    changed = set()
+    for g in relations:
+        edges[g["dst_doc_key"]].add(g["src_doc_key"])
+        if g["kind"] in ("sua_doi", "bo_sung", "thay_the", "bai_bo"):
+            changed.add(g["dst_doc_key"])
+    changed.update(r["doc_key"] for r in rows if r.get("het_hieu_luc_tu")
+                   or r.get("tinh_trang_theo_nguon") == "Hết hiệu lực")
+    temporal_groups = sum(any(g["kind"] in ("sua_doi", "bo_sung", "thay_the", "bai_bo")
+                              and g["src_doc_key"] in members and g["dst_doc_key"] in members
+                              for g in relations) for members in groups.values())
+    with tempfile.TemporaryDirectory() as tmp:
+        flat = Path(tmp)
+        for r in rows:
+            path = Path(r["txt_path"])
+            shutil.copyfile(path, flat / f"{r['group_id']}__{path.name}")
+        from vihippo.corpus import load_corpus
+
+        passages = len(load_corpus(flat, reference_date=reference_date).passages)
+    return {"documents": len(rows), "passages": passages, "groups": len(groups), "temporal": temporal_groups,
+            "chains": sum(longest_chain(members, edges) >= 3 for members in groups.values()),
+            "affected": len(changed), "types": types,
+            "schools": Counter(r["co_quan"] for r in rows),
+            "distractors": sum(r.get("role") == "distractor" for r in rows)}
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--data", type=Path, default=Path("data"))
     ap.add_argument("--flat", type=Path, default=Path("data/corpus_flat"))
     ap.add_argument("--reference-date", default="2026-12-02")
+    ap.add_argument("--include-formats", default="docx,pdf,html,doc-converted")
     ap.add_argument("--out", type=Path, default=Path("data/corpus_report.md"))
     a = ap.parse_args(argv)
-    man = jl(a.data / "corpus_manifest.jsonl")
+    all_man = jl(a.data / "corpus_manifest.jsonl")
+    formats = {x.strip() for x in a.include_formats.split(",")}
+    if not formats or not formats <= {"docx", "pdf", "html", "doc-converted"}:
+        ap.error("--include-formats chỉ nhận docx,pdf,html,doc-converted")
+    man = [r for r in all_man if r.get("format", r.get("file_type")) in formats]
     rej = jl(a.data / "corpus_rejected.jsonl")
     graph = jl(a.data / "reference_graph.jsonl")
     n = len(man)
@@ -53,12 +98,35 @@ def main(argv: list[str] | None = None) -> int:
     n_distr = sum(1 for r in man if r.get("role") == "distractor")
     L = ["# Báo cáo thu thập kho văn bản hành chính thật", "",
          (f"Ngày tham chiếu: {a.reference_date}. Tổng: **{n} văn bản đạt**, {len(by_group)} nhóm, "
-         f"{len(rej)} tệp bị từ chối."), ""]
+         f"{len(rej)} lượt xử lý bị từ chối."), ""]
+    plain = comparison(all_man, graph, {"docx", "pdf"}, a.reference_date)
+    included = comparison(all_man, graph, formats, a.reference_date)
+    def distribution(counter: Counter, total: int) -> str:
+        return "; ".join(f"{k}: {v} ({v / max(total, 1):.1%})" for k, v in counter.most_common())
+
+    L += ["## So sánh theo định dạng", ""]
+    L += table([(label, plain[key], included[key]) for label, key in (
+        ("Văn bản", "documents"), ("Đoạn theo load_corpus", "passages"), ("Nhóm", "groups"),
+        ("Nhóm có quan hệ thay đổi hiệu lực", "temporal"), ("Nhóm có chuỗi ≥ 3 văn bản", "chains"),
+        ("Văn bản chịu ảnh hưởng hiệu lực", "affected"))] + [
+        ("Văn bản nhiễu", f"{plain['distractors']}/{plain['documents']} ({plain['distractors'] / max(plain['documents'], 1):.1%})",
+         f"{included['distractors']}/{included['documents']} ({included['distractors'] / max(included['documents'], 1):.1%})"),
+        ("Loại văn bản", distribution(plain["types"], plain["documents"]),
+         distribution(included["types"], included["documents"])),
+        ("Cơ quan", distribution(plain["schools"], plain["documents"]),
+         distribution(included["schools"], included["documents"]))],
+        ("Chỉ số", "Chỉ DOCX/PDF", "Kể cả HTML + DOC chuyển đổi" if formats == {
+            "docx", "pdf", "html", "doc-converted"} else f"Theo --include-formats ({a.include_formats})"))
+    L += [("Các quan hệ tham chiếu là ứng viên chưa kiểm thủ công. Số chịu ảnh hưởng đếm văn bản, không đếm riêng "
+           "từng khoản; chuỗi ≥ 3 có thể gồm các quan hệ dẫn chiếu hoặc căn cứ."), "",
+          (f"Định dạng trong cột tổng: "
+           f"{distribution(Counter(r.get('format', r.get('file_type', '?')) for r in man), len(man))}."), ""]
     L += ["## Quy tắc thu thập và gom nhóm (cho mục 3.1.1)", "",
           ("- Phạm vi: 7 loại văn bản hành chính theo Điều 7 Nghị định 30/2020/NĐ-CP; không thu văn bản QPPL (ghi "
           "`external_refs.jsonl`); nguồn là vanban.chinhphu.vn (số ký hiệu không có năm) và trang .edu.vn của trường "
           "(kể cả trang khoa, phòng ban); không dùng trang tổng hợp bên thứ ba."),
-          ("- Chỉ nhận DOCX/PDF có lớp chữ (≥ 300 ký tự/trang, ≥ 80% trang có chữ), không vỡ mã TCVN3/VNI, có thể thức "
+          ("- PDF phải có lớp chữ (≥ 300 ký tự/trang, ≥ 80% trang có chữ); DOCX, HTML và DOC đã chuyển đổi cũng phải "
+          "đạt các kiểm tra phù hợp, không vỡ mã TCVN3/VNI, có thể thức "
           "(Số, ngày, tên loại). Không OCR. Bản chưa ghi số/ngày chỉ nhận khi số/ngày lấy được từ chính tệp hoặc từ "
           "nguồn chính thức kiểm chứng được (ghi ở `so_ngay_nguon`)."),
           ("- Nhóm hợp lệ: ≥ 3 văn bản liên thông qua bất kỳ quan hệ trong kho (ban hành kèm theo, sửa đổi, bổ sung, "
@@ -116,7 +184,9 @@ def main(argv: list[str] | None = None) -> int:
                "cô lập (không thuộc nhóm ≥ 3)" if "cô lập" in t else "không tải được" if "không tải được" in t else
                "dự thảo" if "DỰ THẢO" in t else "khác")
         reasons[key] += 1
-    L += ["## Tệp bị từ chối theo lý do", ""] + table(reasons.most_common(), ("lý do", "số tệp"))
+    L += ["## Lượt xử lý bị từ chối theo lý do", "",
+          "Một tệp có thể sinh nhiều văn bản; một phần bị từ chối trong khi phần khác được giữ.", ""]
+    L += table(reasons.most_common(), ("lý do", "số lượt"))
     nguon = Counter(r["so_ngay_nguon"].split(":")[0] for r in man)
     L += ["## Nguồn của số/ngày ban hành", ""] + table(nguon.most_common(), ("nguồn", "số văn bản"))
     miss = [r["doc_key"] for r in man if r["missing_pages"]]
@@ -128,7 +198,15 @@ def main(argv: list[str] | None = None) -> int:
     if a.flat.exists():
         from vihippo.corpus import load_corpus
 
-        corpus = load_corpus(a.flat, reference_date=a.reference_date)
+        temporary = None
+        flat = a.flat
+        if len(man) != len(all_man):
+            temporary = tempfile.TemporaryDirectory()
+            flat = Path(temporary.name)
+            for r in man:
+                path = Path(r["txt_path"])
+                shutil.copyfile(path, flat / f"{r['group_id']}__{path.name}")
+        corpus = load_corpus(flat, reference_date=a.reference_date)
         for d in corpus.docs.values():
             if d.external:
                 continue
@@ -141,6 +219,8 @@ def main(argv: list[str] | None = None) -> int:
         L += ["## Văn bản parser tách lỗi (vihippo.corpus.load_corpus)", ""]
         L += [f"- {k}: {len(v)}" + (": " + ", ".join(v[:12]) + (" ..." if len(v) > 12 else "") if v else "")
               for k, v in bad.items() if k != "không có hiệu lực"] + [""]
+        if temporary:
+            temporary.cleanup()
     a.out.write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
     print(f"ghi {a.out}: {n} văn bản, {len(by_group)} nhóm")
     return 0
