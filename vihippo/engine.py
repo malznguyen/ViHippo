@@ -22,6 +22,7 @@ from . import config as C
 from . import prompts_vi as P
 from .corpus import Corpus
 from .normalize import find_doc_refs, normalize
+from .openie import ResilientOpenIE
 
 
 # ------------------------------------------------------------------ bộ lọc VI
@@ -109,6 +110,8 @@ class ViHippoRAG(HippoRAG):
                     P.TRIPLE_TEMPLATE_V2 if prompt_version == "v2" else P.TRIPLE_TEMPLATE)
                 mgr.templates["ner_query"] = P.to_templates(P.QUERY_NER_TEMPLATE)
             self.rerank_filter = ViFilter(self)
+        self.openie = ResilientOpenIE(self.openie, C.OUTPUT_DIR / "legacy-v1"
+                                      if profile == "legacy-v1" else cfg.save_dir)
         self._doc_vertex_names: list[str] = []
         self._last_reset = None
         self._last_ppr = None

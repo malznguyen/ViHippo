@@ -37,7 +37,8 @@ def passage_texts(corpus: Corpus) -> dict[str, str]:
     return {pid: p.content for pid, p in corpus.passages.items()}
 
 
-def build_retrievers(names: list[str], corpus: Corpus, yes: bool = False) -> dict[str, Retriever]:
+def build_retrievers(names: list[str], corpus: Corpus, yes: bool = False,
+                     index_stats: dict | None = None) -> dict[str, Retriever]:
     from ..retrievers.bm25 import BM25Retriever
 
     texts = passage_texts(corpus)
@@ -80,7 +81,21 @@ def build_retrievers(names: list[str], corpus: Corpus, yes: bool = False) -> dic
                 print(f"Hồ sơ {profile}: {missing} đoạn cần gọi OpenIE.")
                 if not yes and input("Tiếp tục lập chỉ mục? [y/N] ").strip().casefold() not in {"y", "yes"}:
                     raise RuntimeError("Đã huỷ lập chỉ mục")
+            if (profile == "orig" and not getattr(eng, "_graph_state_available", True)
+                    and eng.chunk_embedding_store.get_all_ids()):
+                eng.global_config.force_index_from_scratch = True
+            started = time.perf_counter()
             eng.index_corpus()
+            elapsed = time.perf_counter() - started
+            openie = getattr(eng, "openie", None)
+            if openie is not None:
+                openie.save_failures()
+            info = {"elapsed_seconds": round(elapsed, 3), "openie_chunks": missing,
+                    "openie_failures": len(getattr(openie, "failures", {})),
+                    "llm_calls": dict(getattr(openie, "counts", {"cache_hit": 0, "cache_miss": 0}))}
+            if index_stats is not None:
+                index_stats[profile] = info
+            print(f"Hồ sơ {profile}: {info['openie_failures']} đoạn lỗi OpenIE.")
             cache[profile] = eng
         return cache[profile]
 
@@ -213,7 +228,9 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     methods = [m.strip() for m in args.methods.split(",") if m.strip()]
-    rows, summary = evaluate(questions, build_retrievers(methods, corpus, yes=args.yes), depth=args.depth)
+    index_stats = {}
+    rows, summary = evaluate(questions, build_retrievers(methods, corpus, yes=args.yes,
+                                                        index_stats=index_stats), depth=args.depth)
     out_dir = args.out or C.RUNS_DIR / time.strftime("%Y%m%d-%H%M%S")
     meta = {
         "questions": str(args.questions),
@@ -222,6 +239,7 @@ def main(argv: list[str] | None = None) -> int:
         "n_questions": len(questions),
         "n_passages": len(corpus.passages),
         "methods": methods,
+        "index_profiles": index_stats,
         "embedding_model": C.EMBEDDING_MODEL,
         "reference_date": C.REFERENCE_DATE,
     }

@@ -24,6 +24,9 @@ FIXED_CHUNK_OVERLAP = float(os.getenv("VIHIPPO_FIXED_CHUNK_OVERLAP", "0.1"))
 FUSE_DENSE = os.getenv("VIHIPPO_FUSE_DENSE", "true").lower() in ("1", "true", "yes", "on")
 RRF_K = int(os.getenv("VIHIPPO_RRF_K", "60"))
 
+# Số lần thử lại khi OpenIE trả dữ liệu hỏng.
+OPENIE_MAX_RETRIES = int(os.getenv("VIHIPPO_OPENIE_MAX_RETRIES", "2"))
+
 # Lược đồ quan hệ OpenIE (tầng 2 trong đề cương).
 PROMPT_VERSION = os.getenv("VIHIPPO_PROMPT_VERSION", "v2")
 
