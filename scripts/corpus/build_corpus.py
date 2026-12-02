@@ -33,6 +33,8 @@ LOAI_NAME = {"QUYẾT ĐỊNH": "Quyết định", "QUY CHẾ": "Quy chế", "QU
 RE_SO = re.compile(r"^Số:\s*(\S+)", re.MULTILINE)
 RE_NGAY = re.compile(r"ngày (\d{1,2}) tháng (\d{1,2}) năm (\d{4})")
 RE_KEM = re.compile(r"Ban hành kèm theo Quyết định số:?\s+(\S+?) ngày (\d{1,2})/(\d{1,2})/(\d{4})")
+RE_KEM_BLANK = re.compile(r"\(Ban hành kèm theo Quyết định số:?\s*(/[\w\-Đ]+)\s+ngày\s+tháng\s+năm\s+(\d{4})",
+                           re.IGNORECASE)
 RE_HL = re.compile(r"có hiệu lực(?: thi hành)?(?: kể)? từ ngày (\d{1,2})/(\d{1,2})/(\d{4})")
 RE_HL_KY = re.compile(r"có hiệu lực (?:kể )?từ ngày ký")
 PERSONAL = re.compile(r"Ngày sinh|Họ và tên\s*\|", re.IGNORECASE)
@@ -127,6 +129,19 @@ def meta_from_text(text: str) -> dict:
         hl = ngay
     return {"loai_key": loai, "trich_yeu": trich_yeu, "so_ky_hieu": so, "ngay_ban_hanh": ngay,
             "kem_theo_so": kem_so, "hieu_luc_tu": hl, "agency": lines[0] if lines else ""}
+
+
+def attached_metadata_from_primary(meta: dict, text: str, primary: dict) -> bool:
+    """Khôi phục danh mục của phần kèm theo từ quyết định cùng tệp, không sửa câu gốc."""
+    if meta["kem_theo_so"] or meta["loai_key"] not in ("QUY CHẾ", "QUY ĐỊNH"):
+        return False
+    blank = RE_KEM_BLANK.search(text[:1600])
+    parent_so, parent_day = primary.get("so_ky_hieu"), primary.get("ngay_ban_hanh")
+    if (blank and parent_so and parent_day and parent_so.partition("/")[2].casefold() == blank[1][1:].casefold()
+            and parent_day[:4] == blank[2]):
+        meta["kem_theo_so"], meta["ngay_ban_hanh"] = parent_so, parent_day
+        return True
+    return False
 
 
 def load_specs(paths: list[Path]) -> list[dict]:
@@ -300,9 +315,11 @@ def main(argv: list[str] | None = None) -> int:
         if temp:
             temp.cleanup()
         seen_sha[sha] = base
+        primary_meta = meta_from_text(parts[0][0]) if parts else {}
         for part, (text, appendix) in enumerate(parts):
             meta = meta_from_text(text)
             key = base if part == 0 else f"{base}+{part}"
+            attached_from_primary = bool(part and attached_metadata_from_primary(meta, text, primary_meta))
             if (meta["so_ky_hieu"] and QPPL_NUMBER.match(meta["so_ky_hieu"])) or re.search(
                     r"\(Ban hành kèm theo Thông tư\b", text[:1200], re.IGNORECASE):
                 reject(rejected, spec, "văn bản quy phạm pháp luật (chỉ ghi danh mục ngoài kho)", sha256=sha)
@@ -357,8 +374,9 @@ def main(argv: list[str] | None = None) -> int:
                 "source_page": spec.get("source_page"), "file_url": spec["file_url"], "accessed_at": today,
                 "file_type": kind, "format": "doc-converted" if kind == "doc" else kind, "sha256": sha,
                 "raw_path": raw_path.as_posix(), "txt_path": txt_path.as_posix(),
-                "so_ngay_nguon": (nguon if part == 0 and nguon else "file"),
-                "so_ngay_trich": (trich if part == 0 and trich else file_trich),
+                "so_ngay_nguon": (nguon if (part == 0 or attached_from_primary) and nguon else "file"),
+                "so_ngay_trich": (trich if (part == 0 or attached_from_primary) and trich else file_trich),
+                "kem_so_tu_van_ban_nguon": attached_from_primary,
                 "has_appendix": bool(appendix), "appendix_path": app_path.as_posix() if app_path else None,
                 "missing_pages": check.missing_pages,
                 "text_check": {"chars_per_page": round(check.chars_per_page), "ok": True},

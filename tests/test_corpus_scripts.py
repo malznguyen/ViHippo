@@ -541,6 +541,30 @@ def test_refgraph_does_not_resolve_reused_number_to_wrong_date():
     assert any(r["src_doc_key"] == "other" and r["dst_doc_key"] == "new" for r in relations)
 
 
+def test_refgraph_keeps_existing_edges_and_adds_new_targets_for_same_source(tmp_path):
+    import json
+
+    import refgraph_extract as rx
+
+    man = {"src": _rec("src", "10/QĐ-A", ngay="2023-01-01"),
+           "a": _rec("a", "1/QĐ-A"), "b": _rec("b", "2/QĐ-A")}
+    texts = {"src": "Căn cứ Quyết định số 1/QĐ-A;\nCăn cứ Quyết định số 2/QĐ-A;", "a": "Nội dung.",
+             "b": "Nội dung."}
+    for key, row in man.items():
+        path = tmp_path / f"{key}.txt"
+        path.write_text(texts[key], encoding="utf-8")
+        row["txt_path"] = str(path)
+    edges, _ = rx.extract(man, texts)
+    manifest = tmp_path / "manifest.jsonl"
+    graph = tmp_path / "graph.jsonl"
+    manifest.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in man.values()), encoding="utf-8")
+    graph.write_text(json.dumps(edges[0], ensure_ascii=False) + "\n", encoding="utf-8")
+    assert rx.main(["--manifest", str(manifest), "--graph", str(graph), "--external", str(tmp_path / "external"),
+                    "--keep-hand"]) == 0
+    result = [json.loads(line) for line in graph.read_text(encoding="utf-8").splitlines()]
+    assert {r["dst_doc_key"] for r in result} == {"a", "b"}
+
+
 def test_inline_type_title_line_is_accepted_and_split():
     page = ("ĐẠI HỌC ABC\nQUY CHẾ ĐÀO TẠO TRÌNH ĐỘ THẠC SĨ\n(Ban hành kèm theo Quyết định số 1/QĐ-A ngày 1/1/2020)\n"
             + BODY)
@@ -561,3 +585,28 @@ def test_attached_header_without_closing_parenthesis_does_not_consume_body():
     assert "Điều 1. Phạm vi điều chỉnh" in text.splitlines()
     assert build_corpus.meta_from_text(text)["kem_theo_so"] == "897/QĐ-ĐHTN"
     assert refgraph_extract.RE_KEM.search(text).group(0) in text
+
+
+def test_blank_attached_number_uses_verified_parent_without_changing_evidence():
+    import build_corpus
+    import cluster
+    import refgraph_extract
+
+    text = ("QUY ĐỊNH\nVề quản lý tài sản trí tuệ\n"
+            "(Ban hành kèm theo Quyết định số /QĐ-A ngày tháng năm 2021 của Giám đốc)\nĐiều 1. Nội dung.")
+    meta = build_corpus.meta_from_text(text)
+    primary = {"so_ky_hieu": "3416/QĐ-A", "ngay_ban_hanh": "2021-11-02"}
+    assert build_corpus.attached_metadata_from_primary(meta, text, primary)
+    assert meta["kem_theo_so"] == "3416/QĐ-A" and "3416/QĐ-A" not in text
+    mismatch = build_corpus.meta_from_text(text)
+    assert not build_corpus.attached_metadata_from_primary(mismatch, text, {**primary, "ngay_ban_hanh": "2022-01-01"})
+    man = {"decision": _rec("decision", "3416/QĐ-A", ngay="2021-11-02"),
+           "attached": {**_rec("attached", None, "3416/QĐ-A", "Quy định", ngay="2021-11-02"),
+                        "kem_so_tu_van_ban_nguon": True},
+           "notice": _rec("notice", "581/HD-A", ngay="2023-03-01")}
+    texts = {"decision": "Nội dung.", "attached": text,
+             "notice": "Căn cứ Quyết định số 3416/QĐ-A ngày 2 tháng 11 năm 2021;"}
+    assert any(len(part) == 3 for part in cluster.components(man, texts).values())
+    relations, _ = refgraph_extract.extract(man, texts)
+    edge = next(r for r in relations if r["src_doc_key"] == "attached" and r["kind"] == "ban_hanh_kem_theo")
+    assert edge["dst_doc_key"] == "decision" and edge["evidence"] in text

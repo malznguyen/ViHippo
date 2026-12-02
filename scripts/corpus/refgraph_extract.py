@@ -24,6 +24,7 @@ RE_REPLACE = re.compile(r"(thay thế|bãi bỏ)(?: cho)?\s+" + KIND_WORD + r"\s
 RE_AMEND = re.compile(r"(Sửa đổi, bổ sung|Sửa đổi|Bổ sung|Bãi bỏ)\s+((?:điểm\s+\w\s+)?(?:khoản\s+[\d, và]+\s+)?"
                       r"(?:Điều\s+\d+(?:\s*,\s*\d+)*)|một số điều|một số nội dung)", re.IGNORECASE)
 RE_KEM = re.compile(r"\(Ban hành kèm theo Quyết định số:?\s+" + SO + r"[^\n)]*\)?")
+RE_KEM_BLANK = re.compile(r"\(Ban hành kèm theo Quyết định số:?\s*/[\w\-Đ]+[^\n)]*\)?", re.IGNORECASE)
 RE_TITLE_KEM = re.compile(r"ban hành kèm theo Quyết định số\s+" + SO, re.IGNORECASE)
 QPPL_SO = re.compile(r"/(?:TT|NĐ|NQ|UBTVQH|PL|QH|L)\b|/TT-|/NĐ-CP|/QH\d*|/NQ-|TTLT|/VBHN", re.IGNORECASE)
 QPPL_KIND = {"Thông tư", "Nghị định", "Nghị quyết", "Luật", "Pháp lệnh"}
@@ -96,6 +97,8 @@ def extract(manifest: dict[str, dict], texts: dict[str, str]):
         eff = r["hieu_luc_tu"]
         if m := RE_KEM.search(text[:900]):
             add(key, "ban_hanh_kem_theo", m.group(1), m.group(0), "tiêu đề")
+        elif r.get("kem_so_tu_van_ban_nguon") and (m := RE_KEM_BLANK.search(text[:900])):
+            add(key, "ban_hanh_kem_theo", r["kem_theo_so"], m.group(0), "tiêu đề")
         title = " ".join(text.splitlines()[5:8])
         amend_target = (m.group(1) if (m := RE_TITLE_KEM.search(title)) else None)
         # căn cứ (phần đầu)
@@ -158,8 +161,8 @@ def main(argv: list[str] | None = None) -> int:
     hand: list[dict] = []
     if a.keep_hand and a.graph.exists():
         hand = [json.loads(l) for l in a.graph.read_text(encoding="utf-8").splitlines() if l.strip()]
-        hand_keys = {h["src_doc_key"] for h in hand}
-        rels = [x for x in rels if x["src_doc_key"] not in hand_keys]
+        hand_keys = {(h.get("src_doc_key"), h.get("kind"), h.get("dst"), h.get("evidence")) for h in hand}
+        rels = [x for x in rels if (x["src_doc_key"], x["kind"], x["dst"], x["evidence"]) not in hand_keys]
     out = hand + rels
     a.graph.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in out), encoding="utf-8", newline="\n")
     old_ext = {}

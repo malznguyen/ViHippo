@@ -63,6 +63,14 @@ def components(manifest: dict[str, dict], texts: dict[str, str]) -> dict[str, li
     dsu = DSU()
     for k in manifest:
         dsu.find(k)
+    for k, r in manifest.items():
+        if not r.get("kem_theo_so"):
+            continue
+        for other in by_so.get(r["kem_theo_so"], ()):
+            target = manifest[other]
+            if (target.get("so_ky_hieu") == r["kem_theo_so"] and target.get("co_quan") == r.get("co_quan")
+                    and r.get("ngay_ban_hanh") and target.get("ngay_ban_hanh") == r["ngay_ban_hanh"]):
+                dsu.union(k, other)
     for k, t in texts.items():
         own = manifest[k]["so_ky_hieu"]
         normalized = norm_text(t)
