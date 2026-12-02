@@ -6,13 +6,14 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-from .base import Retriever, top_k
+from .. import config as C
+from .base import Retriever, reciprocal_rank_fusion
 
 
 class HybridRetriever:
     name = "hybrid"
 
-    def __init__(self, retrievers: Sequence[Retriever], rrf_k: int = 60, depth: int = 50):
+    def __init__(self, retrievers: Sequence[Retriever], rrf_k: int = C.RRF_K, depth: int = 50):
         if not retrievers:
             raise ValueError("retrievers is empty")
         self.retrievers = list(retrievers)
@@ -20,8 +21,5 @@ class HybridRetriever:
         self.depth = depth
 
     def retrieve(self, question: str, k: int) -> list[tuple[str, float]]:
-        fused: dict[str, float] = {}
-        for retriever in self.retrievers:
-            for rank, (pid, _) in enumerate(retriever.retrieve(question, max(k, self.depth)), start=1):
-                fused[pid] = fused.get(pid, 0.0) + 1.0 / (self.rrf_k + rank)
-        return top_k(fused, k)
+        rankings = [retriever.retrieve(question, max(k, self.depth)) for retriever in self.retrievers]
+        return reciprocal_rank_fusion(rankings, self.rrf_k)[:k]

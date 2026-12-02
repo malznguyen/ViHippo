@@ -96,6 +96,7 @@ class HippoRetriever:
             eng.get_query_embeddings([question])
             fact_scores = eng.get_fact_scores(question)
             top_idx, top_facts, _ = eng.rerank_facts(question, fact_scores)
+            used_ppr = bool(top_facts or eng._query_refs)
             if top_facts:
                 eng.graph_search_with_fact_entities(
                     question,
@@ -119,6 +120,13 @@ class HippoRetriever:
 
                 order = np.argsort(raw)[::-1]
                 ranked = [(eng.key_to_pid[eng.passage_node_keys[i]], float(raw[i])) for i in order]
+                if C.FUSE_DENSE and used_ppr:
+                    from .base import reciprocal_rank_fusion
+
+                    dense_ids, dense_scores = eng.dense_passage_retrieval(question)
+                    dense = [(eng.key_to_pid[eng.passage_node_keys[i]], float(score))
+                             for i, score in zip(dense_ids, dense_scores)]
+                    ranked = reciprocal_rank_fusion([ranked, dense], C.RRF_K)
                 mode = C.VALIDITY_MODE if v.validity == "configured" else v.validity
                 return apply_validity(ranked, eng.corpus, mode, inherit=v.inherit)
             order, ordered_scores = eng.apply_validity(raw, inherit=v.inherit)

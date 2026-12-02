@@ -50,3 +50,57 @@ def test_dense_uses_injected_encoder():
 
     dense = DenseRetriever(PASSAGES, encode=encode)
     assert dense.retrieve("ielts", 1)[0][0] == "p1"
+
+
+def test_rrf_is_shared_and_uses_ranks():
+    from vihippo.retrievers.base import reciprocal_rank_fusion
+
+    fused = reciprocal_rank_fusion([[('a', 100), ('b', 1)], [('b', 0.1), ('a', 0.0)]])
+    assert [pid for pid, _ in fused] == ["a", "b"]
+    assert fused[0][1] == fused[1][1]
+
+
+def test_hippo_fuses_ppr_and_dense_only_after_ppr(monkeypatch):
+    from types import SimpleNamespace
+
+    import numpy as np
+
+    from vihippo.retrievers.hippo import HippoRetriever
+
+    class Engine:
+        def __init__(self):
+            self.ready_to_retrieve = True
+            self.graph = object()
+            self.superseded_idx = set()
+            self.passage_node_keys = ["a", "b"]
+            self.key_to_pid = {"a": "a", "b": "b"}
+            self.corpus = SimpleNamespace(passages={p: SimpleNamespace(status="valid", superseded_by=None) for p in "ab"})
+            self.global_config = SimpleNamespace(linking_top_k=1, passage_node_weight=0.05)
+            self._query_refs = []
+            self.has_facts = True
+
+        def prepare_query(self, query):
+            return query
+
+        def get_query_embeddings(self, queries):
+            pass
+
+        def get_fact_scores(self, query):
+            return np.array([1.0])
+
+        def rerank_facts(self, query, scores):
+            return ([0], [["a", "r", "b"]], None) if self.has_facts else ([], [], None)
+
+        def graph_search_with_fact_entities(self, *args):
+            self._last_raw_doc_scores = np.array([0.9, 0.1])
+
+        def dense_passage_retrieval(self, query):
+            return np.array([1, 0]), np.array([0.8, 0.2])
+
+    monkeypatch.setattr("vihippo.config.FUSE_DENSE", True)
+    engine = Engine()
+    retriever = HippoRetriever(engine, "vihippo-no-validity")
+    fused = retriever.ranked_pids("q")
+    assert fused[0][1] == fused[1][1]
+    engine.has_facts = False
+    assert retriever.ranked_pids("q") == [("b", 0.8), ("a", 0.2)]

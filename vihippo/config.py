@@ -16,6 +16,10 @@ REFERENCE_DATE = os.getenv("VIHIPPO_REFERENCE_DATE", "2026-11-13")
 # đạt recall@10 0.970 (embed-ab, 322 đoạn, 67 câu): nên thử làm biến thể.
 EMBEDDING_MODEL = os.getenv("VIHIPPO_EMBEDDING", "BAAI/bge-m3")
 
+# Gộp PPR và truy xuất vector trong ViHippo.
+FUSE_DENSE = os.getenv("VIHIPPO_FUSE_DENSE", "true").lower() in ("1", "true", "yes", "on")
+RRF_K = int(os.getenv("VIHIPPO_RRF_K", "60"))
+
 # Lược đồ quan hệ OpenIE (tầng 2 trong đề cương).
 PROMPT_VERSION = os.getenv("VIHIPPO_PROMPT_VERSION", "v2")
 
