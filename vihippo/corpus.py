@@ -67,6 +67,8 @@ class Passage:
     superseded_note: Optional[str] = None
     status: str = "valid"
     status_note: str = ""
+    char_start: int = 0
+    char_end: int = 0
 
 
 @dataclass
@@ -216,7 +218,40 @@ def parse_document(path: Path) -> tuple[Document, List[Passage], List[str]]:
                                         khoan=n, unit="Mục", text=m.group(2).strip()))
             elif passages:
                 passages[-1].text += " " + line
+    _assign_spans(raw, lines, start, passages, has_dieu)
     return doc, passages, can_cu
+
+
+def _assign_spans(raw: str, lines: list[str], start: int, passages: list[Passage], has_dieu: bool) -> None:
+    """Lưu vị trí nguyên văn, gồm cả dấu và khoảng trắng của từng đoạn."""
+    offsets = []
+    offset = 0
+    for line in raw.splitlines(keepends=True):
+        offsets.append(offset)
+        offset += len(line)
+    by_location = {(p.dieu, p.khoan): p for p in passages}
+    current = None
+    dieu = None
+    for index in range(start, len(lines)):
+        line = lines[index].strip()
+        if has_dieu and (match := RE_DIEU.match(line)):
+            if current is not None:
+                current.char_end = offsets[index]
+                current = None
+            dieu = int(match.group(1))
+            current = by_location.get((dieu, None))
+            if current:
+                current.char_start = offsets[index]
+        elif (match := RE_MUC.match(line)):
+            location = (dieu, int(match.group(1))) if has_dieu else (None, int(match.group(1)))
+            target = by_location.get(location)
+            if target:
+                if current is not None:
+                    current.char_end = offsets[index]
+                current = target
+                current.char_start = offsets[index]
+    if current is not None:
+        current.char_end = len(raw)
 
 
 def _citation(doc: Document, p: Passage) -> str:

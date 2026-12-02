@@ -108,7 +108,12 @@ def build_retrievers(names: list[str], corpus: Corpus, yes: bool = False) -> dic
 
                 built[name] = HippoRAG1Retriever(engine(profile))
             else:
-                built[name] = HippoRetriever(engine(profile), name)
+                eng = engine(profile)
+                built[name] = HippoRetriever(eng, name)
+                if profile == "v2-fixed":
+                    from ..chunking import ChunkMappedRetriever
+
+                    built[name] = ChunkMappedRetriever(built[name], eng.corpus)
         else:
             raise ValueError(f"unknown method {name!r}; choose from {', '.join(METHODS)}")
     return built

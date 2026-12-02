@@ -16,6 +16,10 @@ REFERENCE_DATE = os.getenv("VIHIPPO_REFERENCE_DATE", "2026-11-13")
 # đạt recall@10 0.970 (embed-ab, 322 đoạn, 67 câu): nên thử làm biến thể.
 EMBEDDING_MODEL = os.getenv("VIHIPPO_EMBEDDING", "BAAI/bge-m3")
 
+# Ablation (a): số âm tiết mỗi khối; 0 dùng trung vị kho, chồng lấn mặc định 10%.
+FIXED_CHUNK_SYLLABLES = int(os.getenv("VIHIPPO_FIXED_CHUNK_SYLLABLES", "0"))
+FIXED_CHUNK_OVERLAP = float(os.getenv("VIHIPPO_FIXED_CHUNK_OVERLAP", "0.1"))
+
 # Gộp PPR và truy xuất vector trong ViHippo.
 FUSE_DENSE = os.getenv("VIHIPPO_FUSE_DENSE", "true").lower() in ("1", "true", "yes", "on")
 RRF_K = int(os.getenv("VIHIPPO_RRF_K", "60"))

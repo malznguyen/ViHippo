@@ -152,9 +152,12 @@ class ViHippoRAG(HippoRAG):
         for ref in self._query_refs:
             names = [f"doc::{ref.doc_id}"]
             if ref.dieu is not None:
-                names += [self.pid_to_key[p.pid] for p in self.corpus.passages.values()
-                          if p.doc_id == ref.doc_id and p.dieu == ref.dieu and
-                          (ref.khoan is None or p.khoan == ref.khoan) and p.pid in self.pid_to_key]
+                original = getattr(self.corpus, "original", self.corpus)
+                matching = {p.pid for p in original.passages.values() if p.doc_id == ref.doc_id and
+                            p.dieu == ref.dieu and (ref.khoan is None or p.khoan == ref.khoan)}
+                if hasattr(self.corpus, "chunk_to_pids"):
+                    matching = {chunk for chunk, pids in self.corpus.chunk_to_pids.items() if matching.intersection(pids)}
+                names += [self.pid_to_key[pid] for pid in matching if pid in self.pid_to_key]
             for name in names:
                 if name in vertex_ids:
                     reset_prob[vertex_ids[name]] = max(reset_prob[vertex_ids[name]], weight)
