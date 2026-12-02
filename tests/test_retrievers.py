@@ -124,3 +124,23 @@ def test_graph_ablations_preserve_fact_and_synonym_edges():
     uniform = retriever._graph_for_mode("uniform")
     assert uniform.es["weight"] == [3.0, 0.9, 0.5, 1.0]
     assert graph.es["weight"] == [3.0, 0.9, 0.5, 3.0]
+
+
+def test_uniform_weights_cover_every_relation_kind_without_mutating_original():
+    from types import SimpleNamespace
+
+    import pytest
+
+    from vihippo.corpus import RELATION_WEIGHTS
+    from vihippo.retrievers.hippo import HippoRetriever
+
+    igraph = pytest.importorskip("igraph")
+    kinds = list(RELATION_WEIGHTS)
+    graph = igraph.Graph(n=len(kinds) + 2, edges=[(i, i + 1) for i in range(len(kinds) + 1)])
+    graph.es["edge_kind"] = [*kinds, "fact"]
+    original = [float(i + 2) for i in range(len(kinds))] + [0.75]
+    graph.es["weight"] = original
+    engine = SimpleNamespace(graph=graph, ready_to_retrieve=True)
+    uniform = HippoRetriever(engine, "vihippo-uniform-weights")._graph_for_mode("uniform")
+    assert uniform.es["weight"] == [1.0] * len(kinds) + [0.75]
+    assert engine.graph.es["weight"] == original

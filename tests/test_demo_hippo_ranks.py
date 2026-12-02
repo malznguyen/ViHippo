@@ -75,3 +75,22 @@ def test_explain_matches_new_variants_when_indexes_exist():
         engine = retriever.base.engine if name == "vihippo-no-structchunk" else retriever.engine
         explained = engine.explain(Q1, top_k=5, variant=name)
         assert [(p["pid"], p["score"]) for p in explained["passages"]] == expected
+
+
+def test_uniform_weights_change_demo_ppr():
+    import numpy as np
+
+    from vihippo.corpus import load_corpus
+    from vihippo.eval.runner import build_retrievers
+    from vihippo.retrievers.hippo import retrieve_pipeline
+
+    if not list((C.OUTPUT_DIR / "v2").glob("*/openie_state.json")):
+        pytest.skip("v2 index is not present")
+    C.load_env()
+    corpus = load_corpus(C.DEMO_CORPUS_DIR, reference_date=C.REFERENCE_DATE)
+    engine = build_retrievers(["vihippo"], corpus)["vihippo"].engine
+    original = list(engine.graph.es["weight"])
+    normal = retrieve_pipeline(engine, Q1, "vihippo")
+    uniform = retrieve_pipeline(engine, Q1, "vihippo-uniform-weights")
+    assert np.max(np.abs(np.asarray(normal.ppr_vector) - np.asarray(uniform.ppr_vector))) > 1e-12
+    assert engine.graph.es["weight"] == original
