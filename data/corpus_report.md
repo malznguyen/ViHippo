@@ -1,6 +1,6 @@
 # Báo cáo thu thập kho văn bản hành chính thật
 
-Ngày tham chiếu: 2026-12-02. Tổng: **93 văn bản đạt**, 8 nhóm, 447 tệp bị từ chối.
+Ngày tham chiếu: 2026-12-02. Tổng: **93 văn bản đạt**, 8 nhóm, 456 tệp bị từ chối.
 
 ## Quy tắc thu thập và gom nhóm (cho mục 3.1.1)
 
@@ -94,7 +94,7 @@ Kho: 56 văn bản thành viên nhóm + 37 văn bản nhiễu (40%).
 
 | lý do | số tệp |
 |---|---|
-| ảnh quét | 295 |
+| ảnh quét | 304 |
 | bản chưa ghi số/ngày (không có nguồn bổ sung) | 62 |
 | dữ liệu cá nhân | 36 |
 | cô lập (không thuộc nhóm ≥ 3) | 23 |
@@ -120,6 +120,38 @@ Kho: 56 văn bản thành viên nhóm + 37 văn bản nhiễu (40%).
 - không có ngày: 19: dh-hue-dao-tao-tu-xa-trinh-do-dai__90b_quy_dinh_x_quyet_dinh_ve_viec_ban_hanh_quy_dinh_kem_theo.txt, dh-hue-dao-tao-tu-xa-trinh-do-dai__91_quy_dinh_x_quyet_dinh_ve_viec_ban_hanh_quy_dinh.txt, dh-hue-ve-dieu-kien-trinh-tu-thu-tuc__90b_quy_dinh_x_quyet_dinh_ban_hanh_quy_dinh_dieu_kien_kem_theo.txt, dh-hue-ve-dieu-kien-trinh-tu-thu-tuc__90b_quy_dinh_x_quyet_dinh_ban_hanh_quy_dinh_ve_dao_kem_theo.txt, distractor__90_quy_che_x_quy_che_dao_tao_trinh_do_dai_hoc.txt, distractor__90_quy_che_x_quyet_dinh_990_qd_dhct_ngay_06_4_2022_ve_viec.txt, distractor__90_quy_dinh_x_quy_dinh_dinh_kem.txt, distractor__90b_quy_che_x_quyet_dinh_ve_viec_ban_hanh_quy_che_kem_theo.txt, distractor__90b_quy_dinh_x_quyet_dinh_ban_hanh_quy_dinh_cach_lap_kem_theo.txt, distractor__90b_quy_dinh_x_quyet_dinh_ban_hanh_quy_dinh_dam_bao_kem_theo.txt, distractor__90b_quy_dinh_x_quyet_dinh_ban_hanh_quy_dinh_ve_chuan_kem_theo.txt, distractor__90b_quy_dinh_x_quyet_dinh_ban_hanh_quy_dinh_ve_cong_kem_theo.txt ...
 
 
+## Mẫu thăm dò 50 tệp (chạy lại)
+
+Tỉ lệ theo tệp; kết quả chỉ là sàng lọc ban đầu, chưa xác nhận quan hệ và dữ liệu cá nhân.
+
+| Cơ sở | Tệp đạt / tệp thăm dò |
+|---|---:|
+| Trường Đại học VinUni | 1/1 |
+| Đại học Bách khoa Hà Nội | 1/5 |
+| Đại học Công nghiệp Hà Nội | 1/2 |
+| Đại học Công nghiệp TP.HCM | 1/1 |
+| Đại học Công nghệ Thông tin | 1/1 |
+| Đại học Cần Thơ | 3/6 |
+| Đại học Huế | 1/4 |
+| Đại học Hồng Đức | 2/4 |
+| Đại học Khoa học Tự nhiên TP.HCM | 0/1 |
+| Đại học Kinh tế - Kỹ thuật Công nghiệp | 0/1 |
+| Đại học Kinh tế Quốc dân | 0/1 |
+| Đại học Luật TP.HCM | 0/1 |
+| Đại học Nguyễn Tất Thành | 0/1 |
+| Đại học Nha Trang | 3/4 |
+| Đại học Quốc gia Hà Nội | 1/2 |
+| Đại học Sư phạm Hà Nội 2 | 3/3 |
+| Đại học Sư phạm Kỹ thuật TP.HCM | 2/2 |
+| Đại học Sư phạm TP.HCM | 0/1 |
+| Đại học Thủ Dầu Một | 0/1 |
+| Đại học Tây Nguyên | 0/1 |
+| Đại học Tôn Đức Thắng | 0/1 |
+| Đại học Vinh | 0/1 |
+| Đại học Văn Hiến | 1/1 |
+| Đại học Đồng Tháp | 0/4 |
+
 ## Cần quyết định
 
 - Các mục gắn cờ dữ liệu cá nhân theo tiêu đề hoặc nội dung cần kiểm tra thủ công; không tính vào kho.
+- HaUI: 9 PDF tại danh mục sau đại học là ảnh quét; không OCR. Cần tìm bản có lớp chữ ở nguồn chính thức khác.
