@@ -33,8 +33,8 @@ LOAI_NAME = {"QUYẾT ĐỊNH": "Quyết định", "QUY CHẾ": "Quy chế", "QU
 RE_SO = re.compile(r"^Số:\s*(\S+)", re.MULTILINE)
 RE_NGAY = re.compile(r"ngày (\d{1,2}) tháng (\d{1,2}) năm (\d{4})")
 RE_KEM = re.compile(r"Ban hành kèm theo Quyết định số:?\s+(\S+?) ngày (\d{1,2})/(\d{1,2})/(\d{4})")
-RE_KEM_BLANK = re.compile(r"\(Ban hành kèm theo Quyết định số:?\s*(/[\w\-Đ]+)\s+ngày\s+tháng\s+năm\s+(\d{4})",
-                           re.IGNORECASE)
+RE_KEM_BLANK = re.compile(r"\(Ban hành kèm theo Quyết định số:?\s*(/[\w\-Đ]+)\s+ngày\s*(\d{1,2})?\s*"
+                           r"tháng\s*(\d{1,2})?\s*năm\s*(\d{4})", re.IGNORECASE)
 RE_HL = re.compile(r"có hiệu lực(?: thi hành)?(?: kể)? từ ngày (\d{1,2})/(\d{1,2})/(\d{4})")
 RE_HL_KY = re.compile(r"có hiệu lực (?:kể )?từ ngày ký")
 PERSONAL = re.compile(r"Ngày sinh|Họ và tên\s*\|", re.IGNORECASE)
@@ -138,7 +138,8 @@ def attached_metadata_from_primary(meta: dict, text: str, primary: dict) -> bool
     blank = RE_KEM_BLANK.search(text[:1600])
     parent_so, parent_day = primary.get("so_ky_hieu"), primary.get("ngay_ban_hanh")
     if (blank and parent_so and parent_day and parent_so.partition("/")[2].casefold() == blank[1][1:].casefold()
-            and parent_day[:4] == blank[2]):
+            and parent_day[:4] == blank[4] and (not blank[2] or int(blank[2]) == int(parent_day[8:10]))
+            and (not blank[3] or int(blank[3]) == int(parent_day[5:7]))):
         meta["kem_theo_so"], meta["ngay_ban_hanh"] = parent_so, parent_day
         return True
     return False

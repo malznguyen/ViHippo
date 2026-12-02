@@ -600,6 +600,10 @@ def test_blank_attached_number_uses_verified_parent_without_changing_evidence():
     assert meta["kem_theo_so"] == "3416/QĐ-A" and "3416/QĐ-A" not in text
     mismatch = build_corpus.meta_from_text(text)
     assert not build_corpus.attached_metadata_from_primary(mismatch, text, {**primary, "ngay_ban_hanh": "2022-01-01"})
+    partial = text.replace("ngày tháng năm 2021", "ngày tháng 11 năm 2021")
+    assert build_corpus.attached_metadata_from_primary(build_corpus.meta_from_text(partial), partial, primary)
+    wrong_month = text.replace("ngày tháng năm 2021", "ngày tháng 10 năm 2021")
+    assert not build_corpus.attached_metadata_from_primary(build_corpus.meta_from_text(wrong_month), wrong_month, primary)
     man = {"decision": _rec("decision", "3416/QĐ-A", ngay="2021-11-02"),
            "attached": {**_rec("attached", None, "3416/QĐ-A", "Quy định", ngay="2021-11-02"),
                         "kem_so_tu_van_ban_nguon": True},
