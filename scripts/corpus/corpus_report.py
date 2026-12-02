@@ -237,7 +237,7 @@ def main(argv: list[str] | None = None) -> int:
     fails = ["0 đoạn", "thiếu Số", "không có ngày", "không có hiệu lực"]
     bad: dict[str, list[str]] = {f: [] for f in fails}
     if a.flat.exists():
-        from vihippo.corpus import load_corpus
+        from vihippo.corpus import parse_document
 
         temporary = None
         flat = a.flat
@@ -247,17 +247,16 @@ def main(argv: list[str] | None = None) -> int:
             for r in man:
                 path = Path(r["txt_path"])
                 shutil.copyfile(path, flat / f"{r['group_id']}__{path.name}")
-        corpus = load_corpus(flat, reference_date=a.reference_date)
-        for d in corpus.docs.values():
-            if d.external:
-                continue
-            if not d.passages:
+        for path in sorted(flat.glob("*.txt")):
+            d, passages, _ = parse_document(path)
+            if not passages:
                 bad["0 đoạn"].append(d.file)
-            if not d.so and not d.kem_theo:
+            if not d.so:
                 bad["thiếu Số"].append(d.file)
             if not d.ngay_ban_hanh:
                 bad["không có ngày"].append(d.file)
-        L += ["## Văn bản parser tách lỗi (vihippo.corpus.load_corpus)", ""]
+        L += ["## Văn bản parser tách lỗi (vihippo.corpus.parse_document)", "",
+              "Kiểm tra từng tệp độc lập; văn bản kèm theo có thể không có Số riêng theo thể thức.", ""]
         L += [f"- {k}: {len(v)}" + (": " + ", ".join(v) if v else "")
               for k, v in bad.items() if k != "không có hiệu lực"] + [""]
         if temporary:

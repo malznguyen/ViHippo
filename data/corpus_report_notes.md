@@ -63,6 +63,7 @@ Tỉ lệ theo tệp sau kiểm tra loại, thể thức và sàng lọc dữ li
 | Nguồn/lô | Tệp đạt kiểm tra / tệp thử | Văn bản giữ sau gom nhóm | Thời gian khảo sát và xử lý | Văn bản giữ/giờ |
 |---|---:|---:|---:|---:|
 | Văn Hiến – thông báo đào tạo | 22/23 | 21 | 4 phút 14 giây | khoảng 298 |
+| Văn Hiến – lưu trữ đào tạo | 19/21 | 19 | 3 phút 49 giây | khoảng 299 |
 | IUH – các lượt trước | 10/14 văn bản qua kiểm tra | xem thống kê cơ quan hiện tại | không ghi thời gian | không xác định |
 
 Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37:49 giờ Việt Nam, gồm duyệt 30 trang, tải và gom nhóm; một số trang có sẵn cache, và thời gian xử lý lỗi đường dẫn được tính vào. Không ngoại suy thành tốc độ chung. Các văn bản kèm theo từng tệp có thể làm số văn bản khác số tệp.
@@ -70,3 +71,5 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Kiểm tra lại 20 bài HTML Cần Thơ đã cache theo quy tắc không cần dẫn chiếu: 0/20 đạt đầy đủ thể thức và toàn văn; không mở URL Cần Thơ mới.
 
 - Văn Hiến – khảo thí: 13 tệp được xét, 8 tệp qua kiểm tra và giữ sau gom nhóm, 5 tệp thiếu số/ngày kiểm chứng được. Chưa ghi thời gian riêng cho lô này.
+
+- Văn Hiến – lưu trữ đào tạo: đo từ 17:46:48 đến 17:50:37 giờ Việt Nam, gồm phân trang, khảo sát 35 bài, tải và gom nhóm; có dùng cache. Hai tệp còn lại là bản thiếu số/ngày và bản ảnh quét.

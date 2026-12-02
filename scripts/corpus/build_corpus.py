@@ -345,6 +345,7 @@ def main(argv: list[str] | None = None) -> int:
             code = LOAI_CODE.get(meta["loai_key"], "vb")
             so_short = (so or meta["kem_theo_so"] or "x").split("/")[0].lstrip("0") or "0"
             slug = slugify(spec["slug"] if part == 0 else spec.get("attached_slug", spec["slug"] + "_kem_theo"))
+            slug = slug[:70].rstrip("_")
             seq = spec["seq"] + (part * 0.5)
             name = f"{int(seq * 10) // 10:02d}{'b' if part else ''}_{code}_{so_short}_{slug}.txt"
             if f"{spec['group_id']}/{name}" in used_txt:
