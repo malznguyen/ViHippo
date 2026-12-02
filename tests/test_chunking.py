@@ -34,3 +34,22 @@ def test_spans_and_fixed_chunk_mapping():
 
     fixed.chunk_to_pids = {"a": ["p1", "p2"], "b": ["p2", "p3"]}
     assert ChunkMappedRetriever(Base(), fixed).retrieve("q", 2) == [("p1", 2), ("p2", 2)]
+
+
+def test_sentence_chunks_use_complete_sentences_and_overlap():
+    from vihippo.chunking import sentence_chunks, sentence_spans
+
+    raw = "Một hai ba. Bốn năm sáu. Bảy tám chín. Mười mười một."
+    spans = sentence_spans(raw)
+    assert len(spans) == 4
+    chunks = list(sentence_chunks(raw, size=6, overlap=0.5))
+    assert [raw[a:b].strip() for a, b in chunks] == [
+        "Một hai ba. Bốn năm sáu.",
+        "Bốn năm sáu. Bảy tám chín.",
+        "Bảy tám chín. Mười mười một.",
+    ]
+    assert all(end == len(raw) or raw[end - 1] in ".;\n:" for _, end in chunks)
+    for start, end in chunks:
+        assert start == 0 or raw[start - 1] in ".;\n:"
+        assert end > start
+    assert len(sentence_spans("Tiêu đề:\nNội dung một; Nội dung hai.\nKết thúc")) == 4

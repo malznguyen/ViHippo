@@ -62,8 +62,8 @@ def test_explain_matches_new_variants_when_indexes_exist():
     from vihippo.corpus import load_corpus
     from vihippo.eval.runner import build_retrievers
 
-    profiles = ("orig", "v2", "v2-fixed")
-    if any(not list((C.OUTPUT_DIR / profile).glob("*/openie_state.json")) for profile in profiles):
+    profiles = ("orig", "v2", "v2-fixed/sentence-v1")
+    if any(not list((C.OUTPUT_DIR / profile).rglob("openie_state.json")) for profile in profiles):
         pytest.skip("new profile indexes are not present")
     C.load_env()
     corpus = load_corpus(C.DEMO_CORPUS_DIR, reference_date=C.REFERENCE_DATE)

@@ -96,12 +96,14 @@ class ViHippoRAG(HippoRAG):
         cfg = deepcopy(global_config or make_config())
         if profile != "legacy-v1":
             suffix = profile if profile == "orig" or prompt_version == "v2" else f"{profile}-{prompt_version}"
+            if profile == "v2-fixed":
+                suffix += "/sentence-v1"
             cfg.save_dir = str(C.OUTPUT_DIR / suffix)
         self.profile = profile
         self.normalize_entities = profile in ("v2", "v2-fixed")
         self.corpus = corpus
         self._query_refs = []
-        identity = "vihippo-vi-prompts-v1" if profile == "legacy-v1" else f"vihippo-{suffix}"
+        identity = "vihippo-vi-prompts-v1" if profile == "legacy-v1" else f"vihippo-{suffix.replace('/', '-')}"
         super().__init__(global_config=cfg, index_identity=identity)
         if profile != "orig":
             for mgr in (self.openie.prompt_template_manager, self.prompt_template_manager):

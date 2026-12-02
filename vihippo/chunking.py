@@ -1,13 +1,57 @@
-"""Ablation: khối cố định và ánh xạ thứ hạng về pid điều/khoản."""
+"""Baseline khối cố định độ dài theo câu, bỏ qua cấu trúc Điều/Khoản."""
 from __future__ import annotations
 
 import copy
-import math
 import re
 import statistics
 
 from . import config as C
 from .corpus import Corpus, Passage, Relation
+
+_SENTENCE_END = re.compile(r"[.;](?=\s)|:(?=[ \t]*(?:\r?\n|$))|\r?\n")
+
+
+def sentence_spans(raw):
+    """Trả khoảng ký tự của các câu/kết thúc dòng, không cắt giữa từ."""
+    spans = []
+    start = 0
+    for match in _SENTENCE_END.finditer(raw):
+        end = match.end()
+        if re.search(r"\S", raw[start:end]):
+            spans.append((start, end, len(raw[start:end].split())))
+        start = end
+    if re.search(r"\S", raw[start:]):
+        spans.append((start, len(raw), len(raw[start:].split())))
+    return spans
+
+
+def sentence_chunks(raw, size, overlap):
+    """Chọn ranh giới câu gần độ dài đích; phần chồng lấn gồm các câu nguyên vẹn."""
+    sentences = sentence_spans(raw)
+    start = 0
+    while start < len(sentences):
+        end = start
+        count = 0
+        while end < len(sentences):
+            candidate = count + sentences[end][2]
+            if end > start and abs(count - size) <= abs(candidate - size):
+                break
+            count = candidate
+            end += 1
+            if count >= size:
+                break
+        yield sentences[start][0], sentences[end - 1][1]
+        if end == len(sentences):
+            break
+        target = count * overlap
+        best_start, best_error, tail = end, target, 0
+        for index in range(end - 1, start, -1):
+            tail += sentences[index][2]
+            if abs(tail - target) < best_error:
+                best_start, best_error = index, abs(tail - target)
+            if tail > target:
+                break
+        start = best_start
 
 
 def fixed_corpus(corpus, size=None, overlap=None):
@@ -18,7 +62,6 @@ def fixed_corpus(corpus, size=None, overlap=None):
     if not size:
         lengths = [len(p.text.split()) for p in corpus.passages.values() if p.text.split()]
         size = max(1, round(statistics.median(lengths))) if lengths else 1
-    step = max(1, size - math.floor(size * overlap))
     docs = copy.deepcopy(corpus.docs)
     chunks = {}
     chunk_to_pids = {}
@@ -26,12 +69,7 @@ def fixed_corpus(corpus, size=None, overlap=None):
     for doc_id, doc in docs.items():
         original_pids = list(doc.passages)
         doc.passages = []
-        words = list(re.finditer(r"\S+", doc.raw))
-        for number, start in enumerate(range(0, len(words), step), 1):
-            selected = words[start:start + size]
-            if not selected:
-                break
-            begin, end = selected[0].start(), selected[-1].end()
+        for number, (begin, end) in enumerate(sentence_chunks(doc.raw, size, overlap), 1):
             pids = [pid for pid in original_pids if corpus.passages[pid].char_start < end and
                     corpus.passages[pid].char_end > begin]
             chunk_id = f"{doc_id}#C{number:04d}"
@@ -48,8 +86,6 @@ def fixed_corpus(corpus, size=None, overlap=None):
             chunk_to_pids[chunk_id] = pids
             for pid in pids:
                 pid_to_chunks[pid].append(chunk_id)
-            if start + size >= len(words):
-                break
     relations = []
     for relation in corpus.relations:
         sources = pid_to_chunks.get(relation.src_pid, []) if relation.src_pid else [None]
