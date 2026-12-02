@@ -139,3 +139,5 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Văn Hiến – chuỗi cũ: thông báo 58/2021 dẫn Quyết định 806/2018. Danh mục đào tạo trang 2 cung cấp Quyết định 1002/2016 được nhiều thông báo khác dẫn; phần quyết định đọc được và được giữ, nhưng quy chế kèm theo mất ký tự nên loại riêng. Sửa kiểm tra và chuẩn hóa khoảng trắng trước dấu `/` trong số văn bản, không sửa mã phông. Khôi phục các thông báo đạt đã lưu cache sau khi có đích dẫn chiếu; kho tăng từ 190 lên 203, hai nhóm Văn Hiến nối lại thành một nhóm.
 
 - Văn Hiến – khảo thí lưu trữ: từ trang 8–9 thu thêm năm thông báo năm 2018–2019 dẫn Quyết định 1002; kho tăng từ 203 lên 208. Ba tệp khác thiếu thể thức; chưa đo tốc độ giữ đầy đủ.
+
+- Dùng cache để xét lại ba lô thông báo Văn Hiến từng bị loại do trần nhiễu sau khi bổ sung Quyết định 1002; tổng kho tăng từ 208 lên 225, trong đó 135 văn bản thuộc nhóm và 90 văn bản nhiễu (40%). Không mở URL mới khi khôi phục các lô này.
