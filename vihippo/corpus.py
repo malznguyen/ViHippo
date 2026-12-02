@@ -7,13 +7,11 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from dataclasses import dataclass, field, asdict
+from dataclasses import asdict, dataclass, field
 from datetime import date
 from pathlib import Path
-from typing import Dict, List, Optional
 
 from .normalize import DOC_TYPES
-
 
 # Trọng số cạnh giữa văn bản (sửa đổi > dẫn chiếu > căn cứ), đưa vào đồ thị PPR.
 RELATION_WEIGHTS = {
@@ -35,10 +33,10 @@ RELATION_LABELS = {
     "can_cu": "căn cứ",
 }
 
-RE_SO = re.compile(r"^Số:\s*(\S+)", re.M)
+RE_SO = re.compile(r"^Số:\s*(\S+)", re.MULTILINE)
 RE_NGAY = re.compile(r"ngày (\d{1,2}) tháng (\d{1,2}) năm (\d{4})")
 RE_KEM_THEO = re.compile(r"[Bb]an hành kèm theo Quyết định số (\S+?) ngày (\d{1,2})/(\d{1,2})/(\d{4})")
-RE_CAN_CU = re.compile(r"^Căn cứ (.+?)[;.]?$", re.M)
+RE_CAN_CU = re.compile(r"^Căn cứ (.+?)[;.]?$", re.MULTILINE)
 RE_SO_VB = re.compile(r"(Thông tư|Nghị định|Nghị quyết|Quyết định|Hướng dẫn|Thông báo|Kế hoạch|Công văn) số\s+(\d+(?:/\d{4})?/[^\s,;.)]+)")
 RE_HIEU_LUC = re.compile(r"có hiệu lực (?:thi hành )?(?:kể )?từ ngày (\d{1,2})/(\d{1,2})/(\d{4})")
 RE_DIEU = re.compile(r"^Điều (\d+)\.\s*(.*)$")
@@ -56,15 +54,15 @@ def norm(text: str) -> str:
 class Passage:
     pid: str
     doc_id: str
-    dieu: Optional[int]
-    dieu_title: Optional[str]
-    khoan: Optional[int]
+    dieu: int | None
+    dieu_title: str | None
+    khoan: int | None
     unit: str  # "Khoản" | "Điều" | "Mục"
     text: str
     citation: str = ""
     content: str = ""  # văn bản đưa vào HippoRAG (có tiêu đề ngữ cảnh)
-    superseded_by: Optional[str] = None  # pid của đoạn sửa đổi
-    superseded_note: Optional[str] = None
+    superseded_by: str | None = None  # pid của đoạn sửa đổi
+    superseded_note: str | None = None
     status: str = "valid"
     status_note: str = ""
     char_start: int = 0
@@ -74,17 +72,17 @@ class Passage:
 @dataclass
 class Document:
     doc_id: str
-    file: Optional[str]
+    file: str | None
     loai: str
-    so: Optional[str]
+    so: str | None
     trich_yeu: str
-    ngay_ban_hanh: Optional[str]
-    hieu_luc: Optional[str]
-    kem_theo: Optional[str] = None
+    ngay_ban_hanh: str | None
+    hieu_luc: str | None
+    kem_theo: str | None = None
     external: bool = False
     is_core: bool = False
     raw: str = ""
-    passages: List[str] = field(default_factory=list)
+    passages: list[str] = field(default_factory=list)
     status: str = "valid"
     status_note: str = ""
     het_hieu_luc: str | None = None
@@ -104,8 +102,8 @@ class Relation:
     kind: str
     src_doc: str
     dst_doc: str
-    src_pid: Optional[str] = None
-    dst_pid: Optional[str] = None
+    src_pid: str | None = None
+    dst_pid: str | None = None
     evidence: str = ""
 
     @property
@@ -115,15 +113,15 @@ class Relation:
 
 @dataclass
 class Corpus:
-    docs: Dict[str, Document]
-    passages: Dict[str, Passage]
-    relations: List[Relation]
+    docs: dict[str, Document]
+    passages: dict[str, Passage]
+    relations: list[Relation]
     reference_date: str
 
-    def passage_list(self) -> List[Passage]:
+    def passage_list(self) -> list[Passage]:
         return list(self.passages.values())
 
-    def by_content(self) -> Dict[str, Passage]:
+    def by_content(self) -> dict[str, Passage]:
         return {p.content: p for p in self.passages.values()}
 
     def to_json(self) -> dict:
@@ -139,7 +137,7 @@ def _iso(d: str, m: str, y: str) -> str:
     return date(int(y), int(m), int(d)).isoformat()
 
 
-def _parse_header(raw: str, lines: List[str], body_start: int):
+def _parse_header(raw: str, lines: list[str], body_start: int):
     header = "\n".join(lines[:body_start])
     so = (m.group(1) if (m := RE_SO.search(header)) else None)
     ngay = (_iso(*m.groups()) if (m := RE_NGAY.search(header)) else None)
@@ -157,7 +155,7 @@ def _parse_header(raw: str, lines: List[str], body_start: int):
     return so, ngay, loai, trich_yeu, kem_theo, can_cu
 
 
-def _body_start(lines: List[str]) -> int:
+def _body_start(lines: list[str]) -> int:
     for i, line in enumerate(lines):
         if RE_DIEU.match(line.strip()):
             return i
@@ -168,7 +166,7 @@ def _body_start(lines: List[str]) -> int:
     return len(lines)
 
 
-def parse_document(path: Path) -> tuple[Document, List[Passage], List[str]]:
+def parse_document(path: Path) -> tuple[Document, list[Passage], list[str]]:
     raw = unicodedata.normalize("NFC", path.read_text(encoding="utf-8"))
     lines = raw.splitlines()
     start = _body_start(lines)
@@ -184,11 +182,11 @@ def parse_document(path: Path) -> tuple[Document, List[Passage], List[str]]:
                    ngay_ban_hanh=ngay, hieu_luc=hl, kem_theo=kem_theo, raw=raw,
                    het_hieu_luc=_iso(*expiry_match.groups()) if expiry_match else None)
 
-    passages: List[Passage] = []
+    passages: list[Passage] = []
     body = [l.strip() for l in lines[start:] if l.strip()]
     has_dieu = any(RE_DIEU.match(l) for l in body)
     if has_dieu:
-        cur_dieu, cur_title, khoans, dieu_line = None, None, [], None
+        cur_dieu, cur_title, khoans = None, None, []
 
         def flush():
             if cur_dieu is None:
@@ -273,11 +271,11 @@ def _content(doc: Document, p: Passage) -> str:
     return f"{head} {loc}: {p.text}"
 
 
-def load_corpus(corpus_dir: Path, core_files: Optional[set] = None, reference_date: Optional[str] = None) -> Corpus:
+def load_corpus(corpus_dir: Path, core_files: set | None = None, reference_date: str | None = None) -> Corpus:
     reference_date = reference_date or date.today().isoformat()
-    docs: Dict[str, Document] = {}
-    passages: Dict[str, Passage] = {}
-    can_cu_map: Dict[str, List[str]] = {}
+    docs: dict[str, Document] = {}
+    passages: dict[str, Passage] = {}
+    can_cu_map: dict[str, list[str]] = {}
     for path in sorted(Path(corpus_dir).glob("*.txt")):
         doc, ps, can_cu = parse_document(path)
         doc.is_core = core_files is None or path.name in core_files
@@ -291,9 +289,9 @@ def load_corpus(corpus_dir: Path, core_files: Optional[set] = None, reference_da
 
     by_so = {d.so: d.doc_id for d in docs.values() if d.so}
     by_kem_theo = {d.kem_theo: d.doc_id for d in docs.values() if d.kem_theo}
-    relations: List[Relation] = []
+    relations: list[Relation] = []
 
-    def resolve_so(so: str) -> Optional[str]:
+    def resolve_so(so: str) -> str | None:
         return by_so.get(so)
 
     # Quy chế hiệu lực theo quyết định ban hành nó
@@ -328,7 +326,7 @@ def load_corpus(corpus_dir: Path, core_files: Optional[set] = None, reference_da
             relations.append(Relation("ban_hanh", d.doc_id, by_so[d.kem_theo],
                                       evidence=f"Ban hành kèm theo Quyết định số {d.kem_theo}"))
 
-    def find_passage(doc_id: str, dieu: int, khoan: Optional[int]) -> Optional[str]:
+    def find_passage(doc_id: str, dieu: int, khoan: int | None) -> str | None:
         for pid in docs[doc_id].passages:
             p = passages[pid]
             if p.dieu == dieu and (khoan is None or p.khoan == khoan):

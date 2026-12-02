@@ -193,12 +193,13 @@ QA_SYSTEM = """Bạn là trợ lý tra cứu văn bản hành chính của một
 
 
 import re as _re
+
 QA_SYSTEM_PARTIAL = _re.sub(
     r"^4\..*$",
     "4. Nếu các đoạn chỉ đủ căn cứ cho MỘT PHẦN câu hỏi: trả lời phần có căn cứ, rồi nói rõ điểm nào văn bản không quy định "
     "(không tự suy đoán). Nếu hoàn toàn không có căn cứ, trả lời đúng một câu: "
     "\"Không đủ căn cứ trong các văn bản được cung cấp để trả lời.\"",
-    QA_SYSTEM, flags=_re.M)
+    QA_SYSTEM, flags=_re.MULTILINE)
 assert QA_SYSTEM_PARTIAL != QA_SYSTEM
 
 NO_RAG_SYSTEM = "Bạn là trợ lý trả lời câu hỏi về quy chế của Trường Đại học ABC. Trả lời ngắn gọn (tối đa 3 câu), bằng tiếng Việt."

@@ -9,23 +9,19 @@ Không sửa mã thư viện. Mọi thay đổi nằm trong lớp con `ViHippoRA
 """
 from __future__ import annotations
 
-import json
 import os
 import re
 from copy import deepcopy
-from datetime import date
-from typing import Dict, List, Optional
 
 import numpy as np
-
 from hipporag import HippoRAG
 from hipporag.rerank import DSPyFilter
 from hipporag.utils.config_utils import BaseConfig
 
 from . import config as C
-from .corpus import Corpus, RELATION_LABELS
-from .normalize import find_doc_refs, normalize
 from . import prompts_vi as P
+from .corpus import Corpus
+from .normalize import find_doc_refs, normalize
 
 
 # ------------------------------------------------------------------ bộ lọc VI
@@ -55,7 +51,7 @@ class ViFilter(DSPyFilter):
         return resp
 
     def last_reasons(self) -> str:
-        m = re.search(r"\[\[ ## reason ## \]\](.*?)(\[\[ ## completed ## \]\]|$)", self.last_response, re.S)
+        m = re.search(r"\[\[ ## reason ## \]\](.*?)(\[\[ ## completed ## \]\]|$)", self.last_response, re.DOTALL)
         return m.group(1).strip() if m else ""
 
 
@@ -88,7 +84,7 @@ def make_config() -> BaseConfig:
 
 
 class ViHippoRAG(HippoRAG):
-    def __init__(self, corpus: Corpus, global_config: Optional[BaseConfig] = None,
+    def __init__(self, corpus: Corpus, global_config: BaseConfig | None = None,
                  normalize_entities=False, profile=None):
         profile = profile or ("v2" if normalize_entities else "legacy-v1")
         if profile not in ("legacy-v1", "orig", "v2", "v2-fixed"):
@@ -113,7 +109,7 @@ class ViHippoRAG(HippoRAG):
                     P.TRIPLE_TEMPLATE_V2 if prompt_version == "v2" else P.TRIPLE_TEMPLATE)
                 mgr.templates["ner_query"] = P.to_templates(P.QUERY_NER_TEMPLATE)
             self.rerank_filter = ViFilter(self)
-        self._doc_vertex_names: List[str] = []
+        self._doc_vertex_names: list[str] = []
         self._last_reset = None
         self._last_ppr = None
         self._last_raw_doc_scores = None
@@ -263,7 +259,7 @@ class ViHippoRAG(HippoRAG):
             return {"type": "đoạn văn", "label": p.citation if p else v["content"][:60], "name": name, "pid": pid}
         return {"type": "cụm từ", "label": v["content"], "name": name}
 
-    def _passage_row(self, passage_idx: int, score: float, raw: Optional[float] = None) -> dict:
+    def _passage_row(self, passage_idx: int, score: float, raw: float | None = None) -> dict:
         key = self.passage_node_keys[passage_idx]
         pid = self.key_to_pid.get(key)
         p = self.corpus.passages[pid]
@@ -298,7 +294,7 @@ class ViHippoRAG(HippoRAG):
             "scores": [[float(h[i]) for i in top] for h in hist],
         }
 
-    def subgraph(self, node_idx: List[int], highlight: Dict[int, float] | None = None, extra_neighbors: bool = False) -> dict:
+    def subgraph(self, node_idx: list[int], highlight: dict[int, float] | None = None, extra_neighbors: bool = False) -> dict:
         g = self.graph
         keep = set(node_idx)
         if extra_neighbors:
@@ -435,14 +431,14 @@ class ViHippoRAG(HippoRAG):
 
     def answer_without_docs(self, query: str) -> dict:
         msgs = [{"role": "system", "content": P.NO_RAG_SYSTEM}, {"role": "user", "content": query}]
-        text, meta, hit = self.qa_llm.infer(messages=msgs, max_new_tokens=4096)
+        text, _meta, hit = self.qa_llm.infer(messages=msgs, max_new_tokens=4096)
         return {"text": text.strip(), "cache_hit": hit}
 
-    def answer(self, query: str, passages: List[dict], mode: str = "strict") -> dict:
+    def answer(self, query: str, passages: list[dict], mode: str = "strict") -> dict:
         system = P.QA_SYSTEM if mode == "strict" else P.QA_SYSTEM_PARTIAL
         msgs = [{"role": "system", "content": system},
                 {"role": "user", "content": P.format_qa_user(query, passages)}]
-        text, meta, hit = self.qa_llm.infer(messages=msgs, max_new_tokens=4096)
+        text, _meta, hit = self.qa_llm.infer(messages=msgs, max_new_tokens=4096)
         return {"text": text.strip(), "cache_hit": hit, "prompt": msgs[1]["content"]}
 
     # ----------------------------------------------------- dữ liệu trang chỉ mục
