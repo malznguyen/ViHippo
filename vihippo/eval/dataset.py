@@ -26,6 +26,7 @@ class Question:
     source: str
     hops: int | None = None
     qtype: str | None = None
+    split: str | None = None
     extra: dict = field(default_factory=dict)
 
 
@@ -35,11 +36,13 @@ def parse_question(row: dict) -> Question:
         raise ValueError(f"question {row.get('id', '?')}: missing {', '.join(missing)}")
     if row["source"] not in SOURCES:
         raise ValueError(f"question {row['id']}: source must be one of {SOURCES}, got {row['source']!r}")
-    if not row["gold_pids"]:
+    if row.get("split") not in (None, "dev", "test"):
+        raise ValueError(f"question {row['id']}: split must be dev or test")
+    if not row["gold_pids"] and row.get("qtype") != "unanswerable":
         raise ValueError(f"question {row['id']}: gold_pids is empty")
-    if not row["answers"]:
+    if not row["answers"] and row.get("qtype") != "unanswerable":
         raise ValueError(f"question {row['id']}: answers is empty")
-    known = {"id", "question", "answers", "gold_pids", "source", "hops", "qtype"}
+    known = {"id", "question", "answers", "gold_pids", "source", "hops", "qtype", "split"}
     return Question(
         id=str(row["id"]),
         question=row["question"],
@@ -48,6 +51,7 @@ def parse_question(row: dict) -> Question:
         source=row["source"],
         hops=row.get("hops"),
         qtype=row.get("qtype"),
+        split=row.get("split"),
         extra={k: v for k, v in row.items() if k not in known},
     )
 

@@ -93,7 +93,7 @@ def evaluate(
                     "source": q.source,
                     "hops": q.hops,
                     "qtype": q.qtype,
-                    "scores": retrieval_scores(ranked, q.gold_pids),
+                    "scores": None if q.qtype == "unanswerable" else retrieval_scores(ranked, q.gold_pids),
                     "gold_ranks": gold_ranks(ranked, q.gold_pids),
                     "top": ranked,
                     "elapsed_ms": round((time.perf_counter() - started) * 1000, 1),
@@ -107,23 +107,31 @@ def summarize(rows: list[dict]) -> dict[str, dict[str, dict[str, float]]]:
     for method in dict.fromkeys(r["method"] for r in rows):
         mine = [r for r in rows if r["method"] == method]
         groups = {"all": mine, **{s: [r for r in mine if r["source"] == s] for s in SOURCES}}
-        summary[method] = {
-            group: {**mean(r["scores"] for r in subset), "n": len(subset)} for group, subset in groups.items() if subset
-        }
+        for field in ("qtype", "hops"):
+            for value in dict.fromkeys(r.get(field) for r in mine if r.get(field) is not None):
+                groups[f"{field}: {value}"] = [r for r in mine if r.get(field) == value]
+        summary[method] = {}
+        for group, subset in groups.items():
+            if subset:
+                scored = [r["scores"] for r in subset if r["scores"] is not None]
+                summary[method][group] = {
+                    **mean(scored), "n": len(scored), "n_unanswerable": len(subset) - len(scored)
+                }
     return summary
 
 
 def to_markdown(summary: dict[str, dict[str, dict[str, float]]]) -> str:
     lines = []
-    for group in ("all", *SOURCES):
+    for group in dict.fromkeys(group for groups in summary.values() for group in groups):
         present = [(m, s[group]) for m, s in summary.items() if group in s]
         if not present:
             continue
         n = present[0][1]["n"]
-        lines += [f"### Nhóm: {group} (n = {n})", "", "| Phương pháp | " + " | ".join(METRICS) + " |"]
+        n_unanswerable = present[0][1]["n_unanswerable"]
+        lines += [f"### Nhóm: {group} (n = {n}, n_unanswerable = {n_unanswerable})", "", "| Phương pháp | " + " | ".join(METRICS) + " |"]
         lines.append("|---|" + "---:|" * len(METRICS))
         for method, scores in present:
-            lines.append(f"| {method} | " + " | ".join(f"{scores[m]:.3f}" for m in METRICS) + " |")
+            lines.append(f"| {method} | " + " | ".join(f"{scores[m]:.3f}" if m in scores else "—" for m in METRICS) + " |")
         lines.append("")
     return "\n".join(lines)
 
@@ -144,6 +152,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--questions", type=Path, required=True)
     parser.add_argument("--corpus", type=Path, default=C.CORPUS_DIR)
     parser.add_argument("--methods", default="bm25", help=f"phân tách bằng dấu phẩy: {', '.join(METHODS)}")
+    parser.add_argument("--split", choices=("dev", "test", "all"), default="all")
     parser.add_argument("--depth", type=int, default=20, help="số pid giữ lại mỗi câu (>= 10 cho nDCG@10)")
     parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args(argv)
@@ -153,6 +162,8 @@ def main(argv: list[str] | None = None) -> int:
     C.load_env()
     corpus = load_corpus(args.corpus, reference_date=C.REFERENCE_DATE)
     questions = load_questions(args.questions)
+    if args.split != "all":
+        questions = [q for q in questions if q.split == args.split]
     bad = unknown_gold(questions, set(corpus.passages))
     if bad:
         for qid, pids in bad.items():
@@ -164,6 +175,7 @@ def main(argv: list[str] | None = None) -> int:
     out_dir = args.out or C.RUNS_DIR / time.strftime("%Y%m%d-%H%M%S")
     meta = {
         "questions": str(args.questions),
+        "split": args.split,
         "corpus": str(args.corpus),
         "n_questions": len(questions),
         "n_passages": len(corpus.passages),

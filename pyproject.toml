@@ -23,9 +23,12 @@ packages = ["vihippo"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = '-m "not hippo"'
 markers = ["hippo: needs HippoRAG 2, the embedding model and Azure OpenAI (skipped when missing)"]
 
 [tool.ruff]
 line-length = 120
 target-version = "py310"
 extend-exclude = ["third_party"]
+
+
