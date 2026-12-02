@@ -1,0 +1,15 @@
+[
+  {
+    "doc_key": "VHU-NOTICE-DEEP-029-0",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Thông báo đăng ký học phần Học kỳ 1 Năm học 2021 - 2022 28 tháng 07 năm 2021",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/qldt/2021/DanhMucCacHocPhan(DuKien)-HK1.2021-2022.pdf",
+    "source_page": "https://qldt.vhu.edu.vn/vi/thong-bao-10/thong-bao-dang-ky-hoc-phan-hoc-ky-1-nam-hoc-2021-2022",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  }
+]

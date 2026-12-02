@@ -1,0 +1,41 @@
+[
+  {
+    "doc_key": "VHU-NOTICE-DEEP-020-0",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Thông báo v/v Tổ chức giảng dạy và học tập học kỳ 2 năm học 2021-2022 sau Tết Nguyên đán Nhâm Dần 25 tháng 01 năm 2022",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/qldt/2022/92.2022.pdf",
+    "source_page": "https://qldt.vhu.edu.vn/vi/thong-bao-10/thong-bao-v-v-to-chuc-giang-day-va-hoc-tap-hoc-ky-2-nam-hoc-2021-2022-sau-tet-nguyen-dan-nham-dan",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "VHU-NOTICE-DEEP-021-1",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Thông báo Lộ trình xét và công nhận tốt nghiệp năm 2022 19 tháng 01 năm 2022",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/qldt/2022/81.2022.VHU.TB.pdf",
+    "source_page": "https://qldt.vhu.edu.vn/vi/thong-bao-10/thong-bao-lo-trinh-xet-va-cong-nhan-tot-nghiep-nam-2022",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "VHU-NOTICE-DEEP-022-2",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Thông báo về việc tổ chức giảng dạy và học tập học kỳ 2 năm học 2021 - 2022 trong giai đoạn dịch Covid-19 17 tháng 12 năm 2021",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/qldt/2022/62.2021.VHU.TB.pdf",
+    "source_page": "https://qldt.vhu.edu.vn/vi/thong-bao-10/thong-bao-ve-viec-to-chuc-giang-day-va-hoc-tap-hoc-ky-2-nam-hoc-2021-2022-trong-giai-doan-dich-covid-19",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  }
+]

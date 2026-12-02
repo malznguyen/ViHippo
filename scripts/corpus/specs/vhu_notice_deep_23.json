@@ -1,0 +1,28 @@
+[
+  {
+    "doc_key": "VHU-NOTICE-DEEP-023-0",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Thông báo về việc đăng ký học phần học kỳ 2 năm học 2021 – 2022 12 tháng 11 năm 2021",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/qldt/2022/32.2022.VHU.TB.pdf",
+    "source_page": "https://qldt.vhu.edu.vn/vi/thong-bao-10/thong-bao-ve-viec-dang-ky-hoc-phan-hoc-ky-2-nam-hoc-2021-2022",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "VHU-NOTICE-DEEP-024-1",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Thông báo rà soát hồ sơ sinh viên, điểm và các chứng chỉ/chứng nhận đầu ra phục vụ đăng ký xét tốt nghiệp đợt 3 năm 2021 18 tháng 10 năm 2021",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/qldt/2022/13.2022.VHU.TB_TB.RaSoatXetTN.Nam2021.Dot3.18.10.2021.pdf",
+    "source_page": "https://qldt.vhu.edu.vn/vi/thong-bao-10/thong-bao-ra-soat-ho-so-sinh-vien-diem-va-cac-chung-chi-chung-nhan-dau-ra-phuc-vu-dang-ky-xet-tot-nghiep-dot-3-nam-2021",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  }
+]

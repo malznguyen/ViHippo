@@ -1,0 +1,28 @@
+[
+  {
+    "doc_key": "VHU-NOTICE-DEEP-025-0",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Thông báo về việc tổ chức giảng dạy và học tập Học kỳ 1 Năm học 2021-2022 đối với tân sinh viên khóa tuyển sinh năm 2021 08 tháng 09 năm 2021",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/qldt/2021/08.09.20221_VHU_ThongBaoGiangDayHK1.21-22TanSV.pdf",
+    "source_page": "https://qldt.vhu.edu.vn/vi/thong-bao-10/thong-bao-ve-viec-to-chuc-giang-day-va-hoc-tap-hoc-ky-1-nam-hoc-2021-2022-doi-voi-tan-sinh-vien-khoa-tuyen-sinh-nam-2021",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "VHU-NOTICE-DEEP-026-1",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "Thông báo về việc tổ chức giảng dạy và học tập Học kỳ 1 Năm học 2021-2022 trong giai đoạn dịch Covid-19 08 tháng 09 năm 2021",
+    "co_quan": "Trường Đại học Văn Hiến",
+    "file_url": "https://vhu.edu.vn/Resources/Docs/SubDomain/qldt/2021/08.09.2021_VHU_ThongBaoGiangDayHK1.21-22.pdf",
+    "source_page": "https://qldt.vhu.edu.vn/vi/thong-bao-10/thong-bao-ve-viec-to-chuc-giang-day-va-hoc-tap-hoc-ky-1-nam-hoc-2021-2022-trong-giai-doan-dich-covid-19",
+    "issuer_hosts": [
+      "vhu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  }
+]

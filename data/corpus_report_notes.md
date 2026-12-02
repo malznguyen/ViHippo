@@ -143,3 +143,5 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Dùng cache để xét lại ba lô thông báo Văn Hiến từng bị loại do trần nhiễu sau khi bổ sung Quyết định 1002; tổng kho tăng từ 208 lên 225, trong đó 135 văn bản thuộc nhóm và 90 văn bản nhiễu (40%). Không mở URL mới khi khôi phục các lô này.
 
 - Ban Quản lý đào tạo Văn Hiến – trang 6–7 của danh mục thông báo: hai lô giữ 12 tệp, đưa kho từ 225 lên 237; các thông báo dẫn các quy chế đã có. Hai lô chưa có số đo thời gian đầy đủ.
+
+- Ban Quản lý đào tạo Văn Hiến – các trang thông báo tiếp theo: xét từng lô nhỏ, tổng tăng từ 237 lên đúng 250 văn bản; dừng thu thập tại ngưỡng. Sau gom nhóm có 152 thành viên thuộc 12 nhóm và 98 văn bản nhiễu (39,2%). Lô cuối chưa có số đo thời gian đầy đủ.
