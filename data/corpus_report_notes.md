@@ -101,3 +101,5 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Đã thử lại các tệp từng bị loại vì trần nhiễu bằng cache và chặn mọi URL chưa có cache. Các lô khôi phục làm kho tăng từ 180 lên 191, từ 11 lên 12 nhóm; hai lô tiếp theo không tăng tổng. Quy chế thi đánh giá năng lực 5624/QĐ-ĐHQGHN có tệp công khai nhưng chưa tìm được ngày ban hành trong tệp hoặc danh mục nên chưa nhận.
 
 - Quy chế nội trú ĐHQG Hà Nội kèm Quyết định 430/QĐ-ĐHQGHN: câu trích trên trang ban hành chính thức ghi số, ngày 16/2/2023 và liên kết trực tiếp tệp; chỉ bổ sung metadata sau khi kiểm tra câu trích và phần tháng/năm còn lại trong tệp. Hai tệp khảo sát từ Trường Khoa học Xã hội và Nhân văn không đạt vì thiếu số/ngày hoặc là ảnh quét.
+
+- Khoa Công nghệ thông tin Văn Hiến: 6 tệp khảo sát chưa đạt vì thiếu ngày ban hành hoặc thiếu đầy đủ thể thức; ngày đăng bài không được dùng để đoán ngày ký. Một số trang phản hồi quá chậm nên dừng thăm dò nhánh đó.

@@ -1,6 +1,6 @@
 # Báo cáo thu thập kho văn bản hành chính thật
 
-Ngày tham chiếu: 2026-12-02. Tổng: **191 văn bản đạt**, 12 nhóm, 649 lượt xử lý bị từ chối.
+Ngày tham chiếu: 2026-12-02. Tổng: **191 văn bản đạt**, 12 nhóm, 655 lượt xử lý bị từ chối.
 
 ## So sánh theo định dạng
 
@@ -90,7 +90,7 @@ Mẫu là các URL đã xử lý, không phải mẫu ngẫu nhiên. Một tệp
 | tên miền | tệp có phần được giữ | tệp đã xử lý | tỉ lệ |
 |---|---|---|---|
 | hueuni.edu.vn | 56 | 353 | 15.9% |
-| vhu.edu.vn | 62 | 104 | 59.6% |
+| vhu.edu.vn | 62 | 110 | 56.4% |
 | ctu.edu.vn | 4 | 70 | 5.7% |
 | ntu.edu.vn | 6 | 70 | 8.6% |
 | tnu.edu.vn | 1 | 46 | 2.2% |
@@ -165,10 +165,10 @@ Một tệp có thể sinh nhiều văn bản; một phần bị từ chối tro
 | lý do | số lượt |
 |---|---|
 | ảnh quét | 391 |
-| bản chưa ghi số/ngày (không có nguồn bổ sung) | 113 |
+| bản chưa ghi số/ngày (không có nguồn bổ sung) | 118 |
 | cô lập (không thuộc nhóm ≥ 3) | 60 |
 | dữ liệu cá nhân | 39 |
-| khác | 27 |
+| khác | 28 |
 | không tải được | 10 |
 | vỡ mã font | 6 |
 | trùng | 2 |
@@ -294,4 +294,6 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Đã thử lại các tệp từng bị loại vì trần nhiễu bằng cache và chặn mọi URL chưa có cache. Các lô khôi phục làm kho tăng từ 180 lên 191, từ 11 lên 12 nhóm; hai lô tiếp theo không tăng tổng. Quy chế thi đánh giá năng lực 5624/QĐ-ĐHQGHN có tệp công khai nhưng chưa tìm được ngày ban hành trong tệp hoặc danh mục nên chưa nhận.
 
 - Quy chế nội trú ĐHQG Hà Nội kèm Quyết định 430/QĐ-ĐHQGHN: câu trích trên trang ban hành chính thức ghi số, ngày 16/2/2023 và liên kết trực tiếp tệp; chỉ bổ sung metadata sau khi kiểm tra câu trích và phần tháng/năm còn lại trong tệp. Hai tệp khảo sát từ Trường Khoa học Xã hội và Nhân văn không đạt vì thiếu số/ngày hoặc là ảnh quét.
+
+- Khoa Công nghệ thông tin Văn Hiến: 6 tệp khảo sát chưa đạt vì thiếu ngày ban hành hoặc thiếu đầy đủ thể thức; ngày đăng bài không được dùng để đoán ngày ký. Một số trang phản hồi quá chậm nên dừng thăm dò nhánh đó.
 
