@@ -89,7 +89,7 @@ def formality(text: str, kem_theo_ok: bool) -> tuple[bool, bool, bool]:
     head = text[:2500]
     has_so = bool(RE_SO.search(head))
     has_date = bool(RE_NGAY.search(head))
-    upper = head.upper()
+    head.upper()
     # tên loại viết hoa riêng một dòng, hoặc đứng đầu dòng tiêu đề viết hoa ("QUY CHẾ ĐÀO TẠO TRÌNH ĐỘ THẠC SĨ")
     has_loai = any(re.search(rf"^\s*{re.escape(t)}(?:\s*$|\s+[A-ZÀ-Ỹ\d(])", head, re.MULTILINE) for t in LOAI_VB)
     return has_so, has_date, has_loai

@@ -55,19 +55,19 @@ def main(argv: list[str] | None = None) -> int:
          (f"Ngày tham chiếu: {a.reference_date}. Tổng: **{n} văn bản đạt**, {len(by_group)} nhóm, "
          f"{len(rej)} tệp bị từ chối."), ""]
     L += ["## Quy tắc thu thập và gom nhóm (cho mục 3.1.1)", "",
-          "- Phạm vi: 7 loại văn bản hành chính theo Điều 7 Nghị định 30/2020/NĐ-CP; không thu văn bản QPPL (ghi "
+          ("- Phạm vi: 7 loại văn bản hành chính theo Điều 7 Nghị định 30/2020/NĐ-CP; không thu văn bản QPPL (ghi "
           "`external_refs.jsonl`); nguồn là vanban.chinhphu.vn (số ký hiệu không có năm) và trang .edu.vn của trường "
-          "(kể cả trang khoa, phòng ban); không dùng trang tổng hợp bên thứ ba.",
-          "- Chỉ nhận DOCX/PDF có lớp chữ (≥ 300 ký tự/trang, ≥ 80% trang có chữ), không vỡ mã TCVN3/VNI, có thể thức "
+          "(kể cả trang khoa, phòng ban); không dùng trang tổng hợp bên thứ ba."),
+          ("- Chỉ nhận DOCX/PDF có lớp chữ (≥ 300 ký tự/trang, ≥ 80% trang có chữ), không vỡ mã TCVN3/VNI, có thể thức "
           "(Số, ngày, tên loại). Không OCR. Bản chưa ghi số/ngày chỉ nhận khi số/ngày lấy được từ chính tệp hoặc từ "
-          "nguồn chính thức kiểm chứng được (ghi ở `so_ngay_nguon`).",
-          "- Nhóm hợp lệ: ≥ 3 văn bản liên thông qua bất kỳ quan hệ trong kho (ban hành kèm theo, sửa đổi, bổ sung, "
-          "thay thế, bãi bỏ, căn cứ, dẫn chiếu), role `member`.",
-          "- Văn bản nhiễu (`role: distractor`): văn bản đơn lẻ đã đạt kiểm tra, tối đa 25% kho; ưu tiên loại văn bản "
-          "hiếm rồi văn bản mới. Phần dư bị loại.",
+          "nguồn chính thức kiểm chứng được (ghi ở `so_ngay_nguon`)."),
+          ("- Nhóm hợp lệ: ≥ 3 văn bản liên thông qua bất kỳ quan hệ trong kho (ban hành kèm theo, sửa đổi, bổ sung, "
+          "thay thế, bãi bỏ, căn cứ, dẫn chiếu), role `member`."),
+          ("- Văn bản nhiễu (`role: distractor`): văn bản đơn lẻ đã đạt kiểm tra, tối đa 25% kho; ưu tiên loại văn bản "
+          "hiếm rồi văn bản mới. Phần dư bị loại."),
           "- Phụ lục và biểu mẫu tách sang `appendix/`, không đưa vào `corpus_flat`.", "",
-          f"Kho: {n - n_distr} văn bản thành viên nhóm + {n_distr} văn bản nhiễu "
-          f"({n_distr / max(n, 1):.0%}).", ""]
+          (f"Kho: {n - n_distr} văn bản thành viên nhóm + {n_distr} văn bản nhiễu "
+          f"({n_distr / max(n, 1):.0%})."), ""]
     loai = Counter(r["loai"] for r in man)
     L += ["## Theo loại văn bản", ""] + table([(k, v, f"{v / max(n, 1):.0%}") for k, v in loai.most_common()],
                                                ("loại", "số văn bản", "tỉ lệ"))
