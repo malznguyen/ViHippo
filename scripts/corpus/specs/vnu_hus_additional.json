@@ -1,0 +1,41 @@
+[
+  {
+    "doc_key": "VNU-HUS-5115",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "quy-che-dao-tao-dai-hoc-5115",
+    "co_quan": "Đại học Quốc gia Hà Nội",
+    "file_url": "https://hus.vnu.edu.vn/sites/default/files/huongdan/Quyche%20DAOTAO%202014_Final_QC-dH-_2014_Ban-hanh-25-12-2014.pdf",
+    "source_page": "https://hus.vnu.edu.vn/tai-lieu-bieu-mau/quy-dinh-quy-che/dao-tao/dai-hoc",
+    "issuer_hosts": [
+      "hus.vnu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "VNU-HUS-221",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "cong-van-huong-dan-hoi-nghi-quoc-te",
+    "co_quan": "Đại học Quốc gia Hà Nội",
+    "file_url": "https://vnu.edu.vn/upload/2021/09/29167/file/16_%20Huong%20dan%20QD%2006.pdf",
+    "source_page": "https://hus.vnu.edu.vn/tai-lieu-bieu-mau/quy-dinh-quy-che/hop-tac-va-phat-trien",
+    "issuer_hosts": [
+      "vnu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  },
+  {
+    "doc_key": "VNU-HUS-4616",
+    "group_id": "pool",
+    "seq": 90,
+    "slug": "quy-dinh-hop-tac-phat-trien",
+    "co_quan": "Đại học Quốc gia Hà Nội",
+    "file_url": "https://vnu.edu.vn/upload/2021/09/29167/file/17_%20Quy%20dinh%204616.PDF",
+    "source_page": "https://hus.vnu.edu.vn/tai-lieu-bieu-mau/quy-dinh-quy-che/hop-tac-va-phat-trien",
+    "issuer_hosts": [
+      "vnu.edu.vn"
+    ],
+    "pdf_engine": "pypdf"
+  }
+]

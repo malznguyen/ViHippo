@@ -1,6 +1,6 @@
 # Báo cáo thu thập kho văn bản hành chính thật
 
-Ngày tham chiếu: 2026-12-02. Tổng: **190 văn bản đạt**, 12 nhóm, 754 lượt xử lý bị từ chối.
+Ngày tham chiếu: 2026-12-02. Tổng: **190 văn bản đạt**, 12 nhóm, 757 lượt xử lý bị từ chối.
 
 ## So sánh theo định dạng
 
@@ -102,7 +102,7 @@ Mẫu là các URL đã xử lý, không phải mẫu ngẫu nhiên. Một tệp
 | ctu.edu.vn | 4 | 70 | 5.7% |
 | ntu.edu.vn | 6 | 70 | 8.6% |
 | tnu.edu.vn | 1 | 46 | 2.2% |
-| vnu.edu.vn | 8 | 31 | 25.8% |
+| vnu.edu.vn | 8 | 34 | 23.5% |
 | ued.udn.vn | 1 | 29 | 3.4% |
 | iuh.edu.vn | 10 | 26 | 38.5% |
 | huaf.edu.vn | 2 | 22 | 9.1% |
@@ -178,12 +178,12 @@ Một tệp có thể sinh nhiều văn bản; một phần bị từ chối tro
 
 | lý do | số lượt |
 |---|---|
-| ảnh quét | 427 |
-| bản chưa ghi số/ngày (không có nguồn bổ sung) | 143 |
+| ảnh quét | 428 |
+| bản chưa ghi số/ngày (không có nguồn bổ sung) | 144 |
 | cô lập (không thuộc nhóm ≥ 3) | 77 |
 | dữ liệu cá nhân | 40 |
 | khác | 36 |
-| không tải được | 12 |
+| không tải được | 13 |
 | trùng | 12 |
 | vỡ mã font | 6 |
 | trang có chữ quá ít | 1 |
@@ -340,4 +340,6 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Đã sửa bảng tên miền nguồn để giữ đúng miền trường thay vì gộp các miền gốc vào `edu.vn`, và phục hồi URL trong sáu lượt loại trùng để tính tỉ lệ nguồn.
 
 - Đại học Công nghệ Kỹ thuật TP.HCM: một thông báo học bổng sau đại học năm 2026 dẫn Quyết định 409 và 2428 nhưng bản công bố thiếu số/ngày trong lớp chữ, không có nguồn bổ sung kiểm chứng được; chưa nhận. Một số mục văn bản của trường dẫn sang Google Drive ngoài phạm vi.
+
+- Trường Đại học Khoa học Tự nhiên, ĐHQG Hà Nội: liên kết bản Quy chế 5115/2014 đã hỏng; tệp gắn với Công văn 221/ĐHQGHN-HTPT chỉ là phụ lục có lớp chữ lỗi mã; Quyết định 4616 là ảnh quét. Chưa nhận ba tệp này. Danh mục ĐHQGHN ghi số, ngày cho nhiều văn bản cũ nhưng trang danh mục không thay thế được toàn văn.
 

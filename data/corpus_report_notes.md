@@ -133,3 +133,5 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Đã sửa bảng tên miền nguồn để giữ đúng miền trường thay vì gộp các miền gốc vào `edu.vn`, và phục hồi URL trong sáu lượt loại trùng để tính tỉ lệ nguồn.
 
 - Đại học Công nghệ Kỹ thuật TP.HCM: một thông báo học bổng sau đại học năm 2026 dẫn Quyết định 409 và 2428 nhưng bản công bố thiếu số/ngày trong lớp chữ, không có nguồn bổ sung kiểm chứng được; chưa nhận. Một số mục văn bản của trường dẫn sang Google Drive ngoài phạm vi.
+
+- Trường Đại học Khoa học Tự nhiên, ĐHQG Hà Nội: liên kết bản Quy chế 5115/2014 đã hỏng; tệp gắn với Công văn 221/ĐHQGHN-HTPT chỉ là phụ lục có lớp chữ lỗi mã; Quyết định 4616 là ảnh quét. Chưa nhận ba tệp này. Danh mục ĐHQGHN ghi số, ngày cho nhiều văn bản cũ nhưng trang danh mục không thay thế được toàn văn.
