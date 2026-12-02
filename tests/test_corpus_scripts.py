@@ -227,6 +227,34 @@ def test_retry_partial_restores_missing_part_without_replacing_existing(tmp_path
     assert next(r for r in rows if r["doc_key"] == "split+1") == existing
 
 
+def test_attached_document_can_use_verified_issuer_listing_for_blank_number(tmp_path, monkeypatch):
+    import json
+
+    import build_corpus
+
+    file_url = "https://abc.edu.vn/document.pdf"
+    page_url = "https://abc.edu.vn/listing"
+    evidence = "Ngày 16/2/2023, trường ban hành Quyết định số 430/QĐ-A"
+    spec = [{"doc_key": "rule", "group_id": "pool", "seq": 90, "slug": "quy-che", "co_quan": "A",
+             "file_url": file_url, "issuer_hosts": ["abc.edu.vn"], "skip_embedded_metadata": True,
+             "so_ngay": {"so": "430/QĐ-A", "ngay": "2023-02-16", "nguon": "listing_page:" + page_url,
+                         "trich": evidence}}]
+    path = tmp_path / "spec.json"
+    path.write_text(json.dumps(spec), encoding="utf-8")
+    html = f'<a href="{file_url}">file</a><p>{evidence}</p>'.encode()
+    monkeypatch.setattr(build_corpus.http_cache, "fetch",
+                        lambda client, url: (html, "text/html") if url == page_url else (b"%PDF-test", "pdf"))
+    monkeypatch.setattr(build_corpus.ctl, "check_file", lambda path: build_corpus.ctl.CheckResult(ok=True))
+    source = ("TRƯỜNG ĐẠI HỌC ABC\nQUY CHẾ\nĐào tạo\n"
+              "(Ban hành kèm theo Quyết định số: /QĐ-A ngày tháng 2 năm 2023)\n" + BODY)
+    monkeypatch.setattr(build_corpus.convert, "convert_parts", lambda *args: [(source, None)])
+    out = tmp_path / "data"
+    assert build_corpus.main(["--spec", str(path), "--out", str(out)]) == 0
+    row = json.loads((out / "corpus_manifest.jsonl").read_text(encoding="utf-8"))
+    assert row["kem_theo_so"] == "430/QĐ-A" and row["ngay_ban_hanh"] == "2023-02-16"
+    assert row["so_ngay_trich"] == evidence and Path(row["txt_path"]).read_text(encoding="utf-8") == source
+
+
 def test_html_lines_excludes_navigation_and_keeps_table_rows():
     import build_corpus
 

@@ -320,6 +320,14 @@ def main(argv: list[str] | None = None) -> int:
             if args.resume and key in done:
                 continue
             attached_from_primary = bool(part and attached_metadata_from_primary(meta, text, primary_meta))
+            if (part == 0 and not meta["so_ky_hieu"] and not meta["kem_theo_so"]
+                    and spec.get("so_ngay") and RE_KEM_BLANK.search(text[:1600])):
+                missing = ctl.CheckResult(ok=False, formal_missing=["so", "ngay"])
+                supplied, _ = rescue(client, spec, raw_path, kind, missing, manifest, done, out)
+                if supplied and attached_metadata_from_primary(
+                        meta, text, {"so_ky_hieu": supplied.so, "ngay_ban_hanh": supplied.ngay}):
+                    nguon, trich = supplied.nguon, supplied.trich
+                    attached_from_primary = True
             if (meta["so_ky_hieu"] and QPPL_NUMBER.match(meta["so_ky_hieu"])) or re.search(
                     r"\(Ban hành kèm theo Thông tư\b", text[:1200], re.IGNORECASE):
                 reject(rejected, spec, "văn bản quy phạm pháp luật (chỉ ghi danh mục ngoài kho)", sha256=sha)
