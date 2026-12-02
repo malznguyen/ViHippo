@@ -37,7 +37,8 @@ RE_KEM = re.compile(r"Ban hành\s+(?:kèm\s+)?theo Quyết định số:?\s+(\d+
                     re.IGNORECASE)
 RE_KEM_BLANK = re.compile(r"\(Ban hành\s+(?:kèm\s+)?theo Quyết định số:?\s*(/[\w\-Đ]+)\s+ngày\s*(\d{1,2})?\s*"
                            r"tháng\s*(\d{1,2})?\s*năm\s*(\d{4})", re.IGNORECASE)
-RE_HL = re.compile(r"có hiệu lực(?: thi hành)?(?: kể)? từ ngày (\d{1,2})/(\d{1,2})/(\d{4})")
+RE_HL = re.compile(r"có hiệu lực(?: thi hành)?(?: kể)? từ ngày\s+(\d{1,2})(?:/|\s+tháng\s+)"
+                   r"(\d{1,2})(?:/|\s+năm\s+)(\d{4})", re.IGNORECASE)
 RE_HL_KY = re.compile(r"có hiệu lực (?:kể )?từ ngày ký")
 PERSONAL = re.compile(r"Ngày sinh|Họ và tên\s*\|", re.IGNORECASE)
 NAMED_PERSON = re.compile(r"\b(?:[Ôô]ng|[Bb]à)\s+(?:[A-ZÀ-Ỹ][a-zà-ỹ]+\s+){1,3}[A-ZÀ-Ỹ][a-zà-ỹ]+")
@@ -387,7 +388,9 @@ def main(argv: list[str] | None = None) -> int:
                 "doc_key": key, "group_id": spec["group_id"], "so_ky_hieu": so,
                 "loai": LOAI_NAME.get(meta["loai_key"], spec.get("loai", "")),
                 "trich_yeu": meta["trich_yeu"], "co_quan": co_quan, "ngay_ban_hanh": meta["ngay_ban_hanh"],
-                "hieu_luc_tu": spec.get("hieu_luc_tu") or meta["hieu_luc_tu"],
+                "hieu_luc_tu": (spec.get("hieu_luc_tu") or meta["hieu_luc_tu"] or
+                                 (primary_meta["hieu_luc_tu"] if part and meta["kem_theo_so"]
+                                  == primary_meta["so_ky_hieu"] else None)),
                 "het_hieu_luc_tu": spec.get("het_hieu_luc_tu"),
                 "tinh_trang_theo_nguon": spec.get("tinh_trang_theo_nguon", "không ghi"),
                 "kem_theo_so": meta["kem_theo_so"],

@@ -1,28 +1,28 @@
 # Báo cáo thu thập kho văn bản hành chính thật
 
-Ngày tham chiếu: 2026-12-02. Tổng: **196 văn bản đạt**, 12 nhóm, 707 lượt xử lý bị từ chối.
+Ngày tham chiếu: 2026-12-02. Tổng: **197 văn bản đạt**, 12 nhóm, 708 lượt xử lý bị từ chối.
 
 ## So sánh theo định dạng
 
 | Chỉ số | Chỉ DOCX/PDF | Kể cả HTML + DOC chuyển đổi |
 |---|---|---|
-| Văn bản | 193 | 196 |
-| Đoạn theo load_corpus | 5800 | 5866 |
+| Văn bản | 194 | 197 |
+| Đoạn theo load_corpus | 5803 | 5869 |
 | Nhóm | 12 | 12 |
 | Nhóm có quan hệ thay đổi hiệu lực | 4 | 4 |
 | Nhóm có chuỗi ≥ 3 văn bản | 6 | 6 |
 | Văn bản chịu ảnh hưởng hiệu lực | 7 | 7 |
-| Văn bản nhiễu | 75/193 (38.9%) | 78/196 (39.8%) |
-| Loại văn bản | Quyết định: 62 (32.1%); Thông báo: 59 (30.6%); Quy định: 45 (23.3%); Quy chế: 24 (12.4%); Hướng dẫn: 3 (1.6%); Kế hoạch: 0 (0.0%); Công văn: 0 (0.0%) | Quyết định: 62 (31.6%); Thông báo: 59 (30.1%); Quy định: 48 (24.5%); Quy chế: 24 (12.2%); Hướng dẫn: 3 (1.5%); Kế hoạch: 0 (0.0%); Công văn: 0 (0.0%) |
-| Cơ quan | Đại học Huế: 75 (38.9%); Trường Đại học Văn Hiến: 61 (31.6%); Đại học Sư phạm Hà Nội 2: 12 (6.2%); Đại học Quốc gia Hà Nội: 11 (5.7%); Đại học Công nghiệp TP.HCM: 10 (5.2%); Trường Đại học Nha Trang: 7 (3.6%); Trường Đại học Cần Thơ: 5 (2.6%); Đại học Văn Hiến: 4 (2.1%); Trường Đại học Khoa học, Đại học Huế: 2 (1.0%); Thủ tướng Chính phủ: 2 (1.0%); Đại học Bách khoa Hà Nội: 1 (0.5%); Trường Đại học Sư phạm, Đại học Đà Nẵng: 1 (0.5%); Trường Đại học Nông Lâm, Đại học Huế: 1 (0.5%); Trường Đại học Kinh tế, Đại học Huế: 1 (0.5%) | Đại học Huế: 75 (38.3%); Trường Đại học Văn Hiến: 61 (31.1%); Đại học Sư phạm Hà Nội 2: 13 (6.6%); Đại học Quốc gia Hà Nội: 11 (5.6%); Đại học Công nghiệp TP.HCM: 10 (5.1%); Trường Đại học Nha Trang: 7 (3.6%); Trường Đại học Cần Thơ: 5 (2.6%); Đại học Văn Hiến: 4 (2.0%); Trường Đại học Khoa học, Đại học Huế: 2 (1.0%); Thủ tướng Chính phủ: 2 (1.0%); Trường Đại học Nông Lâm, Đại học Huế: 2 (1.0%); Đại học Bách khoa Hà Nội: 1 (0.5%); Đại học Thái Nguyên: 1 (0.5%); Trường Đại học Sư phạm, Đại học Đà Nẵng: 1 (0.5%); Trường Đại học Kinh tế, Đại học Huế: 1 (0.5%) |
+| Văn bản nhiễu | 75/194 (38.7%) | 78/197 (39.6%) |
+| Loại văn bản | Quyết định: 63 (32.5%); Thông báo: 59 (30.4%); Quy định: 45 (23.2%); Quy chế: 24 (12.4%); Hướng dẫn: 3 (1.5%); Kế hoạch: 0 (0.0%); Công văn: 0 (0.0%) | Quyết định: 63 (32.0%); Thông báo: 59 (29.9%); Quy định: 48 (24.4%); Quy chế: 24 (12.2%); Hướng dẫn: 3 (1.5%); Kế hoạch: 0 (0.0%); Công văn: 0 (0.0%) |
+| Cơ quan | Đại học Huế: 76 (39.2%); Trường Đại học Văn Hiến: 61 (31.4%); Đại học Sư phạm Hà Nội 2: 12 (6.2%); Đại học Quốc gia Hà Nội: 11 (5.7%); Đại học Công nghiệp TP.HCM: 10 (5.2%); Trường Đại học Nha Trang: 7 (3.6%); Trường Đại học Cần Thơ: 5 (2.6%); Đại học Văn Hiến: 4 (2.1%); Trường Đại học Khoa học, Đại học Huế: 2 (1.0%); Thủ tướng Chính phủ: 2 (1.0%); Đại học Bách khoa Hà Nội: 1 (0.5%); Trường Đại học Sư phạm, Đại học Đà Nẵng: 1 (0.5%); Trường Đại học Nông Lâm, Đại học Huế: 1 (0.5%); Trường Đại học Kinh tế, Đại học Huế: 1 (0.5%) | Đại học Huế: 76 (38.6%); Trường Đại học Văn Hiến: 61 (31.0%); Đại học Sư phạm Hà Nội 2: 13 (6.6%); Đại học Quốc gia Hà Nội: 11 (5.6%); Đại học Công nghiệp TP.HCM: 10 (5.1%); Trường Đại học Nha Trang: 7 (3.6%); Trường Đại học Cần Thơ: 5 (2.5%); Đại học Văn Hiến: 4 (2.0%); Trường Đại học Khoa học, Đại học Huế: 2 (1.0%); Thủ tướng Chính phủ: 2 (1.0%); Trường Đại học Nông Lâm, Đại học Huế: 2 (1.0%); Đại học Bách khoa Hà Nội: 1 (0.5%); Đại học Thái Nguyên: 1 (0.5%); Trường Đại học Sư phạm, Đại học Đà Nẵng: 1 (0.5%); Trường Đại học Kinh tế, Đại học Huế: 1 (0.5%) |
 
 Các quan hệ tham chiếu là ứng viên chưa kiểm thủ công. Số chịu ảnh hưởng đếm văn bản, không đếm riêng từng khoản; chuỗi ≥ 3 có thể gồm các quan hệ dẫn chiếu hoặc căn cứ.
 
-Định dạng trong cột tổng: pdf: 191 (97.4%); doc-converted: 3 (1.5%); docx: 2 (1.0%).
+Định dạng trong cột tổng: pdf: 192 (97.5%); doc-converted: 3 (1.5%); docx: 2 (1.0%).
 
 ## Khoảng cách tới mục tiêu
 
-- Văn bản: còn thiếu ít nhất 54 để đạt ngưỡng 250; vượt ngưỡng 320 là 0.
+- Văn bản: còn thiếu ít nhất 53 để đạt ngưỡng 250; vượt ngưỡng 320 là 0.
 - Nhóm: còn thiếu ít nhất 8 để đạt 20 nhóm.
 - Nhóm có quan hệ thay đổi hiệu lực: còn thiếu ít nhất 6 để đạt 10 nhóm.
 - Văn bản chịu ảnh hưởng hiệu lực: còn thiếu ít nhất 23 để đạt 30.
@@ -38,13 +38,13 @@ Các quan hệ tham chiếu là ứng viên chưa kiểm thủ công. Số chị
 - Văn bản nhiễu (`role: distractor`): văn bản đơn lẻ đã đạt kiểm tra, tối đa 40% kho; ưu tiên loại văn bản hiếm rồi văn bản mới. Phần dư bị loại. Câu hỏi chỉ sinh từ nhóm; văn bản nhiễu tăng độ khó truy xuất theo thiết lập distractor của HotpotQA/MuSiQue.
 - Phụ lục và biểu mẫu tách sang `appendix/`, không đưa vào `corpus_flat`.
 
-Kho: 118 văn bản thành viên nhóm + 78 văn bản nhiễu (40%).
+Kho: 119 văn bản thành viên nhóm + 78 văn bản nhiễu (40%).
 
 ## Theo loại văn bản
 
 | loại | số văn bản | tỉ lệ |
 |---|---|---|
-| Quyết định | 62 | 32% |
+| Quyết định | 63 | 32% |
 | Thông báo | 59 | 30% |
 | Quy định | 48 | 24% |
 | Quy chế | 24 | 12% |
@@ -54,7 +54,7 @@ Kho: 118 văn bản thành viên nhóm + 78 văn bản nhiễu (40%).
 
 | cơ quan | số văn bản |
 |---|---|
-| Đại học Huế | 75 |
+| Đại học Huế | 76 |
 | Trường Đại học Văn Hiến | 61 |
 | Đại học Sư phạm Hà Nội 2 | 13 |
 | Đại học Quốc gia Hà Nội | 11 |
@@ -75,7 +75,7 @@ Kho: 118 văn bản thành viên nhóm + 78 văn bản nhiễu (40%).
 | tên miền | số văn bản |
 |---|---|
 | edu.vn | 84 |
-| hueuni.edu.vn | 70 |
+| hueuni.edu.vn | 71 |
 | hpu2.edu.vn | 13 |
 | iuh.edu.vn | 10 |
 | ntu.edu.vn | 7 |
@@ -92,7 +92,7 @@ Mẫu là các URL đã xử lý, không phải mẫu ngẫu nhiên. Một tệp
 
 | tên miền | tệp có phần được giữ | tệp đã xử lý | tỉ lệ |
 |---|---|---|---|
-| hueuni.edu.vn | 56 | 353 | 15.9% |
+| hueuni.edu.vn | 57 | 354 | 16.1% |
 | vhu.edu.vn | 62 | 115 | 53.9% |
 | ctu.edu.vn | 4 | 70 | 5.7% |
 | ntu.edu.vn | 6 | 70 | 8.6% |
@@ -131,7 +131,7 @@ Mẫu là các URL đã xử lý, không phải mẫu ngẫu nhiên. Một tệp
 | 2023 | 24 |
 | 2024 | 19 |
 | 2025 | 32 |
-| 2026 | 52 |
+| 2026 | 53 |
 | ? | 8 |
 
 ## Hiệu lực
@@ -154,7 +154,7 @@ Mẫu là các URL đã xử lý, không phải mẫu ngẫu nhiên. Một tệp
 |---|---|
 | dh-van-hien-dao-tao-trinh-do-dai-hoc-theo-2022 | 50 |
 | dh-hue-tuyen-sinh-va-dao-tao-trinh-do-2021 | 22 |
-| dh-hue-ban-hanh-quy-dinh-cach-lap-so-2025 | 9 |
+| dh-hue-ban-hanh-quy-dinh-cach-lap-so-2025 | 10 |
 | dh-hue-ban-hanh-quy-dinh-dieu-kien-trinh-2022 | 6 |
 | dh-hue-ve-dieu-kien-trinh-tu-thu-tuc | 6 |
 | dh-hue-ban-hanh-quy-che-tuyen-sinh-dai-2023 | 4 |
@@ -174,7 +174,7 @@ Một tệp có thể sinh nhiều văn bản; một phần bị từ chối tro
 | ảnh quét | 416 |
 | bản chưa ghi số/ngày (không có nguồn bổ sung) | 132 |
 | cô lập (không thuộc nhóm ≥ 3) | 66 |
-| dữ liệu cá nhân | 39 |
+| dữ liệu cá nhân | 40 |
 | khác | 33 |
 | không tải được | 10 |
 | vỡ mã font | 6 |
@@ -186,7 +186,7 @@ Một tệp có thể sinh nhiều văn bản; một phần bị từ chối tro
 | nguồn | số văn bản |
 |---|---|
 | file | 139 |
-| listing_page | 57 |
+| listing_page | 58 |
 
 - Văn bản có phụ lục tách riêng: 31; văn bản có trang ảnh bị bỏ (missing_pages): 11.
 
@@ -313,4 +313,6 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Trường Đại học Kinh tế, Đại học Huế: quy chế tổ chức kèm Quyết định 1989/QĐ-ĐHH năm 2026 và quyết định ban hành đã nối vào nhóm hiện có. Các bản đào tạo trên danh mục trường phần lớn là ảnh quét; một bản quy định 1538/QĐ-ĐHH trùng văn bản trong kho và được loại. Quy định kèm theo được chống trùng theo số quyết định, cơ quan, ngày, loại và tên.
 
 - Đại học Đà Nẵng: trang chủ www.udn.vn không xác minh được robots; các danh mục của Trường Bách khoa và Trường Kinh tế có thể truy cập. Mười tệp Bách khoa và hai tệp Kinh tế đã kiểm tra không đạt vì ảnh quét, lớp chữ lỗi hoặc thiếu thể thức. Các tệp SharePoint ngoài miền trường không được dùng.
+
+- Chuỗi hiệu lực Đại học Huế: tìm đích 1117/QĐ-ĐHH từ chỉ mục đã cache rồi mở đúng bản chính theo ngoại lệ chuỗi đại học vùng; quyết định được giữ, quy định kèm theo bị từ chối vì phần biểu mẫu chứa tên cá nhân. Quy chế kèm 1989/QĐ-ĐHH bãi bỏ Điều 6 và một số điểm Điều 29 của quy định kèm 1117 từ 01/11/2026; quan hệ ghi đích ngoài kho vì quy định đích không được nhận. Ngày hiệu lực của quyết định 1117 là 01/10/2026 theo chính tệp.
 

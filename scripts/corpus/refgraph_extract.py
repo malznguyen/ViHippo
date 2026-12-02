@@ -21,6 +21,9 @@ RE_CITE = re.compile(KIND_WORD + r"[^.;\n]{0,160}?\bsố\s+" + SO)
 RE_CITE_DIRECT = re.compile(KIND_WORD + r"\s+số\s+" + SO + r"(?:\s+ngày\s+\d{1,2}(?:\s+tháng\s+\d{1,2}\s+năm|/\d{1,2}/)\s*\d{4})?")
 RE_REPLACE = re.compile(r"(thay thế|bãi bỏ)(?: cho)?\s+" + KIND_WORD + r"\s+số\s+" + SO
                         + r"(?:\s+ngày\s+\d{1,2}(?:\s+tháng\s+\d{1,2}\s+năm|/\d{1,2}/)\s*\d{4})?", re.IGNORECASE)
+RE_REPEAL_PROVISIONS = re.compile(
+    r"bãi bỏ\s+((?:điều|khoản|điểm)\s+[^;\n]{1,200}?)\s+của\s+(?:Quy định|Quy chế)\b"
+    r"[^;\n]{0,200}?\bQuyết định số\s+" + SO, re.IGNORECASE)
 RE_AMEND = re.compile(r"(Sửa đổi, bổ sung|Sửa đổi|Bổ sung|Bãi bỏ)\s+((?:điểm\s+\w\s+)?(?:khoản\s+[\d, và]+\s+)?"
                       r"(?:Điều\s+\d+(?:\s*,\s*\d+)*)|một số điều|một số nội dung)", re.IGNORECASE)
 RE_KEM = re.compile(r"\(Ban hành\s+(?:kèm\s+)?theo Quyết định số:?\s+" + SO + r"[^\n)]*\)?", re.IGNORECASE)
@@ -83,13 +86,13 @@ def extract(manifest: dict[str, dict], texts: dict[str, str]):
             identities = {(manifest[k].get("co_quan"), manifest[k].get("ngay_ban_hanh")) for k in candidates}
             return candidates[0] if len(identities) == 1 and candidates else None
 
-        dst_key = (resolve(by_kem.get(dst_so, [])) if dst_is_attached else None) or resolve(by_so.get(dst_so, []))
+        dst_key = resolve(by_kem.get(dst_so, [])) if dst_is_attached else resolve(by_so.get(dst_so, []))
         if dst_key == src_key:
             return
         in_kho = dst_key is not None
         if not in_kho and kind in ("can_cu", "dan_chieu"):
             return
-        rels.append({"src": src_id, "kind": kind, "dst": dst_so + ("#kem" if dst_is_attached and dst_key else ""),
+        rels.append({"src": src_id, "kind": kind, "dst": dst_so + ("#kem" if dst_is_attached else ""),
                      "src_loc": src_loc, "dst_loc": dst_loc, "evidence": clip(evidence), "effective_from": eff,
                      "verified": False, "src_doc_key": src_key, "dst_doc_key": dst_key})
 
@@ -118,6 +121,9 @@ def extract(manifest: dict[str, dict], texts: dict[str, str]):
                     add(key, "can_cu", so, c.group(0), "phần căn cứ")
         # thân văn bản
         for line in body.splitlines():
+            for c in RE_REPEAL_PROVISIONS.finditer(line):
+                add(key, "bai_bo", c.group(2), c.group(0), "Điều hiệu lực/thi hành", c.group(1), eff,
+                    dst_is_attached=True)
             for c in RE_REPLACE.finditer(line):
                 kind = "thay_the" if c.group(1).lower().startswith("thay") else "bai_bo"
                 add(key, kind, c.group(3), c.group(0), "Điều hiệu lực/thi hành", None, eff,

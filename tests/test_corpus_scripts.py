@@ -175,6 +175,22 @@ def test_attached_metadata_handles_pdf_spacing_without_changing_evidence():
         assert refgraph_extract.RE_KEM.search(text).group(0) == text
 
 
+def test_effective_date_in_words_and_repeal_of_unavailable_attached_rule():
+    import build_corpus
+    import refgraph_extract
+
+    decision = "TRƯỜNG\nQUYẾT ĐỊNH\nBan hành\nĐiều 2. Quyết định này có hiệu lực thi hành kể từ ngày 01 tháng 11 năm 2026."
+    assert build_corpus.meta_from_text(decision)["hieu_luc_tu"] == "2026-11-01"
+    man = {"source": _rec("source", None, "1989/QĐ-ĐHH", "Quy chế", ngay="2026-10-30"),
+           "target_decision": _rec("target_decision", "1117/QĐ-ĐHH", ngay="2026-07-14")}
+    body = ("Điều 1. Nội dung.\nĐiều 60. Bãi bỏ Điều 6, điểm d khoản 1 Điều 29 của Quy định về thi đua "
+            "ban hành kèm theo Quyết định số 1117/QĐ-ĐHH.")
+    edges, _ = refgraph_extract.extract(man, {"source": body, "target_decision": "Nội dung."})
+    repeal = next(edge for edge in edges if edge["kind"] == "bai_bo")
+    assert repeal["dst"] == "1117/QĐ-ĐHH#kem" and repeal["dst_doc_key"] is None
+    assert repeal["evidence"] in body
+
+
 def test_old_doc_is_rejected(tmp_path):
     f = tmp_path / "a.doc"
     f.write_bytes(b"x")
