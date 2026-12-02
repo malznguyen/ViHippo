@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import shutil
 import sys
 import tempfile
@@ -19,6 +20,16 @@ def table(rows: list[tuple], head: tuple[str, ...]) -> list[str]:
     out = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     out += ["| " + " | ".join(str(c) for c in r) + " |" for r in rows]
     return out + [""]
+
+
+def source_domain(url: str) -> str:
+    host = (urlsplit(url).hostname or "?").lower()
+    if host.endswith(".chinhphu.vn"):
+        return "chinhphu.vn"
+    parts = host.split(".")
+    if len(parts) >= 3 and host.endswith((".edu.vn", ".udn.vn")):
+        return ".".join(parts[-3:])
+    return host
 
 
 def longest_chain(keys: set[str], edges: dict[str, set[str]]) -> int:
@@ -121,6 +132,21 @@ def main(argv: list[str] | None = None) -> int:
            "từng khoản; chuỗi ≥ 3 có thể gồm các quan hệ dẫn chiếu hoặc căn cứ."), "",
           (f"Định dạng trong cột tổng: "
            f"{distribution(Counter(r.get('format', r.get('file_type', '?')) for r in man), len(man))}."), ""]
+    missing_types = [k for k, v in included["types"].items() if not v]
+    max_type = max(included["types"].values(), default=0)
+    extra_for_balance = max(math.ceil(max_type / 0.4) - included["documents"], 0)
+    L += ["## Khoảng cách tới mục tiêu", "",
+          (f"- Văn bản: còn thiếu ít nhất {max(250 - included['documents'], 0)} để đạt ngưỡng 250; "
+           f"vượt ngưỡng 320 là {max(included['documents'] - 320, 0)}."),
+          f"- Nhóm: còn thiếu ít nhất {max(20 - included['groups'], 0)} để đạt 20 nhóm.",
+          (f"- Nhóm có quan hệ thay đổi hiệu lực: còn thiếu ít nhất {max(10 - included['temporal'], 0)} "
+           "để đạt 10 nhóm."),
+          (f"- Văn bản chịu ảnh hưởng hiệu lực: còn thiếu ít nhất {max(30 - included['affected'], 0)} "
+           "để đạt 30."),
+          (f"- Nhóm có chuỗi ≥ 3 văn bản: còn thiếu {max(15 - included['chains'], 0)} so với mốc tham khảo 15."),
+          f"- Loại chưa có: {', '.join(missing_types) if missing_types else 'không có'}.",
+          (f"- Cân bằng loại: cần thêm ít nhất {extra_for_balance} văn bản thuộc loại khác để loại phổ biến nhất "
+           "không vượt 40%, nếu số của loại đó không tăng."), ""]
     L += ["## Quy tắc thu thập và gom nhóm (cho mục 3.1.1)", "",
           ("- Phạm vi: 7 loại văn bản hành chính theo Điều 7 Nghị định 30/2020/NĐ-CP; không thu văn bản QPPL (ghi "
           "`external_refs.jsonl`); nguồn là vanban.chinhphu.vn (số ký hiệu không có năm) và trang .edu.vn của trường "
@@ -144,6 +170,21 @@ def main(argv: list[str] | None = None) -> int:
     school = Counter(r["co_quan"] for r in man)
     L += ["## Theo cơ quan ban hành", ""] + table(school.most_common(), ("cơ quan", "số văn bản"))
     L += ["## Theo tên miền nguồn", ""] + table(src.most_common(), ("tên miền", "số văn bản"))
+    attempts: dict[str, set[str]] = defaultdict(set)
+    accepted: dict[str, set[str]] = defaultdict(set)
+    for r in man:
+        url = r["file_url"]
+        attempts[source_domain(url)].add(url)
+        accepted[source_domain(url)].add(url)
+    for r in rej:
+        url = r["url"]
+        attempts[source_domain(url)].add(url)
+    rates = [(domain, len(accepted[domain]), len(urls), f"{len(accepted[domain]) / len(urls):.1%}")
+             for domain, urls in sorted(attempts.items(), key=lambda item: (-len(item[1]), item[0]))]
+    L += ["## Tỉ lệ theo tên miền trường", "",
+          ("Mẫu là các URL đã xử lý, không phải mẫu ngẫu nhiên. Một tệp có ít nhất một phần được giữ được tính là "
+           "đạt; các phần khác của cùng tệp vẫn có thể bị từ chối."), ""]
+    L += table(rates, ("tên miền", "tệp có phần được giữ", "tệp đã xử lý", "tỉ lệ"))
     year = Counter((r["ngay_ban_hanh"] or "?")[:4] for r in man)
     L += ["## Theo năm ban hành", ""] + table(sorted(year.items()), ("năm", "số văn bản"))
     # hiệu lực

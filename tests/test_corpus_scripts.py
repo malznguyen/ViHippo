@@ -189,6 +189,25 @@ def test_legacy_doc_conversion_preserves_original_format(tmp_path, monkeypatch):
     assert record["hieu_luc_tu"] == "2025-04-01"
 
 
+@needs_font
+def test_build_can_use_pypdf_text_engine(tmp_path, monkeypatch):
+    import json
+
+    import build_corpus
+
+    pdf = tmp_path / "source.pdf"
+    _make_pdf(pdf, [GOOD_PAGE])
+    spec = [{"doc_key": "pdf", "group_id": "pool", "seq": 90, "slug": "van-ban", "co_quan": "A",
+             "file_url": "https://abc.edu.vn/document.pdf", "pdf_engine": "pypdf"}]
+    path = tmp_path / "spec.json"
+    path.write_text(json.dumps(spec), encoding="utf-8")
+    monkeypatch.setattr(build_corpus.http_cache, "fetch", lambda client, url: (pdf.read_bytes(), "application/pdf"))
+    out = tmp_path / "data"
+    assert build_corpus.main(["--spec", str(path), "--out", str(out)]) == 0
+    record = json.loads((out / "corpus_manifest.jsonl").read_text(encoding="utf-8"))
+    assert record["format"] == "pdf" and record["so_ky_hieu"] == "100/QĐ-ĐHABC"
+
+
 def _make_docx(path: Path) -> None:
     import docx
 

@@ -139,7 +139,7 @@ def load_specs(paths: list[Path]) -> list[dict]:
 def rescue(client, spec, raw_path: Path, kind: str, check, manifest: dict, done: dict, out: Path):
     """Thử lấy số/ngày còn thiếu: trong chính tệp, rồi từ đặc tả (listing_page / cited_by). Trả (Supplement|None, lý do)."""
     need = set(check.formal_missing)
-    if kind == "pdf":
+    if kind == "pdf" and not spec.get("skip_embedded_metadata"):
         info = pdf_meta.read_embedded(raw_path)
         if info.found:
             return supplement.Supplement(info.so if "so" in need else None, info.ngay if "ngay" in need else None,
@@ -243,6 +243,7 @@ def main(argv: list[str] | None = None) -> int:
                 reject(rejected, spec, f"không chuyển được tệp .doc: {type(exc).__name__}", sha256=sha)
                 continue
         lines = []
+        pdf_pages = None
         if kind == "html":
             try:
                 lines = html_lines(data, spec["content_selector"])
@@ -261,6 +262,14 @@ def main(argv: list[str] | None = None) -> int:
             if not (set(cluster.RE_NUM.findall("\n".join(lines))) & existing_numbers):
                 check.ok = False
                 check.reasons.append("HTML không dẫn chiếu văn bản đã có trong kho")
+        elif kind == "pdf" and spec.get("pdf_engine") == "pypdf":
+            try:
+                from pypdf import PdfReader
+
+                pdf_pages = [page.extract_text() or "" for page in PdfReader(str(working_path)).pages]
+                check = ctl.check_text(pdf_pages)
+            except Exception as exc:  # noqa: BLE001
+                check = ctl.CheckResult(ok=False, reasons=[f"không đọc được PDF: {type(exc).__name__}"])
         else:
             check = ctl.check_file(working_path)
         so_override = ngay_override = None
@@ -282,8 +291,12 @@ def main(argv: list[str] | None = None) -> int:
                 raw_dir.rmdir()
             reject(rejected, spec, "; ".join(check.reasons), sha256=sha)
             continue
-        parts = (convert.to_corpus_texts_ex(lines) if kind == "html"
-                 else convert.convert_parts(working_path, so_override, ngay_override))
+        if kind == "html":
+            parts = convert.to_corpus_texts_ex(lines)
+        elif pdf_pages is not None:
+            parts = convert.to_corpus_texts_ex("\n".join(pdf_pages).splitlines(), so_override, ngay_override)
+        else:
+            parts = convert.convert_parts(working_path, so_override, ngay_override)
         if temp:
             temp.cleanup()
         seen_sha[sha] = base

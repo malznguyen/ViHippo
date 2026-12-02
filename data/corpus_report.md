@@ -1,6 +1,6 @@
 # Báo cáo thu thập kho văn bản hành chính thật
 
-Ngày tham chiếu: 2026-12-02. Tổng: **93 văn bản đạt**, 8 nhóm, 568 lượt xử lý bị từ chối.
+Ngày tham chiếu: 2026-12-02. Tổng: **93 văn bản đạt**, 8 nhóm, 570 lượt xử lý bị từ chối.
 
 ## So sánh theo định dạng
 
@@ -19,6 +19,16 @@ Ngày tham chiếu: 2026-12-02. Tổng: **93 văn bản đạt**, 8 nhóm, 568 l
 Các quan hệ tham chiếu là ứng viên chưa kiểm thủ công. Số chịu ảnh hưởng đếm văn bản, không đếm riêng từng khoản; chuỗi ≥ 3 có thể gồm các quan hệ dẫn chiếu hoặc căn cứ.
 
 Định dạng trong cột tổng: pdf: 92 (98.9%); docx: 1 (1.1%).
+
+## Khoảng cách tới mục tiêu
+
+- Văn bản: còn thiếu ít nhất 157 để đạt ngưỡng 250; vượt ngưỡng 320 là 0.
+- Nhóm: còn thiếu ít nhất 12 để đạt 20 nhóm.
+- Nhóm có quan hệ thay đổi hiệu lực: còn thiếu ít nhất 6 để đạt 10 nhóm.
+- Văn bản chịu ảnh hưởng hiệu lực: còn thiếu ít nhất 24 để đạt 30.
+- Nhóm có chuỗi ≥ 3 văn bản: còn thiếu 10 so với mốc tham khảo 15.
+- Loại chưa có: Kế hoạch, Công văn.
+- Cân bằng loại: cần thêm ít nhất 17 văn bản thuộc loại khác để loại phổ biến nhất không vượt 40%, nếu số của loại đó không tăng.
 
 ## Quy tắc thu thập và gom nhóm (cho mục 3.1.1)
 
@@ -71,6 +81,28 @@ Kho: 56 văn bản thành viên nhóm + 37 văn bản nhiễu (40%).
 | uit.edu.vn | 1 |
 | hdu.edu.vn | 1 |
 
+## Tỉ lệ theo tên miền trường
+
+Mẫu là các URL đã xử lý, không phải mẫu ngẫu nhiên. Một tệp có ít nhất một phần được giữ được tính là đạt; các phần khác của cùng tệp vẫn có thể bị từ chối.
+
+| tên miền | tệp có phần được giữ | tệp đã xử lý | tỉ lệ |
+|---|---|---|---|
+| hueuni.edu.vn | 50 | 353 | 14.2% |
+| ctu.edu.vn | 4 | 70 | 5.7% |
+| ntu.edu.vn | 5 | 70 | 7.1% |
+| tnu.edu.vn | 0 | 46 | 0.0% |
+| ued.udn.vn | 1 | 29 | 3.4% |
+| iuh.edu.vn | 9 | 14 | 64.3% |
+| uit.edu.vn | 1 | 12 | 8.3% |
+| husc.edu.vn | 3 | 10 | 30.0% |
+| haui.edu.vn | 0 | 9 | 0.0% |
+| hpu2.edu.vn | 2 | 7 | 28.6% |
+| chinhphu.vn | 2 | 6 | 33.3% |
+| vhu.edu.vn | 6 | 6 | 100.0% |
+| hcmute.edu.vn | 0 | 2 | 0.0% |
+| huemed-univ.edu.vn | 1 | 2 | 50.0% |
+| hdu.edu.vn | 1 | 1 | 100.0% |
+
 ## Theo năm ban hành
 
 | năm | số văn bản |
@@ -121,9 +153,9 @@ Một tệp có thể sinh nhiều văn bản; một phần bị từ chối tro
 |---|---|
 | ảnh quét | 366 |
 | bản chưa ghi số/ngày (không có nguồn bổ sung) | 90 |
-| cô lập (không thuộc nhóm ≥ 3) | 47 |
+| cô lập (không thuộc nhóm ≥ 3) | 48 |
 | dữ liệu cá nhân | 37 |
-| khác | 16 |
+| khác | 17 |
 | vỡ mã font | 6 |
 | không tải được | 5 |
 | trang có chữ quá ít | 1 |
@@ -146,18 +178,18 @@ Một tệp có thể sinh nhiều văn bản; một phần bị từ chối tro
 
 ## Mẫu thăm dò 50 tệp (chạy lại)
 
-Tỉ lệ theo tệp qua kiểm tra thể thức/lớp chữ; chưa loại hết QPPL, chưa xác nhận quan hệ và dữ liệu cá nhân. Ví dụ mẫu HCMUTE có một quy chế kèm thông tư, không thuộc kho.
+Tỉ lệ theo tệp sau kiểm tra loại, thể thức và sàng lọc dữ liệu cá nhân; mẫu nhỏ, không đại diện. Hai tệp Hồng Đức có trang ảnh đã được xem thủ công: một trang trắng và một tệp thiếu nội dung. Chưa kiểm thủ công toàn bộ quan hệ.
 
 | Cơ sở | Tệp đạt / tệp thăm dò |
 |---|---:|
-| Trường Đại học VinUni | 1/1 |
+| Trường Đại học VinUni | 0/1 |
 | Đại học Bách khoa Hà Nội | 1/5 |
 | Đại học Công nghiệp Hà Nội | 1/2 |
 | Đại học Công nghiệp TP.HCM | 1/1 |
-| Đại học Công nghệ Thông tin | 1/1 |
-| Đại học Cần Thơ | 3/6 |
+| Đại học Công nghệ Thông tin | 0/1 |
+| Đại học Cần Thơ | 2/6 |
 | Đại học Huế | 1/4 |
-| Đại học Hồng Đức | 2/4 |
+| Đại học Hồng Đức | 1/4 |
 | Đại học Khoa học Tự nhiên TP.HCM | 0/1 |
 | Đại học Kinh tế - Kỹ thuật Công nghiệp | 0/1 |
 | Đại học Kinh tế Quốc dân | 0/1 |
@@ -165,8 +197,8 @@ Tỉ lệ theo tệp qua kiểm tra thể thức/lớp chữ; chưa loại hết
 | Đại học Nguyễn Tất Thành | 0/1 |
 | Đại học Nha Trang | 3/4 |
 | Đại học Quốc gia Hà Nội | 1/2 |
-| Đại học Sư phạm Hà Nội 2 | 3/3 |
-| Đại học Sư phạm Kỹ thuật TP.HCM | 2/2 |
+| Đại học Sư phạm Hà Nội 2 | 2/3 |
+| Đại học Sư phạm Kỹ thuật TP.HCM | 1/2 |
 | Đại học Sư phạm TP.HCM | 0/1 |
 | Đại học Thủ Dầu Một | 0/1 |
 | Đại học Tây Nguyên | 0/1 |
@@ -189,3 +221,5 @@ Tỉ lệ theo tệp qua kiểm tra thể thức/lớp chữ; chưa loại hết
 - Đại học Văn Hiến: đã xét 6 tệp; 5 thông báo và 1 quy chế được chọn làm nhiễu, chưa tìm thấy quan hệ trích dẫn đủ lập nhóm.
 - Đại học Sư phạm Hà Nội 2: 2 quy định được giữ làm nhiễu; 4 tệp khác bị từ chối vì ảnh quét hoặc thiếu số/ngày.
 - Đại học Công nghiệp TP.HCM: 14 tệp được kiểm tra; 10 văn bản qua kiểm tra, 9 được chọn làm nhiễu. Chưa tìm thấy dẫn chiếu đủ để lập nhóm giữa các bản này.
+- Bốn văn bản Huế được viện dẫn trong quan hệ thay thế (1697, 1721, 1795, 1466) chỉ tìm thấy bản ảnh quét trong chỉ mục đã khảo sát; không OCR.
+- HPU2: quyết định 505/QĐ-ĐHSPHN2 ghi rõ thay thế quyết định 2789/QĐ-ĐHSPHN2; bản cũ công khai đã gặp là ảnh quét. Quyết định mới đủ chữ và có số/ngày được kiểm chứng từ trang trường, nhưng phần kèm theo còn thiếu số/ngày và quyết định đơn lẻ vượt trần nhiễu.
