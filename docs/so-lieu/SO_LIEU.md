@@ -241,6 +241,12 @@ có **252 lượt lọc mới** với **514.002 token vào, 78.987 token ra** (2
 chi phí lượt v2 sau mẫu ước **0,988484 USD**. Cộng dồn các lượt mới khoảng **3,042904 USD**,
 chưa tính retry thiếu usage. Chênh lệch độ trễ phản ánh cả việc cache đã được làm ấm.
 Nguồn: `outputs/retrieval-reviewed-v2.log`, `outputs/runs/real-reviewed/filter_usage.jsonl`, `embedding_usage.jsonl`.
+`vihippo-no-structchunk`: **272/272 câu, 0 lỗi**, median/p90 **351,260/399,616 ms**;
+**272/272** lượt lọc trúng cache v2, **0 token embedding mới**. Lượt nạp đầu được khởi động lại
+trước khi truy xuất câu nào hoặc gọi API để dùng tối ưu chuẩn hóa; chỉ mục giữ nguyên. Như vậy cả 12
+phương pháp có **3.264/3.264** thứ hạng, không lỗi; chi phí cộng dồn chưa đổi, khoảng **3,042904 USD**.
+Nguồn: `outputs/retrieval-reviewed-v2-fixed.log`, `outputs/runs/real-reviewed/ranks.jsonl`,
+`filter_usage.jsonl`, `embedding_usage.jsonl`.
 
 ## 3.4.1 / 3.4.2 / 3.5. Kết quả truy xuất, hỏi đáp, ablation
 ⬜ Recall@5, nDCG@10, MRR (~~test 240~~ → test 212 theo bộ đã duyệt, tách graph/manual, theo qtype, theo hops); EM, F1, độ trung thực, tỉ lệ từ chối đúng;
