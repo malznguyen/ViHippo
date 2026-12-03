@@ -1,0 +1,28 @@
+{
+  "dataset_sha256": "51a2a702e6a08b3ec652f53e7c0a5beb1077ea791059334f32b5d4399cd28a3e",
+  "prompt_sha256": "a7df0f42107aa4972731f19935fd6c3073498e45832107aa3700faa8a75466fe",
+  "qa_called": false,
+  "retrieval_total_usd": 3.04290448,
+  "qa": {
+    "dev": {
+      "unique_answer_prompts": 358,
+      "answer_calls": 358,
+      "judge_calls": 358,
+      "input_tokens": 1673722,
+      "output_tokens": 286400,
+      "estimated_usd": 3.392122,
+      "assumptions": "400 completion tokens per uncached call; unknown judge sees all top-5 passages"
+    },
+    "test": {
+      "unique_answer_prompts": 1245,
+      "answer_calls": 1245,
+      "judge_calls": 1245,
+      "input_tokens": 5791980,
+      "output_tokens": 996000,
+      "estimated_usd": 11.76798,
+      "assumptions": "400 completion tokens per uncached call; unknown judge sees all top-5 passages"
+    }
+  },
+  "projected_total_usd": 18.20300648,
+  "note": "Judge input assumes all top-5 passages and non-refusal; 400 completion tokens per call. Actual citations, refusals, cache hits and token usage may change cost."
+}

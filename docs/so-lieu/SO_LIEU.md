@@ -284,6 +284,9 @@ uniform-weights **301,610/344,457**; no-validity **301,395/335,169**; no-structc
 lỗi metadata khi khởi động fixed đã sửa trước khi chạy câu nào. Độ trễ này là cache ấm, không so trực tiếp
 với lượt ViHippo ban đầu có LLM. Nguồn: `outputs/runs/real-reviewed/tuned-test/ranks.jsonl`,
 `outputs/rank-tuned-test-v2.log`, `outputs/rank-tuned-test-fixed.log`.
+Dự toán hỏi đáp dev/test vượt trần, chưa gọi: chi tiết token, số lượt và chi phí ở mục 3.4.2 và
+`data/eval/qa_budget_estimate.json`. Tổng chi phí mới đã ghi nhận vẫn khoảng **3,042904 USD**;
+không cộng dự toán chưa chạy thành chi phí thực.
 
 ## 3.4.1 / 3.5. Kết quả truy xuất và ablation trên test
 
@@ -483,7 +486,14 @@ Nguồn: `data/eval/test_retrieval_summary.json`, `data/eval/test_retrieval_summ
 
 ## 3.4.2. Kết quả hỏi đáp
 
-⬜ Chờ chạy dev và test sau dự toán ngân sách.
+⬜ **Chưa chạy hỏi đáp thật:** dự toán dev **3,392122 USD** và test **11,767980 USD** đều vượt ngưỡng
+3 USD/lượt; cộng khoảng **3,042904 USD** các lượt truy xuất đã làm thì tổng dự kiến **18,203006 USD**,
+vượt trần 8 USD học viên đặt. Dừng trước khi gọi LLM hỏi đáp. Ước dev có 358 prompt trả lời duy nhất,
+tối đa 358 lượt sinh và 358 lượt kiểm; test có 1.245 prompt, tối đa 1.245 lượt sinh và 1.245 lượt kiểm.
+Ước lượng dùng 400 token đầu ra/lượt và giả định bộ kiểm nhìn toàn bộ top-5; cache, trích dẫn ít hơn và
+từ chối có thể làm chi phí thực thấp hơn. Đây **không phải usage thực**. Chưa có EM/F1, độ trung thực,
+từ chối hay trích dẫn; phân tích lỗi cần kết quả hỏi đáp cũng chưa hoàn tất. Nguồn:
+`data/eval/qa_budget_estimate.json`, `scripts/qa_budget_report.py`.
 
 ## Ghi chú trung thực bắt buộc đưa vào đề án (Hạn chế / phương pháp)
 - Embedding dùng Azure OpenAI thay cho BGE-M3 như đề cương.
