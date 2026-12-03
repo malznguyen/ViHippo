@@ -61,6 +61,7 @@ class ViFilter(DSPyFilter):
 
 def make_config() -> BaseConfig:
     C.load_env()
+    provider, embedding = C.embedding_settings()
     cfg = BaseConfig()
     cfg.save_dir = str(C.OUTPUT_DIR)
     deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]
@@ -76,7 +77,6 @@ def make_config() -> BaseConfig:
     cfg.openie_ner_max_tokens = 8192
     cfg.openie_triple_max_tokens = 12000
     cfg.openie_max_workers = 8
-    provider, embedding = C.embedding_settings()
     if provider == "azure":
         cfg.embedding_model_name = f"text-embedding-{embedding}"
         cfg.embedding_provider = "openai"

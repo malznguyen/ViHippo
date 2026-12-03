@@ -91,3 +91,15 @@ def test_hippo_preflight_works_with_empty_vector_stores(capsys):
     engine.load_existing_openie = lambda ids: ([row], set(ids) - {row["idx"]})
     engine._confirm_azure_index([SimpleNamespace(content="passage")], yes=True)
     assert "1 đoạn" in capsys.readouterr().out
+
+
+def test_hippo_reports_missing_embedding_before_chat_config(monkeypatch):
+    pytest.importorskip("hipporag")
+    from vihippo import engine
+
+    monkeypatch.setattr(config, "load_env", lambda: None)
+    monkeypatch.delenv("VIHIPPO_EMBEDDING_PROVIDER", raising=False)
+    monkeypatch.delenv("AZURE_OPENAI_EMBEDDING_DEPLOYMENT", raising=False)
+    monkeypatch.delenv("AZURE_OPENAI_DEPLOYMENT", raising=False)
+    with pytest.raises(ValueError, match="AZURE_OPENAI_EMBEDDING_DEPLOYMENT"):
+        engine.make_config()
