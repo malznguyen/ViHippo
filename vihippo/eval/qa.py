@@ -217,10 +217,12 @@ def main(argv=None):
     methods = [m.strip() for m in args.methods.split(",") if m.strip()]
     if not methods or len(set(methods)) != len(methods) or any(m not in METHODS for m in methods):
         parser.error("methods must be distinct QA methods: " + ", ".join(METHODS))
-    meta = json.loads((args.run / "summary.json").read_text(encoding="utf-8"))["meta"]
-    if meta.get("split") not in (args.split, "all"):
+    reviewed_run = (args.run / "meta.json").is_file() and not (args.run / "summary.json").is_file()
+    meta = (json.loads((args.run / "meta.json").read_text(encoding="utf-8")) if reviewed_run else
+            json.loads((args.run / "summary.json").read_text(encoding="utf-8"))["meta"])
+    if not reviewed_run and meta.get("split") not in (args.split, "all"):
         raise ValueError("retrieval run split differs from requested split")
-    question_path = args.questions or Path(meta["questions"])
+    question_path = args.questions or Path("data/viadmin_mhqa.jsonl" if reviewed_run else meta["questions"])
     questions = [q for q in load_questions(question_path) if q.split == args.split]
     if not questions:
         raise ValueError("no questions in requested split")
@@ -228,6 +230,25 @@ def main(argv=None):
     ranks = [json.loads(line) for line in (args.run / "ranks.jsonl").read_text(encoding="utf-8").splitlines()
              if line.strip()]
     ranks = [r for r in ranks if r["method"] in methods and r["id"] in by_id]
+    output_dir = args.run
+    if reviewed_run:
+        from scripts.rank_tuned_test import validate_lock
+
+        tuning = json.loads((args.run / "dev_tuning.json").read_text(encoding="utf-8"))
+        validate_lock(question_path, tuning, (config.RRF_WEIGHT_DENSE, config.VALIDITY_MODE, config.DOC_SEED_WEIGHT))
+        ranks = [r for r in ranks if r["method"] != "vihippo"]
+        selected_path = (args.run / "dev_selected_ranks.jsonl" if args.split == "dev"
+                         else args.run / "tuned-test" / "ranks.jsonl")
+        ranks += [r for r in (json.loads(line) for line in selected_path.read_text(encoding="utf-8").splitlines())
+                  if r["method"] == "vihippo" and r["id"] in by_id and "vihippo" in methods]
+        output_dir = args.run / f"qa-{args.split}"
+        output_dir.mkdir(parents=True, exist_ok=True)
+        prompt_material = QA_SYSTEM + FAITH_SYSTEM + inspect.getsource(answer_prompt) + inspect.getsource(judge_faithfulness)
+        current_prompt_hash = hashlib.sha256(prompt_material.encode()).hexdigest()
+        if args.split == "test":
+            dev_summary = json.loads((args.run / "qa-dev" / "qa_summary.json").read_text(encoding="utf-8"))
+            if dev_summary["meta"]["prompt_hash"] != current_prompt_hash:
+                raise ValueError("QA prompt changed since dev; lock it before test")
     expected = {(m, q.id) for m in methods for q in questions}
     actual = [(r["method"], r["id"]) for r in ranks]
     if len(actual) != len(set(actual)) or set(actual) != expected:
@@ -237,32 +258,57 @@ def main(argv=None):
     deployment = os.getenv("VIHIPPO_QA_DEPLOYMENT") or os.environ["AZURE_OPENAI_DEPLOYMENT"]
     estimate = sum((len(q.question) + sum(len(corpus.passages[p].content) for p in r["top"][:5])) // 3 + 600
                    for r in ranks for q in questions if q.id == r["id"])
+    estimated_usd = (estimate * 2 + 6 * 800 * len(ranks)) / 1_000_000
     print(f"Tối đa {2 * len(ranks)} lượt LLM (sinh + judge), ước tính {estimate * 2} token đầu vào "
-          f"và {800 * len(ranks)} token đầu ra; "
+          f"và {800 * len(ranks)} token đầu ra; ước {estimated_usd:.6f} USD; "
           "cache và từ chối có thể giảm số lượt.", flush=True)
+    if reviewed_run:
+        plan = json.loads((args.run / "budget_plan.json").read_text(encoding="utf-8"))
+        prior_qa = 0.0
+        for split in ("dev", "test"):
+            path = args.run / f"qa-{split}" / "usage.jsonl"
+            if path.is_file():
+                prior_qa += sum((row["prompt_tokens"] + 6 * row["completion_tokens"]) / 1_000_000
+                                for row in (json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()))
+        if estimated_usd > 3 or plan["total_usd"] + prior_qa + estimated_usd > 8:
+            raise RuntimeError("dự toán QA vượt 3 USD/lượt hoặc 8 USD tổng; dừng để báo học viên")
     if not args.yes and input("Gọi LLM Azure? [y/N] ").strip().casefold() not in {"y", "yes"}:
         return 1
     from openai import AzureOpenAI
 
     client = AzureOpenAI(azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
                          api_version=os.environ["AZURE_OPENAI_API_VERSION"], api_key=os.environ["AZURE_OPENAI_API_KEY"])
+    incurred = 0.0
     def call(model, messages):
+        nonlocal incurred
+        if reviewed_run and (incurred >= 3 or plan["total_usd"] + prior_qa + incurred >= 8):
+            raise RuntimeError("đã đến giới hạn chi phí QA; dừng trước lượt tiếp theo")
         response = client.chat.completions.create(model=model, messages=messages, response_format={"type": "json_object"})
+        if reviewed_run:
+            usage = response.usage
+            if usage is None:
+                raise RuntimeError("provider omitted token usage; cannot safely continue")
+            details = getattr(usage, "completion_tokens_details", None)
+            record = {"prompt_tokens": usage.prompt_tokens, "completion_tokens": usage.completion_tokens,
+                      "reasoning_tokens": getattr(details, "reasoning_tokens", None)}
+            incurred += (usage.prompt_tokens + 6 * usage.completion_tokens) / 1_000_000
+            with (output_dir / "usage.jsonl").open("a", encoding="utf-8") as stream:
+                stream.write(json.dumps(record) + "\n")
         return response.choices[0].message.content
     cache = PromptCache(args.run / "qa_cache.sqlite")
     try:
         rows = evaluate_rows(questions, ranks, corpus, call, cache, deployment)
     finally:
         cache.close()
-    (args.run / "qa.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    (output_dir / "qa.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
     summary = summarize_qa(rows)
     prompt_material = QA_SYSTEM + FAITH_SYSTEM + inspect.getsource(answer_prompt) + inspect.getsource(judge_faithfulness)
     prompt_hash = hashlib.sha256(prompt_material.encode()).hexdigest()
     data = {"meta": {"deployment": deployment, "split": args.split, "prompt_hash": prompt_hash,
                      "questions": str(question_path), "generation_latency_excludes_cache_hits": True},
             "summary": summary}
-    (args.run / "qa_summary.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    (args.run / "qa_summary.md").write_text(markdown(summary), encoding="utf-8")
+    (output_dir / "qa_summary.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    (output_dir / "qa_summary.md").write_text(markdown(summary), encoding="utf-8")
     return int(any("error" in row for row in rows))
 
 

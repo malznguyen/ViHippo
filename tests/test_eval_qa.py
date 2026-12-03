@@ -125,3 +125,28 @@ def test_cli_uses_saved_ranks_and_fake_client(tmp_path, monkeypatch):
     assert output["summary"]["bm25"]["all"]["em"] == 1
     assert output["meta"]["deployment"] == "fake" and len(output["meta"]["prompt_hash"]) == 64
     assert (tmp_path / "qa.jsonl").exists() and (tmp_path / "qa_summary.md").exists()
+
+
+def test_reviewed_cli_refuses_overall_budget_before_calling_llm(tmp_path, monkeypatch):
+    import hashlib
+
+    import pytest
+
+    questions = tmp_path / "questions.jsonl"
+    questions.write_text(json.dumps({"id": "q1", "source": "graph", "qtype": "single", "question": "Bao lâu?",
+                                     "answers": ["3 ngày"], "gold_pids": ["p"], "split": "dev"}), encoding="utf-8")
+    (tmp_path / "meta.json").write_text(json.dumps({"corpus": "unused"}), encoding="utf-8")
+    tuning = {"split": "dev", "dataset_sha256": hashlib.sha256(questions.read_bytes()).hexdigest(),
+              "selected": {"rrf_weight_dense": qa.config.RRF_WEIGHT_DENSE, "validity_mode": qa.config.VALIDITY_MODE,
+                           "doc_seed_weight": qa.config.DOC_SEED_WEIGHT}}
+    (tmp_path / "dev_tuning.json").write_text(json.dumps(tuning), encoding="utf-8")
+    rank = {"id": "q1", "method": "bm25", "top": ["p"], "elapsed_ms": 1}
+    (tmp_path / "ranks.jsonl").write_text(json.dumps(rank), encoding="utf-8")
+    (tmp_path / "dev_selected_ranks.jsonl").write_text("", encoding="utf-8")
+    (tmp_path / "budget_plan.json").write_text(json.dumps({"total_usd": 7.999999}), encoding="utf-8")
+    monkeypatch.setattr(qa, "load_corpus", lambda *_a, **_k: SimpleNamespace(
+        passages={"p": SimpleNamespace(content="03 ngày", citation="Điều 1")}))
+    monkeypatch.setattr(qa.config, "load_env", lambda: None)
+    monkeypatch.setenv("AZURE_OPENAI_DEPLOYMENT", "fake")
+    with pytest.raises(RuntimeError, match="8 USD"):
+        qa.main(["--run", str(tmp_path), "--questions", str(questions), "--methods", "bm25", "--split", "dev", "--yes"])
