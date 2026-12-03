@@ -1,4 +1,6 @@
 import hashlib
+import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -36,6 +38,17 @@ def test_test_ranking_requires_dev_lock_and_matching_dataset(tmp_path):
     tuning = {"split": "dev", "dataset_sha256": hashlib.sha256(dataset.read_bytes()).hexdigest(),
               "selected": {"rrf_weight_dense": .5, "validity_mode": "demote", "doc_seed_weight": 1.0}}
     assert validate_lock(dataset, tuning, (.5, "demote", 1.0)) == (.5, "demote", 1.0)
+    tuning_path = tmp_path / "dev_tuning.json"
+    tuning_path.write_text(json.dumps(tuning), encoding="utf-8")
+    receipt = {"dataset_sha256": tuning["dataset_sha256"],
+               "tuning_sha256": hashlib.sha256(tuning_path.read_bytes()).hexdigest(),
+               "config_sha256": hashlib.sha256(Path("vihippo/config.py").read_bytes()).hexdigest()}
+    (tmp_path / "dev_lock.json").write_text(json.dumps(receipt), encoding="utf-8")
+    assert validate_lock(dataset, tuning, (.5, "demote", 1.0), run=tmp_path) == (.5, "demote", 1.0)
+    receipt["config_sha256"] = "stale"
+    (tmp_path / "dev_lock.json").write_text(json.dumps(receipt), encoding="utf-8")
+    with pytest.raises(ValueError, match="receipt"):
+        validate_lock(dataset, tuning, (.5, "demote", 1.0), run=tmp_path)
     with pytest.raises(ValueError, match="lock selected"):
         validate_lock(dataset, tuning, (1.0, "demote", 1.0))
     dataset.write_text("changed", encoding="utf-8")

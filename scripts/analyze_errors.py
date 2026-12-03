@@ -62,7 +62,8 @@ def main():
     args = parser.parse_args()
     require_finished_index("v2")
     tuning = json.loads((args.run / "dev_tuning.json").read_text(encoding="utf-8"))
-    validate_lock(args.dataset, tuning, (config.RRF_WEIGHT_DENSE, config.VALIDITY_MODE, config.DOC_SEED_WEIGHT))
+    validate_lock(args.dataset, tuning, (config.RRF_WEIGHT_DENSE, config.VALIDITY_MODE, config.DOC_SEED_WEIGHT),
+                  run=args.run)
     qa_summary = json.loads((args.run / "qa-test" / "qa_summary.json").read_text(encoding="utf-8"))
     if qa_summary["meta"]["split"] != "test":
         raise ValueError("test QA is not complete")

@@ -19,13 +19,20 @@ from vihippo import config
 from vihippo.eval.dataset import load_questions
 
 
-def validate_lock(dataset, tuning, current):
+def validate_lock(dataset, tuning, current, run=None):
     if tuning.get("split") != "dev" or tuning.get("dataset_sha256") != hashlib.sha256(dataset.read_bytes()).hexdigest():
         raise ValueError("dev tuning is missing or belongs to a different dataset")
     chosen = tuning["selected"]
     expected = (chosen["rrf_weight_dense"], chosen["validity_mode"], chosen["doc_seed_weight"])
     if current != expected:
         raise ValueError("lock selected dev parameters in configuration before running test")
+    if run is not None:
+        receipt = json.loads((run / "dev_lock.json").read_text(encoding="utf-8"))
+        wanted = {"dataset_sha256": tuning["dataset_sha256"],
+                  "tuning_sha256": hashlib.sha256((run / "dev_tuning.json").read_bytes()).hexdigest(),
+                  "config_sha256": hashlib.sha256(Path("vihippo/config.py").read_bytes()).hexdigest()}
+        if receipt != wanted:
+            raise ValueError("dev lock receipt does not match the dataset, tuning, or config")
     return expected
 
 
@@ -39,7 +46,8 @@ def main():
     if args.group == "v2-fixed":
         require_finished_index("v2-fixed-reuse")
     tuning = json.loads((args.run / "dev_tuning.json").read_text(encoding="utf-8"))
-    chosen = validate_lock(args.dataset, tuning, (config.RRF_WEIGHT_DENSE, config.VALIDITY_MODE, config.DOC_SEED_WEIGHT))
+    chosen = validate_lock(args.dataset, tuning, (config.RRF_WEIGHT_DENSE, config.VALIDITY_MODE, config.DOC_SEED_WEIGHT),
+                           run=args.run)
     questions = load_questions(args.dataset)
     test = [{"id": q.id, "question": q.question} for q in questions if q.split == "test"]
     if len(test) != 212:

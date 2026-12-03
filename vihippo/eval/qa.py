@@ -235,7 +235,8 @@ def main(argv=None):
         from scripts.rank_tuned_test import validate_lock
 
         tuning = json.loads((args.run / "dev_tuning.json").read_text(encoding="utf-8"))
-        validate_lock(question_path, tuning, (config.RRF_WEIGHT_DENSE, config.VALIDITY_MODE, config.DOC_SEED_WEIGHT))
+        validate_lock(question_path, tuning, (config.RRF_WEIGHT_DENSE, config.VALIDITY_MODE, config.DOC_SEED_WEIGHT),
+                      run=args.run)
         ranks = [r for r in ranks if r["method"] != "vihippo"]
         selected_path = (args.run / "dev_selected_ranks.jsonl" if args.split == "dev"
                          else args.run / "tuned-test" / "ranks.jsonl")

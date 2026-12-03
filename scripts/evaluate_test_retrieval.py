@@ -70,7 +70,8 @@ def main():
     parser.add_argument("--run", type=Path, default=Path("outputs/runs/real-reviewed"))
     args = parser.parse_args()
     tuning = json.loads((args.run / "dev_tuning.json").read_text(encoding="utf-8"))
-    chosen = validate_lock(args.dataset, tuning, (config.RRF_WEIGHT_DENSE, config.VALIDITY_MODE, config.DOC_SEED_WEIGHT))
+    chosen = validate_lock(args.dataset, tuning, (config.RRF_WEIGHT_DENSE, config.VALIDITY_MODE, config.DOC_SEED_WEIGHT),
+                           run=args.run)
     raw_path = args.run / "ranks.jsonl"
     if hashlib.sha256(raw_path.read_bytes()).hexdigest() != tuning["retrieval_sha256"]:
         raise ValueError("default ranks changed after tuning")
