@@ -73,3 +73,21 @@ def test_length_check_reports_overlong_count():
 
     with pytest.raises(ValueError, match="2 chuỗi"):
         validate_lengths(["hello " * 8200, "hello " * 8200])
+
+
+def test_hippo_preflight_works_with_empty_vector_stores(capsys):
+    pytest.importorskip("hipporag")
+    from hipporag.utils.misc_utils import compute_mdhash_id
+
+    from vihippo.engine import ViHippoRAG
+
+    engine = ViHippoRAG.__new__(ViHippoRAG)
+    engine.profile = "v2"
+    engine._preprocess_docs = lambda chunks: chunks
+    store = SimpleNamespace(get_all_texts=list)
+    engine.chunk_embedding_store = engine.entity_embedding_store = engine.fact_embedding_store = store
+    row = {"idx": compute_mdhash_id("passage", "chunk-"), "passage": "passage",
+           "extracted_entities": ["a", "b"], "extracted_triples": [["a", "has", "b"]]}
+    engine.load_existing_openie = lambda ids: ([row], set(ids) - {row["idx"]})
+    engine._confirm_azure_index([SimpleNamespace(content="passage")], yes=True)
+    assert "1 đoạn" in capsys.readouterr().out
