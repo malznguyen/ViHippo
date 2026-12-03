@@ -11,8 +11,8 @@ Ngày tham chiếu: 2026-12-02. Tổng: **250 văn bản đạt**, 12 nhóm, 746
 | Nhóm | 12 | 12 |
 | Nhóm có quan hệ thay đổi hiệu lực | 4 | 4 |
 | Nhóm có chuỗi ≥ 3 văn bản | 6 | 6 |
-| Văn bản chịu ảnh hưởng hiệu lực | 12 | 12 |
-| Khoản chịu ảnh hưởng hiệu lực | 32 | 32 |
+| Khoản chịu ảnh hưởng hiệu lực (chỉ số chính) | 32 | 32 |
+| Văn bản chịu ảnh hưởng hiệu lực (chỉ số bổ trợ) | 12 | 12 |
 | Văn bản nhiễu | 95/247 (38.5%) | 98/250 (39.2%) |
 | Loại văn bản | Thông báo: 115 (46.6%); Quyết định: 61 (24.7%); Quy định: 45 (18.2%); Quy chế: 23 (9.3%); Hướng dẫn: 3 (1.2%); Kế hoạch: 0 (0.0%); Công văn: 0 (0.0%) | Thông báo: 115 (46.0%); Quyết định: 61 (24.4%); Quy định: 48 (19.2%); Quy chế: 23 (9.2%); Hướng dẫn: 3 (1.2%); Kế hoạch: 0 (0.0%); Công văn: 0 (0.0%) |
 | Cơ quan | Trường Đại học Văn Hiến: 119 (48.2%); Đại học Huế: 69 (27.9%); Đại học Sư phạm Hà Nội 2: 12 (4.9%); Đại học Quốc gia Hà Nội: 11 (4.5%); Đại học Công nghiệp TP.HCM: 10 (4.0%); Trường Đại học Nha Trang: 7 (2.8%); Đại học Văn Hiến: 6 (2.4%); Trường Đại học Cần Thơ: 5 (2.0%); Thủ tướng Chính phủ: 2 (0.8%); Trường Đại học Khoa học, Đại học Huế: 1 (0.4%); Đại học Bách khoa Hà Nội: 1 (0.4%); Trường Đại học Sư phạm, Đại học Đà Nẵng: 1 (0.4%); Trường Đại học Nông Lâm, Đại học Huế: 1 (0.4%); Trường Đại học Kinh tế, Đại học Huế: 1 (0.4%); Trường Đại học Y - Dược, Đại học Huế: 1 (0.4%) | Trường Đại học Văn Hiến: 119 (47.6%); Đại học Huế: 69 (27.6%); Đại học Sư phạm Hà Nội 2: 13 (5.2%); Đại học Quốc gia Hà Nội: 11 (4.4%); Đại học Công nghiệp TP.HCM: 10 (4.0%); Trường Đại học Nha Trang: 7 (2.8%); Đại học Văn Hiến: 6 (2.4%); Trường Đại học Cần Thơ: 5 (2.0%); Thủ tướng Chính phủ: 2 (0.8%); Trường Đại học Nông Lâm, Đại học Huế: 2 (0.8%); Trường Đại học Khoa học, Đại học Huế: 1 (0.4%); Đại học Bách khoa Hà Nội: 1 (0.4%); Đại học Thái Nguyên: 1 (0.4%); Trường Đại học Sư phạm, Đại học Đà Nẵng: 1 (0.4%); Trường Đại học Kinh tế, Đại học Huế: 1 (0.4%); Trường Đại học Y - Dược, Đại học Huế: 1 (0.4%) |
@@ -26,7 +26,9 @@ Ngày tham chiếu: 2026-12-02. Tổng: **250 văn bản đạt**, 12 nhóm, 746
 
 Khoản ngoài kho chỉ tính khi quan hệ ghi rõ điều và khoản; không suy đoán nội dung văn bản ngoài kho.
 
-Các quan hệ tham chiếu là ứng viên chưa kiểm thủ công. Khoản được khử trùng theo văn bản, điều, khoản; chỉ đếm địa chỉ xác định trong đồ thị hoặc khoản đánh số của văn bản hết hiệu lực tại ngày tham chiếu. Địa chỉ mơ hồ và văn bản ngoài kho không được tính; số này không cộng trực tiếp với số văn bản. Chuỗi ≥ 3 có thể gồm các quan hệ dẫn chiếu hoặc căn cứ.
+415 quan hệ đã được học viên kiểm tra thủ công (có lượt rà soát hỗ trợ bằng AI, xem data/review/).
+
+Số khoản chịu ảnh hưởng hiệu lực là chỉ số chính; số văn bản chịu ảnh hưởng là chỉ số bổ trợ. Khoản được khử trùng theo văn bản, điều, khoản; chỉ đếm địa chỉ xác định trong đồ thị hoặc khoản đánh số của văn bản hết hiệu lực tại ngày tham chiếu. Địa chỉ mơ hồ không được tính; cột chỉ trong kho không tính văn bản ngoài kho. Số khoản không cộng trực tiếp với số văn bản. Chuỗi ≥ 3 có thể gồm các quan hệ dẫn chiếu hoặc căn cứ.
 
 Định dạng trong cột tổng: pdf: 245 (98.0%); doc-converted: 3 (1.2%); docx: 2 (0.8%).
 
@@ -154,7 +156,8 @@ Mẫu là các URL đã xử lý, không phải mẫu ngẫu nhiên. Một tệp
 
 ## Hiệu lực
 
-- Đã hết hiệu lực hoặc có khoản bị sửa/bãi bỏ/thay thế (theo đồ thị tham chiếu và nguồn): **12** (bị thay thế/bãi bỏ 10, có khoản bị sửa đổi/bổ sung 2, nguồn ghi hết hiệu lực 0). Mục tiêu ≥ 30.
+- Chỉ số chính: **32 khoản chịu ảnh hưởng hiệu lực trong kho**; **35 khoản** khi kể cả địa chỉ xác định ngoài kho (ngày tham chiếu 2026-12-02).
+- Chỉ số bổ trợ: văn bản đã hết hiệu lực hoặc có khoản bị sửa/bãi bỏ/thay thế (theo đồ thị tham chiếu và nguồn): **12** (bị thay thế/bãi bỏ 10, có khoản bị sửa đổi/bổ sung 2, nguồn ghi hết hiệu lực 0). Mục tiêu ≥ 30.
 
 ## Nhóm: kích thước và độ dài chuỗi quan hệ
 
@@ -338,7 +341,7 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 
 - Chuỗi hiệu lực Đại học Huế: tìm đích 1117/QĐ-ĐHH từ chỉ mục đã cache rồi mở đúng bản chính theo ngoại lệ chuỗi đại học vùng; quyết định được giữ, quy định kèm theo bị từ chối vì phần biểu mẫu chứa tên cá nhân. Quy chế kèm 1989/QĐ-ĐHH bãi bỏ Điều 6 và một số điểm Điều 29 của quy định kèm 1117 từ 01/11/2026; quan hệ ghi đích ngoài kho vì quy định đích không được nhận. Ngày hiệu lực của quyết định 1117 là 01/10/2026 theo chính tệp.
 
-- Đồ thị: loại các cạnh sửa đổi/bổ sung tự trỏ sai do câu trong quy chế nói về việc sửa Luật hoặc Thông tư; bộ trích xuất hiện chỉ gắn đích sửa đổi theo tiêu đề của quyết định sửa đổi, và vẫn ghi riêng bãi bỏ điều khoản khi có bằng chứng. Quan hệ còn lại vẫn cần kiểm thủ công.
+- Đồ thị: loại các cạnh sửa đổi/bổ sung tự trỏ sai do câu trong quy chế nói về việc sửa Luật hoặc Thông tư; bộ trích xuất hiện chỉ gắn đích sửa đổi theo tiêu đề của quyết định sửa đổi, và vẫn ghi riêng bãi bỏ điều khoản khi có bằng chứng. Tại thời điểm thu thập, các quan hệ còn lại cần kiểm thủ công; trạng thái hiện tại xem phần đầu báo cáo.
 
 - Rà trùng: gộp sáu cặp cùng văn bản đã có trong kho, kiểm tra cả phụ lục và chuyển các quan hệ có bằng chứng nguyên văn sang bản được giữ. Sau khi áp dụng lại trần nhiễu, kho còn 190 văn bản. Hai bản của Nha Trang cùng dẫn Quyết định 771 được giữ riêng vì một bản là văn bản hợp nhất sau sửa đổi, không phải bản trùng.
 

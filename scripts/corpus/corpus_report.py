@@ -23,6 +23,15 @@ def table(rows: list[tuple], head: tuple[str, ...]) -> list[str]:
     return out + [""]
 
 
+def reference_review_status(graph: list[dict]) -> str:
+    """Chỉ báo đã kiểm thủ công khi toàn bộ quan hệ được xác nhận rõ ràng."""
+    verified = sum(row.get("verified") is True for row in graph)
+    if graph and verified == len(graph):
+        return (f"{verified} quan hệ đã được học viên kiểm tra thủ công "
+                "(có lượt rà soát hỗ trợ bằng AI, xem data/review/).")
+    return f"{verified}/{len(graph)} quan hệ tham chiếu được đánh dấu đã kiểm thủ công; các quan hệ còn lại chưa được xác nhận."
+
+
 def source_domain(url: str) -> str:
     host = (urlsplit(url).hostname or "?").lower()
     if host.endswith(".chinhphu.vn"):
@@ -169,8 +178,8 @@ def main(argv: list[str] | None = None) -> int:
     L += table([(label, plain[key], included[key]) for label, key in (
         ("Văn bản", "documents"), ("Đoạn theo load_corpus", "passages"), ("Nhóm", "groups"),
         ("Nhóm có quan hệ thay đổi hiệu lực", "temporal"), ("Nhóm có chuỗi ≥ 3 văn bản", "chains"),
-        ("Văn bản chịu ảnh hưởng hiệu lực", "affected"),
-        ("Khoản chịu ảnh hưởng hiệu lực", "affected_clauses"))] + [
+        ("Khoản chịu ảnh hưởng hiệu lực (chỉ số chính)", "affected_clauses"),
+        ("Văn bản chịu ảnh hưởng hiệu lực (chỉ số bổ trợ)", "affected"))] + [
         ("Văn bản nhiễu", f"{plain['distractors']}/{plain['documents']} ({plain['distractors'] / max(plain['documents'], 1):.1%})",
          f"{included['distractors']}/{included['documents']} ({included['distractors'] / max(included['documents'], 1):.1%})"),
         ("Loại văn bản", distribution(plain["types"], plain["documents"]),
@@ -184,9 +193,12 @@ def main(argv: list[str] | None = None) -> int:
                 ("Khoản xác định chịu ảnh hưởng", included["affected_clauses"],
                  included["affected_clauses_external"])], ("Chỉ số", "Chỉ trong kho", "Kể cả ngoài kho"))
     L += ["Khoản ngoài kho chỉ tính khi quan hệ ghi rõ điều và khoản; không suy đoán nội dung văn bản ngoài kho.", ""]
-    L += [("Các quan hệ tham chiếu là ứng viên chưa kiểm thủ công. Khoản được khử trùng theo văn bản, điều, khoản; "
+    L += [reference_review_status(graph), "",
+          ("Số khoản chịu ảnh hưởng hiệu lực là chỉ số chính; số văn bản chịu ảnh hưởng là chỉ số bổ trợ. "
+           "Khoản được khử trùng theo văn bản, điều, khoản; "
            "chỉ đếm địa chỉ xác định trong đồ thị hoặc khoản đánh số của văn bản hết hiệu lực tại ngày tham chiếu. "
-           "Địa chỉ mơ hồ và văn bản ngoài kho không được tính; số này không cộng trực tiếp với số văn bản. "
+           "Địa chỉ mơ hồ không được tính; cột chỉ trong kho không tính văn bản ngoài kho. "
+           "Số khoản không cộng trực tiếp với số văn bản. "
            "Chuỗi ≥ 3 có thể gồm các quan hệ dẫn chiếu hoặc căn cứ."), "",
           (f"Định dạng trong cột tổng: "
            f"{distribution(Counter(r.get('format', r.get('file_type', '?')) for r in man), len(man))}."), ""]
@@ -259,7 +271,10 @@ def main(argv: list[str] | None = None) -> int:
     expired_src = {r["doc_key"] for r in man if r.get("het_hieu_luc_tu") or r["tinh_trang_theo_nguon"] == "Hết hiệu lực"}
     hl = superseded | amended | expired_src
     L += ["## Hiệu lực", "",
-          (f"- Đã hết hiệu lực hoặc có khoản bị sửa/bãi bỏ/thay thế (theo đồ thị tham chiếu và nguồn): **{len(hl)}** "
+          (f"- Chỉ số chính: **{included['affected_clauses']} khoản chịu ảnh hưởng hiệu lực trong kho**; "
+           f"**{included['affected_clauses_external']} khoản** khi kể cả địa chỉ xác định ngoài kho "
+           f"(ngày tham chiếu {a.reference_date})."),
+          (f"- Chỉ số bổ trợ: văn bản đã hết hiệu lực hoặc có khoản bị sửa/bãi bỏ/thay thế (theo đồ thị tham chiếu và nguồn): **{len(hl)}** "
           f"(bị thay thế/bãi bỏ {len(superseded)}, có khoản bị sửa đổi/bổ sung {len(amended - superseded)}, "
           f"nguồn ghi hết hiệu lực {len(expired_src)}). Mục tiêu ≥ 30."), ""]
     chain = Counter()

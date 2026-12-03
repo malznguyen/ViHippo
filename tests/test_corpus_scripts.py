@@ -1014,3 +1014,13 @@ def test_decision_splits_attached_regulation_written_ban_hanh_theo():
     assert len(parts) == 2
     assert "(Ban hành theo Quyết định số: /QĐ-A" in parts[1][0]
     assert "Điều 1. Phạm vi" in parts[1][0]
+
+
+def test_report_review_status_requires_every_relation_verified():
+    import corpus_report
+
+    assert corpus_report.reference_review_status([{"verified": True}] * 415) == (
+        "415 quan hệ đã được học viên kiểm tra thủ công (có lượt rà soát hỗ trợ bằng AI, xem data/review/)."
+    )
+    for graph in ([], [{"verified": True}, {}], [{"verified": True}, {"verified": False}]):
+        assert "chưa được xác nhận" in corpus_report.reference_review_status(graph)
