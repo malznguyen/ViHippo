@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
+import io
 import json
 import random
 from collections import Counter, defaultdict
@@ -37,12 +39,14 @@ def select_failures(questions, rankings, qa, *, limit=30, seed=20261203):
     return output
 
 
-def classify(trace, gold, qa_row, openie_failed=False):
+def classify(trace, gold, qa_row, openie_failed=False, filter_parse_failed=False):
     def in_top5(ranking):
         return bool(set(gold).intersection(pid for pid, _ in ranking[:5]))
 
     if openie_failed:
         return "OpenIE lỗi trên đoạn vàng"
+    if filter_parse_failed:
+        return "LLM lọc bộ ba sai định dạng"
     if trace.fallback == "dense" and not trace.seeds:
         return "Nhận diện thực thể hoặc hạt giống"
     if in_top5(trace.ppr_ranking) and not in_top5(trace.fused_ranking):
@@ -99,12 +103,25 @@ def main():
     use_query_cache(retrievers, cached_embeddings)
     require_fixed_filter_cache(retrievers, profiles={"v2"})
     retriever = retrievers["vihippo"]
+    original_parse = retriever.engine.rerank_filter.parse_filter
+    parse_state = {"failed": False}
+
+    def track_filter_parse(response):
+        captured = io.StringIO()
+        with contextlib.redirect_stdout(captured):
+            result = original_parse(response)
+        if "Error parsing field fact_after_filter" in captured.getvalue():
+            parse_state["failed"] = True
+        return result
+
+    retriever.engine.rerank_filter.parse_filter = track_filter_parse
     failure_path = retriever.engine.openie.output_path
     failure_data = json.loads(failure_path.read_text(encoding="utf-8")) if failure_path.is_file() else None
     failed_chunks = set(failure_data["chunks"]) if failure_data else set()
     print("Dự toán trace: 0 lượt LLM, 0 token; 0 lượt embedding, 0 token; 0 USD (chỉ cache).", flush=True)
     rows = []
     for q in selected:
+        parse_state["failed"] = False
         # The wrapper surfaces cache misses even if HippoRAG's filter catches them internally.
         retriever.retrieve(q.question, 20)
         trace = retrieve_pipeline(retriever.engine, q.question, "vihippo", graphs=retriever)
@@ -113,9 +130,11 @@ def main():
             ("RRF", trace.fused_ranking), ("hiệu lực", trace.ranking))}
         openie_failed = any(chunk_key(corpus.passages[pid].content) in failed_chunks for pid in q.gold_pids)
         rows.append({"id": q.id, "qtype": q.qtype, "question": q.question,
-                     "cause": classify(trace, q.gold_pids, qa[q.id], openie_failed), "gold_ranks": ranks,
+                     "cause": classify(trace, q.gold_pids, qa[q.id], openie_failed, parse_state["failed"]),
+                     "gold_ranks": ranks,
                      "seeds": trace.seeds, "time_scope": str(trace.time_scope), "fallback": trace.fallback,
-                     "openie_failure_on_gold": openie_failed if failure_data is not None else None})
+                     "openie_failure_on_gold": openie_failed if failure_data is not None else None,
+                     "filter_parse_failed": parse_state["failed"]})
     counts = Counter(row["cause"] for row in rows)
     lines = ["# Phân tích lỗi ViHippo trên test", "", f"Mẫu {len(rows)} câu, seed 20261203; ưu tiên phủ qtype.",
              "Phân loại là dấu hiệu quan sát được, không tự kết luận lỗi parser/OpenIE hay nhãn khi thiếu bằng chứng.",
@@ -126,7 +145,8 @@ def main():
                   f"- Dấu hiệu: {row['cause']}; time_scope: {row['time_scope']}; fallback: {row['fallback']}",
                   f"- Hạng gold theo tầng: {json.dumps(row['gold_ranks'], ensure_ascii=False)}",
                   f"- Hạt giống: {json.dumps(row['seeds'], ensure_ascii=False, default=str)}",
-                  f"- OpenIE lỗi trên gold: {row['openie_failure_on_gold']}; lỗi parser: chưa kiểm chứng tự động."]
+                  (f"- OpenIE lỗi trên gold: {row['openie_failure_on_gold']}; "
+                   f"lọc sai định dạng: {row['filter_parse_failed']}; lỗi parser văn bản: chưa kiểm chứng tự động.")]
     args.out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     (args.run / "error_analysis.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
     print(f"Wrote {len(rows)} error traces")

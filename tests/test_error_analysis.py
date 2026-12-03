@@ -20,3 +20,4 @@ def test_error_causes_are_observation_based():
                             fused_ranking=[("x", 1)], ranking=[("x", 1)])
     assert classify(trace, ["g"], {"scores": {"em": 0}}) == "RRF kéo tụt"
     assert classify(trace, ["g"], {"scores": {"em": 0}}, True) == "OpenIE lỗi trên đoạn vàng"
+    assert classify(trace, ["g"], {"scores": {"em": 0}}, filter_parse_failed=True) == "LLM lọc bộ ba sai định dạng"
