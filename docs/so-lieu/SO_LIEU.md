@@ -109,7 +109,9 @@ Tự kiểm: 221/222 graph không cờ; r0017 bị `near_duplicate` vì giống 
 Ablation (a) giữ nguyên tập bộ ba trích xuất ở mức khoản, chỉ thay đơn vị đoạn văn; không trích xuất lại
 trên khối cố định do giới hạn chi phí. Lượt `v2-fixed` đầy đủ dừng tại 5.100/12.810 khối theo log thực tế
 (chỉ thị 10 dự kiến mốc 4.500; tiến trình đã chạy tiếp trước khi nhận chỉ thị). Hồ sơ thay thế
-`v2-fixed-reuse` đang được chuẩn bị; chưa coi là đã lập chỉ mục hoặc đã đánh giá.
+`v2-fixed-reuse` đã lập chỉ mục, chưa đánh giá; so sánh trực tiếp hai graph pickle xác nhận cả hai có
+117.933 cạnh cụm từ–cụm từ với thuộc tính trùng nhau (SHA-256
+`517600af28b5d4a70bc441d5cbfd0970efde003e55084dba46303b2be0dee7d9`).
 
 ## 2.3.1 / 3.6. Đánh giá tầng quy tắc (parser) so với đồ thị tham chiếu
 Chạy ngày 03/12/2026 trên đồ thị đã kiểm thủ công; tập giữ lại, P/R/F1 theo `scripts/corpus/eval_rules.py`:
@@ -205,6 +207,16 @@ Dự toán toàn bộ truy xuất bộ đã duyệt từ ba mẫu: baseline **0,
 Tổng **3,143672 USD**; chi phí mẫu có thể bị tính hai lần trong dự toán toàn lượt, và retry chưa dự đoán được.
 Mỗi nhóm ≤3 USD, tổng ≤8 USD theo quyết định học viên. Nguồn và hash mẫu:
 `outputs/runs/real-reviewed/budget_plan.json`, `scripts/plan_reviewed_budget.py`.
+
+Thực tế `v2-fixed-reuse`: 12.810 khối, 11.908 nội dung duy nhất; **0 lượt OpenIE mới**, giữ nguyên
+67.443 bộ ba nguồn; embedding **2.442.604 token vào**, ước **0,317539 USD**, usage đầy đủ;
+thời gian phần dựng chỉ mục **3.560,783 giây**. Nguồn: `outputs/index-real-v2-fixed-reuse.log`,
+`outputs/hipporag-real/v2-fixed-reuse/sentence-v1/corpus-v2/` (`reuse_metadata.json`).
+Baseline thực tế: embedding **1.870.016 token vào**, ước **0,243102 USD**, usage đầy đủ;
+mỗi phương pháp chạy 272/272 câu, 0 lỗi. Thời gian median/p90 (ms): BM25 **34,328/47,298**;
+dense **702,813/972,775**; hybrid **41,435/55,853**; hybrid+validity **49,979/64,828**.
+Độ trễ phụ thuộc cache đã được làm ấm theo thứ tự chạy. Nguồn: `outputs/retrieval-reviewed-baseline.log`,
+`outputs/runs/real-reviewed/ranks.jsonl`, `embedding_usage.jsonl`.
 
 ## 3.4.1 / 3.4.2 / 3.5. Kết quả truy xuất, hỏi đáp, ablation
 ⬜ Recall@5, nDCG@10, MRR (~~test 240~~ → test 212 theo bộ đã duyệt, tách graph/manual, theo qtype, theo hops); EM, F1, độ trung thực, tỉ lệ từ chối đúng;
