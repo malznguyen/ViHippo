@@ -21,7 +21,7 @@ def test_export_requires_student_review_and_validates_corrections():
     graph = [{"seed_id": "g1", "seed": {"qtype": "single", "hops": 1},
               "draft": {"question": "?", "answers": ["a"], "gold_pids": ["p"]}}]
     manual = [{"id": "m1", "question": "?", "answers": ["a"], "gold_pids": ["p"],
-               "source": "manual", "qtype": "single", "student_reviewed": False}]
+               "source": "manual", "qtype": "single", "hops": 1, "student_reviewed": False}]
     review = [{"id": "g1", "student_valid": "", "student_fix": ""}]
     with pytest.raises(ValueError, match="student_valid"):
         prepare(graph, review, manual, dev_size=1, expected_graph=1, expected_manual=1)
@@ -34,4 +34,7 @@ def test_export_requires_student_review_and_validates_corrections():
     assert next(row for row in rows if row["source"] == "graph")["answers"] == ["b"]
     review[0]["student_fix"] = "đáp án mới"
     with pytest.raises(ValueError, match="JSON"):
+        prepare(graph, review, manual, dev_size=1, expected_graph=1, expected_manual=1)
+    review[0]["student_fix"] = '{"answers": "incorrect type"}'
+    with pytest.raises(ValueError, match="invalid question"):
         prepare(graph, review, manual, dev_size=1, expected_graph=1, expected_manual=1)

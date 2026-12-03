@@ -102,6 +102,14 @@ def prepare(graph, review, manual, dev_size=60, expected_graph=222, expected_man
                          f"got {len(graph_rows)} and {len(manual)}")
     rows = stratified_split(graph_rows + manual, dev_size, seed)
     for row in rows:
+        if (not isinstance(row.get("question"), str) or not row["question"].strip()
+                or not isinstance(row.get("answers"), list)
+                or not all(isinstance(v, str) and v.strip() for v in row["answers"])
+                or not isinstance(row.get("gold_pids"), list)
+                or not all(isinstance(v, str) and v.strip() for v in row["gold_pids"])
+                or not isinstance(row.get("qtype"), str) or not row["qtype"].strip()
+                or type(row.get("hops")) is not int or not 1 <= row["hops"] <= 3):
+            raise ValueError(f"{row['id']}: invalid question, answers, gold_pids, qtype or hops")
         parse_question(row)
     return rows
 
