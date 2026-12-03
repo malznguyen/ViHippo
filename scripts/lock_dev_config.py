@@ -43,6 +43,7 @@ def main():
     args.config.write_text(rewrite_defaults(source, selected), encoding="utf-8")
     receipt = {"dataset_sha256": tuning["dataset_sha256"],
                "tuning_sha256": hashlib.sha256((args.run / "dev_tuning.json").read_bytes()).hexdigest(),
+               "dev_ranks_sha256": hashlib.sha256((args.run / "dev_selected_ranks.jsonl").read_bytes()).hexdigest(),
                "config_sha256": hashlib.sha256(args.config.read_bytes()).hexdigest()}
     (args.run / "dev_lock.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(selected, ensure_ascii=False))

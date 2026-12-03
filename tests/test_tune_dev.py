@@ -40,8 +40,10 @@ def test_test_ranking_requires_dev_lock_and_matching_dataset(tmp_path):
     assert validate_lock(dataset, tuning, (.5, "demote", 1.0)) == (.5, "demote", 1.0)
     tuning_path = tmp_path / "dev_tuning.json"
     tuning_path.write_text(json.dumps(tuning), encoding="utf-8")
+    (tmp_path / "dev_selected_ranks.jsonl").write_text("ranks", encoding="utf-8")
     receipt = {"dataset_sha256": tuning["dataset_sha256"],
                "tuning_sha256": hashlib.sha256(tuning_path.read_bytes()).hexdigest(),
+               "dev_ranks_sha256": hashlib.sha256((tmp_path / "dev_selected_ranks.jsonl").read_bytes()).hexdigest(),
                "config_sha256": hashlib.sha256(Path("vihippo/config.py").read_bytes()).hexdigest()}
     (tmp_path / "dev_lock.json").write_text(json.dumps(receipt), encoding="utf-8")
     assert validate_lock(dataset, tuning, (.5, "demote", 1.0), run=tmp_path) == (.5, "demote", 1.0)

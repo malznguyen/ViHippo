@@ -30,6 +30,7 @@ def validate_lock(dataset, tuning, current, run=None):
         receipt = json.loads((run / "dev_lock.json").read_text(encoding="utf-8"))
         wanted = {"dataset_sha256": tuning["dataset_sha256"],
                   "tuning_sha256": hashlib.sha256((run / "dev_tuning.json").read_bytes()).hexdigest(),
+                  "dev_ranks_sha256": hashlib.sha256((run / "dev_selected_ranks.jsonl").read_bytes()).hexdigest(),
                   "config_sha256": hashlib.sha256(Path("vihippo/config.py").read_bytes()).hexdigest()}
         if receipt != wanted:
             raise ValueError("dev lock receipt does not match the dataset, tuning, or config")

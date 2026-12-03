@@ -141,8 +141,10 @@ def test_reviewed_cli_refuses_overall_budget_before_calling_llm(tmp_path, monkey
               "selected": {"rrf_weight_dense": qa.config.RRF_WEIGHT_DENSE, "validity_mode": qa.config.VALIDITY_MODE,
                            "doc_seed_weight": qa.config.DOC_SEED_WEIGHT}}
     (tmp_path / "dev_tuning.json").write_text(json.dumps(tuning), encoding="utf-8")
+    (tmp_path / "dev_selected_ranks.jsonl").write_text("", encoding="utf-8")
     receipt = {"dataset_sha256": tuning["dataset_sha256"],
                "tuning_sha256": hashlib.sha256((tmp_path / "dev_tuning.json").read_bytes()).hexdigest(),
+               "dev_ranks_sha256": hashlib.sha256((tmp_path / "dev_selected_ranks.jsonl").read_bytes()).hexdigest(),
                "config_sha256": hashlib.sha256(Path("vihippo/config.py").read_bytes()).hexdigest()}
     (tmp_path / "dev_lock.json").write_text(json.dumps(receipt), encoding="utf-8")
     rank = {"id": "q1", "method": "bm25", "top": ["p"], "elapsed_ms": 1}
