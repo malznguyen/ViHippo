@@ -35,17 +35,20 @@ RELATION_LABELS = {
     "can_cu": "căn cứ",
 }
 
-RE_SO = re.compile(r"^Số:\s*(\S+)", re.MULTILINE)
+RE_SO = re.compile(r"^Số:[ \t]*(\d+(?:[ \t]*/[ \t]*[^\s/]+)+)", re.MULTILINE)
 RE_NGAY = re.compile(r"(?:ngày\s*)?(\d{1,2})(?:\s+tháng\s+|[./-])(\d{1,2})(?:\s+năm\s+|[./-])(\d{4})",
                      re.IGNORECASE)
 RE_KEM_THEO = re.compile(r"(?:ban\s+hành\s+)?(?:kèm\s+)?theo\s+Quyết\s+định\s+số\s*:?\s*"
                          r"(\d+(?:\s*/\s*[\wĐ-]+)+)", re.IGNORECASE)
 RE_CAN_CU = re.compile(r"^Căn cứ (.+?)[;.]?$", re.MULTILINE)
 RE_SO_VB = re.compile(r"(Thông tư|Nghị định|Nghị quyết|Quyết định|Hướng dẫn|Thông báo|Kế hoạch|Công văn) số\s+(\d+(?:/\d{4})?/[^\s,;.)]+)")
-RE_HIEU_LUC = re.compile(r"có hiệu lực (?:thi hành )?(?:kể )?từ ngày (\d{1,2})/(\d{1,2})/(\d{4})")
+RE_HIEU_LUC = re.compile(r"có hiệu lực (?:thi hành )?(?:kể )?từ ngày\s+(\d{1,2})"
+                         r"(?:\s*/\s*|\s+tháng\s+)(\d{1,2})(?:\s*/\s*|\s+năm\s+)(\d{4})", re.IGNORECASE)
 RE_DIEU = re.compile(r"^Điều (\d+)\.\s*(.*)$")
 RE_MUC = re.compile(r"^(\d+)\.\s+(.*)$")
 RE_FALLBACK_HEADING = re.compile(r"^(?:[IVXLCDM]+\.\s+|\d+\.\d+\.?\s+|[-•+➢]\s+)")
+RE_APPENDIX = re.compile(r"^(?:PHỤ LỤC(?:\s|$)|Phụ lục(?:\s+(?:[IVXLCDM]+|\d+))?\s*$|"
+                         r"\(Kèm theo\b)", re.IGNORECASE)
 RE_SUA_DOI = re.compile(r"[Ss]ửa đổi(?:, bổ sung)? khoản (\d+) Điều (\d+)")
 RE_HIEN_HANH = re.compile(r"(Quy chế|Quy định|Hướng dẫn) ([^,.;:“”\"]+?) hiện hành")
 RE_SUA_DOI_TARGET = re.compile(r"của (?:Quy chế|Quy định) .+? ban hành kèm theo Quyết định số (\S+)")
@@ -146,7 +149,7 @@ def _iso(d: str, m: str, y: str) -> str:
 
 def _parse_header(raw: str, lines: list[str], body_start: int):
     header = "\n".join(lines[:body_start])
-    so = (m.group(1) if (m := RE_SO.search(header)) else None)
+    so = (re.sub(r"\s*/\s*", "/", m.group(1)) if (m := RE_SO.search(header)) else None)
     ngay = (_iso(*m.groups()) if (m := RE_NGAY.search(header)) else None)
     loai, trich_yeu = "", ""
     for i, line in enumerate(lines[:body_start]):
@@ -188,6 +191,9 @@ def parse_document(path: Path) -> tuple[Document, list[Passage], list[str]]:
     raw = unicodedata.normalize("NFC", path.read_text(encoding="utf-8"))
     lines = raw.splitlines()
     start = _body_start(lines)
+    end = next((i for i in range(start, len(lines)) if RE_APPENDIX.match(lines[i].strip())), len(lines))
+    lines = lines[:end]
+    raw = "".join(raw.splitlines(keepends=True)[:end])
     so, ngay, loai, trich_yeu, kem_theo, can_cu = _parse_header(raw, lines, start)
     doc_id = so or f"{DOC_TYPES.get(loai, loai)}|{trich_yeu}"
     so_inherited = not so and bool(kem_theo)
@@ -219,12 +225,19 @@ def parse_document(path: Path) -> tuple[Document, list[Passage], list[str]]:
                 passages.append(Passage(pid=f"{doc_id}#Đ{cur_dieu}", doc_id=doc_id, dieu=cur_dieu,
                                         dieu_title=None, khoan=None, unit="Điều", text=cur_title))
 
+        quote_depth = 0
         for line in body:
-            if m := RE_DIEU.match(line):
+            quoted = quote_depth > 0
+            quote_depth = max(0, quote_depth + line.count("“") - line.count("”"))
+            if not quoted and (m := RE_DIEU.match(line)):
                 flush()
                 cur_dieu, cur_title, khoans = int(m.group(1)), m.group(2).strip(), []
-            elif (m := RE_MUC.match(line)) and cur_dieu is not None:
-                khoans.append((int(m.group(1)), m.group(2).strip()))
+            elif not quoted and (m := RE_MUC.match(line)) and cur_dieu is not None:
+                n = int(m.group(1))
+                if khoans and n <= khoans[-1][0]:
+                    khoans[-1] = (khoans[-1][0], khoans[-1][1] + " " + line)
+                else:
+                    khoans.append((n, m.group(2).strip()))
             elif khoans:
                 khoans[-1] = (khoans[-1][0], khoans[-1][1] + " " + line)
             elif cur_dieu is not None:
@@ -263,6 +276,11 @@ def parse_document(path: Path) -> tuple[Document, list[Passage], list[str]]:
                                         khoan=n, unit="Mục", text=text))
             elif passages:
                 passages[-1].text += " " + line
+    seen: Counter[str] = Counter()
+    for p in passages:
+        seen[p.pid] += 1
+        if seen[p.pid] > 1:
+            p.pid += f"~{seen[p.pid]}"
     _assign_spans(raw, lines, start, passages, has_dieu)
     return doc, passages, can_cu
 
@@ -274,29 +292,47 @@ def _assign_spans(raw: str, lines: list[str], start: int, passages: list[Passage
     for line in raw.splitlines(keepends=True):
         offsets.append(offset)
         offset += len(line)
-    by_location = {(p.dieu, p.khoan): p for p in passages}
+    by_location = {}
+    for p in passages:
+        by_location.setdefault((p.dieu, p.khoan), []).append(p)
+    location_counts: Counter = Counter()
+    last_khoan = None
     current = None
     dieu = None
+    quote_depth = 0
     for index in range(start, len(lines)):
         line = lines[index].strip()
-        if has_dieu and (match := RE_DIEU.match(line)):
+        quoted = quote_depth > 0
+        quote_depth = max(0, quote_depth + line.count("“") - line.count("”"))
+        if not quoted and has_dieu and (match := RE_DIEU.match(line)):
             if current is not None:
                 current.char_end = offsets[index]
                 current = None
             dieu = int(match.group(1))
-            current = by_location.get((dieu, None))
+            last_khoan = None
+            options = by_location.get((dieu, None), [])
+            occurrence = location_counts[(dieu, None)]
+            current = options[occurrence] if occurrence < len(options) else None
+            location_counts[(dieu, None)] += 1
             if current:
                 current.char_start = offsets[index]
-        elif (match := RE_MUC.match(line)):
+        elif not quoted and (match := RE_MUC.match(line)):
             location = (dieu, int(match.group(1))) if has_dieu else (None, int(match.group(1)))
-            target = by_location.get(location)
+            if has_dieu and last_khoan is not None and location[1] <= last_khoan:
+                continue
+            if has_dieu:
+                last_khoan = location[1]
+            options = by_location.get(location, [])
+            occurrence = location_counts[location]
+            target = options[occurrence] if occurrence < len(options) else None
+            location_counts[location] += 1
             if target:
                 if current is not None:
                     current.char_end = offsets[index]
                 current = target
                 current.char_start = offsets[index]
     if current is not None:
-        current.char_end = len(raw)
+        current.char_end = offsets[len(lines)] if len(lines) < len(offsets) else len(raw)
     if not has_dieu and passages and not any(p.char_end for p in passages):
         cursor = offsets[start] if start < len(offsets) else len(raw)
         for p in passages:
@@ -352,6 +388,8 @@ def load_corpus(corpus_dir: Path, core_files: set | None = None, reference_date:
         docs[doc.doc_id] = doc
         can_cu_map[doc.doc_id] = can_cu
         for p in ps:
+            if p.pid in passages:
+                raise ValueError(f"Duplicate passage id across documents: {p.pid} ({path})")
             p.citation = _citation(doc, p)
             p.content = _content(doc, p)
             passages[p.pid] = p
@@ -522,6 +560,12 @@ def load_corpus(corpus_dir: Path, core_files: set | None = None, reference_date:
             continue
         for pid in doc.passages:
             passage_text = passages[pid].text
+            for replacement_list in re.finditer(r"\bthay\s+thế\s*:\s*(.*)", passage_text, re.IGNORECASE):
+                text = re.split(r"\.\s+(?=[A-ZÀ-Ỹ])", replacement_list.group(1), maxsplit=1)[0]
+                for cited in RE_SO_VB.finditer(text):
+                    target = resolve_or_external(cited.group(2), text[cited.end():], doc)
+                    if target and target != doc.doc_id:
+                        relations.append(Relation("thay_the", doc.doc_id, target, pid, None, cited.group(0)))
             for clause in re.finditer(r"\b(thay\s+thế|bãi\s+bỏ)\b[^;\n]*", passage_text, re.IGNORECASE):
                 kind = "thay_the" if clause.group(1).casefold().startswith("thay") else "bai_bo"
                 citations = list(RE_SO_VB.finditer(clause.group(0)))

@@ -1,0 +1,94 @@
+# Sổ số liệu cho đề án (ghi dần, mỗi số kèm nguồn)
+
+Quy ước trạng thái: ✅ đã chốt (dùng được trong đề án) · ⏳ tạm thời (sẽ đổi khi chạy lại) · ⬜ chưa có.
+Mỗi dòng ghi: số liệu · file nguồn · commit. Khi một số thay đổi, KHÔNG xoá dòng cũ: gạch bỏ (~~...~~) và ghi số mới bên dưới
+kèm lý do. Ngày tham chiếu hiệu lực: **02/12/2026**.
+
+---
+
+## 3.1.1. Nguồn dữ liệu, thu thập và tiền xử lý văn bản
+
+| Mục | Giá trị | TT | Nguồn |
+|---|---|---|---|
+| Số văn bản trong kho (corpus-v1, đóng băng) | 250 | ✅ | data/corpus_report.md, tag `corpus-v1` |
+| Định dạng | PDF có lớp chữ 245 (98,0%); DOC chuyển đổi 3 (1,2%); DOCX 2 (0,8%) | ✅ | data/corpus_report.md |
+| Số đoạn (Điều/Khoản/Mục) sau sửa parser | ~~7.636~~ → 7.244; thay đổi do bỏ phụ lục, gộp khoản đánh số lại và giữ PID trùng có hậu tố | ⏳ | outputs/parser_after_a.json |
+| PID có hậu tố do trùng sau xử lý | 86 đoạn trong 20 tệp; lần đầu giữ PID gốc | ⏳ | outputs/parser_duplicate_pids.json |
+| Văn bản thành viên nhóm / văn bản nhiễu | 152 / 98 (39%) | ✅ | data/corpus_report.md |
+| Loại văn bản | Thông báo 115 (46,0%); Quyết định 61 (24,4%); Quy định 48 (19,2%); Quy chế 23 (9,2%); Hướng dẫn 3 (1,2%); Kế hoạch 0; Công văn 0 | ✅ | data/corpus_report.md |
+| Cơ quan ban hành (lớn nhất) | Trường ĐH Văn Hiến 125 (50%, gộp 2 cách ghi tên); Đại học Huế 69 + các trường thành viên; ĐHSP Hà Nội 2: 13; ĐHQG Hà Nội 11; ĐH Công nghiệp TP.HCM 10; ĐH Nha Trang 7; ĐH Cần Thơ 5; Thủ tướng Chính phủ 2 | ✅ | data/corpus_report.md |
+| Lượt xử lý bị từ chối | ảnh quét 433; chưa ghi số/ngày 150; cô lập 52; dữ liệu cá nhân 40; khác 39; không tải được 13; trùng 12; vỡ mã font 6; trang ít chữ 1 | ✅ | data/corpus_report.md |
+| Thăm dò vanban.chinhphu.vn | 59 văn bản cá biệt 2020–2026: 4 có lớp chữ (7%), 0 chuỗi sửa đổi trong mẫu | ✅ | data/corpus_report.md, mục thăm dò |
+| Nguồn số/ngày ban hành | từ chính tệp 196; từ trang liệt kê chính thức 54 | ✅ | data/corpus_report.md |
+| Phụ lục tách riêng / văn bản có trang ảnh bị bỏ | 29 / 11 | ✅ | data/corpus_report.md |
+| Quy tắc nhận/loại | không OCR; PDF ≥ 300 ký tự/trang và ≥ 80% trang có chữ; loại vỡ mã TCVN3/VNI; loại văn bản có dữ liệu cá nhân; nhiễu ≤ 40% | ✅ | data/corpus_report.md |
+
+## 3.1.2. Đồ thị tham chiếu, sinh câu hỏi, gán nhãn, kiểm định
+
+| Mục | Giá trị | TT | Nguồn |
+|---|---|---|---|
+| Quan hệ trong đồ thị tham chiếu (sau kiểm tra) | 415: căn cứ 217, dẫn chiếu 71, ban hành kèm theo 63, thay thế 32, sửa đổi 22, bãi bỏ 10 | ✅ | data/reference_graph.jsonl, commit `bf2706b` |
+| Kiểm tra đồ thị | 441 ứng viên → học viên kiểm tra thủ công (có rà soát hỗ trợ bằng AI): giữ 374 nguyên, sửa 34 (23 sửa trường, 11 sai loại quan hệ), xoá 33 (32 trùng, 1 sai), bổ sung 7 | ✅ | data/review/REVIEW.md, commit `bf2706b` |
+| Khoản chịu ảnh hưởng hiệu lực (chỉ số chính) | 32 trong kho; 35 kể cả địa chỉ xác định ngoài kho | ✅ | data/corpus_report.md, commit `98c67e7` |
+| Văn bản chịu ảnh hưởng hiệu lực (bổ trợ) | 12 | ✅ | data/corpus_report.md |
+| Nhóm có quan hệ thay đổi hiệu lực | 4 trong kho; 11 kể cả nút ngoài kho | ✅ | data/corpus_report.md |
+| Nhóm / nhóm ≥ 4 văn bản / chuỗi ≥ 3 | 12 / 9 / 6 (chuỗi dài nhất 4: 3 nhóm) | ✅ | data/corpus_report.md |
+| Mô hình dùng cho sinh câu hỏi / kiểm tra / lập chỉ mục | cùng `gpt-5.6-luna` (Azure); ghi rõ là hạn chế | ✅ (quyết định) | docs/codex/08-viadmin-mhqa.md |
+| 50 câu không sinh từ đồ thị | soạn bằng LLM đọc trực tiếp văn bản, học viên duyệt; phân bố: đơn bước 14, hiệu lực 14 (amended 8, as_of 5, historical 1), đa bước 7, so sánh 5, tổng hợp 5, không có đáp án 5; 1/50 câu nêu số ký hiệu | ⏳ (chờ học viên duyệt) | data/qgen/manual_50.jsonl |
+| 250 câu sinh từ đồ thị: số đường đi dùng được, số sinh, số qua kiểm tra tự động | ⬜ | ⬜ | data/qgen/ (nhiệm vụ 08) |
+| Tỉ lệ judge `valid`; Cohen's κ học viên–judge; bảng nhầm lẫn | ⬜ | ⬜ | scripts/qgen/kappa.py |
+| Gán nhãn lại 10% sau ≥ 2 tuần (độ ổn định); kiểm tra của người hướng dẫn 10% (tỉ lệ lỗi ≤ 5%) | ⬜ | ⬜ | — |
+
+## 3.1.3. Thống kê bộ dữ liệu ViAdmin-MHQA
+⬜ Bảng số câu theo qtype × source × split (dev 60 / test 240), số bước, độ dài câu hỏi/đáp án, phân bố theo trường/nhóm.
+
+## 3.3. Môi trường và thiết lập thực nghiệm
+
+| Mục | Giá trị | TT | Nguồn |
+|---|---|---|---|
+| LLM | Azure OpenAI `gpt-5.6-luna` (OpenIE, lọc bộ ba, sinh/kiểm tra câu hỏi, trả lời) | ✅ | .env.example, config.py |
+| Embedding | Azure OpenAI, deployment `AZURE_OPENAI_EMBEDDING_DEPLOYMENT` (ghi tên cụ thể khi chạy kho thật) — thay cho BGE-M3 trong đề cương | ⏳ ghi tên model | outputs/runs/*/summary.json meta |
+| Tham số HippoRAG | damping 0,5; linking_top_k 5; retrieval_top_k 20; qa_top_k 5; passage_node_weight 0,05; ngưỡng cạnh đồng nghĩa 0,8 | ✅ | vihippo/engine.py make_config |
+| Tham số ViHippo | trọng số cạnh: sửa đổi/thay thế/bãi bỏ/bổ sung 3,0; ban hành/dẫn chiếu 2,0; căn cứ 1,0; thuộc văn bản 0,5; RRF k = 60, trọng số vector 1,0 (chỉnh trên dev); chế độ hiệu lực `demote` + phạm vi thời gian từ câu hỏi | ⏳ (chốt sau khi chỉnh trên dev) | vihippo/config.py, corpus.py |
+| Phương pháp đối chứng | BM25, vector, lai (RRF), HippoRAG (cài lại thuật toán bản 1 trên chỉ mục chung), HippoRAG 2; kiểm soát: lai + lọc hiệu lực | ✅ | vihippo/eval/runner.py |
+| Ablation 4 thành phần | (a) phân đoạn cố định theo câu; (b) bỏ cạnh quy tắc; (c) trọng số cạnh đồng nhất; (d) tắt lọc hiệu lực | ✅ | vihippo/retrievers/hippo.py |
+
+## 2.3.1 / 3.6. Đánh giá tầng quy tắc (parser) so với đồ thị tham chiếu
+Chạy ngày 03/12/2026 trên đồ thị đã kiểm thủ công; tập giữ lại, P/R/F1 theo `scripts/corpus/eval_rules.py`:
+
+| Quan hệ | P | R | F1 |
+|---|---:|---:|---:|
+| Căn cứ | 0,467 | 0,981 | 0,632 |
+| Ban hành kèm theo | 0,930 | 0,914 | 0,922 |
+| Dẫn chiếu | 0,219 | 0,750 | 0,339 |
+| Sửa đổi | 0,000 | 0,000 | 0,000 |
+| Bổ sung | 0,000 | 0,000 | 0,000 |
+| Thay thế | 0,895 | 0,654 | 0,756 |
+| Bãi bỏ | 1,000 | 0,250 | 0,400 |
+
+Nguồn: `outputs/parser_after_a.json`. Quy tắc ghép và mẫu số bằng 0 theo `scripts/corpus/eval_rules.py`.
+
+⏳ data/rule_evaluation.md hiện tính trên đồ thị CHƯA kiểm thủ công → phải chạy lại `scripts/corpus/eval_rules.py` sau khi sửa
+parser lần cuối. Ghi P/R/F1 theo loại quan hệ cho **tập giữ lại** (số báo cáo) và tập chỉnh (chỉ tham khảo).
+
+## 3.4.3. Chi phí lập chỉ mục và độ trễ
+
+| Mục | Giá trị | TT | Nguồn |
+|---|---|---|---|
+| Smoke test demo (96 đoạn): token embedding Azure | 103.006 token / 2.928 chuỗi / 219 request; 0 lượt OpenIE mới | ✅ (chỉ là demo) | outputs/runs/smoke-azure/embedding_usage.json |
+| Ước token embedding đoạn văn kho thật | ≈ 1,94 triệu token / 7.155 chuỗi (trước sửa parser) | ⏳ | báo cáo nhiệm vụ 07 |
+| Lập chỉ mục kho thật: số đoạn, token OpenIE vào/ra, token embedding, thời gian, theo hồ sơ (orig / v2 / v2-fixed) | ⬜ | ⬜ | outputs/index-real-*.log |
+| Độ trễ truy vấn trung bình theo phương pháp | ⬜ | ⬜ | outputs/runs/<real>/ranks.jsonl (elapsed_ms) |
+
+## 3.4.1 / 3.4.2 / 3.5. Kết quả truy xuất, hỏi đáp, ablation
+⬜ Recall@5, nDCG@10, MRR (test 240, tách graph/manual, theo qtype, theo hops); EM, F1, độ trung thực, tỉ lệ từ chối đúng;
+bảng ablation (a)–(d); so sánh `hybrid` vs `hybrid+validity` vs `vihippo`.
+(Kết quả demo 7 câu ở outputs/runs/smoke-* chỉ để kiểm tra code, KHÔNG đưa vào đề án.)
+
+## Ghi chú trung thực bắt buộc đưa vào đề án (Hạn chế / phương pháp)
+- Embedding dùng Azure OpenAI thay cho BGE-M3 như đề cương.
+- Sinh câu hỏi, kiểm tra và lập chỉ mục dùng cùng một LLM (`gpt-5.6-luna`) do giới hạn chi phí → mức độc lập của bước kiểm tra hạn chế.
+- 50 câu ngoài đồ thị do LLM soạn trực tiếp từ văn bản, học viên duyệt (không phải học viên tự viết như đề cương).
+- Đồ thị tham chiếu: học viên kiểm tra thủ công, có rà soát hỗ trợ bằng AI.
+- Văn bản hành chính bị thay thế chỉ có bản ảnh quét được biểu diễn là nút ngoài kho (như văn bản QPPL viện dẫn).
+- Kho lệch nguồn: Trường ĐH Văn Hiến ≈ 50%; chưa có kế hoạch, công văn; thông báo 46%.

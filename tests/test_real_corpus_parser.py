@@ -2,6 +2,57 @@
 from vihippo.corpus import load_corpus, parse_document
 
 
+def test_quoted_clauses_are_not_new_passages(tmp_path):
+    path = tmp_path / "decision.txt"
+    path.write_text('Số: 623/QĐ-ĐHH\nQUYẾT ĐỊNH\nSửa đổi\nĐiều 1. Nội dung\n'
+                    '1. Sửa đổi như sau: “1. Đoạn một.\n2. Đoạn hai.”\n'
+                    '2. Khoản tiếp theo.\n', encoding="utf-8")
+    c = load_corpus(tmp_path)
+    assert len(c.passages) == 2
+    assert "Đoạn hai" in c.passages["623/QĐ-ĐHH#Đ1.K1"].text
+    assert c.passages["623/QĐ-ĐHH#Đ1.K2"].text == "Khoản tiếp theo."
+
+
+def test_restarted_numbers_stay_in_current_clause(tmp_path):
+    (tmp_path / "duplicate.txt").write_text(
+        "Số: 1/QĐ-ĐHH\nQUYẾT ĐỊNH\nNội dung\nĐiều 1. Nội dung\n1. Một\n1. Hai\n", encoding="utf-8")
+    c = load_corpus(tmp_path)
+    assert len(c.passages) == 1
+    assert "1. Hai" in c.passages["1/QĐ-ĐHH#Đ1.K1"].text
+
+
+def test_appendix_stops_body_and_duplicate_ids_get_suffix(tmp_path):
+    (tmp_path / "duplicate.txt").write_text(
+        "Số: 1/QĐ-ĐHH\nQUYẾT ĐỊNH\nNội dung\nĐiều 1. Thứ nhất\n1. Một\n"
+        "Điều 1. Thứ hai\n1. Hai\nPHỤ LỤC I\n1. Không thuộc thân\n", encoding="utf-8")
+    c = load_corpus(tmp_path)
+    assert list(c.passages) == ["1/QĐ-ĐHH#Đ1.K1", "1/QĐ-ĐHH#Đ1.K1~2"]
+    assert c.passages["1/QĐ-ĐHH#Đ1.K1~2"].text == "Hai"
+    assert "PHỤ LỤC" not in c.docs["1/QĐ-ĐHH"].raw[c.passages["1/QĐ-ĐHH#Đ1.K1~2"].char_start:
+                                                              c.passages["1/QĐ-ĐHH#Đ1.K1~2"].char_end]
+
+
+def test_number_whitespace_and_year_suffix(tmp_path):
+    for year in (2020, 2025):
+        (tmp_path / f"{year}.txt").write_text(
+            f"Số: 899 /QĐ-ĐHH\nHuế, ngày 1 tháng 1 năm {year}\nQUYẾT ĐỊNH\nNội dung\nĐiều 1. Quy định\n",
+            encoding="utf-8")
+    c = load_corpus(tmp_path)
+    assert {"899/QĐ-ĐHH@2020", "899/QĐ-ĐHH@2025"} <= c.docs.keys()
+
+
+def test_colon_separated_replacements_and_effective_date(tmp_path):
+    (tmp_path / "new.txt").write_text(
+        "Số: 1504/QĐ-ĐHH\nHuế, ngày 27 tháng 8 năm 2026\nQUYẾT ĐỊNH\nBan hành\n"
+        "Điều 1. Có hiệu lực kể từ ngày 01 tháng 9 năm 2026. Quyết định này thay thế: "
+        "Quyết định số 12/QĐ-ĐHH; Quyết định số 1124/QĐ-ĐHH; Quyết định số 551/QĐ-ĐHH.\n",
+        encoding="utf-8")
+    c = load_corpus(tmp_path, reference_date="2026-09-01")
+    assert {"12/QĐ-ĐHH", "1124/QĐ-ĐHH", "551/QĐ-ĐHH"} <= {
+        r.dst_doc for r in c.relations if r.kind == "thay_the"}
+    assert c.docs["12/QĐ-ĐHH"].status == "expired"
+
+
 def test_duplicate_titles_keep_both_years(tmp_path):
     for year in (2013, 2017):
         (tmp_path / f"{year}.txt").write_text(
