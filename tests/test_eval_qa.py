@@ -155,3 +155,21 @@ def test_reviewed_cli_refuses_overall_budget_before_calling_llm(tmp_path, monkey
     monkeypatch.setenv("AZURE_OPENAI_DEPLOYMENT", "fake")
     with pytest.raises(RuntimeError, match="8 USD"):
         qa.main(["--run", str(tmp_path), "--questions", str(questions), "--methods", "bm25", "--split", "dev", "--yes"])
+
+
+def test_reviewed_qa_estimate_deduplicates_prompts_and_cache_hits(tmp_path):
+    question = SimpleNamespace(id="q", question="Bao lâu?")
+    corpus = SimpleNamespace(passages={"p": SimpleNamespace(content="03 ngày", citation="Điều 1")})
+    ranks = [{"id": "q", "method": method, "top": ["p"]} for method in ("bm25", "dense")]
+    path = tmp_path / "cache.sqlite"
+    estimate = qa.estimate_reviewed_qa([question], ranks, corpus, path, "fake")
+    assert estimate["answer_calls"] == 1 and estimate["judge_calls"] == 1
+    cache = PromptCache(path)
+    try:
+        generate_answer(question.question, [{"pid": "p", "content": "03 ngày", "citation": "Điều 1"}],
+                        lambda *_args: {"answer": "Không đủ căn cứ", "citations": [], "refused": True,
+                                       "explanation": ""}, cache, "fake")
+    finally:
+        cache.close()
+    estimate = qa.estimate_reviewed_qa([question], ranks, corpus, path, "fake")
+    assert estimate["answer_calls"] == 0 and estimate["judge_calls"] == 0

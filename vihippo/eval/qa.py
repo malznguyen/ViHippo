@@ -108,6 +108,53 @@ def judge_faithfulness(question: str, answer: dict, passages: list[dict], llm: C
             "cache_hit": hit, "judge_ms": elapsed}
 
 
+def estimate_reviewed_qa(questions, ranks, corpus, cache_path, deployment):
+    """Count unique uncached prompts; estimate judge input before an uncached answer exists."""
+    from ..retrievers.dense import token_counts
+
+    by_id = {q.id: q for q in questions}
+    unique = {}
+    for rank in ranks:
+        q = by_id[rank["id"]]
+        passages = [{"pid": pid, "citation": corpus.passages[pid].citation,
+                     "content": corpus.passages[pid].content} for pid in rank["top"][:5]]
+        messages = answer_prompt(q.question, passages)
+        key = hashlib.sha256(json.dumps([deployment, messages], ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+        unique.setdefault(key, (q.question, passages, messages))
+    cached = {}
+    if cache_path.is_file():
+        with sqlite3.connect(cache_path) as db:
+            cached = dict(db.execute("SELECT key, value FROM cache"))
+    answer_calls = judge_calls = input_tokens = 0
+    judge_keys = set()
+    for key, (question, passages, messages) in unique.items():
+        if key not in cached:
+            answer_calls += 1
+            input_tokens += sum(token_counts([json.dumps(messages, ensure_ascii=False)])) + 100
+            # The answer and its citations are not known yet: budget the full top-5 and a short answer.
+            judge_calls += 1
+            input_tokens += sum(token_counts([FAITH_SYSTEM, question] + [p["content"] for p in passages])) + 300
+            continue
+        answer = validate_answer(json.loads(cached[key]), len(passages))
+        if answer["refused"]:
+            continue
+        cited = [{"citation": passages[i - 1]["citation"], "content": passages[i - 1]["content"]}
+                 for i in answer["citations"]]
+        judge_messages = [{"role": "system", "content": FAITH_SYSTEM},
+                          {"role": "user", "content": json.dumps({"question": question, "answer": answer["answer"],
+                                                                      "cited_passages": cited}, ensure_ascii=False)}]
+        judge_key = hashlib.sha256(json.dumps([deployment, judge_messages], ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+        if judge_key not in cached and judge_key not in judge_keys:
+            judge_keys.add(judge_key)
+            judge_calls += 1
+            input_tokens += sum(token_counts([json.dumps(judge_messages, ensure_ascii=False)])) + 100
+    output_tokens = 400 * (answer_calls + judge_calls)
+    return {"unique_answer_prompts": len(unique), "answer_calls": answer_calls, "judge_calls": judge_calls,
+            "input_tokens": input_tokens, "output_tokens": output_tokens,
+            "estimated_usd": (input_tokens + 6 * output_tokens) / 1_000_000,
+            "assumptions": "400 completion tokens per uncached call; unknown judge sees all top-5 passages"}
+
+
 def evaluate_rows(questions, ranks, corpus, llm, cache, deployment):
     """Score saved rankings; failure rows are explicit and excluded from metric denominators."""
     questions = {q.id: q for q in questions}
@@ -257,13 +304,10 @@ def main(argv=None):
     corpus = load_corpus(args.corpus or Path(meta["corpus"]), reference_date=meta.get("reference_date"))
     config.load_env()
     deployment = os.getenv("VIHIPPO_QA_DEPLOYMENT") or os.environ["AZURE_OPENAI_DEPLOYMENT"]
-    estimate = sum((len(q.question) + sum(len(corpus.passages[p].content) for p in r["top"][:5])) // 3 + 600
-                   for r in ranks for q in questions if q.id == r["id"])
-    estimated_usd = (estimate * 2 + 6 * 800 * len(ranks)) / 1_000_000
-    print(f"Tối đa {2 * len(ranks)} lượt LLM (sinh + judge), ước tính {estimate * 2} token đầu vào "
-          f"và {800 * len(ranks)} token đầu ra; ước {estimated_usd:.6f} USD; "
-          "cache và từ chối có thể giảm số lượt.", flush=True)
     if reviewed_run:
+        estimate = estimate_reviewed_qa(questions, ranks, corpus, args.run / "qa_cache.sqlite", deployment)
+        estimated_usd = estimate["estimated_usd"]
+        print("Trước khi gọi QA: " + json.dumps(estimate, ensure_ascii=False), flush=True)
         plan = json.loads((args.run / "budget_plan.json").read_text(encoding="utf-8"))
         prior_qa = 0.0
         for split in ("dev", "test"):
@@ -273,6 +317,13 @@ def main(argv=None):
                                 for row in (json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()))
         if estimated_usd > 3 or plan["total_usd"] + prior_qa + estimated_usd > 8:
             raise RuntimeError("dự toán QA vượt 3 USD/lượt hoặc 8 USD tổng; dừng để báo học viên")
+    else:
+        estimate = sum((len(q.question) + sum(len(corpus.passages[p].content) for p in r["top"][:5])) // 3 + 600
+                       for r in ranks for q in questions if q.id == r["id"])
+        estimated_usd = (estimate * 2 + 6 * 800 * len(ranks)) / 1_000_000
+        print(f"Tối đa {2 * len(ranks)} lượt LLM (sinh + judge), ước tính {estimate * 2} token đầu vào "
+              f"và {800 * len(ranks)} token đầu ra; ước {estimated_usd:.6f} USD; "
+              "cache và từ chối có thể giảm số lượt.", flush=True)
     if not args.yes and input("Gọi LLM Azure? [y/N] ").strip().casefold() not in {"y", "yes"}:
         return 1
     from openai import AzureOpenAI
