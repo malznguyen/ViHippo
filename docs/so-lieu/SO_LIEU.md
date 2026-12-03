@@ -106,6 +106,25 @@ parser lần cuối. Ghi P/R/F1 theo loại quan hệ cho **tập giữ lại** 
 | Lập chỉ mục kho thật: số đoạn, token OpenIE vào/ra, token embedding, thời gian, theo hồ sơ (orig / v2 / v2-fixed) | ⬜ | ⬜ | outputs/index-real-*.log |
 | Độ trễ truy vấn trung bình theo phương pháp | ⬜ | ⬜ | outputs/runs/<real>/ranks.jsonl (elapsed_ms) |
 
+`orig` hoàn tất ngày 03/12/2026, mã thoát 0: đầu vào 7.244 đoạn; đồ thị có 6.763 nút đoạn,
+23.869 nút thực thể và 49.613 bộ ba trích xuất. OpenIE: **7.259.675 token đầu vào, 3.954.527 token
+đầu ra** (tổng 11.214.202), 13.575 lượt cache miss và 0 cache hit theo bộ đếm; thời gian đo
+**18.153,2 giây** (5 giờ 2 phút 33,2 giây), tính từ sau khi khởi tạo engine đến khi lập chỉ mục kết thúc.
+Token OpenIE là tổng usage thu được từ phản hồi không lấy cache; nếu request lỗi không trả usage thì chi phí
+của request đó không được phản ánh trong tổng này.
+Log ghi **1 lỗi OpenIE**; mã thoát 0 không chứng minh mọi đoạn được trích xuất thành công, cần kiểm tra lỗi
+trước khi coi chỉ mục hoàn chỉnh. Token embedding thực tế **chưa xác định**: script của lượt đang chạy không
+ghi tổng usage embedding, không thay bằng ước lượng. Nguồn: `outputs/index-real-orig.log`, dòng `Elapsed`,
+thống kê đồ thị và `Process exit: 0`; code đo `scripts/index_real.py`.
+Lỗi xảy ra ở bước triples (`no valid triples JSON`) trên một chunk nội dung trùng, ánh xạ tới hai PID
+`Quy chế|Đào tạo trình độ thạc sĩ của Trường Đại học Nha Trang@2022#Đ31.K3` và
+`Quy chế|Đào tạo trình độ thạc sĩ của Trường Đại học Nha Trang@2025#Đ31.K3`. Nguồn:
+`outputs/hipporag-real/orig/corpus-v2/azure-text-embedding-3-large-dbb48b3aa923/openie_failures.json`
+và đối chiếu hash nội dung trong `data/corpus_flat`.
+
+`v2-fixed` đã khởi chạy sau khi `orig` thoát thành công, với 16 worker và 12.810 đoạn đầu vào; đang OpenIE,
+chưa có token hoặc thời gian cuối. Nguồn: `outputs/index-real-v2-fixed.log`, dòng `Starting` và `profile`.
+
 ## 3.4.1 / 3.4.2 / 3.5. Kết quả truy xuất, hỏi đáp, ablation
 ⬜ Recall@5, nDCG@10, MRR (test 240, tách graph/manual, theo qtype, theo hops); EM, F1, độ trung thực, tỉ lệ từ chối đúng;
 bảng ablation (a)–(d); so sánh `hybrid` vs `hybrid+validity` vs `vihippo`.
