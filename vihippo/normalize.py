@@ -23,7 +23,7 @@ def normalize(text: str, corpus=None) -> str:
     text = unicodedata.normalize("NFC", text).translate(str.maketrans("–—−‘’“”", "---''\"\""))
     text = " ".join(text.split())
     if corpus:
-        canonical = [d.short for d in corpus.docs.values() if not d.so and text.casefold() in {
+        canonical = [d.short for d in corpus.docs.values() if (not d.so or d.so_inherited) and text.casefold() in {
             d.short.casefold(), _PREFIX.sub("", d.short).casefold()
         }]
         if len(canonical) == 1:
@@ -36,7 +36,7 @@ def normalize(text: str, corpus=None) -> str:
     text = re.sub(r"(?<![\w/])0+(\d+)(?=\s+(?:thành\s+viên|người|ngày|tháng|năm|lần|bản)\b)",
                   lambda m: str(int(m[1])), text, flags=re.IGNORECASE)
     if corpus:
-        matches = [d for d in corpus.docs.values() if not d.so and
+        matches = [d for d in corpus.docs.values() if (not d.so or d.so_inherited) and
                    text.casefold() == f"{d.loai} {d.trich_yeu}".casefold()]
         if len(matches) == 1:
             return matches[0].short
@@ -55,13 +55,13 @@ def find_doc_refs(question: str, corpus) -> list[DocRef]:
     refs = []
     matches = []
     for doc in corpus.docs.values():
-        if doc.so:
+        if doc.so and not doc.so_inherited:
             needle = normalize(doc.so)
             for m in re.finditer(rf"(?<![\w/]){re.escape(needle)}(?![\w/])", question, re.IGNORECASE):
                 matches.append((m.start(), m.end(), doc.doc_id))
         elif not doc.external:
             needle = normalize(f"{doc.loai} {doc.trich_yeu}")
-            peers = [d for d in corpus.docs.values() if not d.so and not d.external and
+            peers = [d for d in corpus.docs.values() if (not d.so or d.so_inherited) and not d.external and
                      normalize(f"{d.loai} {d.trich_yeu}").casefold() == needle.casefold()]
             if len(peers) == 1:
                 for m in re.finditer(re.escape(needle), question, re.IGNORECASE):
@@ -82,7 +82,7 @@ def find_doc_refs(question: str, corpus) -> list[DocRef]:
         if issuing.dieu is None:
             continue
         issue_doc = corpus.docs[issuing.doc_id]
-        if not issue_doc.so:
+        if not issue_doc.so or issue_doc.so_inherited:
             continue
         issue_positions = [start for start, _, doc_id in matches if doc_id == issuing.doc_id]
         for attached in list(refs):

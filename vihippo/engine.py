@@ -100,6 +100,7 @@ class ViHippoRAG(HippoRAG):
                 suffix += "/sentence-v1"
             elif profile == "v2":
                 suffix += "/idempotent-v1"
+            suffix += "/corpus-v2"
             cfg.save_dir = str(C.OUTPUT_DIR / suffix)
         self.profile = profile
         self.normalize_entities = profile in ("v2", "v2-fixed")
