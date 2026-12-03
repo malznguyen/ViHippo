@@ -221,8 +221,16 @@ Sửa số request embedding baseline trước lượt: ~~439~~ là phép chia b
 6.763 nội dung kho mới theo batch 16 và 255 câu hỏi cache miss được gọi riêng, có **678 request thành công**
 (423 + 255), chưa tính retry ở tầng HTTP. Số token và chi phí không thay đổi; code dự toán đã sửa.
 Tạm cộng các lượt mới đã hoàn tất theo kế hoạch sau chỉ thị tiết kiệm: ba mẫu + baseline + fixed-reuse
-**khoảng 0,737018 USD**; phần này bao gồm ước lượng embedding mẫu orig cũ và chưa phản ánh retry
+~~**khoảng 0,737018 USD**~~ → cộng thêm orig thành **khoảng 2,054420 USD**; phần này bao gồm
+ước lượng embedding mẫu orig cũ và chưa phản ánh retry
 không trả usage. Các chi phí lập chỉ mục orig/v2/v2-fixed trước đó được ghi riêng ở trên.
+Hai phương pháp orig chạy đủ **272/272 câu mỗi phương pháp, 0 lỗi**; median/p90 HippoRAG 1
+**2.475,659/3.270,084 ms**, HippoRAG 2 **1.816,529/2.329,742 ms**. Sau mẫu 20 câu đã tính riêng,
+NER có 252 lượt mới: **30.285 token vào, 22.916 token ra** (14.489 reasoning), cache hit 0/252;
+lọc HippoRAG 2 có 272 lượt, cache hit 3/272, các lượt mới **922.843 token vào, 37.727 token ra**
+(14.589 reasoning). Embedding mới **3.201 token vào**; tổng lượt orig sau mẫu ước **1,317402 USD**.
+Nguồn: `outputs/retrieval-reviewed-orig.log`, `outputs/runs/real-reviewed/ner_usage.jsonl`,
+`filter_usage.jsonl`, `embedding_usage.jsonl`.
 
 ## 3.4.1 / 3.4.2 / 3.5. Kết quả truy xuất, hỏi đáp, ablation
 ⬜ Recall@5, nDCG@10, MRR (~~test 240~~ → test 212 theo bộ đã duyệt, tách graph/manual, theo qtype, theo hops); EM, F1, độ trung thực, tỉ lệ từ chối đúng;
