@@ -1,6 +1,7 @@
 """Generate question drafts from sampled graph paths with a prompt-keyed cache."""
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
@@ -25,24 +26,30 @@ trả lời từ kho; answers là đáp án dự kiến để kiểm tra và gol
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--paths", nargs="+", type=Path)
+    parser.add_argument("--output", type=Path, default=Path("data/qgen/generated.jsonl"))
+    parser.add_argument("--prefix", default="s")
+    args = parser.parse_args()
     config.load_env()
     deployment = os.getenv("VIHIPPO_QGEN_DEPLOYMENT") or os.environ["AZURE_OPENAI_DEPLOYMENT"]
     client = AzureOpenAI(azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
                          api_version=os.environ["AZURE_OPENAI_API_VERSION"],
                          api_key=os.environ["AZURE_OPENAI_API_KEY"], max_retries=5)
     corpus = load_corpus(Path("data/corpus_flat"), reference_date="2026-12-03")
-    paths = read_jsonl(Path("data/qgen/selected_paths.jsonl")) + read_jsonl(Path("data/qgen/reserve_paths.jsonl"))
+    path_files = args.paths or [Path("data/qgen/selected_paths.jsonl"), Path("data/qgen/reserve_paths.jsonl")]
+    paths = [row for file in path_files for row in read_jsonl(file)]
     manifest = {r["doc_key"]: r for r in read_jsonl(Path("data/corpus_manifest.jsonl"))}
     db = sqlite3.connect("outputs/qgen_cache.sqlite", check_same_thread=False)
     db.execute("CREATE TABLE IF NOT EXISTS cache (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
     db.commit()
     lock = threading.Lock()
-    output = Path("data/qgen/generated.jsonl")
+    output = args.output
     completed = {r["seed_id"] for r in read_jsonl(output)} if output.exists() else set()
     print(f"deployment={deployment}; seeds={len(paths)}; remaining={len(paths) - len(completed)}", flush=True)
 
     def generate(index, item):
-        seed_id = f"s{index:04d}"
+        seed_id = f"{args.prefix}{index:04d}"
         if seed_id in completed:
             return None
         evidence = [{"pid": p, "content": corpus.passages[p].content} for p in item["pids"]]
