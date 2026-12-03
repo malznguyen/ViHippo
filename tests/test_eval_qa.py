@@ -88,6 +88,9 @@ def test_runner_fake_llm_refusals_aggregate_and_bad_json(tmp_path):
     total = summarize_qa(rows)["bm25"]["all"]
     assert total["n_errors"] == 1 and total["em"] == 1 and total["correct_refusal"] == 1
     assert total["faithfulness"] == 1 and total["citation_precision"] == 1
+    rows[1]["citation_count"] = 2
+    rows[1]["citation_hits"] = 0
+    assert summarize_qa(rows)["bm25"]["all"]["citation_precision"] == 1 / 3
 
 
 def test_cli_uses_saved_ranks_and_fake_client(tmp_path, monkeypatch):

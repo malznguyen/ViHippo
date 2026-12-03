@@ -132,6 +132,8 @@ def evaluate_rows(questions, ranks, corpus, llm, cache, deployment):
             row.update(answer=answer, faithfulness=faith, cited_pids=citations, scores=scores,
                        correct_refusal=float(answer["refused"]) if unanswerable else None,
                        false_refusal=float(answer["refused"]) if not unanswerable else None,
+                       citation_hits=sum(pid in q.gold_pids for pid in citations) if q.gold_pids else 0,
+                       citation_count=len(citations) if q.gold_pids else 0,
                        citation_precision=(sum(pid in q.gold_pids for pid in citations) / len(citations)
                                            if citations and q.gold_pids else None))
         except (ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
@@ -169,13 +171,17 @@ def summarize_qa(rows):
             ok = [r for r in subset if "error" not in r]
             scores = [r["scores"] for r in ok if r["scores"] is not None]
             fresh = [r["answer"]["generation_ms"] for r in ok if not r["answer"]["cache_hit"]]
+            n_citations = sum(r["citation_count"] for r in ok)
+            n_faith = sum(r["faithfulness"] is not None for r in ok)
             summary[method][group] = {
                 "n": len(subset), "n_scored": len(ok), "n_errors": len(subset) - len(ok),
+                "n_answerable": len(scores), "n_unanswerable": len(ok) - len(scores), "n_faithfulness": n_faith,
                 "em": _average([s["em"] for s in scores]), "f1": _average([s["f1"] for s in scores]),
                 "faithfulness": _average([r["faithfulness"]["score"] for r in ok if r["faithfulness"]]),
                 "correct_refusal": _average([r["correct_refusal"] for r in ok]),
                 "false_refusal": _average([r["false_refusal"] for r in ok]),
-                "citation_precision": _average([r["citation_precision"] for r in ok]),
+                "citation_precision": sum(r["citation_hits"] for r in ok) / n_citations if n_citations else None,
+                "n_citations": n_citations,
                 "retrieval_latency": _latency([r["retrieval_ms"] for r in ok]),
                 "generation_latency": _latency(fresh), "generation_cache_hits": len(ok) - len(fresh),
             }
