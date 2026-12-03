@@ -71,18 +71,21 @@ def main():
     target._save_openie_state(derived)
     allowed = set(pending)
     all_chunks = set(texts)
-    original_encode = target.embedding_model.batch_encode
     usage = {"prompt_tokens": 0, "total_tokens": 0}
 
     def checked_encode(values, **kwargs):
         if any(value not in all_chunks for value in values):
             raise RuntimeError("attempted non-chunk embedding")
+        if kwargs.get("norm", target.global_config.embedding_return_as_normalized) is not True:
+            raise RuntimeError("cached embeddings require normalized output")
         missing = list(dict.fromkeys(value for value in values if value in allowed))
         fetched = {}
         if missing:
-            fetched = dict(zip(missing, original_encode(missing, **kwargs), strict=True))
-            for field in usage:
-                usage[field] += (target.embedding_model.last_usage or {}).get(field, 0)
+            before = cache.tokens
+            fetched = dict(zip(missing, cache(missing), strict=True))
+            used = cache.tokens - before
+            usage["prompt_tokens"] += used
+            usage["total_tokens"] += used
         vectors = []
         for value in values:
             if value in fetched:
