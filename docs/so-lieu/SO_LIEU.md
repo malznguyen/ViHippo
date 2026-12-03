@@ -62,6 +62,12 @@ Khi báo cáo kết quả multihop phải thêm bảng phân tích độ nhạy 
 ## 3.1.3. Thống kê bộ dữ liệu ViAdmin-MHQA
 ⬜ Bảng số câu theo qtype × source × split (dev 60 / test 240), số bước, độ dài câu hỏi/đáp án, phân bố theo trường/nhóm.
 
+Phương án chia sau khi học viên duyệt: **dev 60 / test 212**, tổng 272 câu (222 graph + 50 manual),
+phân tầng theo `qtype × source`, seed 20261203. Lệch đề cương 60/240 vì lượt sinh graph chốt 222/250
+theo các ràng buộc chất lượng và trần nhóm, không bù bằng câu không đạt. Đây là phương án dự kiến,
+chưa phải dữ liệu đã xuất; nếu học viên loại thêm câu thì phải chốt lại kích thước trước khi xuất.
+Nguồn: `scripts/qgen/export.py`, `data/qgen/final_graph.jsonl`, `data/qgen/manual_50.jsonl`.
+
 ## 3.3. Môi trường và thiết lập thực nghiệm
 
 | Mục | Giá trị | TT | Nguồn |
