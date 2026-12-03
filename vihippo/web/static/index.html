@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ViHippo | Tra cứu văn bản</title>
+  <script>document.documentElement.dataset.theme = localStorage.getItem('vihippo-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+  <link rel="stylesheet" href="/static/tokens.css">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/" aria-label="ViHippo, trang tra cứu"><span class="brand-mark">V</span><span>ViHippo</span></a>
+    <div class="bar-actions"><span id="index-status" role="status">Đang kiểm tra chỉ mục</span><button class="secondary" id="theme" type="button">Đổi giao diện</button></div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <p class="section-label">Tra cứu văn bản hành chính</p>
+      <h1 id="title">Tìm câu trả lời trong văn bản</h1>
+      <p>Đặt câu hỏi bằng tiếng Việt. Câu trả lời đi kèm đoạn văn bản để bạn kiểm tra nguồn.</p>
+    </section>
+    <form id="question-form" class="composer">
+      <label for="question">Câu hỏi của bạn</label>
+      <textarea id="question" name="question" rows="3" maxlength="2000" required placeholder="Ví dụ: Thời hạn nộp hồ sơ bảo vệ luận án là bao lâu?"></textarea>
+      <div class="form-footer"><span id="estimate" class="muted">Dự toán sẽ hiện khi nhập câu hỏi.</span><button id="submit" class="primary" type="submit">Tra cứu câu hỏi</button></div>
+      <p id="error" class="error" role="alert" hidden></p>
+    </form>
+    <section id="answer-section" class="answer" hidden aria-live="polite">
+      <div class="section-head"><div><p class="section-label">Kết quả tra cứu</p><h2>Câu trả lời</h2></div><span id="answer-status" class="status"></span></div>
+      <p id="answer-text" class="answer-text"></p>
+      <p id="answer-explanation" class="muted"></p>
+      <div id="citations" class="citations"></div>
+      <div id="source-detail" class="source-detail" hidden></div>
+      <details class="trace" id="trace"><summary>Giải thích truy xuất</summary><div id="trace-body"></div></details>
+    </section>
+    <section id="empty" class="empty"><h2>Bắt đầu bằng một câu hỏi</h2><p>Sau khi tra cứu, bạn có thể mở từng trích dẫn và xem các tầng truy xuất.</p></section>
+    <footer><span>Bản thử nghiệm nghiên cứu</span><a href="/static/nap-van-ban.html">Nạp văn bản</a></footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
