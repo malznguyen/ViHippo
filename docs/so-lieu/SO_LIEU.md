@@ -44,10 +44,19 @@ Quota seed dự kiến sau bổ sung, chưa phải câu đã kiểm định: 74 
 Tám chuỗi ba bước gồm cả cạnh sửa đổi đi ngược từ khoản bị sửa đến văn bản sửa đổi. Chỉ thay được
 21 single dưới trần 50 câu/nhóm, nên số single còn 74 (trong mức tối đa 85 đã thống nhất). Multihop
 trải trên 5 nhóm; Văn Hiến chiếm 35 seed và nhóm lớn nhất 50 seed. Bảy seed dự phòng được sinh thêm.
-Đợt sinh đầu và bổ sung tạo 353 bản nháp; kiểm tra tự động giữ 53. Trong 53 câu này judge đánh giá
-40 hợp lệ (17 single, 23 unanswerable), chưa có câu multihop đạt vòng tự động; không dùng số seed làm số câu đạt.
-Có 297 bản bị gắn cờ đáp án không khớp nguyên văn gold (một bản có thể có nhiều cờ). Đây là kết quả máy,
-chưa được học viên gán nhãn và không thay thế kiểm định bằng Cohen's κ.
+~~Đợt sinh đầu và bổ sung tạo 353 bản nháp; kiểm tra tự động giữ 53, judge đánh giá 40 hợp lệ
+(17 single, 23 unanswerable); 297 bản bị gắn cờ đáp án không khớp nguyên văn gold.~~ Đã thay bằng đợt
+sinh lại vì prompt cũ cho phép đáp án dài diễn giải hoặc gộp nhiều ý; dữ liệu cũ được giữ để đối chiếu.
+Đợt sinh lại với span nguyên văn và một lần sửa lỗi: 353 seed được xử lý; 334/353 (94,6%) qua tự kiểm
+span; 242/353 (68,6%) qua kiểm tra tự động đầy đủ; judge đánh giá valid 223/242 (92,1%), tương đương
+223/353 (63,2%) seed. Các số judge là đánh giá máy, chưa được học viên gán nhãn và không thay thế
+kiểm định bằng Cohen's κ. Chi tiết theo loại và ví dụ: `data/qgen/regenerated_report.md`. Số 223 chưa
+được chọn lại theo quota và trần nhóm, không khẳng định có 223 câu đủ điều kiện vào bộ cuối.
+
+Token đợt sinh lại từ các lượt không lấy cache: 718.178 đầu vào, 170.749 đầu ra, 888.927 tổng;
+judge: 151.100 đầu vào, 51.072 đầu ra, 202.172 tổng. Có 2 lượt sinh lấy cache; token trong phản hồi
+cache không tính vào tổng lượt gọi mới. Chi phí tiền chưa xác định. Nguồn: `regenerated.jsonl` và
+`regenerated_judge.jsonl`, trường usage/attempts.
 Khi báo cáo kết quả multihop phải thêm bảng phân tích độ nhạy bỏ nhóm Văn Hiến.
 
 ## 3.1.3. Thống kê bộ dữ liệu ViAdmin-MHQA

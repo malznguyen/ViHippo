@@ -33,6 +33,7 @@ def main():
     generated = read_jsonl(Path("data/qgen/regenerated.jsonl"))
     checked = read_jsonl(Path("data/qgen/regenerated_checked.jsonl"))
     judgments = read_jsonl(Path("data/qgen/regenerated_judge.jsonl"))
+    metadata = {r["doc_key"]: r for r in read_jsonl(Path("data/corpus_manifest.jsonl"))}
     by_id = {row["seed_id"]: row for row in judgments}
     totals = Counter(category(r) for r in generated)
     passed = Counter(category(r) for r in checked if not r["flags"])
@@ -47,6 +48,15 @@ def main():
              "|---|---:|---:|---:|---:|---:|"]
     for q, quota in QUOTA.items():
         lines.append(f"| {q} | {totals[q]} | {passed[q]} | {valid[q]} | {quota} | {max(0, quota-valid[q])} |")
+    multi = [r for r in checked if r["seed"]["qtype"] == "multihop"]
+    outside = [r for r in multi if not any("văn hiến" in (metadata[k].get("co_quan") or "").casefold()
+                                           for k in r["seed"]["docs"])]
+    lines += ["", "## Độ nhạy: multihop không tính Văn Hiến", "",
+              "| Nhóm | Nháp | Qua tự động | Judge valid |", "|---|---:|---:|---:|"]
+    for label, rows in (("Tất cả", multi), ("Không tính Văn Hiến", outside)):
+        eligible = [r for r in rows if not r["flags"]]
+        ok = sum(r["seed_id"] in by_id and by_id[r["seed_id"]]["judgment"]["valid"] for r in eligible)
+        lines.append(f"| {label} | {len(rows)} | {len(eligible)} | {ok} |")
     lines += ["", f"Sinh lại: {dict(usage(generated))}", f"Judge: {dict(usage(judgments, judge=True))}",
               "", "## Ví dụ judge đánh giá valid", ""]
     for q in QUOTA:
