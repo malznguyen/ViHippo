@@ -30,6 +30,16 @@ def draft_questions(graph, manual):
     return rows
 
 
+def reviewed_questions(rows):
+    """Extract only public query fields from the final reviewed dataset."""
+    questions = [{"id": row["id"], "question": row["question"], "source": row["source"]} for row in rows]
+    if len(questions) != 272 or len({row["id"] for row in questions}) != 272:
+        raise ValueError("expected exactly 272 unique reviewed questions")
+    if any(row["source"] not in {"graph", "manual"} or not row["question"].strip() for row in questions):
+        raise ValueError("invalid reviewed query fields")
+    return questions
+
+
 def prepare_output(out, questions):
     out.mkdir(parents=True, exist_ok=True)
     content = "".join(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n" for row in questions)
@@ -149,12 +159,84 @@ def use_query_cache(retrievers, encoder):
         engine.embedding_model.batch_encode = cached_encode
 
 
+def share_v2_filter_cache(retrievers):
+    """Use v2's complete request-keyed LLM cache for the fixed-chunk filter as well."""
+    import os
+
+    for retriever in retrievers.values():
+        engine = getattr(getattr(retriever, "base", retriever), "engine", None)
+        if engine is None or engine.profile != "v2-fixed-reuse":
+            continue
+        path = Path(engine.extraction_llm.cache_file_name)
+        parts = list(path.parts)
+        index = parts.index("v2-fixed-reuse")
+        parts[index:index + 2] = ["v2", "idempotent-v1"]
+        shared = Path(os.path.join(*parts))
+        if not shared.is_file():
+            raise RuntimeError("v2 LLM cache is missing; cannot guarantee reuse")
+        engine.extraction_llm.cache_file_name = str(shared)
+
+
+def record_filter_usage(retrievers, path):
+    """Persist per-filter-call token usage and cache status; no questions or relevance labels."""
+    engines = {}
+    for retriever in retrievers.values():
+        engine = getattr(getattr(retriever, "base", retriever), "engine", None)
+        if engine is not None:
+            engines[id(engine)] = engine
+    for engine in engines.values():
+        original = engine.rerank_filter.llm_infer_fn
+
+        def measured(*args, _original=original, _profile=engine.profile, **kwargs):
+            answer, metadata, hit = _original(*args, **kwargs)
+            record = {"profile": _profile, "cache_hit": bool(hit),
+                      **{key: metadata.get(key) for key in
+                         ("prompt_tokens", "completion_tokens", "reasoning_tokens", "total_tokens")}}
+            with path.open("a", encoding="utf-8") as stream:
+                stream.write(json.dumps(record, ensure_ascii=False) + "\n")
+            return answer, metadata, hit
+
+        engine.rerank_filter.llm_infer_fn = measured
+
+
+def require_fixed_filter_cache(retrievers):
+    """Refuse a fixed-profile filter miss before it can create a paid request."""
+    import sqlite3
+
+    from hipporag.llm.base import normalize_generation_token_params
+
+    for retriever in retrievers.values():
+        engine = getattr(getattr(retriever, "base", retriever), "engine", None)
+        if engine is None or engine.profile != "v2-fixed-reuse":
+            continue
+        llm = engine.extraction_llm
+        original = engine.rerank_filter.llm_infer_fn
+
+        def cached_only(*args, _llm=llm, _original=original, **kwargs):
+            messages = args[0] if args else kwargs.get("messages")
+            params = normalize_generation_token_params(_llm.llm_config.generate_params, kwargs, "_max_tokens")
+            params.update({"messages": messages, "_cache_schema": 3,
+                           "_provider_class": f"{_llm.__class__.__module__}.{_llm.__class__.__qualname__}",
+                           "_endpoint": getattr(_llm.global_config, "azure_endpoint", None)
+                           or getattr(_llm.global_config, "llm_base_url", None),
+                           "_azure_api_version": getattr(_llm.global_config, "azure_api_version", None),
+                           "_azure_chat_deployment": getattr(_llm.global_config, "azure_chat_deployment", None)})
+            key = hashlib.sha256(json.dumps(params, sort_keys=True, default=str).encode("utf-8")).hexdigest()
+            with sqlite3.connect(_llm.cache_file_name) as conn:
+                hit = conn.execute("SELECT 1 FROM cache WHERE key = ?", (key,)).fetchone()
+            if not hit:
+                raise RuntimeError("fixed filter cache miss: refusing a paid request")
+            return _original(*args, **kwargs)
+
+        engine.rerank_filter.llm_infer_fn = cached_only
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--group", choices=tuple(GROUPS), required=True)
     parser.add_argument("--out", type=Path, default=Path("outputs/runs/real-prelabel"))
-    parser.add_argument("--graph", type=Path, default=Path("data/qgen/final_graph.jsonl"))
-    parser.add_argument("--manual", type=Path, default=Path("data/qgen/manual_50.jsonl"))
+    parser.add_argument("--dataset", type=Path, default=Path("data/viadmin_mhqa.jsonl"),
+                        help="reviewed final JSONL; excludes answers and splits from snapshot")
     parser.add_argument("--corpus", type=Path, default=Path("data/corpus_flat"))
     parser.add_argument("--budget-approved", action="store_true", help="học viên đã phê duyệt lượt ước > 3 USD")
     args = parser.parse_args(argv)
@@ -166,7 +248,7 @@ def main(argv=None):
     from vihippo.eval.runner import build_retrievers
 
     config.load_env()
-    questions = draft_questions(read_jsonl(args.graph), read_jsonl(args.manual))
+    questions = reviewed_questions(read_jsonl(args.dataset))
     fingerprint = prepare_output(args.out, questions)
     settings = {name: getattr(config, name) for name in (
         "REFERENCE_DATE", "FIXED_CHUNK_SYLLABLES", "FIXED_CHUNK_OVERLAP", "FUSE_DENSE", "RRF_K",
@@ -202,6 +284,9 @@ def main(argv=None):
     retrievers = build_retrievers(list(GROUPS[args.group]), corpus, yes=True)
     if args.group != "baseline":
         use_query_cache(retrievers, encoder)
+        share_v2_filter_cache(retrievers)
+        require_fixed_filter_cache(retrievers)
+        record_filter_usage(retrievers, args.out / "filter_usage.jsonl")
     failures = run_questions(questions, retrievers, args.out)
     for method, values in latency_summary(args.out).items():
         print(f"{method}: n={values['n']} median_ms={values['median_ms']:.3f} p90_ms={values['p90_ms']:.3f}")

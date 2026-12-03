@@ -142,11 +142,19 @@ Lượt dự kiến cho `v2-fixed-reuse` (chưa gọi): tối đa 11.908 nội d
 Khối nguồn 12.810, các nội dung trùng chỉ tính một lần; lượng gọi thực tế có thể thấp hơn nếu cache có sẵn.
 Nguồn: `vihippo/fixed_reuse.py`, `vihippo/chunking.py`, `tiktoken cl100k_base`, corpus-v1.
 Lượt baseline dự kiến (chưa gọi): 0 lượt LLM, ước 440 request embedding và 1.867.768 token đầu vào,
-**0,242810 USD**. Dự toán ba lượt truy xuất có LLM còn chờ phê duyệt: `orig` 544 lượt, 2.176.000 token vào,
+**0,242810 USD**. ~~Dự toán ba lượt truy xuất có LLM còn chờ phê duyệt: `orig` 544 lượt, 2.176.000 token vào,
 2.228.224 token ra, khoảng **15,547 USD**; `v2` và `v2-fixed-reuse` mỗi lượt 272 lần, 1.088.000 token vào,
 1.114.112 token ra, khoảng **7,775 USD**. Các số LLM là ước lượng thận trọng trước khi biết cache hit và
 ngữ cảnh thực tế, chưa tính retry hoặc embedding thực thể trích từ câu hỏi. Không cộng các lượt chưa thực hiện
-vào chi phí đã dùng. Nguồn: `scripts/prelabel_retrieval.py`, snapshot 272 câu tại `outputs/runs/real-prelabel/`.
+vào chi phí đã dùng.~~ Dự toán theo trần 4096 token đầu ra bị thay thế bằng đo thực tế bên dưới; không chạy
+truy xuất đầy đủ trên snapshot câu cũ. Nguồn: `scripts/prelabel_retrieval.py`, snapshot cũ tại `outputs/runs/real-prelabel/`.
+
+Đo thăm dò `hipporag2`/`orig` trên 20 câu đầu của bộ nháp cũ: 20/20, 0 lỗi; 20 lượt lọc,
+**0/20 cache hit**, tổng **64.561 token vào + 2.819 token ra**, trong đó **1.402 reasoning token đã nằm trong token ra**.
+Chi phí đo theo bảng giá mục 0 là **0,081475 USD** (chưa tính embedding/retry nếu thiếu usage).
+Ngoại suy 272 lượt lọc không giả định cache hit: **1,10806 USD**, chỉ là ước lượng từ mẫu 20 câu cũ;
+các câu đã sửa có thể thay đổi prompt và chi phí. Chưa chạy mẫu v2 cũ theo chỉ thị đổi thứ tự.
+Nguồn số đo từng lượt: `outputs/runs/real-prelabel/pilot/orig/usage.jsonl`, `scripts/prelabel_pilot.py`.
 
 ## 3.4.1 / 3.4.2 / 3.5. Kết quả truy xuất, hỏi đáp, ablation
 ⬜ Recall@5, nDCG@10, MRR (test 240, tách graph/manual, theo qtype, theo hops); EM, F1, độ trung thực, tỉ lệ từ chối đúng;

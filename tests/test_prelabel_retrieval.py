@@ -1,4 +1,5 @@
 import json
+from types import SimpleNamespace
 
 import pytest
 
@@ -7,8 +8,11 @@ from scripts.prelabel_retrieval import (
     estimate_budget,
     latency_summary,
     prepare_output,
+    record_filter_usage,
     require_finished_index,
+    require_fixed_filter_cache,
     run_questions,
+    share_v2_filter_cache,
 )
 
 
@@ -91,3 +95,48 @@ def test_budget_blocks_high_cost_groups_without_assuming_cache_hits():
     orig = estimate_budget("orig", questions, {}, Cache())
     assert baseline["llm_calls_upper_estimate"] == 0 and baseline["estimated_usd"] < 3
     assert orig["llm_calls_upper_estimate"] == 544 and orig["estimated_usd"] > 3
+
+
+def test_fixed_filter_uses_v2_cache_and_usage_preserves_reasoning(tmp_path):
+    source = tmp_path / "v2" / "idempotent-v1" / "corpus-v2" / "llm_cache" / "cache.sqlite"
+    source.parent.mkdir(parents=True)
+    source.touch()
+    target = tmp_path / "v2-fixed-reuse" / "sentence-v1" / "corpus-v2" / "llm_cache" / "cache.sqlite"
+    llm = SimpleNamespace(cache_file_name=str(target))
+    llm_filter = SimpleNamespace(llm_infer_fn=lambda **_: ("answer", {
+        "prompt_tokens": 100, "completion_tokens": 30, "reasoning_tokens": 20, "total_tokens": 130}, True))
+    engine = SimpleNamespace(profile="v2-fixed-reuse", extraction_llm=llm, rerank_filter=llm_filter)
+    retrievers = {"fixed": SimpleNamespace(base=SimpleNamespace(engine=engine))}
+    share_v2_filter_cache(retrievers)
+    assert llm.cache_file_name == str(source)
+    record_filter_usage(retrievers, tmp_path / "usage.jsonl")
+    assert llm_filter.llm_infer_fn(messages=[])[2] is True
+    row = json.loads((tmp_path / "usage.jsonl").read_text(encoding="utf-8"))
+    assert row["cache_hit"] and row["completion_tokens"] == 30 and row["reasoning_tokens"] == 20
+
+
+def test_fixed_filter_cache_miss_cannot_call_provider(tmp_path):
+    from hipporag.llm.openai_gpt import cache_response
+
+    class FakeLLM:
+        def __init__(self):
+            self.cache_file_name = str(tmp_path / "cache.sqlite")
+            self.llm_config = SimpleNamespace(generate_params={"model": "fake"})
+            self.global_config = SimpleNamespace(azure_endpoint=None, llm_base_url="local",
+                                                 azure_api_version=None, azure_chat_deployment=None)
+            self.calls = 0
+
+        @cache_response
+        def infer(self, messages, **kwargs):
+            self.calls += 1
+            return "ok", {"prompt_tokens": 1, "completion_tokens": 1}
+
+    llm = FakeLLM()
+    assert llm.infer(messages=[{"role": "user", "content": "same"}])[2] is False
+    filter_ = SimpleNamespace(llm_infer_fn=llm.infer)
+    engine = SimpleNamespace(profile="v2-fixed-reuse", extraction_llm=llm, rerank_filter=filter_)
+    require_fixed_filter_cache({"fixed": SimpleNamespace(engine=engine)})
+    assert filter_.llm_infer_fn(messages=[{"role": "user", "content": "same"}])[2] is True
+    with pytest.raises(RuntimeError, match="cache miss"):
+        filter_.llm_infer_fn(messages=[{"role": "user", "content": "different"}])
+    assert llm.calls == 1
