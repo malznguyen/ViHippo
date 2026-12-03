@@ -211,8 +211,9 @@ def require_fixed_filter_cache(retrievers):
             continue
         llm = engine.extraction_llm
         original = engine.rerank_filter.llm_infer_fn
+        state = {"miss": False}
 
-        def cached_only(*args, _llm=llm, _original=original, **kwargs):
+        def cached_only(*args, _llm=llm, _original=original, _state=state, **kwargs):
             messages = args[0] if args else kwargs.get("messages")
             params = normalize_generation_token_params(_llm.llm_config.generate_params, kwargs, "_max_tokens")
             params.update({"messages": messages, "_cache_schema": 3,
@@ -225,10 +226,21 @@ def require_fixed_filter_cache(retrievers):
             with sqlite3.connect(_llm.cache_file_name) as conn:
                 hit = conn.execute("SELECT 1 FROM cache WHERE key = ?", (key,)).fetchone()
             if not hit:
+                _state["miss"] = True
                 raise RuntimeError("fixed filter cache miss: refusing a paid request")
             return _original(*args, **kwargs)
 
         engine.rerank_filter.llm_infer_fn = cached_only
+        original_retrieve = retriever.retrieve
+
+        def checked_retrieve(*args, _original=original_retrieve, _state=state, **kwargs):
+            _state["miss"] = False
+            result = _original(*args, **kwargs)
+            if _state["miss"]:
+                raise RuntimeError("fixed filter cache miss was swallowed by the reranker")
+            return result
+
+        retriever.retrieve = checked_retrieve
 
 
 def main(argv=None):

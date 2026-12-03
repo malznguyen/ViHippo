@@ -135,8 +135,17 @@ def test_fixed_filter_cache_miss_cannot_call_provider(tmp_path):
     assert llm.infer(messages=[{"role": "user", "content": "same"}])[2] is False
     filter_ = SimpleNamespace(llm_infer_fn=llm.infer)
     engine = SimpleNamespace(profile="v2-fixed-reuse", extraction_llm=llm, rerank_filter=filter_)
-    require_fixed_filter_cache({"fixed": SimpleNamespace(engine=engine)})
+    def swallow_error(message):
+        try:
+            return filter_.llm_infer_fn(messages=[{"role": "user", "content": message}])
+        except RuntimeError:
+            return []
+
+    retriever = SimpleNamespace(engine=engine, retrieve=swallow_error)
+    require_fixed_filter_cache({"fixed": retriever})
     assert filter_.llm_infer_fn(messages=[{"role": "user", "content": "same"}])[2] is True
     with pytest.raises(RuntimeError, match="cache miss"):
         filter_.llm_infer_fn(messages=[{"role": "user", "content": "different"}])
+    with pytest.raises(RuntimeError, match="cache miss was swallowed"):
+        retriever.retrieve("different")
     assert llm.calls == 1
