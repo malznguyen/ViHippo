@@ -233,6 +233,14 @@ Nguồn: `outputs/retrieval-reviewed-orig.log`, `outputs/runs/real-reviewed/ner_
 `filter_usage.jsonl`, `embedding_usage.jsonl`.
 Sau khi thay dự toán orig bằng usage thực tế, tổng dự kiến cập nhật là **3,170850 USD**; vẫn dưới
 8 USD, từng nhóm dưới 3 USD. Nguồn: `outputs/runs/real-reviewed/budget_plan.json`.
+ViHippo và bốn biến thể trên v2 đều chạy **272/272 câu, 0 lỗi**. Median/p90 (ms): ViHippo
+**3.132,719/4.433,513**; nofuse **284,472/322,192**; no-rules **287,972/325,654**;
+uniform-weights **291,087/321,137**; no-validity **288,815/323,479**. Sau mẫu 20 câu đã ghi riêng,
+có **252 lượt lọc mới** với **514.002 token vào, 78.987 token ra** (28.229 reasoning); toàn bộ
+**1.088/1.088** lượt lọc của bốn biến thể trúng cache. Embedding mới **4.309 token vào, 68 request**;
+chi phí lượt v2 sau mẫu ước **0,988484 USD**. Cộng dồn các lượt mới khoảng **3,042904 USD**,
+chưa tính retry thiếu usage. Chênh lệch độ trễ phản ánh cả việc cache đã được làm ấm.
+Nguồn: `outputs/retrieval-reviewed-v2.log`, `outputs/runs/real-reviewed/filter_usage.jsonl`, `embedding_usage.jsonl`.
 
 ## 3.4.1 / 3.4.2 / 3.5. Kết quả truy xuất, hỏi đáp, ablation
 ⬜ Recall@5, nDCG@10, MRR (~~test 240~~ → test 212 theo bộ đã duyệt, tách graph/manual, theo qtype, theo hops); EM, F1, độ trung thực, tỉ lệ từ chối đúng;
