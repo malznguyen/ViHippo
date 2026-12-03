@@ -21,7 +21,7 @@ def select_failures(questions, rankings, qa, *, limit=30, seed=20261203):
         if q.split != "test" or not q.gold_pids:
             continue
         rank, answer = rankings[q.id], qa[q.id]
-        retrieval_failed = not set(q.gold_pids).intersection(rank["top"][:5])
+        retrieval_failed = not set(q.gold_pids).issubset(rank["top"][:5])
         qa_failed = answer.get("scores") is not None and answer["scores"]["em"] == 0
         if retrieval_failed or qa_failed:
             by_type[q.qtype].append(q)
