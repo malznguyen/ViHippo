@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from scripts.prelabel_retrieval import draft_questions, latency_summary, prepare_output, run_questions
+from scripts.prelabel_retrieval import draft_questions, latency_summary, prepare_output, require_finished_index, run_questions
 
 
 def test_prelabel_discards_gold_and_never_scores(tmp_path, monkeypatch):
@@ -54,3 +54,13 @@ def test_prelabel_records_errors_and_continues(tmp_path):
                            {"dense": Fake()}, tmp_path)
     assert len(errors) == 1 and errors[0]["id"] == "a"
     assert latency_summary(tmp_path)["dense"]["n"] == 1
+
+
+def test_index_must_finish_on_latest_attempt(tmp_path):
+    log = tmp_path / "index-real-v2.log"
+    log.write_text("Starting v2, workers=24\nProcess exit: 0\nStarting v2, workers=24\n", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="not finished"):
+        require_finished_index("v2", tmp_path)
+    with log.open("a", encoding="utf-8") as stream:
+        stream.write("Process exit: 0\n")
+    require_finished_index("v2", tmp_path)

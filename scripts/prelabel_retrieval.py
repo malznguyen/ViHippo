@@ -90,6 +90,17 @@ def latency_summary(out):
             for method, values in elapsed.items()}
 
 
+def require_finished_index(profile, log_dir=Path("outputs")):
+    path = log_dir / f"index-real-{profile}.log"
+    if not path.is_file():
+        raise RuntimeError(f"{profile} indexing log is missing")
+    # Logs are append-only; a previous successful run does not certify a newer one.
+    log = path.read_text(encoding="utf-8", errors="replace")
+    latest = log.rsplit(f"Starting {profile},", 1)
+    if len(latest) != 2 or "Process exit: 0" not in latest[1]:
+        raise RuntimeError(f"{profile} index has not finished successfully")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--group", choices=tuple(GROUPS), required=True)
@@ -98,6 +109,9 @@ def main(argv=None):
     parser.add_argument("--manual", type=Path, default=Path("data/qgen/manual_50.jsonl"))
     parser.add_argument("--corpus", type=Path, default=Path("data/corpus_flat"))
     args = parser.parse_args(argv)
+    require_finished_index("v2")
+    if args.group in {"orig", "v2-fixed"}:
+        require_finished_index(args.group)
     from vihippo import config
     from vihippo.corpus import load_corpus
     from vihippo.eval.runner import build_retrievers
