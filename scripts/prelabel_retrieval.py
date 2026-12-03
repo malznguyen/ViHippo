@@ -86,7 +86,14 @@ def latency_summary(out):
     elapsed = defaultdict(list)
     for row in rows:
         elapsed[row["method"]].append(row["elapsed_ms"])
-    return {method: {"n": len(values), "median_ms": statistics.median(values)}
+    def percentile_90(values):
+        ordered = sorted(values)
+        position = (len(ordered) - 1) * 0.9
+        lower = int(position)
+        upper = min(lower + 1, len(ordered) - 1)
+        return ordered[lower] + (ordered[upper] - ordered[lower]) * (position - lower)
+
+    return {method: {"n": len(values), "median_ms": statistics.median(values), "p90_ms": percentile_90(values)}
             for method, values in elapsed.items()}
 
 
@@ -101,6 +108,47 @@ def require_finished_index(profile, log_dir=Path("outputs")):
         raise RuntimeError(f"{profile} index has not finished successfully")
 
 
+def estimate_budget(group, questions, passages, encoder):
+    """Plan the whole group, accounting for known embedding cache entries, not unseen LLM hits."""
+    from vihippo.retrievers.dense import token_counts
+
+    texts = [q["question"] for q in questions]
+    if group == "baseline":
+        texts += [p.content for p in passages.values()]
+    pending = encoder.missing(texts)
+    emb_tokens = sum(token_counts(pending))
+    emb_calls = (len(pending) + encoder.batch_size - 1) // encoder.batch_size
+    # Retrieval may perform one LLM rerank per query; HippoRAG1 also performs query NER.
+    llm_calls = len(questions) * (2 if group == "orig" else 1 if group in {"v2", "v2-fixed"} else 0)
+    llm_in, llm_out = llm_calls * 4000, llm_calls * 4096
+    dollars = (llm_in + 6 * llm_out + 0.13 * emb_tokens) / 1_000_000
+    return {"group": group, "llm_calls_upper_estimate": llm_calls, "llm_input_tokens_estimate": llm_in,
+            "llm_output_tokens_estimate": llm_out, "embedding_calls_estimate": emb_calls,
+            "embedding_input_tokens_estimate": emb_tokens, "embedding_output_tokens": 0,
+            "estimated_usd": dollars,
+            "assumptions": "4000 input and 4096 output tokens per uncached LLM call; cache may lower costs"}
+
+
+def use_query_cache(retrievers, encoder):
+    """Reuse AzureEncoder's endpoint/deployment-scoped cache for query/entity embeddings."""
+    engines = {}
+    for retriever in retrievers.values():
+        candidate = getattr(retriever, "base", retriever)
+        engine = getattr(candidate, "engine", None)
+        if engine is not None:
+            engines[id(engine)] = engine
+    for engine in engines.values():
+        if getattr(engine.embedding_model, "query_instruction_mode", "ignored") != "ignored":
+            raise RuntimeError("query cache cannot replace an encoder with distinct instructions")
+
+        def cached_encode(texts, **kwargs):
+            if kwargs.get("norm", True) is False:
+                raise RuntimeError("query cache only contains normalized vectors")
+            return encoder([texts] if isinstance(texts, str) else texts)
+
+        engine.embedding_model.batch_encode = cached_encode
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--group", choices=tuple(GROUPS), required=True)
@@ -108,10 +156,11 @@ def main(argv=None):
     parser.add_argument("--graph", type=Path, default=Path("data/qgen/final_graph.jsonl"))
     parser.add_argument("--manual", type=Path, default=Path("data/qgen/manual_50.jsonl"))
     parser.add_argument("--corpus", type=Path, default=Path("data/corpus_flat"))
+    parser.add_argument("--budget-approved", action="store_true", help="học viên đã phê duyệt lượt ước > 3 USD")
     args = parser.parse_args(argv)
     require_finished_index("v2")
     if args.group in {"orig", "v2-fixed"}:
-        require_finished_index(args.group)
+        require_finished_index("v2-fixed-reuse" if args.group == "v2-fixed" else args.group)
     from vihippo import config
     from vihippo.corpus import load_corpus
     from vihippo.eval.runner import build_retrievers
@@ -132,6 +181,16 @@ def main(argv=None):
     if not meta_path.exists():
         meta_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
     corpus = load_corpus(args.corpus, reference_date=config.REFERENCE_DATE)
+    from vihippo.retrievers.dense import AzureEncoder
+
+    provider, deployment = config.embedding_settings()
+    if provider != "azure":
+        raise RuntimeError("budget preflight expects the configured Azure embedding provider")
+    encoder = AzureEncoder(deployment)
+    estimate = estimate_budget(args.group, questions, corpus.passages, encoder)
+    print("Trước khi gọi: " + json.dumps(estimate, ensure_ascii=False), flush=True)
+    if estimate["estimated_usd"] > 3 and not args.budget_approved:
+        raise RuntimeError("Ước tính vượt 3 USD; cần học viên phê duyệt lượt này trước khi gọi")
     if args.group != "baseline":
         # Never allow the standard factory to rebuild or re-extract an index during this run.
         from vihippo.engine import ViHippoRAG
@@ -141,9 +200,11 @@ def main(argv=None):
 
         ViHippoRAG.index_corpus = prohibit_index
     retrievers = build_retrievers(list(GROUPS[args.group]), corpus, yes=True)
+    if args.group != "baseline":
+        use_query_cache(retrievers, encoder)
     failures = run_questions(questions, retrievers, args.out)
     for method, values in latency_summary(args.out).items():
-        print(f"{method}: n={values['n']} median_ms={values['median_ms']:.3f}")
+        print(f"{method}: n={values['n']} median_ms={values['median_ms']:.3f} p90_ms={values['p90_ms']:.3f}")
     print(f"errors={len(failures)}")
     return int(bool(failures))
 

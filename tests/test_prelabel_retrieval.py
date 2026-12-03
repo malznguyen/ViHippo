@@ -4,6 +4,7 @@ import pytest
 
 from scripts.prelabel_retrieval import (
     draft_questions,
+    estimate_budget,
     latency_summary,
     prepare_output,
     require_finished_index,
@@ -62,6 +63,12 @@ def test_prelabel_records_errors_and_continues(tmp_path):
     assert latency_summary(tmp_path)["dense"]["n"] == 1
 
 
+def test_latency_percentiles_without_relevance_metrics(tmp_path):
+    rows = [{"method": "bm25", "elapsed_ms": value} for value in range(1, 11)]
+    (tmp_path / "ranks.jsonl").write_text("\n".join(json.dumps(row) for row in rows), encoding="utf-8")
+    assert latency_summary(tmp_path)["bm25"] == {"n": 10, "median_ms": 5.5, "p90_ms": 9.1}
+
+
 def test_index_must_finish_on_latest_attempt(tmp_path):
     log = tmp_path / "index-real-v2.log"
     log.write_text("Starting v2, workers=24\nProcess exit: 0\nStarting v2, workers=24\n", encoding="utf-8")
@@ -70,3 +77,17 @@ def test_index_must_finish_on_latest_attempt(tmp_path):
     with log.open("a", encoding="utf-8") as stream:
         stream.write("Process exit: 0\n")
     require_finished_index("v2", tmp_path)
+
+
+def test_budget_blocks_high_cost_groups_without_assuming_cache_hits():
+    class Cache:
+        batch_size = 16
+
+        def missing(self, texts):
+            return list(dict.fromkeys(texts))
+
+    questions = [{"question": f"câu {i}"} for i in range(272)]
+    baseline = estimate_budget("baseline", questions, {}, Cache())
+    orig = estimate_budget("orig", questions, {}, Cache())
+    assert baseline["llm_calls_upper_estimate"] == 0 and baseline["estimated_usd"] < 3
+    assert orig["llm_calls_upper_estimate"] == 544 and orig["estimated_usd"] > 3
