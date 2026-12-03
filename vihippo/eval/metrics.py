@@ -10,10 +10,11 @@ Quy ước:
 from __future__ import annotations
 
 import math
+import re
 from collections import Counter
 from collections.abc import Iterable, Sequence
 
-from ..text import normalize, syllables
+from ..text import normalize
 
 
 def recall_at_k(ranked: Sequence[str], gold: Iterable[str], k: int) -> float:
@@ -47,7 +48,12 @@ def gold_ranks(ranked: Sequence[str], gold: Iterable[str]) -> dict[str, int | No
 
 
 def _answer_text(text: str) -> str:
-    return " ".join(syllables(text))
+    return " ".join(_answer_tokens(text))
+
+
+def _answer_tokens(text: str) -> list[str]:
+    tokens = re.findall(r"\d+|[^\W\d_]+", normalize(text), flags=re.UNICODE)
+    return [str(int(token)) if token.isdecimal() else token for token in tokens]
 
 
 def exact_match(prediction: str, answers: Iterable[str]) -> float:
@@ -56,7 +62,7 @@ def exact_match(prediction: str, answers: Iterable[str]) -> float:
 
 
 def _f1(prediction: str, answer: str) -> float:
-    pred, gold = syllables(prediction), syllables(answer)
+    pred, gold = _answer_tokens(prediction), _answer_tokens(answer)
     if not pred or not gold:
         return float(pred == gold)
     common = sum((Counter(pred) & Counter(gold)).values())
@@ -71,6 +77,17 @@ def f1(prediction: str, answers: Iterable[str]) -> float:
     if not answers:
         raise ValueError("answers is empty")
     return max(_f1(prediction, a) for a in answers)
+
+
+def answer_scores(prediction: str, answers: Iterable[str], *, answer_all: bool = False) -> dict[str, float]:
+    answers = list(answers)
+    if not answers:
+        raise ValueError("answers is empty")
+    if not answer_all:
+        return {"em": exact_match(prediction, answers), "f1": f1(prediction, answers)}
+    pred = f" {_answer_text(prediction)} "
+    present = sum(bool(_answer_text(a)) and f" {_answer_text(a)} " in pred for a in answers)
+    return {"em": float(present == len(answers)), "f1": present / len(answers)}
 
 
 def retrieval_scores(ranked: Sequence[str], gold: Iterable[str]) -> dict[str, float]:

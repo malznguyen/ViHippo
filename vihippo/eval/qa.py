@@ -14,6 +14,10 @@ refused (boolean: true nếu không đủ căn cứ trả lời), explanation (t
 Chỉ trích dẫn đoạn thực sự hỗ trợ; nêu rõ nếu đoạn cho thấy nội dung đã sửa đổi hoặc hết hiệu lực.
 Không dùng kiến thức bên ngoài và không suy đoán. Nếu thiếu căn cứ, từ chối."""
 
+FAITH_SYSTEM = """Bạn kiểm tra mức độ trung thực của câu trả lời so với các đoạn trích dẫn.
+Không dùng kiến thức bên ngoài. Trả JSON: supported là full, partial hoặc none; reason giải thích ngắn.
+full: mọi thông tin trả lời được hỗ trợ; partial: chỉ một phần; none: không có thông tin nào được hỗ trợ."""
+
 
 def answer_prompt(question: str, passages: list[dict]) -> list[dict]:
     blocks = [f"[{i}] {p['citation']}\n{p['content']}" for i, p in enumerate(passages, 1)]
@@ -66,3 +70,25 @@ def generate_answer(question: str, passages: list[dict], llm: Callable, cache: P
     messages = answer_prompt(question, passages)
     result, hit, elapsed = cache.call(deployment, messages, llm, lambda value: validate_answer(value, len(passages)))
     return {**result, "cache_hit": hit, "generation_ms": elapsed}
+
+
+def validate_faithfulness(value: object) -> dict:
+    if not isinstance(value, dict):
+        raise TypeError("faithfulness response must be an object")
+    if value.get("supported") not in {"full", "partial", "none"} or not isinstance(value.get("reason"), str):
+        raise ValueError("invalid faithfulness response")
+    return {"supported": value["supported"], "reason": value["reason"]}
+
+
+def judge_faithfulness(question: str, answer: dict, passages: list[dict], llm: Callable,
+                       cache: PromptCache, deployment: str) -> dict | None:
+    if answer["refused"]:
+        return None
+    cited = [passages[i - 1] for i in answer["citations"]]
+    evidence = [{"citation": p["citation"], "content": p["content"]} for p in cited]
+    messages = [{"role": "system", "content": FAITH_SYSTEM},
+                {"role": "user", "content": json.dumps({"question": question, "answer": answer["answer"],
+                                                         "cited_passages": evidence}, ensure_ascii=False)}]
+    result, hit, elapsed = cache.call(deployment, messages, llm, validate_faithfulness)
+    return {**result, "score": {"full": 1.0, "partial": 0.5, "none": 0.0}[result["supported"]],
+            "cache_hit": hit, "judge_ms": elapsed}
