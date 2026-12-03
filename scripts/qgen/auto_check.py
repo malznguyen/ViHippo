@@ -21,6 +21,10 @@ def norm(value):
     return " ".join(value.split())
 
 
+def literal_norm(value):
+    return " ".join(unicodedata.normalize("NFC", value).casefold().split())
+
+
 def check(row, corpus, bm25):
     draft, seed = row["draft"], row["seed"]
     flags = []
@@ -64,6 +68,14 @@ def check(row, corpus, bm25):
             flags.append("answer_not_in_gold")
         if len(gold) != seed["hops"]:
             flags.append("gold_hops_mismatch")
+        if seed["qtype"] == "aggregate":
+            if draft.get("answer_all") is not True:
+                flags.append("aggregate_requires_all")
+            if any(not any(literal_norm(a) in literal_norm(corpus.passages[p].content)
+                           for p in gold if p in corpus.passages) for a in answers):
+                flags.append("aggregate_component_not_verbatim")
+        if seed["qtype"] == "comparison" and draft.get("answer_all") is True and len(answers) != 2:
+            flags.append("comparison_requires_two_components")
     if seed["qtype"] == "historical":
         as_of = str(draft.get("as_of") or "")
         if not as_of and "trước khi sửa đổi" not in norm(question):

@@ -68,7 +68,7 @@ def main():
             with lock:
                 db.execute("INSERT OR REPLACE INTO cache VALUES (?, ?)", (key, json.dumps(data, ensure_ascii=False)))
                 db.commit()
-        return {"seed_id": row["seed_id"], **data}
+        return {"seed_id": row["seed_id"], "cache_hit": bool(cached), **data}
 
     with ThreadPoolExecutor(max_workers=4) as executor, path.open("a", encoding="utf-8") as out:
         futures = [executor.submit(evaluate, row) for row in rows]
