@@ -154,6 +154,14 @@ Lỗi xảy ra ở bước triples (`no valid triples JSON`) trên một chunk n
 `outputs/hipporag-real/orig/corpus-v2/azure-text-embedding-3-large-dbb48b3aa923/openie_failures.json`
 và đối chiếu hash nội dung trong `data/corpus_flat`.
 
+`v2` hoàn tất ngày 04/12/2026, mã thoát 0: 7.244 đoạn đầu vào, 6.763 nút đoạn,
+28.298 nút thực thể, 66.064 bộ ba và 62.231 cạnh đồng nghĩa; **0 lỗi OpenIE** được ghi.
+OpenIE: **9.666.374 token vào, 4.992.031 token ra**, 12.526 cache miss và 200 cache hit;
+ước **39,618560 USD** theo giá quy định, chỉ tính usage OpenIE có phản hồi. Thời gian từ sau
+khởi tạo engine đến khi chỉ mục hoàn tất **40.219,2 giây** (11 giờ 10 phút 19,2 giây).
+Lượt chạy này không ghi tổng usage embedding, nên token embedding thực tế **chưa xác định**;
+không thay bằng số ước. Nguồn: `outputs/index-real-v2.log`, thống kê đồ thị, `Elapsed` và `Process exit: 0`.
+
 ~~`v2-fixed` đang OpenIE~~ → dừng lúc 21:42:13 ngày 03/12/2026 theo quyết định tiết kiệm chi phí;
 checkpoint báo đã xử lý 5.100/12.810 khối, state có 5.088 nội dung duy nhất (trùng nội dung), giữ nguyên
 checkpoint và không khởi chạy lại. Log hiển thị cộng dồn theo từng lượt NER/triples: **7.290.278 token vào,
