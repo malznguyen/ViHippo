@@ -1,6 +1,7 @@
 """Check generated drafts offline against corpus passages and reference paths."""
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import unicodedata
@@ -23,13 +24,16 @@ def norm(value):
 def check(row, corpus, bm25):
     draft, seed = row["draft"], row["seed"]
     flags = []
+    if row.get("generation_status") == "rejected":
+        flags.append("generation_rejected")
     question = draft.get("question", "")
     answers = draft.get("answers", [])
     gold = draft.get("gold_pids", [])
     if not isinstance(question, str) or not question.strip():
         flags.append("question_missing")
         question = ""
-    if not isinstance(answers, list) or not 1 <= len(answers) <= 3 or not all(isinstance(x, str) and x for x in answers):
+    max_answers = 4 if seed["qtype"] == "aggregate" and draft.get("answer_all") is True else 3
+    if not isinstance(answers, list) or not 1 <= len(answers) <= max_answers or not all(isinstance(x, str) and x for x in answers):
         flags.append("invalid_answers")
         answers = []
     if not isinstance(gold, list) or not all(isinstance(x, str) for x in gold):
@@ -75,9 +79,14 @@ def check(row, corpus, bm25):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--input", nargs="+", type=Path, default=[Path("data/qgen/generated.jsonl"),
+                                                                    Path("data/qgen/supplement_generated.jsonl")])
+    parser.add_argument("--output", type=Path, default=Path("data/qgen/auto_checked.jsonl"))
+    args = parser.parse_args()
     corpus = load_corpus(Path("data/corpus_flat"), reference_date="2026-12-03")
     bm25 = BM25Retriever({pid: p.content for pid, p in corpus.passages.items()})
-    rows = read_jsonl(Path("data/qgen/generated.jsonl")) + read_jsonl(Path("data/qgen/supplement_generated.jsonl"))
+    rows = [r for path in args.input for r in read_jsonl(path)]
     rows.sort(key=lambda r: r["seed_id"])
     results = [check(row, corpus, bm25) for row in rows]
     previous = []
@@ -89,7 +98,7 @@ def main():
             row["flags"].append("near_duplicate")
         elif not row["flags"]:
             previous.append((gold, q))
-    Path("data/qgen/auto_checked.jsonl").write_text(
+    args.output.write_text(
         "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in results), encoding="utf-8")
     print(f"checked={len(results)} accepted={sum(not r['flags'] for r in results)}")
 

@@ -1,6 +1,7 @@
 """Independently inspect automatically accepted drafts; never show generator reasoning."""
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
@@ -24,14 +25,18 @@ Không suy diễn ngoài dữ liệu. Đánh dấu không đạt khi chưa đủ
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--input", type=Path, default=Path("data/qgen/auto_checked.jsonl"))
+    parser.add_argument("--output", type=Path, default=Path("data/qgen/judge.jsonl"))
+    args = parser.parse_args()
     config.load_env()
     deployment = os.getenv("VIHIPPO_JUDGE_DEPLOYMENT") or os.environ["AZURE_OPENAI_DEPLOYMENT"]
     client = AzureOpenAI(azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
                          api_version=os.environ["AZURE_OPENAI_API_VERSION"],
                          api_key=os.environ["AZURE_OPENAI_API_KEY"], max_retries=5)
     corpus = load_corpus(Path("data/corpus_flat"), reference_date="2026-12-03")
-    rows = [r for r in read_jsonl(Path("data/qgen/auto_checked.jsonl")) if not r["flags"]]
-    path = Path("data/qgen/judge.jsonl")
+    rows = [r for r in read_jsonl(args.input) if not r["flags"]]
+    path = args.output
     done = {r["seed_id"] for r in read_jsonl(path)} if path.exists() else set()
     db = sqlite3.connect("outputs/qgen_cache.sqlite", check_same_thread=False)
     db.execute("CREATE TABLE IF NOT EXISTS cache (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
