@@ -86,7 +86,7 @@ def make_config() -> BaseConfig:
         cfg.azure_embedding_deployment = embedding
     else:
         cfg.embedding_model_name = f"Transformers/{embedding}"
-        cfg.embedding_provider = "transformers"
+        cfg.embedding_provider = None
     cfg.embedding_batch_size = 16
     cfg.retrieval_top_k = 20
     cfg.qa_top_k = C.TOP_K
@@ -222,10 +222,48 @@ class ViHippoRAG(HippoRAG):
         return reset_prob
 
     # ----------------------------------------------------------- lập chỉ mục
-    def index_corpus(self):
+    def index_corpus(self, yes=False):
         from hipporag.preprocessing import Chunk
         chunks = [Chunk(content=p.content, metadata={"pid": p.pid}) for p in self.corpus.passage_list()]
+        if self._azure_embedding:
+            self._confirm_azure_index(chunks, yes)
         self.index(chunks)
+
+    def _confirm_azure_index(self, chunks, yes):
+        from hipporag.utils.misc_utils import (
+            extract_entity_nodes,
+            flatten_facts,
+            reformat_openie_results,
+            text_processing,
+        )
+
+        from .retrievers.dense import validate_lengths
+
+        chunks = self._preprocess_docs(chunks)
+        texts = list(dict.fromkeys(chunk.content for chunk in chunks))
+        rows, missing = self.load_existing_openie(
+            [self.chunk_embedding_store.get_hash_id(text) for text in texts])
+        if missing:
+            raise RuntimeError(f"Thiếu OpenIE cho {len(missing)} đoạn; dừng để không gọi lại OpenIE")
+        if len(rows) != len(texts):
+            raise RuntimeError("OpenIE không khớp tập đoạn hiện tại; dừng để tránh dùng nhầm dữ liệu")
+        _, triples = reformat_openie_results(rows)
+        processed = [[text_processing(t) for t in row.triples] for row in triples.values()]
+        entities, _ = extract_entity_nodes(processed)
+        facts = [str(fact) for fact in flatten_facts(processed)]
+        groups = [("đoạn", texts, self.chunk_embedding_store),
+                  ("thực thể", entities, self.entity_embedding_store),
+                  ("bộ ba", facts, self.fact_embedding_store)]
+        pending = []
+        for label, values, store in groups:
+            stored = set(store.get_all_texts())
+            new = [value for value in dict.fromkeys(values) if value not in stored]
+            print(f"{self.profile}: {len(new)} {label} cần embedding")
+            pending.extend(new)
+        counts = validate_lengths(pending)
+        print(f"{self.profile}: ước tính {sum(counts)} token cho {len(pending)} chuỗi.")
+        if pending and not yes and input("Gọi Azure embedding? [y/N] ").strip().casefold() not in {"y", "yes"}:
+            raise RuntimeError("Đã huỷ embedding")
 
     # ------------------------------------------------- lớp văn bản trên đồ thị
     def prepare_retrieval_objects(self):

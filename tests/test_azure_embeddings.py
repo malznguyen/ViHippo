@@ -53,3 +53,23 @@ def test_hippo_configuration_selects_azure(monkeypatch):
     assert cfg.embedding_api_key_env == "AZURE_OPENAI_API_KEY"
     monkeypatch.setenv("VIHIPPO_EMBEDDING_PROVIDER", "local")
     assert engine.make_config().embedding_model_name == "Transformers/BAAI/bge-m3"
+
+
+def test_hippo_preflight_refuses_missing_openie(monkeypatch):
+    pytest.importorskip("hipporag")
+    from vihippo.engine import ViHippoRAG
+
+    engine = ViHippoRAG.__new__(ViHippoRAG)
+    engine.profile = "v2"
+    engine._preprocess_docs = lambda chunks: chunks
+    engine.chunk_embedding_store = SimpleNamespace(get_hash_id=lambda text: text)
+    engine.load_existing_openie = lambda ids: ([], {"missing"})
+    with pytest.raises(RuntimeError, match="không gọi lại OpenIE"):
+        engine._confirm_azure_index([SimpleNamespace(content="đoạn")], yes=True)
+
+
+def test_length_check_reports_overlong_count():
+    from vihippo.retrievers.dense import validate_lengths
+
+    with pytest.raises(ValueError, match="2 chuỗi"):
+        validate_lengths(["hello " * 8200, "hello " * 8200])

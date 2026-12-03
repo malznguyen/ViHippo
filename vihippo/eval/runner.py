@@ -47,9 +47,16 @@ def build_retrievers(names: list[str], corpus: Corpus, yes: bool = False,
 
     def dense():
         if "dense" not in cache:
-            from ..retrievers.dense import DenseRetriever
+            from ..retrievers.dense import AzureEncoder, DenseRetriever, default_encoder, validate_lengths
 
-            cache["dense"] = DenseRetriever(texts)
+            encoder = default_encoder()
+            if isinstance(encoder, AzureEncoder):
+                pending = encoder.missing(list(texts.values()))
+                counts = validate_lengths(pending)
+                print(f"dense: {len(pending)} đoạn cần embedding, ước tính {sum(counts)} token.")
+                if pending and not yes and input("Gọi Azure embedding? [y/N] ").strip().casefold() not in {"y", "yes"}:
+                    raise RuntimeError("Đã huỷ embedding")
+            cache["dense"] = DenseRetriever(texts, encode=encoder)
         return cache["dense"]
 
     def bm25():
@@ -77,6 +84,8 @@ def build_retrievers(names: list[str], corpus: Corpus, yes: bool = False,
             required = {"chunk-" + hashlib.md5(p.content.encode(), usedforsecurity=False).hexdigest()
                         for p in index_corpus.passages.values()}
             missing = len(required - known)
+            if missing and getattr(eng, "_azure_embedding", False):
+                raise RuntimeError(f"Hồ sơ {profile}: thiếu OpenIE cho {missing} đoạn; dừng, không gọi lại OpenIE")
             if missing:
                 print(f"Hồ sơ {profile}: {missing} đoạn cần gọi OpenIE.")
                 if not yes and input("Tiếp tục lập chỉ mục? [y/N] ").strip().casefold() not in {"y", "yes"}:
@@ -87,7 +96,7 @@ def build_retrievers(names: list[str], corpus: Corpus, yes: bool = False,
             started = time.perf_counter()
             reused = not missing and getattr(eng, "_graph_state_available", False)
             if not reused:
-                eng.index_corpus()
+                eng.index_corpus(yes=yes)
             elapsed = time.perf_counter() - started
             openie = getattr(eng, "openie", None)
             if openie is not None:
@@ -231,6 +240,14 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     methods = [m.strip() for m in args.methods.split(",") if m.strip()]
+    if any(m != "bm25" for m in methods) and C.embedding_settings()[0] == "azure":
+        from ..retrievers.dense import validate_lengths
+
+        counts = validate_lengths([q.question for q in questions])
+        print(f"Truy vấn: {len(questions)} câu, ít nhất {sum(counts)} token embedding; "
+              "các chuỗi thực thể truy vấn có thể phát sinh thêm.")
+        if not args.yes and input("Tiếp tục dùng Azure embedding? [y/N] ").strip().casefold() not in {"y", "yes"}:
+            raise RuntimeError("Đã huỷ embedding")
     index_stats = {}
     rows, summary = evaluate(questions, build_retrievers(methods, corpus, yes=args.yes,
                                                         index_stats=index_stats), depth=args.depth)
@@ -243,7 +260,7 @@ def main(argv: list[str] | None = None) -> int:
         "n_passages": len(corpus.passages),
         "methods": methods,
         "index_profiles": index_stats,
-        "embedding_model": C.EMBEDDING_MODEL,
+        "embedding_model": C.embedding_settings()[1] if any(m != "bm25" for m in methods) else None,
         "reference_date": C.REFERENCE_DATE,
     }
     write_run(out_dir, rows, summary, meta)

@@ -17,7 +17,7 @@ def test_profiles_require_openie_confirmation(tmp_path, monkeypatch, capsys):
             self.indexed = False
             created.append((profile, self))
 
-        def index_corpus(self):
+        def index_corpus(self, yes=False):
             self.indexed = True
 
     monkeypatch.setitem(sys.modules, "vihippo.engine", SimpleNamespace(ViHippoRAG=Engine))
