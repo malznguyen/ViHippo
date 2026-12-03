@@ -76,7 +76,9 @@ def make_config() -> BaseConfig:
     cfg.max_new_tokens = None
     cfg.openie_ner_max_tokens = 8192
     cfg.openie_triple_max_tokens = 12000
-    cfg.openie_max_workers = 8
+    cfg.openie_max_workers = int(os.getenv("VIHIPPO_OPENIE_WORKERS", "8"))
+    if cfg.openie_max_workers < 1:
+        raise ValueError("VIHIPPO_OPENIE_WORKERS must be a positive integer")
     if provider == "azure":
         cfg.embedding_model_name = f"text-embedding-{embedding}"
         cfg.embedding_provider = "openai"
