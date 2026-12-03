@@ -91,3 +91,18 @@ def test_inherits_unique_issuing_decision_in_same_group(tmp_path):
     c = load_corpus(tmp_path)
     doc = c.docs["Quy định|Tuyển sinh và đào tạo dự bị tiến sĩ"]
     assert (doc.so, doc.ngay_ban_hanh) == ("1858/QĐ-ĐHH", "2021-11-29")
+
+
+def test_external_partial_repeal_keeps_document_valid(tmp_path):
+    path = tmp_path / "decision.txt"
+    path.write_text("Số: 70/QĐ-ĐHH\nHuế, ngày 27 tháng 1 năm 2023\nQUYẾT ĐỊNH\n"
+                    "Về việc sửa đổi một số điều của Quy chế đào tạo ban hành kèm theo Quyết định số 1528/QĐ-ĐHH\n"
+                    "Điều 1. Thay đổi\n1. Bãi bỏ điểm d, khoản 8 Điều 10.\n", encoding="utf-8")
+    c = load_corpus(tmp_path, reference_date="2026-01-01")
+    target = c.docs["1528/QĐ-ĐHH#kem"]
+    edge = next(x for x in c.relations if x.kind == "bai_bo" and x.dst_doc == target.doc_id)
+    assert edge.dst_loc == "Điều 10 khoản 8" and target.status == "valid"
+    from datetime import date
+
+    from vihippo.status import document_status_at
+    assert document_status_at(c, target.doc_id, date(2026, 1, 1)) == "valid"

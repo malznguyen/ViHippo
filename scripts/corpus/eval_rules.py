@@ -27,6 +27,15 @@ def location(value):
     return (int(article[1]) if article else None, int(clause[1]) if clause else None)
 
 
+def locations(value):
+    article, clause = location(value)
+    if not value or clause is None:
+        return [(article, clause)]
+    match = re.search(r"khoản\s+\d+(?:\s*(?:,|và)\s*(?:khoản\s+)?\d+)*", value, re.IGNORECASE)
+    clauses = [int(n) for n in re.findall(r"\d+", match.group(0))] if match else [clause]
+    return [(article, number) for number in clauses]
+
+
 def evaluate(manifest, graph, corpus):
     by_file = {d.file: d for d in corpus.docs.values() if d.file}
     keys = {}
@@ -50,8 +59,9 @@ def evaluate(manifest, graph, corpus):
             continue
         kind = "ban_hanh" if edge["kind"] == "ban_hanh_kem_theo" else edge["kind"]
         if kind in KINDS:
-            gold.append((edge["src_doc_key"], kind, target, location(edge.get("src_loc")),
-                         location(edge.get("dst_loc"))))
+            for src_loc in locations(edge.get("src_loc")):
+                for dst_loc in locations(edge.get("dst_loc")):
+                    gold.append((edge["src_doc_key"], kind, target, src_loc, dst_loc))
     predictions = []
     for edge in corpus.relations:
         src = reverse.get(edge.src_doc)
@@ -62,7 +72,8 @@ def evaluate(manifest, graph, corpus):
             target = (docs[target].so or target) + ("#kem" if target.endswith("#kem") else "")
         sp = corpus.passages.get(edge.src_pid)
         dp = corpus.passages.get(edge.dst_pid)
-        dst_loc = (dp.dieu, dp.khoan) if dp else (location(edge.evidence) if docs[edge.dst_doc].external and
+        dst_loc = (dp.dieu, dp.khoan) if dp else (location(getattr(edge, "dst_loc", None) or edge.evidence)
+                                                   if docs[edge.dst_doc].external and
                                                    edge.kind in {"sua_doi", "bo_sung", "bai_bo"} else (None, None))
         predictions.append((src, edge.kind, target, (sp.dieu, sp.khoan) if sp else (None, None), dst_loc))
     gold, predictions = list(set(gold)), list(set(predictions))

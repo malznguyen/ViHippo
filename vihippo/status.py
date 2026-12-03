@@ -25,7 +25,7 @@ def statuses_at(corpus, as_of: date):
         if relation.kind in ("thay_the", "bai_bo"):
             if relation.dst_pid and relation.dst_pid in passage_status:
                 passage_status[relation.dst_pid] = "repealed"
-            elif relation.dst_pid is None:
+            elif relation.dst_pid is None and not getattr(relation, "dst_loc", None):
                 doc_status[relation.dst_doc] = "expired"
     by_so = {doc.so: doc.doc_id for doc in docs.values() if doc.so and not doc.so_inherited}
     for doc_id, doc in docs.items():

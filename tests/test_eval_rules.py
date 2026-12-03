@@ -1,6 +1,13 @@
 from vihippo.corpus import load_corpus
 
 
+def test_locations_expand_multiple_clauses():
+    from scripts.corpus.eval_rules import locations
+
+    assert locations("Điều 14 khoản 2, 3") == [(14, 2), (14, 3)]
+    assert locations("khoản 2 và khoản 3 Điều 14") == [(14, 2), (14, 3)]
+
+
 def test_evaluation_requires_matching_article_and_clause(tmp_path):
     from scripts.corpus.eval_rules import evaluate
 

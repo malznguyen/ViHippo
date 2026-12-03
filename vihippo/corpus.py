@@ -111,6 +111,7 @@ class Relation:
     src_pid: str | None = None
     dst_pid: str | None = None
     evidence: str = ""
+    dst_loc: str | None = None
 
     @property
     def weight(self) -> float:
@@ -386,7 +387,6 @@ def load_corpus(corpus_dir: Path, core_files: set | None = None, reference_date:
         if d.kem_theo:
             by_kem_list.setdefault(d.kem_theo, []).append(d.doc_id)
     by_so = {so: ids[0] for so, ids in by_so_list.items() if len(ids) == 1}
-    by_kem_theo = {so: ids[0] for so, ids in by_kem_list.items() if len(ids) == 1}
     relations: list[Relation] = []
 
     def resolve_so(so: str, context: str = "") -> str | None:
@@ -407,6 +407,16 @@ def load_corpus(corpus_dir: Path, core_files: set | None = None, reference_date:
         by_so[so] = so
         by_so_list[so] = [so]
         return so
+
+    def resolve_attached(so: str, source: Document) -> str | None:
+        candidates = by_kem_list.get(so, [])
+        if candidates:
+            return candidates[0] if len(candidates) == 1 else None
+        key = so + "#kem"
+        if key not in docs:
+            docs[key] = Document(doc_id=key, file=None, loai="QUY CHẾ", so=so, trich_yeu="",
+                                 ngay_ban_hanh=None, hieu_luc=None, external=True, is_core=source.is_core)
+        return key
 
     # Quy chế hiệu lực theo quyết định ban hành nó
     for d in docs.values():
@@ -457,14 +467,7 @@ def load_corpus(corpus_dir: Path, core_files: set | None = None, reference_date:
         amend_target = None
         if m := RE_SUA_DOI_TARGET.search(d.trich_yeu):
             number = m.group(1)
-            amend_target = by_kem_theo.get(number)
-            if not amend_target and number not in by_kem_list:
-                external_id = number + "#kem"
-                if external_id not in docs:
-                    docs[external_id] = Document(doc_id=external_id, file=None, loai="QUY CHẾ", so=number,
-                                                 trich_yeu="", ngay_ban_hanh=None, hieu_luc=None,
-                                                 external=True, is_core=d.is_core)
-                amend_target = external_id
+            amend_target = resolve_attached(number, d)
         for pid in d.passages:
             p = passages[pid]
             if amend_target and (amendment := re.match(
@@ -477,9 +480,10 @@ def load_corpus(corpus_dir: Path, core_files: set | None = None, reference_date:
                     if clause and (dst := find_passage(amend_target, int(amendment[4]), int(clause))):
                         relations.append(Relation(kind, d.doc_id, amend_target, src_pid=pid, dst_pid=dst,
                                                   evidence=amendment.group(0)))
-                    elif clause and docs[amend_target].external and kind == "sua_doi":
+                    elif clause and docs[amend_target].external:
                         relations.append(Relation(kind, d.doc_id, amend_target, src_pid=pid,
-                                                  evidence=amendment.group(0)))
+                                                  evidence=amendment.group(0),
+                                                  dst_loc=f"Điều {amendment[4]} khoản {clause}"))
             for m in RE_SUA_DOI.finditer(p.text):
                 if amend_target is None:
                     continue
@@ -536,8 +540,8 @@ def load_corpus(corpus_dir: Path, core_files: set | None = None, reference_date:
                         continue
                     groups = match.groupdict()
                     so = groups["so"]
-                    target = (by_kem_theo.get(so) if groups.get("attached") else None) or resolve_or_external(
-                        so, passage_text[match.end():], doc)
+                    target = (resolve_attached(so, doc) if groups.get("attached") else
+                              resolve_or_external(so, passage_text[match.end():], doc))
                     if not target or target == doc.doc_id:
                         continue
                     dieu = groups.get("dieu") or groups.get("dieu_only")
@@ -545,10 +549,11 @@ def load_corpus(corpus_dir: Path, core_files: set | None = None, reference_date:
                     targets = [p for p in docs[target].passages if passages[p].dieu == int(dieu) and
                                (not khoan or passages[p].khoan == int(khoan))] if dieu else []
                     # Một điều/khoản không tìm thấy không được làm hết hiệu lực toàn văn bản.
-                    if dieu and not targets and kind != "bo_sung":
+                    if dieu and not targets and kind != "bo_sung" and not docs[target].external:
                         continue
                     for dest in targets or [None]:
-                        relations.append(Relation(kind, doc.doc_id, target, pid, dest, match.group(0)))
+                        loc = f"Điều {dieu}" + (f" khoản {khoan}" if khoan else "") if dieu else None
+                        relations.append(Relation(kind, doc.doc_id, target, pid, dest, match.group(0), loc))
                     if (groups.get("attached") and kind == "thay_the" and resolve_so(so)
                             and target != resolve_so(so)):
                         relations.append(Relation(kind, doc.doc_id, resolve_so(so), pid, None, match.group(0)))
@@ -566,7 +571,7 @@ def load_corpus(corpus_dir: Path, core_files: set | None = None, reference_date:
             if relation.dst_pid:
                 target = passages[relation.dst_pid]
                 target.status, target.status_note = "repealed", f"{relation.kind}: {source.short}"
-            else:
+            elif not relation.dst_loc:
                 target_doc = docs[relation.dst_doc]
                 target_doc.status, target_doc.status_note = "expired", f"{relation.kind}: {source.short}"
     # Quy chế kèm theo không còn hiệu lực khi quyết định ban hành hết hiệu lực.
@@ -598,7 +603,7 @@ def load_corpus(corpus_dir: Path, core_files: set | None = None, reference_date:
     # bỏ trùng
     seen, uniq = set(), []
     for r in relations:
-        key = (r.kind, r.src_doc, r.dst_doc, r.src_pid, r.dst_pid)
+        key = (r.kind, r.src_doc, r.dst_doc, r.src_pid, r.dst_pid, r.dst_loc if r.dst_pid is None else None)
         if key not in seen:
             seen.add(key)
             uniq.append(r)
