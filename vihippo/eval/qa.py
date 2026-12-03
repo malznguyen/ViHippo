@@ -1,12 +1,22 @@
 """Answer saved retrieval results and evaluate QA without running retrieval again."""
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
+import os
 import sqlite3
+import statistics
 import time
 from collections.abc import Callable
 from pathlib import Path
+
+from .. import config
+from ..corpus import load_corpus
+from .dataset import load_questions
+from .metrics import answer_scores
+
+METHODS = ("bm25", "dense", "hybrid", "hybrid+validity", "hipporag1", "hipporag2", "vihippo")
 
 QA_SYSTEM = """Bạn là trợ lý tra cứu văn bản hành chính. CHỈ dựa trên các đoạn được cung cấp.
 Trả JSON gồm answer (ngắn, ưu tiên trích nguyên văn), citations (danh sách số thứ tự đoạn),
@@ -92,3 +102,157 @@ def judge_faithfulness(question: str, answer: dict, passages: list[dict], llm: C
     result, hit, elapsed = cache.call(deployment, messages, llm, validate_faithfulness)
     return {**result, "score": {"full": 1.0, "partial": 0.5, "none": 0.0}[result["supported"]],
             "cache_hit": hit, "judge_ms": elapsed}
+
+
+def evaluate_rows(questions, ranks, corpus, llm, cache, deployment):
+    """Score saved rankings; failure rows are explicit and excluded from metric denominators."""
+    questions = {q.id: q for q in questions}
+    rows = []
+    for rank in ranks:
+        q = questions[rank["id"]]
+        passages = []
+        for pid in rank["top"][:5]:
+            if pid not in corpus.passages:
+                raise ValueError(f"unknown retrieved pid {pid}")
+            p = corpus.passages[pid]
+            passages.append({"pid": pid, "citation": p.citation, "content": p.content})
+        row = {"method": rank["method"], "id": q.id, "source": q.source, "qtype": q.qtype,
+               "retrieval_ms": rank.get("elapsed_ms"), "top": [p["pid"] for p in passages]}
+        try:
+            answer = generate_answer(q.question, passages, llm, cache, deployment)
+            faith = judge_faithfulness(q.question, answer, passages, llm, cache, deployment)
+            citations = [passages[i - 1]["pid"] for i in answer["citations"]]
+            unanswerable = q.qtype == "unanswerable"
+            scores = None if unanswerable else answer_scores(answer["answer"], q.answers,
+                                                              answer_all=q.extra.get("answer_all") is True)
+            row.update(answer=answer, faithfulness=faith, cited_pids=citations, scores=scores,
+                       correct_refusal=float(answer["refused"]) if unanswerable else None,
+                       false_refusal=float(answer["refused"]) if not unanswerable else None,
+                       citation_precision=(sum(pid in q.gold_pids for pid in citations) / len(citations)
+                                           if citations else None))
+        except (ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
+            row["error"] = f"{type(exc).__name__}: {exc}"
+        rows.append(row)
+    return rows
+
+
+def _average(values):
+    values = [v for v in values if v is not None]
+    return sum(values) / len(values) if values else None
+
+
+def _latency(values):
+    values = sorted(v for v in values if v is not None)
+    if not values:
+        return {"n": 0, "median_ms": None, "p90_ms": None}
+    position = (len(values) - 1) * 0.9
+    lo = int(position)
+    hi = min(lo + 1, len(values) - 1)
+    return {"n": len(values), "median_ms": statistics.median(values),
+            "p90_ms": values[lo] + (values[hi] - values[lo]) * (position - lo)}
+
+
+def summarize_qa(rows):
+    summary = {}
+    for method in dict.fromkeys(r["method"] for r in rows):
+        mine = [r for r in rows if r["method"] == method]
+        groups = {"all": mine}
+        for field in ("source", "qtype"):
+            for value in dict.fromkeys(r[field] for r in mine if r.get(field) is not None):
+                groups[f"{field}: {value}"] = [r for r in mine if r.get(field) == value]
+        summary[method] = {}
+        for group, subset in groups.items():
+            ok = [r for r in subset if "error" not in r]
+            scores = [r["scores"] for r in ok if r["scores"] is not None]
+            fresh = [r["answer"]["generation_ms"] for r in ok if not r["answer"]["cache_hit"]]
+            summary[method][group] = {
+                "n": len(subset), "n_scored": len(ok), "n_errors": len(subset) - len(ok),
+                "em": _average([s["em"] for s in scores]), "f1": _average([s["f1"] for s in scores]),
+                "faithfulness": _average([r["faithfulness"]["score"] for r in ok if r["faithfulness"]]),
+                "correct_refusal": _average([r["correct_refusal"] for r in ok]),
+                "false_refusal": _average([r["false_refusal"] for r in ok]),
+                "citation_precision": _average([r["citation_precision"] for r in ok]),
+                "retrieval_latency": _latency([r["retrieval_ms"] for r in ok]),
+                "generation_latency": _latency(fresh), "generation_cache_hits": len(ok) - len(fresh),
+            }
+    return summary
+
+
+def markdown(summary):
+    lines = [("| Phương pháp | Nhóm | n | EM | F1 | Trung thực | Từ chối đúng | Từ chối sai | Trích dẫn | "
+              "Truy xuất median / p90 (ms) | Sinh median / p90 (ms) |"),
+             "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    def fmt(value):
+        return "—" if value is None else f"{value:.3f}"
+    for method, groups in summary.items():
+        for group, value in groups.items():
+            fields = [fmt(value[k]) for k in ("em", "f1", "faithfulness", "correct_refusal", "false_refusal",
+                                             "citation_precision")]
+            times = [f"{fmt(value[k]['median_ms'])} / {fmt(value[k]['p90_ms'])}"
+                     for k in ("retrieval_latency", "generation_latency")]
+            lines.append(f"| {method} | {group} | {value['n_scored']}/{value['n']} | "
+                         + " | ".join(fields + times) + " |")
+    return "\n".join(lines) + "\n"
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run", type=Path, required=True)
+    parser.add_argument("--methods", required=True)
+    parser.add_argument("--split", choices=("dev", "test"), required=True)
+    parser.add_argument("--questions", type=Path)
+    parser.add_argument("--corpus", type=Path)
+    parser.add_argument("--yes", action="store_true")
+    args = parser.parse_args(argv)
+    methods = [m.strip() for m in args.methods.split(",") if m.strip()]
+    if not methods or len(set(methods)) != len(methods) or any(m not in METHODS for m in methods):
+        parser.error("methods must be distinct QA methods: " + ", ".join(METHODS))
+    meta = json.loads((args.run / "summary.json").read_text(encoding="utf-8"))["meta"]
+    if meta.get("split") not in (args.split, "all"):
+        raise ValueError("retrieval run split differs from requested split")
+    question_path = args.questions or Path(meta["questions"])
+    questions = [q for q in load_questions(question_path) if q.split == args.split]
+    if not questions:
+        raise ValueError("no questions in requested split")
+    by_id = {q.id for q in questions}
+    ranks = [json.loads(line) for line in (args.run / "ranks.jsonl").read_text(encoding="utf-8").splitlines()
+             if line.strip()]
+    ranks = [r for r in ranks if r["method"] in methods and r["id"] in by_id]
+    expected = {(m, q.id) for m in methods for q in questions}
+    actual = [(r["method"], r["id"]) for r in ranks]
+    if len(actual) != len(set(actual)) or set(actual) != expected:
+        raise ValueError("rankings are incomplete or contain duplicate method/question pairs")
+    corpus = load_corpus(args.corpus or Path(meta["corpus"]), reference_date=meta.get("reference_date"))
+    config.load_env()
+    deployment = os.getenv("VIHIPPO_QA_DEPLOYMENT") or os.environ["AZURE_OPENAI_DEPLOYMENT"]
+    estimate = sum((len(q.question) + sum(len(corpus.passages[p].content) for p in r["top"][:5])) // 3 + 600
+                   for r in ranks for q in questions if q.id == r["id"])
+    print(f"Tối đa {2 * len(ranks)} lượt LLM (sinh + judge), ước tính {estimate * 2} token đầu vào; "
+          "cache và từ chối có thể giảm số lượt.", flush=True)
+    if not args.yes and input("Gọi LLM Azure? [y/N] ").strip().casefold() not in {"y", "yes"}:
+        return 1
+    from openai import AzureOpenAI
+
+    client = AzureOpenAI(azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
+                         api_version=os.environ["AZURE_OPENAI_API_VERSION"], api_key=os.environ["AZURE_OPENAI_API_KEY"])
+    def call(model, messages):
+        response = client.chat.completions.create(model=model, messages=messages, response_format={"type": "json_object"})
+        return response.choices[0].message.content
+    cache = PromptCache(args.run / "qa_cache.sqlite")
+    try:
+        rows = evaluate_rows(questions, ranks, corpus, call, cache, deployment)
+    finally:
+        cache.close()
+    (args.run / "qa.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    summary = summarize_qa(rows)
+    prompt_hash = hashlib.sha256((QA_SYSTEM + "\n" + FAITH_SYSTEM).encode()).hexdigest()
+    data = {"meta": {"deployment": deployment, "split": args.split, "prompt_hash": prompt_hash,
+                     "questions": str(question_path), "generation_latency_excludes_cache_hits": True},
+            "summary": summary}
+    (args.run / "qa_summary.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    (args.run / "qa_summary.md").write_text(markdown(summary), encoding="utf-8")
+    return int(any("error" in row for row in rows))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

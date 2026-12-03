@@ -1,9 +1,11 @@
 import json
+from types import SimpleNamespace
 
 import pytest
 
+from vihippo.eval.dataset import parse_question
 from vihippo.eval.metrics import answer_scores
-from vihippo.eval.qa import PromptCache, answer_prompt, generate_answer, judge_faithfulness
+from vihippo.eval.qa import PromptCache, answer_prompt, evaluate_rows, generate_answer, judge_faithfulness, summarize_qa
 
 
 def test_generation_uses_top_five_and_cache(tmp_path):
@@ -50,3 +52,37 @@ def test_invalid_response_is_not_cached(tmp_path):
         generate_answer("?", [], lambda *_: '{"answer":"a","citations":[1],"refused":false,"explanation":""}',
                         cache, "fake")
     cache.close()
+
+
+def test_runner_fake_llm_refusals_aggregate_and_bad_json(tmp_path):
+    def q(id, qtype, answers, **extra):
+        return parse_question({"id": id, "source": "graph", "question": id, "qtype": qtype,
+                               "answers": answers, "gold_pids": [] if qtype == "unanswerable" else ["p"], **extra})
+
+    questions = [q("list", "aggregate", ["A", "B"], answer_all=True),
+                 q("compute", "single", ["3"], computed=True), q("missing", "unanswerable", []),
+                 q("bad", "single", ["3"])]
+    corpus = SimpleNamespace(passages={"p": SimpleNamespace(citation="Điều 1", content="A B 03")})
+    ranks = [{"method": "bm25", "id": q.id, "top": ["p"], "elapsed_ms": 3} for q in questions]
+
+    def fake(_deployment, messages):
+        if "mức độ trung thực" in messages[0]["content"]:
+            return {"supported": "full", "reason": "ok"}
+        text = messages[1]["content"]
+        if text.endswith("bad"):
+            return "{bad"
+        if text.endswith("missing"):
+            return {"answer": "Không đủ căn cứ", "refused": True, "citations": [], "explanation": ""}
+        return {"answer": "A B" if text.endswith("list") else "03", "refused": False,
+                "citations": [1], "explanation": ""}
+
+    cache = PromptCache(tmp_path / "qa.sqlite")
+    rows = evaluate_rows(questions, ranks, corpus, fake, cache, "fake")
+    cache.close()
+    assert rows[0]["scores"] == {"em": 1, "f1": 1}
+    assert rows[1]["scores"] == {"em": 1, "f1": 1}
+    assert rows[2]["scores"] is None and rows[2]["correct_refusal"] == 1
+    assert "error" in rows[3]
+    total = summarize_qa(rows)["bm25"]["all"]
+    assert total["n_errors"] == 1 and total["em"] == 1 and total["correct_refusal"] == 1
+    assert total["faithfulness"] == 1 and total["citation_precision"] == 1
