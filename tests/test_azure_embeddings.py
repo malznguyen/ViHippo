@@ -44,7 +44,7 @@ def test_azure_cache_batches_and_normalizes(tmp_path):
     np.testing.assert_allclose(result, [[0.6, 0.8]] * 4)
     encoder(["c", "a"])
     assert len(calls) == 2
-    assert encoder.embedded == 3 and encoder.tokens == 14
+    assert encoder.embedded == 3 and encoder.tokens == 14 and encoder.requests == 2
 
 
 def test_hippo_configuration_selects_azure(monkeypatch):

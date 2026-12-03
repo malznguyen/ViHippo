@@ -97,6 +97,19 @@ def test_budget_blocks_high_cost_groups_without_assuming_cache_hits():
     assert orig["llm_calls_upper_estimate"] == 544 and orig["estimated_usd"] > 3
 
 
+def test_baseline_budget_counts_sequential_query_embedding_requests():
+    class Cache:
+        batch_size = 16
+
+        def missing(self, texts):
+            return list(dict.fromkeys(texts))
+
+    passages = {str(i): SimpleNamespace(content=f"passage {i}") for i in range(32)}
+    questions = [{"question": "question one"}, {"question": "question two"}]
+    estimate = estimate_budget("baseline", questions, passages, Cache())
+    assert estimate["embedding_calls_estimate"] == 4  # two batches of passages and two separate queries
+
+
 def test_fixed_filter_uses_v2_cache_and_usage_preserves_reasoning(tmp_path):
     source = tmp_path / "v2" / "idempotent-v1" / "corpus-v2" / "llm_cache" / "cache.sqlite"
     source.parent.mkdir(parents=True)

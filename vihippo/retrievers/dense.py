@@ -63,6 +63,7 @@ class AzureEncoder:
         self.embedded = 0
         self.tokens = 0
         self.usage_unknown = 0
+        self.requests = 0
 
     def _path(self, text: str) -> Path:
         return self.cache_dir / (hashlib.sha256(text.encode("utf-8")).hexdigest() + ".npy")
@@ -80,6 +81,7 @@ class AzureEncoder:
         for i in range(0, len(missing), self.batch_size):
             batch = missing[i:i + self.batch_size]
             response = self.client.embeddings.create(model=self.deployment, input=batch, encoding_format="float")
+            self.requests += 1
             items = sorted(response.data, key=lambda item: item.index)
             if [item.index for item in items] != list(range(len(batch))):
                 raise ValueError("Azure embedding response có thứ tự hoặc số lượng không hợp lệ")

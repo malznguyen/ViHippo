@@ -122,12 +122,22 @@ def estimate_budget(group, questions, passages, encoder):
     """Plan the whole group, accounting for known embedding cache entries, not unseen LLM hits."""
     from vihippo.retrievers.dense import token_counts
 
-    texts = [q["question"] for q in questions]
+    query_texts = [q["question"] for q in questions]
+    if group in {"v2", "v2-fixed"}:
+        from vihippo import config
+        from vihippo.normalize import normalize
+
+        if config.NORMALIZE_QUERY:
+            query_texts = [normalize(text) for text in query_texts]
+    missing_documents = []
     if group == "baseline":
-        texts += [p.content for p in passages.values()]
-    pending = encoder.missing(texts)
+        missing_documents = encoder.missing([p.content for p in passages.values()])
+    documents = set(missing_documents)
+    missing_queries = [text for text in encoder.missing(query_texts) if text not in documents]
+    pending = missing_documents + missing_queries
     emb_tokens = sum(token_counts(pending))
-    emb_calls = (len(pending) + encoder.batch_size - 1) // encoder.batch_size
+    # Corpus strings are batched at initialization; query embeddings are requested one query at a time.
+    emb_calls = (len(missing_documents) + encoder.batch_size - 1) // encoder.batch_size + len(missing_queries)
     # Retrieval may perform one LLM rerank per query; HippoRAG1 also performs query NER.
     llm_calls = len(questions) * (2 if group == "orig" else 1 if group in {"v2", "v2-fixed"} else 0)
     llm_in, llm_out = llm_calls * 4000, llm_calls * 4096
@@ -342,6 +352,8 @@ def main(argv=None):
           "llm_input_tokens_estimate": llm_input, "llm_output_tokens_estimate": llm_output,
           "embedding_calls_estimate": estimate["embedding_calls_estimate"],
           "embedding_input_tokens_estimate": estimate["embedding_input_tokens_estimate"],
+          "ner_embedding_allowance": ("272 requests and 27200 tokens; actual entities may vary"
+                                       if args.group == "orig" else "not applicable"),
           "measured_plan_usd": plan["group_usd"][args.group], "total_usd": plan["total_usd"],
           "samples": plan["samples"]}, ensure_ascii=False), flush=True)
     if args.group == "baseline" and estimate["estimated_usd"] > plan["group_usd"]["baseline"] + 1e-9:
@@ -374,6 +386,7 @@ def main(argv=None):
     with (args.out / "embedding_usage.jsonl").open("a", encoding="utf-8") as stream:
         stream.write(json.dumps({"group": args.group, "input_tokens": actual_encoder.tokens,
                                  "strings": actual_encoder.embedded,
+                                 "successful_requests": actual_encoder.requests,
                                  "usage_unknown_requests": actual_encoder.usage_unknown}, ensure_ascii=False) + "\n")
     for method, values in latency_summary(args.out).items():
         print(f"{method}: n={values['n']} median_ms={values['median_ms']:.3f} p90_ms={values['p90_ms']:.3f}")

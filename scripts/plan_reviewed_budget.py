@@ -49,10 +49,10 @@ def main():
                "v2_filter": args.run / "pilot_v2_usage.jsonl"}
     reviewed_ranks = read_jsonl(args.run / "ranks.jsonl")
     old_ranks = read_jsonl(args.old_orig.parent / "ranks.jsonl")
-    if (sum(row["method"] == "hipporag2" for row in old_ranks) != 20
+    if (len(reviewed_ranks) != 40 or sum(row["method"] == "hipporag2" for row in old_ranks) != 20
             or any(sum(row["method"] == method for row in reviewed_ranks) != 20
                    for method in ("hipporag1", "vihippo"))):
-        raise ValueError("each pilot must finish all 20 retrievals before budget projection")
+        raise ValueError("budget projection requires only the two completed 20-question reviewed pilots")
     samples = {name: observed(path) for name, path in sources.items()}
     from vihippo import config
     from vihippo.corpus import load_corpus
