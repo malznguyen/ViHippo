@@ -12,9 +12,23 @@ RUNS_DIR = ROOT / "outputs" / "runs"  # kết quả đánh giá
 # Ngày tham chiếu khi xét hiệu lực. Cố định để kết quả chạy lại được.
 REFERENCE_DATE = os.getenv("VIHIPPO_REFERENCE_DATE", "2026-11-13")
 
-# bge-m3 là mặc định của bản demo. Trên kho thật của GMRAG, AITeamVN/Vietnamese_Embedding
-# đạt recall@10 0.970 (embed-ab, 322 đoạn, 67 câu): nên thử làm biến thể.
-EMBEDDING_MODEL = os.getenv("VIHIPPO_EMBEDDING", "BAAI/bge-m3")
+# Deployment được kiểm tra khi thực sự cần embedding; BM25 không cần Azure.
+EMBEDDING_PROVIDER = os.getenv("VIHIPPO_EMBEDDING_PROVIDER", "azure")
+EMBEDDING_MODEL = (os.getenv("AZURE_OPENAI_EMBEDDING_DEPLOYMENT", "") if EMBEDDING_PROVIDER == "azure"
+                   else os.getenv("VIHIPPO_EMBEDDING", "BAAI/bge-m3"))
+
+
+def embedding_settings():
+    provider = os.getenv("VIHIPPO_EMBEDDING_PROVIDER", "azure").strip().lower()
+    if provider not in {"azure", "local"}:
+        raise ValueError(f"VIHIPPO_EMBEDDING_PROVIDER không hợp lệ: {provider!r}")
+    if provider == "local":
+        return provider, os.getenv("VIHIPPO_EMBEDDING", "BAAI/bge-m3")
+    deployment = os.getenv("AZURE_OPENAI_EMBEDDING_DEPLOYMENT", "").strip()
+    if not deployment:
+        raise ValueError("Thiếu AZURE_OPENAI_EMBEDDING_DEPLOYMENT; hãy cấu hình deployment embedding Azure")
+    return provider, deployment
+
 
 # Ablation (a): số âm tiết mỗi khối; 0 dùng trung vị kho, chồng lấn mặc định 10%.
 FIXED_CHUNK_SYLLABLES = int(os.getenv("VIHIPPO_FIXED_CHUNK_SYLLABLES", "0"))
