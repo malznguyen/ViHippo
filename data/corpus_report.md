@@ -1,6 +1,6 @@
 # Báo cáo thu thập kho văn bản hành chính thật
 
-Ngày tham chiếu: 2026-12-03. Tổng: **250 văn bản đạt**, 12 nhóm, 746 lượt xử lý bị từ chối.
+Ngày tham chiếu: 2026-12-02. Tổng: **250 văn bản đạt**, 12 nhóm, 746 lượt xử lý bị từ chối.
 
 ## So sánh theo định dạng
 
@@ -11,8 +11,8 @@ Ngày tham chiếu: 2026-12-03. Tổng: **250 văn bản đạt**, 12 nhóm, 746
 | Nhóm | 12 | 12 |
 | Nhóm có quan hệ thay đổi hiệu lực | 4 | 4 |
 | Nhóm có chuỗi ≥ 3 văn bản | 6 | 6 |
-| Văn bản chịu ảnh hưởng hiệu lực | 6 | 6 |
-| Khoản chịu ảnh hưởng hiệu lực | 14 | 14 |
+| Văn bản chịu ảnh hưởng hiệu lực | 12 | 12 |
+| Khoản chịu ảnh hưởng hiệu lực | 32 | 32 |
 | Văn bản nhiễu | 95/247 (38.5%) | 98/250 (39.2%) |
 | Loại văn bản | Thông báo: 115 (46.6%); Quyết định: 61 (24.7%); Quy định: 45 (18.2%); Quy chế: 23 (9.3%); Hướng dẫn: 3 (1.2%); Kế hoạch: 0 (0.0%); Công văn: 0 (0.0%) | Thông báo: 115 (46.0%); Quyết định: 61 (24.4%); Quy định: 48 (19.2%); Quy chế: 23 (9.2%); Hướng dẫn: 3 (1.2%); Kế hoạch: 0 (0.0%); Công văn: 0 (0.0%) |
 | Cơ quan | Trường Đại học Văn Hiến: 119 (48.2%); Đại học Huế: 69 (27.9%); Đại học Sư phạm Hà Nội 2: 12 (4.9%); Đại học Quốc gia Hà Nội: 11 (4.5%); Đại học Công nghiệp TP.HCM: 10 (4.0%); Trường Đại học Nha Trang: 7 (2.8%); Đại học Văn Hiến: 6 (2.4%); Trường Đại học Cần Thơ: 5 (2.0%); Thủ tướng Chính phủ: 2 (0.8%); Trường Đại học Khoa học, Đại học Huế: 1 (0.4%); Đại học Bách khoa Hà Nội: 1 (0.4%); Trường Đại học Sư phạm, Đại học Đà Nẵng: 1 (0.4%); Trường Đại học Nông Lâm, Đại học Huế: 1 (0.4%); Trường Đại học Kinh tế, Đại học Huế: 1 (0.4%); Trường Đại học Y - Dược, Đại học Huế: 1 (0.4%) | Trường Đại học Văn Hiến: 119 (47.6%); Đại học Huế: 69 (27.6%); Đại học Sư phạm Hà Nội 2: 13 (5.2%); Đại học Quốc gia Hà Nội: 11 (4.4%); Đại học Công nghiệp TP.HCM: 10 (4.0%); Trường Đại học Nha Trang: 7 (2.8%); Đại học Văn Hiến: 6 (2.4%); Trường Đại học Cần Thơ: 5 (2.0%); Thủ tướng Chính phủ: 2 (0.8%); Trường Đại học Nông Lâm, Đại học Huế: 2 (0.8%); Trường Đại học Khoa học, Đại học Huế: 1 (0.4%); Đại học Bách khoa Hà Nội: 1 (0.4%); Đại học Thái Nguyên: 1 (0.4%); Trường Đại học Sư phạm, Đại học Đà Nẵng: 1 (0.4%); Trường Đại học Kinh tế, Đại học Huế: 1 (0.4%); Trường Đại học Y - Dược, Đại học Huế: 1 (0.4%) |
@@ -21,8 +21,8 @@ Ngày tham chiếu: 2026-12-03. Tổng: **250 văn bản đạt**, 12 nhóm, 746
 
 | Chỉ số | Chỉ trong kho | Kể cả ngoài kho |
 |---|---|---|
-| Nhóm có quan hệ thay đổi hiệu lực | 4 | 10 |
-| Khoản xác định chịu ảnh hưởng | 14 | 22 |
+| Nhóm có quan hệ thay đổi hiệu lực | 4 | 11 |
+| Khoản xác định chịu ảnh hưởng | 32 | 35 |
 
 Khoản ngoài kho chỉ tính khi quan hệ ghi rõ điều và khoản; không suy đoán nội dung văn bản ngoài kho.
 
@@ -35,7 +35,7 @@ Các quan hệ tham chiếu là ứng viên chưa kiểm thủ công. Khoản đ
 - Văn bản: còn thiếu ít nhất 0 để đạt ngưỡng 250; vượt ngưỡng 320 là 0.
 - Nhóm: còn thiếu ít nhất 8 để đạt 20 nhóm.
 - Nhóm có quan hệ thay đổi hiệu lực: còn thiếu ít nhất 6 để đạt 10 nhóm.
-- Văn bản chịu ảnh hưởng hiệu lực: còn thiếu ít nhất 24 để đạt 30.
+- Văn bản chịu ảnh hưởng hiệu lực: còn thiếu ít nhất 18 để đạt 30.
 - Nhóm có chuỗi ≥ 3 văn bản: còn thiếu 9 so với mốc tham khảo 15.
 - Loại chưa có: Kế hoạch, Công văn.
 - Cân bằng loại: cần thêm ít nhất 38 văn bản thuộc loại khác để loại phổ biến nhất không vượt 40%, nếu số của loại đó không tăng.
@@ -154,7 +154,7 @@ Mẫu là các URL đã xử lý, không phải mẫu ngẫu nhiên. Một tệp
 
 ## Hiệu lực
 
-- Đã hết hiệu lực hoặc có khoản bị sửa/bãi bỏ/thay thế (theo đồ thị tham chiếu và nguồn): **6** (bị thay thế/bãi bỏ 5, có khoản bị sửa đổi/bổ sung 1, nguồn ghi hết hiệu lực 0). Mục tiêu ≥ 30.
+- Đã hết hiệu lực hoặc có khoản bị sửa/bãi bỏ/thay thế (theo đồ thị tham chiếu và nguồn): **12** (bị thay thế/bãi bỏ 10, có khoản bị sửa đổi/bổ sung 2, nguồn ghi hết hiệu lực 0). Mục tiêu ≥ 30.
 
 ## Nhóm: kích thước và độ dài chuỗi quan hệ
 
