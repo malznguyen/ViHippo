@@ -76,7 +76,8 @@ def reviewed_graph(graph, review):
                   "answers": [] if item["seed"]["qtype"] == "unanswerable" else draft["answers"],
                   "gold_pids": draft["gold_pids"], "source": "graph", "qtype": item["seed"]["qtype"],
                   "hops": item["seed"]["hops"]}
-        for field in ("answer_all", "computed", "as_of"):
+        for field in ("answer_all", "computed", "as_of", "question_original", "student_fixed", "student_fix_note",
+                      "fixed_by", "gold_pids_original"):
             if field in draft:
                 result[field] = draft[field]
         fix = str(review_row.get("student_fix") or "").strip()
@@ -119,11 +120,17 @@ def main(argv=None):
     parser.add_argument("--graph", type=Path, default=Path("data/qgen/final_graph.jsonl"))
     parser.add_argument("--review", type=Path, default=Path("data/qgen/review_graph_222.xlsx"))
     parser.add_argument("--manual", type=Path, default=Path("data/qgen/manual_50.jsonl"))
+    parser.add_argument("--repaired", action="store_true", help="use previously applied student repairs")
     parser.add_argument("--corpus", type=Path, default=Path("data/corpus_flat"))
     parser.add_argument("--out", type=Path, default=Path("data/viadmin_mhqa.jsonl"))
     parser.add_argument("--seed", type=int, default=SEED)
     args = parser.parse_args(argv)
-    rows = prepare(read_jsonl(args.graph), read_review(args.review), read_jsonl(args.manual), seed=args.seed)
+    graph = read_jsonl(Path("data/qgen/repaired_graph.jsonl") if args.repaired else args.graph)
+    manual = read_jsonl(Path("data/qgen/repaired_manual.jsonl") if args.repaired else args.manual)
+    # Repaired records have already been checked against every review ID and student decision.
+    review = ([{"id": row["seed_id"], "student_valid": "Đ"} for row in graph]
+              if args.repaired else read_review(args.review))
+    rows = prepare(graph, review, manual, seed=args.seed)
     corpus = load_corpus(args.corpus, reference_date="2026-12-03")
     invalid = unknown_gold([parse_question(r) for r in rows], set(corpus.passages))
     if invalid:

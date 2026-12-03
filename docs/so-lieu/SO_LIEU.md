@@ -34,9 +34,9 @@ kèm lý do. Ngày tham chiếu hiệu lực: **02/12/2026**.
 | Nhóm có quan hệ thay đổi hiệu lực | 4 trong kho; 11 kể cả nút ngoài kho | ✅ | data/corpus_report.md |
 | Nhóm / nhóm ≥ 4 văn bản / chuỗi ≥ 3 | 12 / 9 / 6 (chuỗi dài nhất 4: 3 nhóm) | ✅ | data/corpus_report.md |
 | Mô hình dùng cho sinh câu hỏi / kiểm tra / lập chỉ mục | cùng `gpt-5.6-luna` (Azure); ghi rõ là hạn chế | ✅ (quyết định) | docs/codex/08-viadmin-mhqa.md |
-| 50 câu không sinh từ đồ thị | soạn bằng LLM đọc trực tiếp văn bản, học viên duyệt; phân bố: đơn bước 14, hiệu lực 14 (amended 8, as_of 5, historical 1), đa bước 7, so sánh 5, tổng hợp 5, không có đáp án 5; 1/50 câu nêu số ký hiệu | ⏳ (chờ học viên duyệt) | data/qgen/manual_50.jsonl |
+| 50 câu không sinh từ đồ thị | soạn bằng LLM đọc trực tiếp văn bản, học viên duyệt; phân bố: đơn bước 14, hiệu lực 14 (amended 8, as_of 5, historical 1), đa bước 7, so sánh 5, tổng hợp 5, không có đáp án 5; 1/50 câu nêu số ký hiệu | ✅ (đã sửa 5 câu) | data/qgen/manual_50_review.csv, data/viadmin_mhqa.jsonl |
 | 250 câu sinh từ đồ thị: số đường đi dùng được, số sinh, số qua kiểm tra tự động | ⬜ | ⬜ | data/qgen/ (nhiệm vụ 08) |
-| Tỉ lệ judge `valid`; Cohen's κ học viên–judge; bảng nhầm lẫn | ⬜ | ⬜ | scripts/qgen/kappa.py |
+| Tỉ lệ judge `valid`; Cohen's κ học viên–judge; bảng nhầm lẫn | 222/222; κ = 0; [[48, 0], [174, 0]] | ✅ (tập chọn sẵn, xem giới hạn tại 3.1.3) | scripts/qgen/kappa.py |
 | Gán nhãn lại 10% sau ≥ 2 tuần (độ ổn định); kiểm tra của người hướng dẫn 10% (tỉ lệ lỗi ≤ 5%) | ⬜ | ⬜ | — |
 
 Quota seed dự kiến sau bổ sung, chưa phải câu đã kiểm định: 74 single, 67 multihop hai đoạn,
@@ -60,13 +60,40 @@ cache không tính vào tổng lượt gọi mới. Chi phí tiền chưa xác �
 Khi báo cáo kết quả multihop phải thêm bảng phân tích độ nhạy bỏ nhóm Văn Hiến.
 
 ## 3.1.3. Thống kê bộ dữ liệu ViAdmin-MHQA
-⬜ Bảng số câu theo qtype × source × split (dev 60 / test 240), số bước, độ dài câu hỏi/đáp án, phân bố theo trường/nhóm.
 
-Phương án chia sau khi học viên duyệt: **dev 60 / test 212**, tổng 272 câu (222 graph + 50 manual),
-phân tầng theo `qtype × source`, seed 20261203. Lệch đề cương 60/240 vì lượt sinh graph chốt 222/250
-theo các ràng buộc chất lượng và trần nhóm, không bù bằng câu không đạt. Đây là phương án dự kiến,
-chưa phải dữ liệu đã xuất; nếu học viên loại thêm câu thì phải chốt lại kích thước trước khi xuất.
-Nguồn: `scripts/qgen/export.py`, `data/qgen/final_graph.jsonl`, `data/qgen/manual_50.jsonl`.
+Bộ đã sửa và chia seed 20261203: **272 câu (222 graph + 50 manual), dev 60 / test 212**. Lệch đề cương 60/240 vì chỉ có 222 câu graph đạt bước chọn trước rà soát; không sinh bù giảm chất lượng.
+
+| qtype | nguồn | dev | test | tổng |
+|---|---|---:|---:|---:|
+| aggregate | graph | 4 | 13 | 17 |
+| aggregate | manual | 1 | 4 | 5 |
+| amended | graph | 6 | 21 | 27 |
+| amended | manual | 2 | 6 | 8 |
+| as_of | manual | 1 | 4 | 5 |
+| comparison | graph | 5 | 17 | 22 |
+| comparison | manual | 1 | 4 | 5 |
+| historical | graph | 0 | 1 | 1 |
+| historical | manual | 0 | 1 | 1 |
+| multihop | graph | 12 | 41 | 53 |
+| multihop | manual | 2 | 5 | 7 |
+| single | graph | 16 | 58 | 74 |
+| single | manual | 3 | 11 | 14 |
+| unanswerable | graph | 6 | 22 | 28 |
+| unanswerable | manual | 1 | 4 | 5 |
+
+Số bước (số câu theo nguồn): 1: graph 129, manual 29; 2: graph 92, manual 20; 3: graph 1, manual 1.
+Độ dài trung bình graph: câu hỏi 28.0 từ; tổng đáp án 8.4 từ (tách theo khoảng trắng).
+Độ dài trung bình manual: câu hỏi 28.4 từ; tổng đáp án 6.3 từ (tách theo khoảng trắng).
+
+Phân bố theo cơ quan (một câu có thể thuộc nhiều cơ quan): Đại học Huế: 127; Trường Đại học Nha Trang: 47; Trường Đại học Văn Hiến: 45; Đại học Quốc gia Hà Nội: 37; Thủ tướng Chính phủ: 3; Đại học Sư phạm Hà Nội 2: 2; Trường Đại học Kinh tế, Đại học Huế: 2; Đại học Bách khoa Hà Nội: 2; Trường Đại học Nông Lâm, Đại học Huế: 1; Trường Đại học Cần Thơ: 1.
+Phân bố theo nhóm (một câu có thể thuộc nhiều nhóm): dh-van-hien-dao-tao-trinh-do-dai-hoc-theo-2022: 45; dh-hue-tuyen-sinh-va-dao-tao-trinh-do-2021: 44; nha-trang-tien-si: 44; dh-hue-ban-hanh-quy-dinh-cach-lap-so-2025: 30; dh-quoc-gia-ha-noi-quan-ly-hoat-dong-khoa-hoc-va-2015: 22; dh-hue-dao-tao-tu-xa-trinh-do-dai: 20; dh-quoc-gia-ha-noi-quan-ly-tai-san-tri-tue-o-2021: 15; dh-hue-ban-hanh-quy-che-tuyen-sinh-dai-2023: 14; dh-hue-ve-dieu-kien-trinh-tu-thu-tuc: 12; distractor: 11; dh-hue-ve-viec-phan-cong-nhiem-vu-cua-2022: 4; dh-hue-ban-hanh-quy-dinh-dieu-kien-trinh-2022: 3; chinhphu-quy-hoach-vung-2026: 3.
+Số lần PID manual không ánh xạ được manifest: 0.
+
+Nhãn dùng nguyên trạng: học viên–judge đồng thuận 48/222; bảng nhầm lẫn (học viên Đ/S × judge Đ/S) = [[48, 0], [174, 0]], κ = 0. Judge đã chọn toàn bộ 222 câu là Đ trước khi học viên duyệt; không diễn giải κ này cho tập ứng viên ban đầu.
+Học viên xác nhận 272/272 dùng sau sửa; 174 graph và 5 manual được đánh dấu `student_fixed`. Các nhóm lý do có thể chồng lấn: Bổ sung/làm rõ ngữ cảnh: 172; Đáp án hoặc bằng chứng: 13; Có câu hỏi thay thế nguyên văn: 11.
+Hai mẫu 27 câu không trùng, seed 20261203: học viên gán lại sớm nhất 17/12/2026 và người hướng dẫn kiểm. Nguồn: `data/viadmin_mhqa.jsonl`, `data/qgen/disagreements.md`, `data/qgen/repeat_student_20261217.csv`, `data/qgen/review_supervisor.csv`.
+
+Tự kiểm: 221/222 graph không cờ; r0017 bị `near_duplicate` vì giống cấu trúc r0015, nhưng hai câu hỏi về các quyết định và PID khác nhau; giữ nguyên câu học viên sửa. Năm câu manual sửa qua kiểm tra trích dẫn (5/5); m005–m007 có bằng chứng đầy đủ trong corpus hiện tại dù ghi chú duyệt trước đó nói đoạn bị cắt. Ba câu r0106, r0238, r0286 có đề xuất bổ sung đã được học viên duyệt, ghi rõ `fixed_by` trong dữ liệu. Nguồn: `data/qgen/repaired_graph_checked.jsonl`, `data/qgen/repaired_manual_checked.jsonl`.
 
 ## 3.3. Môi trường và thiết lập thực nghiệm
 
