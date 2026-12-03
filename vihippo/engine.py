@@ -180,9 +180,18 @@ class ViHippoRAG(HippoRAG):
 
     def _normalize_openie_rows(self, rows):
         if self.normalize_entities:
+            # A phrase occurs in many overlapping chunks. Normalize each distinct
+            # value once per load while keeping the corpus-specific behavior.
+            cache = {}
+
+            def normalized(value):
+                if value not in cache:
+                    cache[value] = normalize(value, self.corpus)
+                return cache[value]
+
             for row in rows:
-                row["extracted_entities"] = [normalize(x, self.corpus) for x in row["extracted_entities"]]
-                row["extracted_triples"] = [[normalize(t[0], self.corpus), t[1], normalize(t[2], self.corpus)]
+                row["extracted_entities"] = [normalized(x) for x in row["extracted_entities"]]
+                row["extracted_triples"] = [[normalized(t[0]), t[1], normalized(t[2])]
                                             for t in row["extracted_triples"]]
         return rows
 

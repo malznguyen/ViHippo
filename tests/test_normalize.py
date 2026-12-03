@@ -67,3 +67,20 @@ def test_normalization_of_attached_short_names_is_idempotent():
     once = normalize("Quy chế Đào tạo số 8", corpus)
     assert once == short
     assert normalize(once, corpus) == once
+def test_openie_normalization_memoizes_repeated_phrases(monkeypatch):
+    from vihippo import engine as engine_module
+
+    calls = []
+
+    def fake_normalize(value, corpus):
+        calls.append((value, corpus))
+        return value.upper()
+
+    monkeypatch.setattr(engine_module, "normalize", fake_normalize)
+    engine = engine_module.ViHippoRAG.__new__(engine_module.ViHippoRAG)
+    engine.normalize_entities = True
+    engine.corpus = object()
+    rows = [{"extracted_entities": ["a", "a"], "extracted_triples": [["a", "rel", "b"], ["b", "rel", "a"]]}]
+    assert engine._normalize_openie_rows(rows) == [{"extracted_entities": ["A", "A"],
+                                                    "extracted_triples": [["A", "rel", "B"], ["B", "rel", "A"]]}]
+    assert [value for value, _ in calls] == ["a", "b"]
