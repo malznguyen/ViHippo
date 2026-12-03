@@ -231,6 +231,8 @@ lọc HippoRAG 2 có 272 lượt, cache hit 3/272, các lượt mới **922.843 
 (14.589 reasoning). Embedding mới **3.201 token vào**; tổng lượt orig sau mẫu ước **1,317402 USD**.
 Nguồn: `outputs/retrieval-reviewed-orig.log`, `outputs/runs/real-reviewed/ner_usage.jsonl`,
 `filter_usage.jsonl`, `embedding_usage.jsonl`.
+Sau khi thay dự toán orig bằng usage thực tế, tổng dự kiến cập nhật là **3,170850 USD**; vẫn dưới
+8 USD, từng nhóm dưới 3 USD. Nguồn: `outputs/runs/real-reviewed/budget_plan.json`.
 
 ## 3.4.1 / 3.4.2 / 3.5. Kết quả truy xuất, hỏi đáp, ablation
 ⬜ Recall@5, nDCG@10, MRR (~~test 240~~ → test 212 theo bộ đã duyệt, tách graph/manual, theo qtype, theo hops); EM, F1, độ trung thực, tỉ lệ từ chối đúng;
