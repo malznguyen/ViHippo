@@ -3,8 +3,10 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import inspect
 import json
 import os
+import re
 import sqlite3
 import statistics
 import time
@@ -46,6 +48,8 @@ def validate_answer(result: object, n_passages: int) -> dict:
         raise ValueError("invalid citation indices")
     if not isinstance(result.get("explanation"), str):
         raise TypeError("QA response must include explanation")
+    if len([s for s in re.split(r"(?<=[.!?])\s+", result["explanation"].strip()) if s]) > 2:
+        raise ValueError("explanation exceeds two sentences")
     return {key: result[key] for key in ("answer", "citations", "refused", "explanation")}
 
 
@@ -129,7 +133,7 @@ def evaluate_rows(questions, ranks, corpus, llm, cache, deployment):
                        correct_refusal=float(answer["refused"]) if unanswerable else None,
                        false_refusal=float(answer["refused"]) if not unanswerable else None,
                        citation_precision=(sum(pid in q.gold_pids for pid in citations) / len(citations)
-                                           if citations else None))
+                                           if citations and q.gold_pids else None))
         except (ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
             row["error"] = f"{type(exc).__name__}: {exc}"
         rows.append(row)
@@ -227,7 +231,8 @@ def main(argv=None):
     deployment = os.getenv("VIHIPPO_QA_DEPLOYMENT") or os.environ["AZURE_OPENAI_DEPLOYMENT"]
     estimate = sum((len(q.question) + sum(len(corpus.passages[p].content) for p in r["top"][:5])) // 3 + 600
                    for r in ranks for q in questions if q.id == r["id"])
-    print(f"Tối đa {2 * len(ranks)} lượt LLM (sinh + judge), ước tính {estimate * 2} token đầu vào; "
+    print(f"Tối đa {2 * len(ranks)} lượt LLM (sinh + judge), ước tính {estimate * 2} token đầu vào "
+          f"và {800 * len(ranks)} token đầu ra; "
           "cache và từ chối có thể giảm số lượt.", flush=True)
     if not args.yes and input("Gọi LLM Azure? [y/N] ").strip().casefold() not in {"y", "yes"}:
         return 1
@@ -245,7 +250,8 @@ def main(argv=None):
         cache.close()
     (args.run / "qa.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
     summary = summarize_qa(rows)
-    prompt_hash = hashlib.sha256((QA_SYSTEM + "\n" + FAITH_SYSTEM).encode()).hexdigest()
+    prompt_material = QA_SYSTEM + FAITH_SYSTEM + inspect.getsource(answer_prompt) + inspect.getsource(judge_faithfulness)
+    prompt_hash = hashlib.sha256(prompt_material.encode()).hexdigest()
     data = {"meta": {"deployment": deployment, "split": args.split, "prompt_hash": prompt_hash,
                      "questions": str(question_path), "generation_latency_excludes_cache_hits": True},
             "summary": summary}

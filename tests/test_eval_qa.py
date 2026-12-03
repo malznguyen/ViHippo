@@ -1,8 +1,10 @@
 import json
+import sys
 from types import SimpleNamespace
 
 import pytest
 
+from vihippo.eval import qa
 from vihippo.eval.dataset import parse_question
 from vihippo.eval.metrics import answer_scores
 from vihippo.eval.qa import PromptCache, answer_prompt, evaluate_rows, generate_answer, judge_faithfulness, summarize_qa
@@ -86,3 +88,37 @@ def test_runner_fake_llm_refusals_aggregate_and_bad_json(tmp_path):
     total = summarize_qa(rows)["bm25"]["all"]
     assert total["n_errors"] == 1 and total["em"] == 1 and total["correct_refusal"] == 1
     assert total["faithfulness"] == 1 and total["citation_precision"] == 1
+
+
+def test_cli_uses_saved_ranks_and_fake_client(tmp_path, monkeypatch):
+    questions = tmp_path / "questions.jsonl"
+    questions.write_text(json.dumps({"id": "q1", "source": "graph", "qtype": "single", "question": "Bao lâu?",
+                                     "answers": ["3 ngày"], "gold_pids": ["p"], "split": "dev"}), encoding="utf-8")
+    (tmp_path / "summary.json").write_text(json.dumps({"meta": {"questions": str(questions), "split": "dev",
+                                                                "corpus": "unused"}}), encoding="utf-8")
+    (tmp_path / "ranks.jsonl").write_text(json.dumps({"id": "q1", "method": "bm25", "top": ["p"],
+                                                       "elapsed_ms": 12}), encoding="utf-8")
+    corpus = SimpleNamespace(passages={"p": SimpleNamespace(content="03 ngày", citation="Điều 1")})
+    monkeypatch.setattr(qa, "load_corpus", lambda *_args, **_kwargs: corpus)
+    monkeypatch.setattr(qa.config, "load_env", lambda: None)
+    for key in ("AZURE_OPENAI_ENDPOINT", "AZURE_OPENAI_API_VERSION", "AZURE_OPENAI_API_KEY",
+                "AZURE_OPENAI_DEPLOYMENT"):
+        monkeypatch.setenv(key, "fake")
+
+    class FakeClient:
+        def __init__(self, **_kwargs):
+            self.chat = SimpleNamespace(completions=SimpleNamespace(create=self.create))
+
+        def create(self, *, model, messages, response_format):
+            if "mức độ trung thực" in messages[0]["content"]:
+                value = {"supported": "full", "reason": "ok"}
+            else:
+                value = {"answer": "03 ngày", "refused": False, "citations": [1], "explanation": ""}
+            return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=json.dumps(value)))])
+
+    monkeypatch.setitem(sys.modules, "openai", SimpleNamespace(AzureOpenAI=FakeClient))
+    assert qa.main(["--run", str(tmp_path), "--methods", "bm25", "--split", "dev", "--yes"]) == 0
+    output = json.loads((tmp_path / "qa_summary.json").read_text(encoding="utf-8"))
+    assert output["summary"]["bm25"]["all"]["em"] == 1
+    assert output["meta"]["deployment"] == "fake" and len(output["meta"]["prompt_hash"]) == 64
+    assert (tmp_path / "qa.jsonl").exists() and (tmp_path / "qa_summary.md").exists()
