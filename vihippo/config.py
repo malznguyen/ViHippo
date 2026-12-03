@@ -53,7 +53,7 @@ DOC_SEED_WEIGHT = float(os.getenv("VIHIPPO_DOC_SEED_WEIGHT", "1.0"))  # Chỉ đ
 TEMPORAL_SCOPE = os.getenv("VIHIPPO_TEMPORAL_SCOPE", "true").lower() in ("1", "true", "yes", "on")
 
 # Lọc hiệu lực (ablation d trong đề cương).
-VALIDITY_MODE = os.getenv("VIHIPPO_VALIDITY_MODE", "demote")
+VALIDITY_MODE = os.getenv("VIHIPPO_VALIDITY_MODE", "penalty")
 
 # Tham số truy xuất
 TOP_K = 5  # = qa_top_k mặc định của HippoRAG 2 (paper §4.4); đề cương dùng Recall@5

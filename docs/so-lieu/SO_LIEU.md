@@ -102,7 +102,7 @@ Tự kiểm: 221/222 graph không cờ; r0017 bị `near_duplicate` vì giống 
 | LLM | Azure OpenAI `gpt-5.6-luna` (OpenIE, lọc bộ ba, sinh/kiểm tra câu hỏi, trả lời) | ✅ | .env.example, config.py |
 | Embedding | Azure OpenAI `text-embedding-3-large` — thay cho BGE-M3 trong đề cương | ✅ | cấu hình triển khai do học viên xác nhận |
 | Tham số HippoRAG | damping 0,5; linking_top_k 5; retrieval_top_k 20; qa_top_k 5; passage_node_weight 0,05; ngưỡng cạnh đồng nghĩa 0,8 | ✅ | vihippo/engine.py make_config |
-| Tham số ViHippo | trọng số cạnh: sửa đổi/thay thế/bãi bỏ/bổ sung 3,0; ban hành/dẫn chiếu 2,0; căn cứ 1,0; thuộc văn bản 0,5; RRF k = 60, trọng số vector 1,0 (chỉnh trên dev); chế độ hiệu lực `demote` + phạm vi thời gian từ câu hỏi | ⏳ (chốt sau khi chỉnh trên dev) | vihippo/config.py, corpus.py |
+| Tham số ViHippo | trọng số cạnh: sửa đổi/thay thế/bãi bỏ/bổ sung 3,0; ban hành/dẫn chiếu 2,0; căn cứ 1,0; thuộc văn bản 0,5; RRF k = 60, trọng số vector 1,0 (chỉnh trên dev); chế độ hiệu lực ~~`demote`~~ → `penalty` theo dev + phạm vi thời gian từ câu hỏi | ✅ (đã chốt trên dev) | vihippo/config.py, corpus.py |
 | Phương pháp đối chứng | BM25, vector, lai (RRF), HippoRAG (cài lại thuật toán bản 1 trên chỉ mục chung), HippoRAG 2; kiểm soát: lai + lọc hiệu lực | ✅ | vihippo/eval/runner.py |
 | Ablation 4 thành phần | (a) phân đoạn cố định theo câu; (b) bỏ cạnh quy tắc; (c) trọng số cạnh đồng nhất; (d) tắt lọc hiệu lực | ✅ | vihippo/retrievers/hippo.py |
 
@@ -112,6 +112,28 @@ trên khối cố định do giới hạn chi phí. Lượt `v2-fixed` đầy đ
 `v2-fixed-reuse` đã lập chỉ mục, chưa đánh giá; so sánh trực tiếp hai graph pickle xác nhận cả hai có
 117.933 cạnh cụm từ–cụm từ với thuộc tính trùng nhau (SHA-256
 `517600af28b5d4a70bc441d5cbfd0970efde003e55084dba46303b2be0dee7d9`).
+
+
+### Chỉnh tham số chỉ trên dev (seed 20261203)
+
+60 câu dev, trong đó 53 có gold được tính Recall/nDCG; bảy câu unanswerable không có gold. Không gọi API mới; các đối chứng giữ thứ hạng cấu hình mặc định đã lưu.
+
+| Dense RRF | Hiệu lực | Doc-seed | nDCG@10 | Recall@5 |
+|---:|---|---:|---:|---:|
+| 0.0 | penalty | 0.5 | 0.5479 | 0.6321 |
+| 0.0 | penalty | 1.0 | 0.5665 | 0.6321 |
+| 0.0 | demote | 0.5 | 0.5124 | 0.5849 |
+| 0.0 | demote | 1.0 | 0.5311 | 0.5849 |
+| 0.5 | penalty | 0.5 | 0.6004 | 0.6321 |
+| 0.5 | penalty | 1.0 | 0.6050 | 0.6321 |
+| 0.5 | demote | 0.5 | 0.5597 | 0.5755 |
+| 0.5 | demote | 1.0 | 0.5643 | 0.5755 |
+| 1.0 | penalty | 0.5 | 0.6068 | 0.6321 |
+| 1.0 | penalty | 1.0 | 0.6068 | 0.6321 |
+| 1.0 | demote | 0.5 | 0.5512 | 0.5849 |
+| 1.0 | demote | 1.0 | 0.5512 | 0.5849 |
+
+Chọn **dense 1,0 / penalty / doc-seed 1,0** theo nDCG@10, sau đó Recall@5; khi bằng nhau ưu tiên mặc định cũ. Biên nhận khóa lưu tại `outputs/runs/real-reviewed/dev_lock.json`. Nguồn: `outputs/runs/real-reviewed/dev_tuning.json`, `dev_selected_ranks.jsonl`.
 
 ## 2.3.1 / 3.6. Đánh giá tầng quy tắc (parser) so với đồ thị tham chiếu
 Chạy ngày 03/12/2026 trên đồ thị đã kiểm thủ công; tập giữ lại, P/R/F1 theo `scripts/corpus/eval_rules.py`:
