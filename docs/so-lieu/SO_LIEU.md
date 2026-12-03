@@ -220,6 +220,9 @@ dense **702,813/972,775**; hybrid **41,435/55,853**; hybrid+validity **49,979/64
 Sửa số request embedding baseline trước lượt: ~~439~~ là phép chia batch sai cho câu hỏi; suy từ
 6.763 nội dung kho mới theo batch 16 và 255 câu hỏi cache miss được gọi riêng, có **678 request thành công**
 (423 + 255), chưa tính retry ở tầng HTTP. Số token và chi phí không thay đổi; code dự toán đã sửa.
+Tạm cộng các lượt mới đã hoàn tất theo kế hoạch sau chỉ thị tiết kiệm: ba mẫu + baseline + fixed-reuse
+**khoảng 0,737018 USD**; phần này bao gồm ước lượng embedding mẫu orig cũ và chưa phản ánh retry
+không trả usage. Các chi phí lập chỉ mục orig/v2/v2-fixed trước đó được ghi riêng ở trên.
 
 ## 3.4.1 / 3.4.2 / 3.5. Kết quả truy xuất, hỏi đáp, ablation
 ⬜ Recall@5, nDCG@10, MRR (~~test 240~~ → test 212 theo bộ đã duyệt, tách graph/manual, theo qtype, theo hops); EM, F1, độ trung thực, tỉ lệ từ chối đúng;
