@@ -2,7 +2,13 @@ from types import SimpleNamespace
 
 import pytest
 
-from scripts.qgen.anchors import location_pids, map_anchors
+from scripts.qgen.anchors import evidence_pids, location_pids, map_anchors
+
+
+def test_evidence_normalizes_whitespace_and_unicode():
+    doc = SimpleNamespace(passages=["p"])
+    passages = {"p": SimpleNamespace(text="Ban hành\n  quyết định này")}
+    assert evidence_pids("Ban hành quyết định", doc, passages) == ["p"]
 
 
 def test_locations_do_not_guess_clauses():

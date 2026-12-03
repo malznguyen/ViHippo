@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
@@ -16,6 +17,14 @@ from vihippo.corpus import load_corpus
 
 def read_jsonl(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def evidence_pids(evidence: str, doc, passages: dict) -> list[str]:
+    if not evidence or doc is None:
+        return []
+    normalize = lambda value: " ".join(unicodedata.normalize("NFC", value).split())
+    needle = normalize(evidence)
+    return [pid for pid in doc.passages if needle in normalize(passages[pid].text)]
 
 
 def location_pids(location: str | None, doc, passages: dict) -> list[str]:
@@ -55,6 +64,9 @@ def map_anchors(corpus, manifest: list[dict], graph: list[dict]) -> tuple[list[d
             row[f"{side}_pids"] = location_pids(
                 row.get(f"{side}_loc"), documents.get(row.get(f"{side}_doc_key")), corpus.passages
             )
+        row["src_pids"] = list(dict.fromkeys(row["src_pids"] + evidence_pids(
+            row.get("evidence", ""), documents.get(row.get("src_doc_key")), corpus.passages
+        )))
         mapped.append(row)
     return mapped, {key: list(doc.passages) for key, doc in documents.items()}
 
