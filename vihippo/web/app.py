@@ -96,7 +96,8 @@ class RealService:
                                                           max_completion_tokens=4096)
                 return response.choices[0].message.content
 
-            cache = PromptCache(config.ROOT / "outputs" / "demo_qa_cache.sqlite")
+            # Share exact prompt/deployment entries with the reviewed QA run.
+            cache = PromptCache(config.ROOT / "outputs" / "runs" / "real-reviewed" / "qa_cache.sqlite")
             try:
                 answer = generate_answer(question, passages, call, cache,
                                          os.getenv("VIHIPPO_QA_DEPLOYMENT") or os.environ["AZURE_OPENAI_DEPLOYMENT"])
