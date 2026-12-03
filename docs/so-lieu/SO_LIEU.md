@@ -190,6 +190,21 @@ Chi phí đo theo bảng giá mục 0 là **0,081475 USD** (chưa tính embeddin
 Ngoại suy 272 lượt lọc không giả định cache hit: **1,10806 USD**, chỉ là ước lượng từ mẫu 20 câu cũ;
 các câu đã sửa có thể thay đổi prompt và chi phí. Chưa chạy mẫu v2 cũ theo chỉ thị đổi thứ tự.
 Nguồn số đo từng lượt: `outputs/runs/real-prelabel/pilot/orig/usage.jsonl`, `scripts/prelabel_pilot.py`.
+Mẫu `vihippo`/`v2` trên 20 câu đầu của bộ đã duyệt: **20/20 câu, 0 lỗi**, 20 lượt lọc, cache hit **0/20**;
+**40.988 token vào, 6.774 token ra**, trong đó **2.127 reasoning token đã nằm trong token ra**.
+Embedding câu hỏi: **1.304 token vào**; chi phí mẫu ước **0,081802 USD** theo bảng giá mục 0.
+Nguồn số đo từng lượt: `outputs/runs/real-reviewed/pilot_v2_usage.jsonl` và `pilot_embedding_usage.jsonl`.
+Mẫu NER câu hỏi `hipporag1` trên 20 câu đầu của bộ đã duyệt: **20/20 câu, 0 lỗi**, 20 lượt, cache hit
+**0/20**; **2.442 token vào, 1.749 token ra**, gồm **1.035 reasoning token**; embedding thực thể
+và câu hỏi **399 token vào**. Chi phí mẫu ước **0,012988 USD**. Nguồn từng lượt:
+`outputs/runs/real-reviewed/pilot_orig-ner_usage.jsonl`, `pilot_embedding_usage.jsonl`.
+Dự toán toàn bộ truy xuất bộ đã duyệt từ ba mẫu: baseline **0,243102 USD**; orig gồm HippoRAG 1/2
+**1,290224 USD** (riêng NER **0,175930 USD**, lọc HippoRAG 2 **1,108060 USD**); lọc v2 dùng chung
+**1,116430 USD**; fixed-reuse lọc bằng cache **0 USD**; embedding chỉ mục fixed-reuse tối đa dự kiến
+**0,317539 USD**; ba mẫu đã tiêu khoảng **0,176377 USD** (bao gồm dự phòng embedding mẫu cũ).
+Tổng **3,143672 USD**; chi phí mẫu có thể bị tính hai lần trong dự toán toàn lượt, và retry chưa dự đoán được.
+Mỗi nhóm ≤3 USD, tổng ≤8 USD theo quyết định học viên. Nguồn và hash mẫu:
+`outputs/runs/real-reviewed/budget_plan.json`, `scripts/plan_reviewed_budget.py`.
 
 ## 3.4.1 / 3.4.2 / 3.5. Kết quả truy xuất, hỏi đáp, ablation
 ⬜ Recall@5, nDCG@10, MRR (~~test 240~~ → test 212 theo bộ đã duyệt, tách graph/manual, theo qtype, theo hops); EM, F1, độ trung thực, tỉ lệ từ chối đúng;
