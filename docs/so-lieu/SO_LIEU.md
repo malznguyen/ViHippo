@@ -184,7 +184,7 @@ các câu đã sửa có thể thay đổi prompt và chi phí. Chưa chạy m�
 Nguồn số đo từng lượt: `outputs/runs/real-prelabel/pilot/orig/usage.jsonl`, `scripts/prelabel_pilot.py`.
 
 ## 3.4.1 / 3.4.2 / 3.5. Kết quả truy xuất, hỏi đáp, ablation
-⬜ Recall@5, nDCG@10, MRR (test 240, tách graph/manual, theo qtype, theo hops); EM, F1, độ trung thực, tỉ lệ từ chối đúng;
+⬜ Recall@5, nDCG@10, MRR (~~test 240~~ → test 212 theo bộ đã duyệt, tách graph/manual, theo qtype, theo hops); EM, F1, độ trung thực, tỉ lệ từ chối đúng;
 bảng ablation (a)–(d); so sánh `hybrid` vs `hybrid+validity` vs `vihippo`.
 (Kết quả demo 7 câu ở outputs/runs/smoke-* chỉ để kiểm tra code, KHÔNG đưa vào đề án.)
 
