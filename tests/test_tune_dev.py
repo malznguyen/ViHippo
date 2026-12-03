@@ -1,5 +1,9 @@
+import hashlib
 from types import SimpleNamespace
 
+import pytest
+
+from scripts.rank_tuned_test import validate_lock
 from scripts.tune_dev import grid_search
 from vihippo import config
 
@@ -22,3 +26,16 @@ def test_grid_scores_only_dev_and_restores_defaults():
     assert len(rows) == 12 and retriever.calls == 12
     assert best["ndcg@10"] == 1 and best["recall@5"] == 1
     assert (config.RRF_WEIGHT_DENSE, config.VALIDITY_MODE, config.DOC_SEED_WEIGHT) == original
+
+
+def test_test_ranking_requires_dev_lock_and_matching_dataset(tmp_path):
+    dataset = tmp_path / "questions.jsonl"
+    dataset.write_text("data", encoding="utf-8")
+    tuning = {"split": "dev", "dataset_sha256": hashlib.sha256(dataset.read_bytes()).hexdigest(),
+              "selected": {"rrf_weight_dense": .5, "validity_mode": "demote", "doc_seed_weight": 1.0}}
+    assert validate_lock(dataset, tuning, (.5, "demote", 1.0)) == (.5, "demote", 1.0)
+    with pytest.raises(ValueError, match="lock selected"):
+        validate_lock(dataset, tuning, (1.0, "demote", 1.0))
+    dataset.write_text("changed", encoding="utf-8")
+    with pytest.raises(ValueError, match="different dataset"):
+        validate_lock(dataset, tuning, (.5, "demote", 1.0))

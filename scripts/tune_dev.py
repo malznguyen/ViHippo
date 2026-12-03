@@ -2,11 +2,12 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import itertools
 import json
 from pathlib import Path
 
-from scripts.prelabel_retrieval import require_finished_index, require_fixed_filter_cache, use_query_cache
+from scripts.prelabel_retrieval import GROUPS, require_finished_index, require_fixed_filter_cache, use_query_cache
 from scripts.qgen.anchors import read_jsonl
 from vihippo import config
 from vihippo.eval.dataset import load_questions
@@ -53,8 +54,9 @@ def main():
         raise ValueError("reviewed dataset must contain 272 questions")
     ranks = read_jsonl(args.run / "ranks.jsonl")
     expected = {q.id for q in questions}
-    if {r["id"] for r in ranks if r["method"] == "vihippo"} != expected:
-        raise ValueError("the reviewed full ViHippo retrieval must finish before dev tuning")
+    for method in (name for group in GROUPS.values() for name in group):
+        if {r["id"] for r in ranks if r["method"] == method} != expected:
+            raise ValueError(f"reviewed retrieval incomplete for {method}; finish it before dev tuning")
     from vihippo.corpus import load_corpus
     from vihippo.engine import ViHippoRAG
     from vihippo.eval.runner import build_retrievers
@@ -79,7 +81,9 @@ def main():
     require_fixed_filter_cache(retrievers, profiles={"v2"})
     print("Dự toán chỉnh dev: 0 lượt LLM, 0 token; 0 lượt embedding, 0 token; 0 USD (chỉ cache).", flush=True)
     results, best = grid_search(questions, retrievers["vihippo"])
-    output = {"split": "dev", "grid": results, "selected": best,
+    output = {"split": "dev", "dataset_sha256": hashlib.sha256(args.dataset.read_bytes()).hexdigest(),
+              "retrieval_sha256": hashlib.sha256((args.run / "ranks.jsonl").read_bytes()).hexdigest(),
+              "grid": results, "selected": best,
               "selection": "max nDCG@10, then Recall@5, then prefer existing defaults"}
     (args.run / "dev_tuning.json").write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(best, ensure_ascii=False))
