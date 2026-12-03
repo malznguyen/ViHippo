@@ -69,7 +69,7 @@ def build_retrievers(names: list[str], corpus: Corpus, yes: bool = False,
             from ..engine import ViHippoRAG
 
             index_corpus = corpus
-            if profile == "v2-fixed":
+            if profile in {"v2-fixed", "v2-fixed-reuse"}:
                 from ..chunking import fixed_corpus
 
                 index_corpus = fixed_corpus(corpus)
@@ -129,7 +129,7 @@ def build_retrievers(names: list[str], corpus: Corpus, yes: bool = False,
             from ..retrievers.hippo import HippoRetriever
 
             profile = ("legacy-v1" if name in LEGACY_METHODS else "orig" if name in {"hipporag1", "hipporag2"}
-                       else "v2-fixed" if name == "vihippo-no-structchunk" else "v2")
+                       else "v2-fixed-reuse" if name == "vihippo-no-structchunk" else "v2")
             if name == "hipporag1":
                 from ..retrievers.hipporag1 import HippoRAG1Retriever
 
@@ -137,7 +137,7 @@ def build_retrievers(names: list[str], corpus: Corpus, yes: bool = False,
             else:
                 eng = engine(profile)
                 built[name] = HippoRetriever(eng, name)
-                if profile == "v2-fixed":
+                if profile in {"v2-fixed", "v2-fixed-reuse"}:
                     from ..chunking import ChunkMappedRetriever
 
                     built[name] = ChunkMappedRetriever(built[name], eng.corpus)

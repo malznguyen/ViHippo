@@ -79,6 +79,11 @@ Nguồn: `scripts/qgen/export.py`, `data/qgen/final_graph.jsonl`, `data/qgen/man
 | Phương pháp đối chứng | BM25, vector, lai (RRF), HippoRAG (cài lại thuật toán bản 1 trên chỉ mục chung), HippoRAG 2; kiểm soát: lai + lọc hiệu lực | ✅ | vihippo/eval/runner.py |
 | Ablation 4 thành phần | (a) phân đoạn cố định theo câu; (b) bỏ cạnh quy tắc; (c) trọng số cạnh đồng nhất; (d) tắt lọc hiệu lực | ✅ | vihippo/retrievers/hippo.py |
 
+Ablation (a) giữ nguyên tập bộ ba trích xuất ở mức khoản, chỉ thay đơn vị đoạn văn; không trích xuất lại
+trên khối cố định do giới hạn chi phí. Lượt `v2-fixed` đầy đủ dừng tại 5.100/12.810 khối theo log thực tế
+(chỉ thị 10 dự kiến mốc 4.500; tiến trình đã chạy tiếp trước khi nhận chỉ thị). Hồ sơ thay thế
+`v2-fixed-reuse` đang được chuẩn bị; chưa coi là đã lập chỉ mục hoặc đã đánh giá.
+
 ## 2.3.1 / 3.6. Đánh giá tầng quy tắc (parser) so với đồ thị tham chiếu
 Chạy ngày 03/12/2026 trên đồ thị đã kiểm thủ công; tập giữ lại, P/R/F1 theo `scripts/corpus/eval_rules.py`:
 
@@ -136,6 +141,12 @@ Lượt dự kiến cho `v2-fixed-reuse` (chưa gọi): tối đa 11.908 nội d
 ước 2.442.604 token đầu vào / 0 token đầu ra, **0,317539 USD** theo 0,13 USD/triệu token.
 Khối nguồn 12.810, các nội dung trùng chỉ tính một lần; lượng gọi thực tế có thể thấp hơn nếu cache có sẵn.
 Nguồn: `vihippo/fixed_reuse.py`, `vihippo/chunking.py`, `tiktoken cl100k_base`, corpus-v1.
+Lượt baseline dự kiến (chưa gọi): 0 lượt LLM, ước 440 request embedding và 1.867.768 token đầu vào,
+**0,242810 USD**. Dự toán ba lượt truy xuất có LLM còn chờ phê duyệt: `orig` 544 lượt, 2.176.000 token vào,
+2.228.224 token ra, khoảng **15,547 USD**; `v2` và `v2-fixed-reuse` mỗi lượt 272 lần, 1.088.000 token vào,
+1.114.112 token ra, khoảng **7,775 USD**. Các số LLM là ước lượng thận trọng trước khi biết cache hit và
+ngữ cảnh thực tế, chưa tính retry hoặc embedding thực thể trích từ câu hỏi. Không cộng các lượt chưa thực hiện
+vào chi phí đã dùng. Nguồn: `scripts/prelabel_retrieval.py`, snapshot 272 câu tại `outputs/runs/real-prelabel/`.
 
 ## 3.4.1 / 3.4.2 / 3.5. Kết quả truy xuất, hỏi đáp, ablation
 ⬜ Recall@5, nDCG@10, MRR (test 240, tách graph/manual, theo qtype, theo hops); EM, F1, độ trung thực, tỉ lệ từ chối đúng;
@@ -146,6 +157,8 @@ bảng ablation (a)–(d); so sánh `hybrid` vs `hybrid+validity` vs `vihippo`.
 - Embedding dùng Azure OpenAI thay cho BGE-M3 như đề cương.
 - Sinh câu hỏi, kiểm tra và lập chỉ mục dùng cùng một LLM (`gpt-5.6-luna`) do giới hạn chi phí → mức độc lập của bước kiểm tra hạn chế.
 - 50 câu ngoài đồ thị do LLM soạn trực tiếp từ văn bản, học viên duyệt (không phải học viên tự viết như đề cương).
+- Ablation (a) giữ nguyên bộ ba OpenIE của khoản và chỉ thay đơn vị đoạn văn; không trích xuất lại theo khối
+  cố định do giới hạn chi phí. Lượt `v2-fixed` đầy đủ dừng tại 5.100/12.810 khối.
 - Đồ thị tham chiếu: học viên kiểm tra thủ công, có rà soát hỗ trợ bằng AI.
 - Văn bản hành chính bị thay thế chỉ có bản ảnh quét được biểu diễn là nút ngoài kho (như văn bản QPPL viện dẫn).
 - Kho lệch nguồn: Trường ĐH Văn Hiến ≈ 50%; chưa có kế hoạch, công văn; thông báo 46%.

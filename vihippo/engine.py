@@ -103,15 +103,15 @@ class ViHippoRAG(HippoRAG):
     def __init__(self, corpus: Corpus, global_config: BaseConfig | None = None,
                  normalize_entities=False, profile=None):
         profile = profile or ("v2" if normalize_entities else "legacy-v1")
-        if profile not in ("legacy-v1", "orig", "v2", "v2-fixed"):
+        if profile not in ("legacy-v1", "orig", "v2", "v2-fixed", "v2-fixed-reuse"):
             raise ValueError(f"unknown index profile: {profile}")
-        prompt_version = C.PROMPT_VERSION if profile in ("v2", "v2-fixed") else "v1"
+        prompt_version = C.PROMPT_VERSION if profile in ("v2", "v2-fixed", "v2-fixed-reuse") else "v1"
         if prompt_version not in ("v1", "v2"):
             raise ValueError(f"unknown prompt version: {prompt_version}")
         cfg = deepcopy(global_config or make_config())
         if profile != "legacy-v1":
             suffix = profile if profile == "orig" or prompt_version == "v2" else f"{profile}-{prompt_version}"
-            if profile == "v2-fixed":
+            if profile in ("v2-fixed", "v2-fixed-reuse"):
                 suffix += "/sentence-v1"
             elif profile == "v2":
                 suffix += "/idempotent-v1"
@@ -125,7 +125,7 @@ class ViHippoRAG(HippoRAG):
             identity_label = re.sub(r"[^a-zA-Z0-9_.-]", "_", deployment)[:60] + "-" + hashlib.sha256(deployment.encode()).hexdigest()[:12]
             cfg.save_dir = str(Path(cfg.save_dir) / f"azure-{identity_label}")
         self.profile = profile
-        self.normalize_entities = profile in ("v2", "v2-fixed")
+        self.normalize_entities = profile in ("v2", "v2-fixed", "v2-fixed-reuse")
         self.corpus = corpus
         self._query_refs = []
         identity = "vihippo-vi-prompts-v1" if profile == "legacy-v1" else f"vihippo-{suffix.replace('/', '-')}"
