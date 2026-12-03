@@ -334,9 +334,16 @@ def main(argv=None):
     encoder = AzureEncoder(deployment)
     estimate = estimate_budget(args.group, questions, corpus.passages, encoder)
     plan = validate_budget_plan(args.budget_plan or args.out / "budget_plan.json", args.dataset, args.group)
-    print("Trước khi gọi: " + json.dumps({"group": args.group, "measured_plan_usd": plan["group_usd"][args.group],
-                                         "total_usd": plan["total_usd"], "token_plan": plan["samples"],
-                                         "embedding": estimate}, ensure_ascii=False), flush=True)
+    sample_names = ({"orig": ("orig_filter", "orig_ner"), "v2": ("v2_filter",)}.get(args.group, ()))
+    llm_calls = sum(272 * plan["samples"][name]["n_calls"] / 20 for name in sample_names)
+    llm_input = sum(272 * plan["samples"][name]["input_total"] / 20 for name in sample_names)
+    llm_output = sum(272 * plan["samples"][name]["output_total"] / 20 for name in sample_names)
+    print("Trước khi gọi: " + json.dumps({"group": args.group, "llm_calls_estimate": llm_calls,
+          "llm_input_tokens_estimate": llm_input, "llm_output_tokens_estimate": llm_output,
+          "embedding_calls_estimate": estimate["embedding_calls_estimate"],
+          "embedding_input_tokens_estimate": estimate["embedding_input_tokens_estimate"],
+          "measured_plan_usd": plan["group_usd"][args.group], "total_usd": plan["total_usd"],
+          "samples": plan["samples"]}, ensure_ascii=False), flush=True)
     if args.group == "baseline" and estimate["estimated_usd"] > plan["group_usd"]["baseline"] + 1e-9:
         raise RuntimeError("embedding cache changed; calculate a new budget plan")
     if args.group != "baseline":
