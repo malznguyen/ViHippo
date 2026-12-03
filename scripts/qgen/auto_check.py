@@ -58,8 +58,16 @@ def check(row, corpus, bm25):
         if gold:
             flags.append("unanswerable_has_gold")
         top = [pid for pid, _ in bm25.retrieve(question, k=20)]
-        if any(norm(a) in norm(p.content) for a in answers for p in corpus.passages.values()):
+        # The absence marker is a label, not a predicted answer span to search for.
+        search_answers = [a for a in answers if norm(a) != "không có thông tin"]
+        if any(norm(a) in norm(p.content) for a in search_answers for p in corpus.passages.values()):
             flags.append("answer_exists_in_corpus")
+        if row["seed_id"].startswith("b"):
+            terms = draft.get("search_terms")
+            if not isinstance(terms, list) or not 2 <= len(terms) <= 4 or any(
+                not isinstance(term, str) or len(term.strip()) < 3 for term in terms
+            ):
+                flags.append("invalid_search_terms")
     else:
         if not gold:
             flags.append("missing_gold")
@@ -87,7 +95,11 @@ def check(row, corpus, bm25):
                     flags.append("time_after_change")
             except ValueError:
                 flags.append("invalid_time")
-    return {"seed_id": row["seed_id"], "draft": draft, "seed": seed, "flags": flags, "bm25_top20": top}
+    terms = draft.get("search_terms", []) if seed["qtype"] == "unanswerable" else []
+    hits = {term: [pid for pid, passage in corpus.passages.items() if norm(term) in norm(passage.content)]
+            for term in terms if isinstance(term, str) and term.strip()}
+    return {"seed_id": row["seed_id"], "draft": draft, "seed": seed, "flags": flags,
+            "bm25_top20": top, "keyword_hits": hits}
 
 
 def main():

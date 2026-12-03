@@ -45,6 +45,8 @@ answer_span='15 ngày làm việc', answer_pid='245/QĐ-ĐHABC#Đ1.K1', answers=
 pid Quy chế|Đào tạo trình độ thạc sĩ#Đ7.K1. Câu: 'Hội đồng đánh giá đề án tốt nghiệp gồm bao nhiêu thành viên?'
 answer_span='05 thành viên', answer_pid='Quy chế|Đào tạo trình độ thạc sĩ#Đ7.K1', answers=['05 thành viên','5 thành viên']."""
 
+UNANSWERABLE_SYSTEM = """Dựa trên đoạn có thật và thông tin văn bản, đặt một câu hỏi rõ trường, bối cảnh và một thuộc tính CỤ THỂ mà đoạn gợi ra nhưng không nêu: con số, mức tiền, ngày hoặc đơn vị phụ trách. Không hỏi thông tin đã có trong đoạn. Không giả định thông tin ngoài đoạn là có thật. Trả JSON question, qtype='unanswerable', hops=1, gold_pids=[], answer_span=null, answer_pid=null, answers=['KHÔNG CÓ THÔNG TIN'], search_terms: danh sách 2 đến 4 cụm từ khóa tiếng Việt riêng biệt, quan trọng để dò thuộc tính trên toàn kho. Nếu không đặt được câu rõ ràng thì trả reject=true và reason."""
+
 
 def normalized(value):
     return " ".join(unicodedata.normalize("NFC", value).casefold().split())
@@ -112,14 +114,15 @@ def main():
         attempts = []
         for _ in range(2):
             current = prompt + ("\nLỗi lần trước cần sửa: " + feedback if feedback else "")
-            key = hashlib.sha256((deployment + "\n" + SYSTEM + "\n" + current).encode()).hexdigest()
+            system = UNANSWERABLE_SYSTEM if item["qtype"] == "unanswerable" else SYSTEM
+            key = hashlib.sha256((deployment + "\n" + system + "\n" + current).encode()).hexdigest()
             with lock:
                 cached = db.execute("SELECT value FROM cache WHERE key=?", (key,)).fetchone()
             if cached:
                 result = json.loads(cached[0])
             else:
                 response = client.chat.completions.create(model=deployment, response_format={"type": "json_object"},
-                    messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": current}])
+                    messages=[{"role": "system", "content": system}, {"role": "user", "content": current}])
                 result = {"draft": json.loads(response.choices[0].message.content),
                           "usage": response.usage.model_dump() if response.usage else None}
                 with lock:

@@ -112,3 +112,22 @@ bảng ablation (a)–(d); so sánh `hybrid` vs `hybrid+validity` vs `vihippo`.
 - Đồ thị tham chiếu: học viên kiểm tra thủ công, có rà soát hỗ trợ bằng AI.
 - Văn bản hành chính bị thay thế chỉ có bản ảnh quét được biểu diễn là nút ngoài kho (như văn bản QPPL viện dẫn).
 - Kho lệch nguồn: Trường ĐH Văn Hiến ≈ 50%; chưa có kế hoạch, công văn; thông báo 46%.
+
+### Bộ graph sau một lượt bù (seed 20261203): 222 câu
+
+| qtype | Quota dự kiến | Số cuối | Thiếu so với quota |
+|---|---:|---:|---:|
+| single | 74 | 74 | 0 |
+| multihop_2 | 67 | 52 | 15 |
+| multihop_3 | 8 | 1 | 7 |
+| amended | 30 | 27 | 3 |
+| historical | 6 | 1 | 5 |
+| comparison | 20 | 22 | 0 |
+| aggregate | 20 | 17 | 3 |
+| unanswerable | 25 | 28 | 0 |
+
+Tổng 222/250; nhóm lớn nhất 44/222; Văn Hiến 35/222; nhiễu 13 (≤20).
+Trần nhóm và Văn Hiến tính trên số câu thực tế, mỗi nhóm xuất hiện trong seed được tính một lần. Tối ưu số lượng sau lọc, ràng buộc và khử trùng; không tăng single quá 74. Thiếu theo bảng vì nguồn đạt judge và điều kiện chống trùng/trần nhóm không đủ; historical và multihop ba bước không được ép sinh thêm. Judge valid chưa phải nhãn học viên.
+Cụ thể: multihop_2 thiếu do trùng bằng chứng và giới hạn nhóm; multihop_3 và historical mỗi loại chỉ có một câu đạt từ lượt trước; amended thiếu do số câu đạt còn hạn chế; aggregate thiếu do nháp không đủ hai thành phần nguyên văn hoặc không qua kiểm tra. Hai unanswerable cũ bị loại thêm: r0317 có đáp án ở BM25 top-1, r0147 thiếu bối cảnh.
+Lượt bù sinh: {'logical_prompt_tokens': 97866, 'new_prompt_tokens': 97866, 'logical_completion_tokens': 29726, 'new_completion_tokens': 29726, 'logical_total_tokens': 127592, 'new_total_tokens': 127592, 'new_calls': 67}. Judge: {'logical_prompt_tokens': 129619, 'new_prompt_tokens': 129619, 'logical_completion_tokens': 20233, 'new_completion_tokens': 20233, 'logical_total_tokens': 149852, 'new_total_tokens': 149852, 'new_calls': 54}.
+Nguồn: `data/qgen/final_graph.jsonl`, `final_supplement_checked.jsonl`, `final_supplement_judge.jsonl`, `unanswerable_rejection_audit.md`.
