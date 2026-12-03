@@ -1,0 +1,56 @@
+import json
+
+import pytest
+
+from scripts.prelabel_retrieval import draft_questions, latency_summary, prepare_output, run_questions
+
+
+def test_prelabel_discards_gold_and_never_scores(tmp_path, monkeypatch):
+    graph = [{"seed_id": f"g{i}", "draft": {"question": f"query {i}", "answers": ["secret"],
+                                                 "gold_pids": ["gold"]}} for i in range(222)]
+    manual = [{"id": f"m{i}", "question": f"manual {i}", "gold_pids": ["gold"], "split": "test"}
+              for i in range(50)]
+    questions = draft_questions(graph, manual)
+    assert all(set(q) == {"id", "question", "source"} for q in questions)
+    assert len(questions) == 272
+    prepare_output(tmp_path, questions)
+
+    def forbidden(*_args, **_kwargs):
+        raise AssertionError("must never compute gold metrics")
+
+    monkeypatch.setattr("vihippo.eval.runner.retrieval_scores", forbidden)
+    monkeypatch.setattr("vihippo.eval.runner.gold_ranks", forbidden)
+
+    class Fake:
+        calls = 0
+
+        def retrieve(self, query, k):
+            self.calls += 1
+            assert query and k == 20
+            return [("p1", 1.0), ("p2", 0.5)]
+
+    fake = Fake()
+    assert run_questions(questions, {"bm25": fake}, tmp_path) == []
+    assert fake.calls == 272
+    assert run_questions(questions, {"bm25": fake}, tmp_path) == []
+    assert fake.calls == 272  # resumable without duplicate work
+    rows = [json.loads(line) for line in (tmp_path / "ranks.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert all(set(r) == {"method", "id", "top", "elapsed_ms"} for r in rows)
+    assert latency_summary(tmp_path)["bm25"]["n"] == 272
+    assert not (tmp_path / "summary.json").exists()
+    assert "gold" not in (tmp_path / "draft_questions.jsonl").read_text(encoding="utf-8")
+    with pytest.raises(ValueError, match="snapshot changed"):
+        prepare_output(tmp_path, list(reversed(questions)))
+
+
+def test_prelabel_records_errors_and_continues(tmp_path):
+    class Fake:
+        def retrieve(self, query, k):
+            if query == "bad":
+                raise RuntimeError("unavailable")
+            return [("p", 1)]
+
+    errors = run_questions([{"id": "a", "question": "bad"}, {"id": "b", "question": "good"}],
+                           {"dense": Fake()}, tmp_path)
+    assert len(errors) == 1 and errors[0]["id"] == "a"
+    assert latency_summary(tmp_path)["dense"]["n"] == 1
