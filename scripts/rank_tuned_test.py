@@ -37,6 +37,11 @@ def validate_lock(dataset, tuning, current, run=None):
     return expected
 
 
+def tuned_metadata(tuning, chosen):
+    """Use JSON-compatible values so independent method groups share the same lock."""
+    return {"dataset_sha256": tuning["dataset_sha256"], "dev_tuning": list(chosen)}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--group", choices=("v2", "v2-fixed"), required=True)
@@ -87,7 +92,7 @@ def main():
     require_fixed_filter_cache(retrievers, profiles={"v2", "v2-fixed-reuse"})
     out = args.run / "tuned-test"
     out.mkdir(parents=True, exist_ok=True)
-    metadata = {"dataset_sha256": tuning["dataset_sha256"], "dev_tuning": chosen}
+    metadata = tuned_metadata(tuning, chosen)
     meta_path = out / "meta.json"
     if meta_path.exists() and json.loads(meta_path.read_text(encoding="utf-8")) != metadata:
         raise ValueError("tuned test settings changed")

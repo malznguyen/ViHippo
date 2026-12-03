@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import pytest
 
 from scripts.lock_dev_config import rewrite_defaults
-from scripts.rank_tuned_test import validate_lock
+from scripts.rank_tuned_test import tuned_metadata, validate_lock
 from scripts.tune_dev import grid_search
 from vihippo import config
 
@@ -68,3 +68,8 @@ def test_lock_changes_only_the_three_requested_defaults():
     assert '"VIHIPPO_VALIDITY_MODE", "penalty"' in result
     with pytest.raises(ValueError, match="expected one default"):
         rewrite_defaults("missing", selected)
+
+
+def test_tuned_metadata_survives_json_roundtrip():
+    metadata = tuned_metadata({"dataset_sha256": "digest"}, (1.0, "penalty", 1.0))
+    assert json.loads(json.dumps(metadata)) == metadata
