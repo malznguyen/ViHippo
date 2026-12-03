@@ -122,8 +122,20 @@ Lỗi xảy ra ở bước triples (`no valid triples JSON`) trên một chunk n
 `outputs/hipporag-real/orig/corpus-v2/azure-text-embedding-3-large-dbb48b3aa923/openie_failures.json`
 và đối chiếu hash nội dung trong `data/corpus_flat`.
 
-`v2-fixed` đã khởi chạy sau khi `orig` thoát thành công, với 16 worker và 12.810 đoạn đầu vào; đang OpenIE,
-chưa có token hoặc thời gian cuối. Nguồn: `outputs/index-real-v2-fixed.log`, dòng `Starting` và `profile`.
+~~`v2-fixed` đang OpenIE~~ → dừng lúc 21:42:13 ngày 03/12/2026 theo quyết định tiết kiệm chi phí;
+checkpoint báo đã xử lý 5.100/12.810 khối, state có 5.088 nội dung duy nhất (trùng nội dung), giữ nguyên
+checkpoint và không khởi chạy lại. Log hiển thị cộng dồn theo từng lượt NER/triples: **7.290.278 token vào,
+3.545.505 token ra**, ước theo giá 1/6 USD mỗi triệu token là **28,56 USD**. Đây là tổng đã ghi nhận trên
+log, có thể thiếu request đang bay hoặc request không trả usage khi dừng cưỡng bức; không xem là hóa đơn.
+Số này là chi phí ước tính của lượt đã chạy trước chỉ thị ngân sách, không cộng nhầm vào số dư ~20 USD hiện tại.
+Nguồn: `outputs/index-real-v2-fixed.log`, checkpoint `openie_state.json` của hồ sơ, commit phần dừng.
+
+Ngân sách các lượt mới theo tài liệu 10: **0 USD đã duyệt/ước tính và thực hiện** tại thời điểm ghi;
+mỗi lượt mới phải dự toán riêng trước khi gọi, cộng dồn tại đây, dừng xin học viên nếu ước tính vượt 3 USD.
+Lượt dự kiến cho `v2-fixed-reuse` (chưa gọi): tối đa 11.908 nội dung khối / 745 request embedding,
+ước 2.442.604 token đầu vào / 0 token đầu ra, **0,317539 USD** theo 0,13 USD/triệu token.
+Khối nguồn 12.810, các nội dung trùng chỉ tính một lần; lượng gọi thực tế có thể thấp hơn nếu cache có sẵn.
+Nguồn: `vihippo/fixed_reuse.py`, `vihippo/chunking.py`, `tiktoken cl100k_base`, corpus-v1.
 
 ## 3.4.1 / 3.4.2 / 3.5. Kết quả truy xuất, hỏi đáp, ablation
 ⬜ Recall@5, nDCG@10, MRR (test 240, tách graph/manual, theo qtype, theo hops); EM, F1, độ trung thực, tỉ lệ từ chối đúng;
