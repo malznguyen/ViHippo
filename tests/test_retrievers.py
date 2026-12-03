@@ -102,6 +102,9 @@ def test_hippo_fuses_ppr_and_dense_only_after_ppr(monkeypatch):
     retriever = HippoRetriever(engine, "vihippo-no-validity")
     fused = retriever.ranked_pids("q")
     assert fused[0][1] == fused[1][1]
+    assert [pid for pid, _ in HippoRetriever(engine, "vihippo-nofuse").ranked_pids("q")] == ["a", "b"]
+    monkeypatch.setattr("vihippo.config.RRF_WEIGHT_DENSE", 0.0)
+    assert [pid for pid, _ in retriever.ranked_pids("q")] == ["a", "b"]
     engine.has_facts = False
     assert retriever.ranked_pids("q") == [("b", 0.8), ("a", 0.2)]
 
