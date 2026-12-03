@@ -1,0 +1,98 @@
+"""Check generated drafts offline against corpus passages and reference paths."""
+from __future__ import annotations
+
+import json
+import re
+import unicodedata
+from datetime import date
+from difflib import SequenceMatcher
+from pathlib import Path
+
+from vihippo.corpus import load_corpus
+from vihippo.retrievers.bm25 import BM25Retriever
+
+from .anchors import read_jsonl
+
+
+def norm(value):
+    value = unicodedata.normalize("NFC", value).casefold()
+    value = re.sub(r"\d+", lambda match: str(int(match.group())), value)
+    return " ".join(value.split())
+
+
+def check(row, corpus, bm25):
+    draft, seed = row["draft"], row["seed"]
+    flags = []
+    question = draft.get("question", "")
+    answers = draft.get("answers", [])
+    gold = draft.get("gold_pids", [])
+    if not isinstance(question, str) or not question.strip():
+        flags.append("question_missing")
+        question = ""
+    if not isinstance(answers, list) or not 1 <= len(answers) <= 3 or not all(isinstance(x, str) and x for x in answers):
+        flags.append("invalid_answers")
+        answers = []
+    if not isinstance(gold, list) or not all(isinstance(x, str) for x in gold):
+        flags.append("invalid_gold")
+        gold = []
+    if draft.get("qtype") != seed["qtype"]:
+        flags.append("qtype_mismatch")
+    if draft.get("hops") != seed["hops"]:
+        flags.append("hops_mismatch")
+    if any(p not in corpus.passages for p in gold):
+        flags.append("unknown_gold")
+    if any(p not in seed["pids"] for p in gold):
+        flags.append("gold_outside_seed")
+    if any(norm(a) in norm(question) for a in answers):
+        flags.append("answer_in_question")
+    top = []
+    if seed["qtype"] == "unanswerable":
+        if gold:
+            flags.append("unanswerable_has_gold")
+        top = [pid for pid, _ in bm25.retrieve(question, k=20)]
+        if any(norm(a) in norm(p.content) for a in answers for p in corpus.passages.values()):
+            flags.append("answer_exists_in_corpus")
+    else:
+        if not gold:
+            flags.append("missing_gold")
+        if any(not any(norm(a) in norm(corpus.passages[p].text) for p in gold if p in corpus.passages)
+               for a in answers):
+            flags.append("answer_not_in_gold")
+        if len(gold) != seed["hops"]:
+            flags.append("gold_hops_mismatch")
+    if seed["qtype"] == "historical":
+        as_of = str(draft.get("as_of") or "")
+        if not as_of and "trước khi sửa đổi" not in norm(question):
+            flags.append("missing_time")
+        effective = (seed.get("relation") or {}).get("effective_from")
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", as_of) and effective:
+            try:
+                if date.fromisoformat(as_of) >= date.fromisoformat(effective):
+                    flags.append("time_after_change")
+            except ValueError:
+                flags.append("invalid_time")
+    return {"seed_id": row["seed_id"], "draft": draft, "seed": seed, "flags": flags, "bm25_top20": top}
+
+
+def main():
+    corpus = load_corpus(Path("data/corpus_flat"), reference_date="2026-12-03")
+    bm25 = BM25Retriever({pid: p.content for pid, p in corpus.passages.items()})
+    rows = read_jsonl(Path("data/qgen/generated.jsonl")) + read_jsonl(Path("data/qgen/supplement_generated.jsonl"))
+    rows.sort(key=lambda r: r["seed_id"])
+    results = [check(row, corpus, bm25) for row in rows]
+    previous = []
+    for row in results:
+        q = norm(row["draft"].get("question", ""))
+        gold = tuple(sorted(row["draft"].get("gold_pids", [])))
+        if any((gold and gold == old_gold) or (q and old_q and SequenceMatcher(None, q, old_q).ratio() >= 0.9)
+               for old_gold, old_q in previous):
+            row["flags"].append("near_duplicate")
+        elif not row["flags"]:
+            previous.append((gold, q))
+    Path("data/qgen/auto_checked.jsonl").write_text(
+        "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in results), encoding="utf-8")
+    print(f"checked={len(results)} accepted={sum(not r['flags'] for r in results)}")
+
+
+if __name__ == "__main__":
+    main()

@@ -39,11 +39,13 @@ kèm lý do. Ngày tham chiếu hiệu lực: **02/12/2026**.
 | Tỉ lệ judge `valid`; Cohen's κ học viên–judge; bảng nhầm lẫn | ⬜ | ⬜ | scripts/qgen/kappa.py |
 | Gán nhãn lại 10% sau ≥ 2 tuần (độ ổn định); kiểm tra của người hướng dẫn 10% (tỉ lệ lỗi ≤ 5%) | ⬜ | ⬜ | — |
 
-Quota seed đã chọn, chưa phải câu đã sinh hay kiểm định: 95 single, 54 multihop hai đoạn,
-0 multihop ba đoạn, 30 amended, 6 historical, 20 comparison, 20 aggregate, 25 unanswerable.
-Trong lượt chọn hiện tại, không có chuỗi ba văn bản có đoạn nguồn xác định ở cả hai cạnh;
-multihop hai đoạn chỉ chọn được 54 dưới trần nhóm. Phần thiếu được chuyển sang single. Các seed
-so sánh/tổng hợp vẫn phải qua bước sinh và kiểm tra, không mặc định là câu đạt chất lượng.
+Quota seed dự kiến sau bổ sung, chưa phải câu đã kiểm định: 74 single, 67 multihop hai đoạn,
+8 multihop ba đoạn, 30 amended, 6 historical, 20 comparison, 20 aggregate và 25 unanswerable.
+Tám chuỗi ba bước gồm cả cạnh sửa đổi đi ngược từ khoản bị sửa đến văn bản sửa đổi. Chỉ thay được
+21 single dưới trần 50 câu/nhóm, nên số single còn 74 (trong mức tối đa 85 đã thống nhất). Multihop
+trải trên 5 nhóm; Văn Hiến chiếm 35 seed và nhóm lớn nhất 50 seed. Bảy seed dự phòng được sinh thêm.
+Kết quả kiểm tra tự động, judge và quota sau kiểm định chưa có kết luận; không dùng số seed làm số câu đạt.
+Khi báo cáo kết quả multihop phải thêm bảng phân tích độ nhạy bỏ nhóm Văn Hiến.
 
 ## 3.1.3. Thống kê bộ dữ liệu ViAdmin-MHQA
 ⬜ Bảng số câu theo qtype × source × split (dev 60 / test 240), số bước, độ dài câu hỏi/đáp án, phân bố theo trường/nhóm.
