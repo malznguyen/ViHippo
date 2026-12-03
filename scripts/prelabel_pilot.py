@@ -9,6 +9,7 @@ from scripts.prelabel_retrieval import (
     estimate_budget,
     prepare_output,
     record_filter_usage,
+    record_ner_usage,
     require_finished_index,
     reviewed_questions,
     run_questions,
@@ -50,22 +51,13 @@ def main():
     use_query_cache(retrievers, encoder)
     usage_path = args.out / f"pilot_{args.profile}_usage.jsonl"
     if args.profile == "orig-ner":
-        engine = retrievers[name].engine
-        original = engine.extraction_llm.infer
-
-        def measured(*args, **kwargs):
-            answer, metadata, hit = original(*args, **kwargs)
-            record = {"profile": "orig-ner", "cache_hit": bool(hit),
-                      **{key: metadata.get(key) for key in
-                         ("prompt_tokens", "completion_tokens", "reasoning_tokens", "total_tokens")}}
-            with usage_path.open("a", encoding="utf-8") as stream:
-                stream.write(json.dumps(record, ensure_ascii=False) + "\n")
-            return answer, metadata, hit
-
-        engine.extraction_llm.infer = measured
+        record_ner_usage(retrievers, usage_path)
     else:
         record_filter_usage(retrievers, usage_path)
     failures = run_questions(questions, retrievers, args.out)
+    with (args.out / "pilot_embedding_usage.jsonl").open("a", encoding="utf-8") as stream:
+        stream.write(json.dumps({"group": args.profile, "input_tokens": encoder.tokens,
+                                 "strings": encoder.embedded}, ensure_ascii=False) + "\n")
     print(f"{name}: đã chạy {20 - len(failures)}/20; lỗi={len(failures)}", flush=True)
     return int(bool(failures))
 

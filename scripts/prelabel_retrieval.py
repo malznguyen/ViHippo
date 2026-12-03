@@ -199,6 +199,25 @@ def record_filter_usage(retrievers, path):
         engine.rerank_filter.llm_infer_fn = measured
 
 
+def record_ner_usage(retrievers, path):
+    retriever = retrievers.get("hipporag1")
+    if retriever is None:
+        return
+    engine = retriever.engine
+    original = engine.extraction_llm.infer
+
+    def measured(*args, **kwargs):
+        answer, metadata, hit = original(*args, **kwargs)
+        record = {"profile": "orig-ner", "cache_hit": bool(hit),
+                  **{key: metadata.get(key) for key in
+                     ("prompt_tokens", "completion_tokens", "reasoning_tokens", "total_tokens")}}
+        with path.open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps(record, ensure_ascii=False) + "\n")
+        return answer, metadata, hit
+
+    engine.extraction_llm.infer = measured
+
+
 def require_fixed_filter_cache(retrievers, profiles=frozenset({"v2-fixed-reuse"})):
     """Refuse a selected-profile filter miss before it can create a paid request."""
     import sqlite3
@@ -334,7 +353,12 @@ def main(argv=None):
         share_v2_filter_cache(retrievers)
         require_fixed_filter_cache(retrievers)
         record_filter_usage(retrievers, args.out / "filter_usage.jsonl")
+        record_ner_usage(retrievers, args.out / "ner_usage.jsonl")
     failures = run_questions(questions, retrievers, args.out)
+    actual_encoder = retrievers["dense"].encode if args.group == "baseline" else encoder
+    with (args.out / "embedding_usage.jsonl").open("a", encoding="utf-8") as stream:
+        stream.write(json.dumps({"group": args.group, "input_tokens": actual_encoder.tokens,
+                                 "strings": actual_encoder.embedded}, ensure_ascii=False) + "\n")
     for method, values in latency_summary(args.out).items():
         print(f"{method}: n={values['n']} median_ms={values['median_ms']:.3f} p90_ms={values['p90_ms']:.3f}")
     print(f"errors={len(failures)}")
