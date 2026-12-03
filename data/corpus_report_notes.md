@@ -33,6 +33,10 @@ Tỉ lệ theo tệp sau kiểm tra loại, thể thức và sàng lọc dữ li
 
 ## Cần quyết định
 
+- Nha Trang: văn bản hợp nhất trong kho ghi có Quyết định 132/QĐ-ĐHNT ngày 06/02/2025 sửa Quy chế 771/QĐ-ĐHNT; danh mục sau đại học chỉ công bố bản hợp nhất, chưa thấy riêng quyết định 132 để kiểm tra và thu nhận. Tệp 1697/QĐ-ĐHH từ trang Trường Đại học Y - Dược, Đại học Huế cũng là PDF ảnh quét, không OCR.
+
+- Chuỗi đào tạo từ xa Đại học Huế: Quyết định 2167/QĐ-ĐHH trong chính tệp ghi ngày 31/12/2021; Quyết định 243/QĐ-ĐHH dẫn cùng số và nội dung nhưng ghi ngày 13/12/2021. Ưu tiên ngày 31/12/2021 của chính văn bản; quan hệ cần đối chiếu thủ công vì ngày trong dẫn chiếu khác. Quyết định 685/QĐ-ĐHQGHN năm 2013 có lớp chữ và sửa Quy chế kèm Quyết định 3079/QĐ-ĐHQGHN, nhưng chưa tìm được văn bản 3079 trong kho hoặc nguồn chính thức để hoàn chỉnh chuỗi.
+
 - Các mục gắn cờ dữ liệu cá nhân theo tiêu đề hoặc nội dung cần kiểm tra thủ công; không tính vào kho.
 - HaUI: 9 PDF tại danh mục sau đại học là ảnh quét; không OCR. Cần tìm bản có lớp chữ ở nguồn chính thức khác.
 - Cần Thơ: 57 tệp từ trang văn bản; phần lớn là ảnh quét hoặc thiếu số/ngày, hai văn bản từ cùng một PDF được nhận sau kiểm tra.
@@ -145,3 +149,4 @@ Tốc độ Văn Hiến là phép đo một lô nhỏ từ 17:33:34 đến 17:37
 - Ban Quản lý đào tạo Văn Hiến – trang 6–7 của danh mục thông báo: hai lô giữ 12 tệp, đưa kho từ 225 lên 237; các thông báo dẫn các quy chế đã có. Hai lô chưa có số đo thời gian đầy đủ.
 
 - Ban Quản lý đào tạo Văn Hiến – các trang thông báo tiếp theo: xét từng lô nhỏ, tổng tăng từ 237 lên đúng 250 văn bản; dừng thu thập tại ngưỡng. Sau gom nhóm có 152 thành viên thuộc 12 nhóm và 98 văn bản nhiễu (39,2%). Lô cuối chưa có số đo thời gian đầy đủ.
+

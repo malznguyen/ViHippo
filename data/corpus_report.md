@@ -1,6 +1,6 @@
 # Báo cáo thu thập kho văn bản hành chính thật
 
-Ngày tham chiếu: 2026-12-02. Tổng: **250 văn bản đạt**, 12 nhóm, 746 lượt xử lý bị từ chối.
+Ngày tham chiếu: 2026-12-03. Tổng: **250 văn bản đạt**, 12 nhóm, 746 lượt xử lý bị từ chối.
 
 ## So sánh theo định dạng
 
@@ -12,11 +12,12 @@ Ngày tham chiếu: 2026-12-02. Tổng: **250 văn bản đạt**, 12 nhóm, 746
 | Nhóm có quan hệ thay đổi hiệu lực | 4 | 4 |
 | Nhóm có chuỗi ≥ 3 văn bản | 6 | 6 |
 | Văn bản chịu ảnh hưởng hiệu lực | 6 | 6 |
+| Khoản chịu ảnh hưởng hiệu lực | 14 | 14 |
 | Văn bản nhiễu | 95/247 (38.5%) | 98/250 (39.2%) |
 | Loại văn bản | Thông báo: 115 (46.6%); Quyết định: 61 (24.7%); Quy định: 45 (18.2%); Quy chế: 23 (9.3%); Hướng dẫn: 3 (1.2%); Kế hoạch: 0 (0.0%); Công văn: 0 (0.0%) | Thông báo: 115 (46.0%); Quyết định: 61 (24.4%); Quy định: 48 (19.2%); Quy chế: 23 (9.2%); Hướng dẫn: 3 (1.2%); Kế hoạch: 0 (0.0%); Công văn: 0 (0.0%) |
 | Cơ quan | Trường Đại học Văn Hiến: 119 (48.2%); Đại học Huế: 69 (27.9%); Đại học Sư phạm Hà Nội 2: 12 (4.9%); Đại học Quốc gia Hà Nội: 11 (4.5%); Đại học Công nghiệp TP.HCM: 10 (4.0%); Trường Đại học Nha Trang: 7 (2.8%); Đại học Văn Hiến: 6 (2.4%); Trường Đại học Cần Thơ: 5 (2.0%); Thủ tướng Chính phủ: 2 (0.8%); Trường Đại học Khoa học, Đại học Huế: 1 (0.4%); Đại học Bách khoa Hà Nội: 1 (0.4%); Trường Đại học Sư phạm, Đại học Đà Nẵng: 1 (0.4%); Trường Đại học Nông Lâm, Đại học Huế: 1 (0.4%); Trường Đại học Kinh tế, Đại học Huế: 1 (0.4%); Trường Đại học Y - Dược, Đại học Huế: 1 (0.4%) | Trường Đại học Văn Hiến: 119 (47.6%); Đại học Huế: 69 (27.6%); Đại học Sư phạm Hà Nội 2: 13 (5.2%); Đại học Quốc gia Hà Nội: 11 (4.4%); Đại học Công nghiệp TP.HCM: 10 (4.0%); Trường Đại học Nha Trang: 7 (2.8%); Đại học Văn Hiến: 6 (2.4%); Trường Đại học Cần Thơ: 5 (2.0%); Thủ tướng Chính phủ: 2 (0.8%); Trường Đại học Nông Lâm, Đại học Huế: 2 (0.8%); Trường Đại học Khoa học, Đại học Huế: 1 (0.4%); Đại học Bách khoa Hà Nội: 1 (0.4%); Đại học Thái Nguyên: 1 (0.4%); Trường Đại học Sư phạm, Đại học Đà Nẵng: 1 (0.4%); Trường Đại học Kinh tế, Đại học Huế: 1 (0.4%); Trường Đại học Y - Dược, Đại học Huế: 1 (0.4%) |
 
-Các quan hệ tham chiếu là ứng viên chưa kiểm thủ công. Số chịu ảnh hưởng đếm văn bản, không đếm riêng từng khoản; chuỗi ≥ 3 có thể gồm các quan hệ dẫn chiếu hoặc căn cứ.
+Các quan hệ tham chiếu là ứng viên chưa kiểm thủ công. Khoản được khử trùng theo văn bản, điều, khoản; chỉ đếm địa chỉ xác định trong đồ thị hoặc khoản đánh số của văn bản hết hiệu lực tại ngày tham chiếu. Địa chỉ mơ hồ và văn bản ngoài kho không được tính; số này không cộng trực tiếp với số văn bản. Chuỗi ≥ 3 có thể gồm các quan hệ dẫn chiếu hoặc căn cứ.
 
 Định dạng trong cột tổng: pdf: 245 (98.0%); doc-converted: 3 (1.2%); docx: 2 (0.8%).
 
@@ -240,6 +241,10 @@ Tỉ lệ theo tệp sau kiểm tra loại, thể thức và sàng lọc dữ li
 | Đại học Đồng Tháp | 0/4 |
 
 ## Cần quyết định
+
+- Nha Trang: văn bản hợp nhất trong kho ghi có Quyết định 132/QĐ-ĐHNT ngày 06/02/2025 sửa Quy chế 771/QĐ-ĐHNT; danh mục sau đại học chỉ công bố bản hợp nhất, chưa thấy riêng quyết định 132 để kiểm tra và thu nhận. Tệp 1697/QĐ-ĐHH từ trang Trường Đại học Y - Dược, Đại học Huế cũng là PDF ảnh quét, không OCR.
+
+- Chuỗi đào tạo từ xa Đại học Huế: Quyết định 2167/QĐ-ĐHH trong chính tệp ghi ngày 31/12/2021; Quyết định 243/QĐ-ĐHH dẫn cùng số và nội dung nhưng ghi ngày 13/12/2021. Ưu tiên ngày 31/12/2021 của chính văn bản; quan hệ cần đối chiếu thủ công vì ngày trong dẫn chiếu khác. Quyết định 685/QĐ-ĐHQGHN năm 2013 có lớp chữ và sửa Quy chế kèm Quyết định 3079/QĐ-ĐHQGHN, nhưng chưa tìm được văn bản 3079 trong kho hoặc nguồn chính thức để hoàn chỉnh chuỗi.
 
 - Các mục gắn cờ dữ liệu cá nhân theo tiêu đề hoặc nội dung cần kiểm tra thủ công; không tính vào kho.
 - HaUI: 9 PDF tại danh mục sau đại học là ảnh quét; không OCR. Cần tìm bản có lớp chữ ở nguồn chính thức khác.
