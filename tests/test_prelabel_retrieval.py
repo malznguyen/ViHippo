@@ -2,7 +2,13 @@ import json
 
 import pytest
 
-from scripts.prelabel_retrieval import draft_questions, latency_summary, prepare_output, require_finished_index, run_questions
+from scripts.prelabel_retrieval import (
+    draft_questions,
+    latency_summary,
+    prepare_output,
+    require_finished_index,
+    run_questions,
+)
 
 
 def test_prelabel_discards_gold_and_never_scores(tmp_path, monkeypatch):
