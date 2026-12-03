@@ -205,13 +205,28 @@ def require_fixed_filter_cache(retrievers, profiles=frozenset({"v2-fixed-reuse"}
 
     from hipporag.llm.base import normalize_generation_token_params
 
+    states = {}
     for retriever in retrievers.values():
         engine = getattr(getattr(retriever, "base", retriever), "engine", None)
         if engine is None or engine.profile not in profiles:
             continue
+        if id(engine) in states:
+            state = states[id(engine)]
+            original_retrieve = retriever.retrieve
+
+            def checked_existing(*args, _original=original_retrieve, _state=state, **kwargs):
+                _state["miss"] = False
+                result = _original(*args, **kwargs)
+                if _state["miss"]:
+                    raise RuntimeError("filter cache miss was swallowed by the reranker")
+                return result
+
+            retriever.retrieve = checked_existing
+            continue
         llm = engine.extraction_llm
         original = engine.rerank_filter.llm_infer_fn
         state = {"miss": False}
+        states[id(engine)] = state
 
         def cached_only(*args, _llm=llm, _original=original, _state=state, **kwargs):
             messages = args[0] if args else kwargs.get("messages")
@@ -243,6 +258,23 @@ def require_fixed_filter_cache(retrievers, profiles=frozenset({"v2-fixed-reuse"}
         retriever.retrieve = checked_retrieve
 
 
+def validate_budget_plan(plan_path, dataset, group):
+    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    if plan.get("dataset_sha256") != hashlib.sha256(dataset.read_bytes()).hexdigest():
+        raise ValueError("budget plan refers to a different dataset")
+    for name, digest in plan.get("source_sha256", {}).items():
+        if hashlib.sha256(Path(name).read_bytes()).hexdigest() != digest:
+            raise ValueError("pilot usage changed after the budget plan")
+    if len(plan.get("source_sha256", {})) != 3:
+        raise ValueError("budget plan must include all three pilots")
+    groups = plan["group_usd"]
+    if (group not in groups or any(not isinstance(value, (int, float)) or value < 0 for value in groups.values())
+            or abs(sum(groups.values()) - plan["total_usd"]) > 1e-8
+            or max(groups.values()) > 3 or plan["total_usd"] > 8 or plan.get("allowed") is not True):
+        raise RuntimeError("dự toán vượt 3 USD/lượt hoặc 8 USD tổng; dừng theo chỉ thị học viên")
+    return plan
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--group", choices=tuple(GROUPS), required=True)
@@ -250,7 +282,7 @@ def main(argv=None):
     parser.add_argument("--dataset", type=Path, default=Path("data/viadmin_mhqa.jsonl"),
                         help="reviewed final JSONL; excludes answers and splits from snapshot")
     parser.add_argument("--corpus", type=Path, default=Path("data/corpus_flat"))
-    parser.add_argument("--budget-approved", action="store_true", help="học viên đã phê duyệt lượt ước > 3 USD")
+    parser.add_argument("--budget-plan", type=Path, help="measured budget plan; defaults to <out>/budget_plan.json")
     args = parser.parse_args(argv)
     require_finished_index("v2")
     if args.group in {"orig", "v2-fixed"}:
@@ -282,9 +314,12 @@ def main(argv=None):
         raise RuntimeError("budget preflight expects the configured Azure embedding provider")
     encoder = AzureEncoder(deployment)
     estimate = estimate_budget(args.group, questions, corpus.passages, encoder)
-    print("Trước khi gọi: " + json.dumps(estimate, ensure_ascii=False), flush=True)
-    if estimate["estimated_usd"] > 3 and not args.budget_approved:
-        raise RuntimeError("Ước tính vượt 3 USD; cần học viên phê duyệt lượt này trước khi gọi")
+    plan = validate_budget_plan(args.budget_plan or args.out / "budget_plan.json", args.dataset, args.group)
+    print("Trước khi gọi: " + json.dumps({"group": args.group, "measured_plan_usd": plan["group_usd"][args.group],
+                                         "total_usd": plan["total_usd"], "token_plan": plan["samples"],
+                                         "embedding": estimate}, ensure_ascii=False), flush=True)
+    if args.group == "baseline" and estimate["estimated_usd"] > plan["group_usd"]["baseline"] + 1e-9:
+        raise RuntimeError("embedding cache changed; calculate a new budget plan")
     if args.group != "baseline":
         # Never allow the standard factory to rebuild or re-extract an index during this run.
         from vihippo.engine import ViHippoRAG
