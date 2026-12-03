@@ -356,7 +356,15 @@ def main(argv=None):
         ViHippoRAG.index_corpus = prohibit_index
     retrievers = build_retrievers(list(GROUPS[args.group]), corpus, yes=True)
     if args.group != "baseline":
-        use_query_cache(retrievers, encoder)
+        if args.group == "v2-fixed":
+            def cached_only_embeddings(texts):
+                if encoder.missing(texts):
+                    raise RuntimeError("fixed query embedding cache miss; no paid call made")
+                return encoder(texts)
+
+            use_query_cache(retrievers, cached_only_embeddings)
+        else:
+            use_query_cache(retrievers, encoder)
         share_v2_filter_cache(retrievers)
         require_fixed_filter_cache(retrievers)
         record_filter_usage(retrievers, args.out / "filter_usage.jsonl")
