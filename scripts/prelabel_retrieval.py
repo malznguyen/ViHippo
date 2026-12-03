@@ -199,15 +199,15 @@ def record_filter_usage(retrievers, path):
         engine.rerank_filter.llm_infer_fn = measured
 
 
-def require_fixed_filter_cache(retrievers):
-    """Refuse a fixed-profile filter miss before it can create a paid request."""
+def require_fixed_filter_cache(retrievers, profiles=frozenset({"v2-fixed-reuse"})):
+    """Refuse a selected-profile filter miss before it can create a paid request."""
     import sqlite3
 
     from hipporag.llm.base import normalize_generation_token_params
 
     for retriever in retrievers.values():
         engine = getattr(getattr(retriever, "base", retriever), "engine", None)
-        if engine is None or engine.profile != "v2-fixed-reuse":
+        if engine is None or engine.profile not in profiles:
             continue
         llm = engine.extraction_llm
         original = engine.rerank_filter.llm_infer_fn
@@ -246,7 +246,7 @@ def require_fixed_filter_cache(retrievers):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--group", choices=tuple(GROUPS), required=True)
-    parser.add_argument("--out", type=Path, default=Path("outputs/runs/real-prelabel"))
+    parser.add_argument("--out", type=Path, default=Path("outputs/runs/real-reviewed"))
     parser.add_argument("--dataset", type=Path, default=Path("data/viadmin_mhqa.jsonl"),
                         help="reviewed final JSONL; excludes answers and splits from snapshot")
     parser.add_argument("--corpus", type=Path, default=Path("data/corpus_flat"))
