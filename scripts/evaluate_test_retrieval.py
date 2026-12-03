@@ -114,8 +114,10 @@ def main():
               "| Đối chứng | Chỉ số | Chênh lệch | CI 95% | p hai phía |", "|---|---|---:|---|---:|"]
     for method, metrics in bootstrap.items():
         for metric, value in metrics.items():
+            p_value = (f"< {2 / value['iterations']:.4f}" if value["p_two_sided"] == 0
+                       else f"{value['p_two_sided']:.4f}")
             lines.append(f"| {method} | {metric} | {value['difference']:.4f} | "
-                         f"[{value['ci95'][0]:.4f}, {value['ci95'][1]:.4f}] | {value['p_two_sided']:.4f} |")
+                         f"[{value['ci95'][0]:.4f}, {value['ci95'][1]:.4f}] | {p_value} |")
     (args.run / "test_retrieval_summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"Scored {sum(bool(q.gold_pids) and q.split == 'test' for q in questions)} answerable test questions")
 
