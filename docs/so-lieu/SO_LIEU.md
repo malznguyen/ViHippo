@@ -246,7 +246,7 @@ Tạm cộng các lượt mới đã hoàn tất theo kế hoạch sau chỉ th�
 ~~**khoảng 0,737018 USD**~~ → cộng thêm orig thành **khoảng 2,054420 USD**; phần này bao gồm
 ước lượng embedding mẫu orig cũ và chưa phản ánh retry
 không trả usage. Các chi phí lập chỉ mục orig/v2/v2-fixed trước đó được ghi riêng ở trên.
-Hai phương pháp orig chạy đủ **272/272 câu mỗi phương pháp, 0 lỗi**; median/p90 HippoRAG 1
+Hai phương pháp orig chạy đủ **272/272 câu mỗi phương pháp, 0 ngoại lệ thoát ra runner**; median/p90 HippoRAG 1
 **2.475,659/3.270,084 ms**, HippoRAG 2 **1.816,529/2.329,742 ms**. Sau mẫu 20 câu đã tính riêng,
 NER có 252 lượt mới: **30.285 token vào, 22.916 token ra** (14.489 reasoning), cache hit 0/252;
 lọc HippoRAG 2 có 272 lượt, cache hit 3/272, các lượt mới **922.843 token vào, 37.727 token ra**
@@ -255,7 +255,7 @@ Nguồn: `outputs/retrieval-reviewed-orig.log`, `outputs/runs/real-reviewed/ner_
 `filter_usage.jsonl`, `embedding_usage.jsonl`.
 Sau khi thay dự toán orig bằng usage thực tế, tổng dự kiến cập nhật là **3,170850 USD**; vẫn dưới
 8 USD, từng nhóm dưới 3 USD. Nguồn: `outputs/runs/real-reviewed/budget_plan.json`.
-ViHippo và bốn biến thể trên v2 đều chạy **272/272 câu, 0 lỗi**. Median/p90 (ms): ViHippo
+ViHippo và bốn biến thể trên v2 đều chạy **272/272 câu, 0 ngoại lệ thoát ra runner**. Median/p90 (ms): ViHippo
 **3.132,719/4.433,513**; nofuse **284,472/322,192**; no-rules **287,972/325,654**;
 uniform-weights **291,087/321,137**; no-validity **288,815/323,479**. Sau mẫu 20 câu đã ghi riêng,
 có **252 lượt lọc mới** với **514.002 token vào, 78.987 token ra** (28.229 reasoning); toàn bộ
@@ -263,12 +263,19 @@ có **252 lượt lọc mới** với **514.002 token vào, 78.987 token ra** (2
 chi phí lượt v2 sau mẫu ước **0,988484 USD**. Cộng dồn các lượt mới khoảng **3,042904 USD**,
 chưa tính retry thiếu usage. Chênh lệch độ trễ phản ánh cả việc cache đã được làm ấm.
 Nguồn: `outputs/retrieval-reviewed-v2.log`, `outputs/runs/real-reviewed/filter_usage.jsonl`, `embedding_usage.jsonl`.
-`vihippo-no-structchunk`: **272/272 câu, 0 lỗi**, median/p90 **351,260/399,616 ms**;
+`vihippo-no-structchunk`: **272/272 câu, 0 ngoại lệ thoát ra runner**, median/p90 **351,260/399,616 ms**;
 **272/272** lượt lọc trúng cache v2, **0 token embedding mới**. Lượt nạp đầu được khởi động lại
 trước khi truy xuất câu nào hoặc gọi API để dùng tối ưu chuẩn hóa; chỉ mục giữ nguyên. Như vậy cả 12
-phương pháp có **3.264/3.264** thứ hạng, không lỗi; chi phí cộng dồn chưa đổi, khoảng **3,042904 USD**.
+phương pháp có **3.264/3.264** thứ hạng và 0 ngoại lệ thoát ra runner; chi phí cộng dồn chưa đổi, khoảng **3,042904 USD**.
 Nguồn: `outputs/retrieval-reviewed-v2-fixed.log`, `outputs/runs/real-reviewed/ranks.jsonl`,
 `filter_usage.jsonl`, `embedding_usage.jsonl`.
+**Đính chính báo cáo “0 lỗi” trước đó:** log bộ lọc có **3 cảnh báo phân tích phản hồi ở orig**,
+**35 cảnh báo ở v2** (7 nội dung phản hồi khác nhau, lặp qua 5 phương pháp) và **7 ở fixed-reuse**
+(cùng 7 nội dung). Bộ lọc thư viện bắt lỗi cú pháp và có thể trả danh sách bộ ba rỗng; hệ thống sau đó
+có thể dùng nhánh dự phòng. Vì lỗi bị thư viện bắt, bộ đếm ngoại lệ của runner không phản ánh các cảnh báo này.
+Không gọi lại LLM hay sửa quy tắc phân tích sau khi đã chốt lượt; lưới dev có **0 cảnh báo** này.
+Nguồn: `outputs/retrieval-reviewed-orig.log`, `outputs/retrieval-reviewed-v2.log`,
+`outputs/retrieval-reviewed-v2-fixed.log`, `outputs/tune-dev-reviewed.log`.
 
 ## 3.4.1 / 3.4.2 / 3.5. Kết quả truy xuất, hỏi đáp, ablation
 ⬜ Recall@5, nDCG@10, MRR (~~test 240~~ → test 212 theo bộ đã duyệt, tách graph/manual, theo qtype, theo hops); EM, F1, độ trung thực, tỉ lệ từ chối đúng;
