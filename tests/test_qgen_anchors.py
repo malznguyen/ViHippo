@@ -17,6 +17,8 @@ def test_locations_do_not_guess_clauses():
     assert location_pids("Điều 2 khoản 1", doc, passages) == ["a"]
     assert location_pids("điểm b khoản 1 Điều 2", doc, passages) == ["a"]
     assert location_pids("khoản 1, Điều 2", doc, passages) == ["a"]
+    assert location_pids("khoản 1 và khoản 2 Điều 2", doc, passages) == ["a", "b"]
+    assert location_pids("Điều 2 khoản 1, 2", doc, passages) == ["a", "b"]
     assert location_pids("Điều 2", doc, passages) == ["a", "b"]
     assert location_pids("một số điều", doc, passages) == []
     assert location_pids("phần căn cứ", doc, passages) == []

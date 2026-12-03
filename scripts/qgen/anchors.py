@@ -31,21 +31,25 @@ def location_pids(location: str | None, doc, passages: dict) -> list[str]:
     """Return only unambiguous article/clause locations; never guess a clause."""
     if not location or doc is None:
         return []
+    clause_list = r"\d+(?:\s*(?:,|và)\s*(?:khoản\s+)?\d+)*"
     forward = re.fullmatch(
-        r"\s*Điều\s+(\d+)(?:\s+khoản\s+(\d+))?(?:\s+điểm\s+\w+)?\s*", location, re.IGNORECASE
+        rf"\s*Điều\s+(\d+)(?:\s+khoản\s+({clause_list}))?(?:\s+điểm\s+\w+)?\s*",
+        location, re.IGNORECASE,
     )
     reverse = re.fullmatch(
-        r"\s*(?:điểm\s+\w+\s+)?khoản\s+(\d+)\s*,?\s*Điều\s+(\d+)\s*", location, re.IGNORECASE
+        rf"\s*(?:điểm\s+\w+\s+)?khoản\s+({clause_list})\s*,?\s*Điều\s+(\d+)\s*",
+        location, re.IGNORECASE,
     )
     if forward:
         article = int(forward.group(1))
-        clause = int(forward.group(2)) if forward.group(2) else None
+        clauses = {int(n) for n in re.findall(r"\d+", forward.group(2) or "")}
     elif reverse:
-        clause, article = map(int, reverse.groups())
+        clauses = {int(n) for n in re.findall(r"\d+", reverse.group(1))}
+        article = int(reverse.group(2))
     else:
         return []
     return [pid for pid in doc.passages if passages[pid].dieu == article
-            and (clause is None or passages[pid].khoan == clause)]
+            and (not clauses or passages[pid].khoan in clauses)]
 
 
 def map_anchors(corpus, manifest: list[dict], graph: list[dict]) -> tuple[list[dict], dict[str, list[str]]]:
