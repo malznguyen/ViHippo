@@ -284,8 +284,8 @@ def validate_budget_plan(plan_path, dataset, group):
     for name, digest in plan.get("source_sha256", {}).items():
         if hashlib.sha256(Path(name).read_bytes()).hexdigest() != digest:
             raise ValueError("pilot usage changed after the budget plan")
-    if len(plan.get("source_sha256", {})) != 3:
-        raise ValueError("budget plan must include all three pilots")
+    if len(plan.get("source_sha256", {})) != 4:
+        raise ValueError("budget plan must include all three pilots and their embedding usage")
     groups = plan["group_usd"]
     if (group not in groups or any(not isinstance(value, (int, float)) or value < 0 for value in groups.values())
             or abs(sum(groups.values()) - plan["total_usd"]) > 1e-8
@@ -358,7 +358,8 @@ def main(argv=None):
     actual_encoder = retrievers["dense"].encode if args.group == "baseline" else encoder
     with (args.out / "embedding_usage.jsonl").open("a", encoding="utf-8") as stream:
         stream.write(json.dumps({"group": args.group, "input_tokens": actual_encoder.tokens,
-                                 "strings": actual_encoder.embedded}, ensure_ascii=False) + "\n")
+                                 "strings": actual_encoder.embedded,
+                                 "usage_unknown_requests": actual_encoder.usage_unknown}, ensure_ascii=False) + "\n")
     for method, values in latency_summary(args.out).items():
         print(f"{method}: n={values['n']} median_ms={values['median_ms']:.3f} p90_ms={values['p90_ms']:.3f}")
     print(f"errors={len(failures)}")

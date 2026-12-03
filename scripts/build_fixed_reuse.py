@@ -110,7 +110,8 @@ def main():
     info = {"source_profile": "v2", "derived_profile": "v2-fixed-reuse", "chunks": len(fixed.passages),
             "unique_chunks": len(derived), "source_triples": len(source_triples), "derived_triples": len(derived_triples),
             "embedding_estimate_tokens": estimate_tokens, "embedding_estimate_usd": estimate_usd,
-            "embedding_usage": usage, "elapsed_seconds": round(time.perf_counter() - started, 3),
+            "embedding_usage": usage, "embedding_usage_unknown_requests": cache.usage_unknown,
+            "elapsed_seconds": round(time.perf_counter() - started, 3),
             "new_openie_calls": 0}
     (target_root / "reuse_metadata.json").write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(info, ensure_ascii=False), flush=True)

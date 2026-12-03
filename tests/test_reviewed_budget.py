@@ -22,7 +22,7 @@ def test_pilot_projection_counts_reasoning_only_in_completion_and_allows_bounded
 def test_budget_plan_rejects_changed_dataset_or_pilot(tmp_path):
     dataset = tmp_path / "dataset.jsonl"
     dataset.write_text("dataset", encoding="utf-8")
-    sources = [tmp_path / f"pilot{i}" for i in range(3)]
+    sources = [tmp_path / f"pilot{i}" for i in range(4)]
     for source in sources:
         source.write_text("usage", encoding="utf-8")
     plan = {"dataset_sha256": hashlib.sha256(dataset.read_bytes()).hexdigest(),

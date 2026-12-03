@@ -57,7 +57,8 @@ def main():
     failures = run_questions(questions, retrievers, args.out)
     with (args.out / "pilot_embedding_usage.jsonl").open("a", encoding="utf-8") as stream:
         stream.write(json.dumps({"group": args.profile, "input_tokens": encoder.tokens,
-                                 "strings": encoder.embedded}, ensure_ascii=False) + "\n")
+                                 "strings": encoder.embedded,
+                                 "usage_unknown_requests": encoder.usage_unknown}, ensure_ascii=False) + "\n")
     print(f"{name}: đã chạy {20 - len(failures)}/20; lỗi={len(failures)}", flush=True)
     return int(bool(failures))
 

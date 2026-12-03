@@ -62,6 +62,7 @@ class AzureEncoder:
                                       api_key=os.getenv("AZURE_OPENAI_API_KEY"), max_retries=5)
         self.embedded = 0
         self.tokens = 0
+        self.usage_unknown = 0
 
     def _path(self, text: str) -> Path:
         return self.cache_dir / (hashlib.sha256(text.encode("utf-8")).hexdigest() + ".npy")
@@ -84,7 +85,11 @@ class AzureEncoder:
                 raise ValueError("Azure embedding response có thứ tự hoặc số lượng không hợp lệ")
             vectors = _unit_rows(np.asarray([item.embedding for item in items], dtype=np.float32))
             self.embedded += len(batch)
-            self.tokens += getattr(getattr(response, "usage", None), "total_tokens", 0) or 0
+            used = getattr(getattr(response, "usage", None), "total_tokens", None)
+            if used is None:
+                self.usage_unknown += 1
+            else:
+                self.tokens += used
             for text, vector in zip(batch, vectors):
                 np.save(self._path(text), vector, allow_pickle=False)
         return np.stack([np.load(self._path(text), allow_pickle=False) for text in texts])

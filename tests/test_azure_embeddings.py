@@ -18,6 +18,16 @@ def test_provider_selection_and_missing_deployment(monkeypatch):
     assert config.embedding_settings() == ("local", "BAAI/bge-m3")
 
 
+def test_missing_embedding_usage_is_explicit(tmp_path):
+    def create(**kwargs):
+        return SimpleNamespace(data=[SimpleNamespace(index=i, embedding=[3, 4])
+                                     for i, _ in enumerate(kwargs["input"])], usage=None)
+
+    encoder = AzureEncoder("demo", cache_dir=tmp_path, client=SimpleNamespace(embeddings=SimpleNamespace(create=create)))
+    encoder(["đoạn"])
+    assert encoder.tokens == 0 and encoder.usage_unknown == 1
+
+
 def test_azure_cache_batches_and_normalizes(tmp_path):
     calls = []
 
