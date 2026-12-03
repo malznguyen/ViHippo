@@ -44,7 +44,10 @@ Quota seed dự kiến sau bổ sung, chưa phải câu đã kiểm định: 74 
 Tám chuỗi ba bước gồm cả cạnh sửa đổi đi ngược từ khoản bị sửa đến văn bản sửa đổi. Chỉ thay được
 21 single dưới trần 50 câu/nhóm, nên số single còn 74 (trong mức tối đa 85 đã thống nhất). Multihop
 trải trên 5 nhóm; Văn Hiến chiếm 35 seed và nhóm lớn nhất 50 seed. Bảy seed dự phòng được sinh thêm.
-Kết quả kiểm tra tự động, judge và quota sau kiểm định chưa có kết luận; không dùng số seed làm số câu đạt.
+Đợt sinh đầu và bổ sung tạo 353 bản nháp; kiểm tra tự động giữ 53. Trong 53 câu này judge đánh giá
+40 hợp lệ (17 single, 23 unanswerable), chưa có câu multihop đạt vòng tự động; không dùng số seed làm số câu đạt.
+Có 297 bản bị gắn cờ đáp án không khớp nguyên văn gold (một bản có thể có nhiều cờ). Đây là kết quả máy,
+chưa được học viên gán nhãn và không thay thế kiểm định bằng Cohen's κ.
 Khi báo cáo kết quả multihop phải thêm bảng phân tích độ nhạy bỏ nhóm Văn Hiến.
 
 ## 3.1.3. Thống kê bộ dữ liệu ViAdmin-MHQA
