@@ -12,6 +12,8 @@ from vihippo import config as C
 
 pytestmark = [
     pytest.mark.hippo,
+    pytest.mark.skipif(os.getenv("VIHIPPO_EMBEDDING_PROVIDER", "azure") != "local",
+                       reason="BGE-M3 regression requires VIHIPPO_EMBEDDING_PROVIDER=local"),
     pytest.mark.skipif(importlib.util.find_spec("hipporag") is None, reason="HippoRAG 2 not installed"),
     pytest.mark.skipif(not (C.ROOT / ".env").exists() and "AZURE_OPENAI_API_KEY" not in os.environ,
                        reason="Azure OpenAI is not configured"),

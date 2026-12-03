@@ -9,9 +9,12 @@ Không sửa mã thư viện. Mọi thay đổi nằm trong lớp con `ViHippoRA
 """
 from __future__ import annotations
 
+import hashlib
 import os
 import re
+import shutil
 from copy import deepcopy
+from pathlib import Path
 
 import numpy as np
 from hipporag import HippoRAG
@@ -73,7 +76,17 @@ def make_config() -> BaseConfig:
     cfg.openie_ner_max_tokens = 8192
     cfg.openie_triple_max_tokens = 12000
     cfg.openie_max_workers = 8
-    cfg.embedding_model_name = f"Transformers/{C.EMBEDDING_MODEL}"
+    provider, embedding = C.embedding_settings()
+    if provider == "azure":
+        cfg.embedding_model_name = f"text-embedding-{embedding}"
+        cfg.embedding_provider = "openai"
+        cfg.embedding_api_key_env = "AZURE_OPENAI_API_KEY"
+        cfg.azure_embedding_endpoint = os.getenv("AZURE_OPENAI_EMBEDDING_ENDPOINT") or cfg.azure_endpoint
+        cfg.azure_embedding_api_version = os.getenv("AZURE_OPENAI_EMBEDDING_API_VERSION") or cfg.azure_api_version
+        cfg.azure_embedding_deployment = embedding
+    else:
+        cfg.embedding_model_name = f"Transformers/{embedding}"
+        cfg.embedding_provider = "transformers"
     cfg.embedding_batch_size = 16
     cfg.retrieval_top_k = 20
     cfg.qa_top_k = C.TOP_K
@@ -102,12 +115,31 @@ class ViHippoRAG(HippoRAG):
                 suffix += "/idempotent-v1"
             suffix += "/corpus-v2"
             cfg.save_dir = str(C.OUTPUT_DIR / suffix)
+        self._azure_embedding = cfg.embedding_provider == "openai" and bool(cfg.azure_embedding_endpoint)
+        if self._azure_embedding:
+            self._openie_identity = identity_base = ("vihippo-vi-prompts-v1" if profile == "legacy-v1"
+                else f"vihippo-{suffix.removesuffix('/corpus-v2').replace('/', '-')}")
+            deployment = cfg.azure_embedding_deployment
+            identity_label = re.sub(r"[^a-zA-Z0-9_.-]", "_", deployment)[:60] + "-" + hashlib.sha256(deployment.encode()).hexdigest()[:12]
+            cfg.save_dir = str(Path(cfg.save_dir) / f"azure-{identity_label}")
         self.profile = profile
         self.normalize_entities = profile in ("v2", "v2-fixed")
         self.corpus = corpus
         self._query_refs = []
         identity = "vihippo-vi-prompts-v1" if profile == "legacy-v1" else f"vihippo-{suffix.replace('/', '-')}"
+        if self._azure_embedding:
+            identity = f"{identity_base}-azure-{identity_label}"
         super().__init__(global_config=cfg, index_identity=identity)
+        if self._azure_embedding:
+            self._reuse_openie(cfg, profile, suffix if profile != "legacy-v1" else "")
+            original_encode = self.embedding_model.batch_encode
+
+            def checked_encode(texts, **kwargs):
+                from .retrievers.dense import validate_lengths
+                validate_lengths([texts] if isinstance(texts, str) else texts)
+                return original_encode(texts, **kwargs)
+
+            self.embedding_model.batch_encode = checked_encode
         if profile != "orig":
             for mgr in (self.openie.prompt_template_manager, self.prompt_template_manager):
                 mgr.templates["ner"] = P.to_templates(P.NER_TEMPLATE)
@@ -121,6 +153,28 @@ class ViHippoRAG(HippoRAG):
         self._last_reset = None
         self._last_ppr = None
         self._last_raw_doc_scores = None
+
+    def _openie_state_identity(self):
+        identity = super()._openie_state_identity()
+        if getattr(self, "_azure_embedding", False):
+            identity["explicit_identity"] = self._openie_identity
+        return identity
+
+    def _reuse_openie(self, cfg, profile, suffix):
+        target = Path(self.openie_state_path)
+        if target.exists():
+            return
+        old_dir = C.OUTPUT_DIR if profile == "legacy-v1" else C.OUTPUT_DIR / suffix.removesuffix("/corpus-v2")
+        old_model = os.getenv("VIHIPPO_EMBEDDING", "BAAI/bge-m3").replace("/", "_")
+        source = old_dir / f"{cfg.llm_name.replace('/', '_')}_Transformers_{old_model}" / "openie_state.json"
+        if not source.is_file():
+            return
+        import json
+
+        payload = json.loads(source.read_text(encoding="utf-8"))
+        self._validate_openie_provenance(payload.get("provenance"), str(source))
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
 
     def _normalize_openie_rows(self, rows):
         if self.normalize_entities:

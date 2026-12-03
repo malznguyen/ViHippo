@@ -35,3 +35,21 @@ def test_azure_cache_batches_and_normalizes(tmp_path):
     encoder(["c", "a"])
     assert len(calls) == 2
     assert encoder.embedded == 3 and encoder.tokens == 14
+
+
+def test_hippo_configuration_selects_azure(monkeypatch):
+    pytest.importorskip("hipporag")
+    from vihippo import engine
+
+    monkeypatch.setattr(config, "load_env", lambda: None)
+    monkeypatch.setenv("AZURE_OPENAI_DEPLOYMENT", "chat")
+    monkeypatch.setenv("AZURE_OPENAI_ENDPOINT", "https://example.openai.azure.com")
+    monkeypatch.setenv("AZURE_OPENAI_API_VERSION", "2024-10-21")
+    monkeypatch.setenv("AZURE_OPENAI_EMBEDDING_DEPLOYMENT", "custom-name")
+    monkeypatch.delenv("VIHIPPO_EMBEDDING_PROVIDER", raising=False)
+    cfg = engine.make_config()
+    assert cfg.embedding_provider == "openai"
+    assert cfg.azure_embedding_deployment == "custom-name"
+    assert cfg.embedding_api_key_env == "AZURE_OPENAI_API_KEY"
+    monkeypatch.setenv("VIHIPPO_EMBEDDING_PROVIDER", "local")
+    assert engine.make_config().embedding_model_name == "Transformers/BAAI/bge-m3"

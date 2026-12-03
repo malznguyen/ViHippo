@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import re
 from collections.abc import Callable, Sequence
 from pathlib import Path
 
@@ -50,7 +51,7 @@ class AzureEncoder:
         self.batch_size = batch_size
         endpoint = os.getenv("AZURE_OPENAI_EMBEDDING_ENDPOINT") or os.getenv("AZURE_OPENAI_ENDPOINT", "")
         version = os.getenv("AZURE_OPENAI_EMBEDDING_API_VERSION") or os.getenv("AZURE_OPENAI_API_VERSION")
-        safe_name = hashlib.sha256(deployment.encode()).hexdigest()[:12]
+        safe_name = re.sub(r"[^a-zA-Z0-9_.-]", "_", deployment)[:60] + "-" + hashlib.sha256(deployment.encode()).hexdigest()[:12]
         resource = hashlib.sha256(endpoint.encode()).hexdigest()[:12]
         self.cache_dir = (cache_dir or C.ROOT / "outputs" / "embed_cache") / f"{safe_name}-{resource}"
         self.client = client
