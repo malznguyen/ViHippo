@@ -39,6 +39,12 @@ kèm lý do. Ngày tham chiếu hiệu lực: **02/12/2026**.
 | Tỉ lệ judge `valid`; Cohen's κ học viên–judge; bảng nhầm lẫn | ⬜ | ⬜ | scripts/qgen/kappa.py |
 | Gán nhãn lại 10% sau ≥ 2 tuần (độ ổn định); kiểm tra của người hướng dẫn 10% (tỉ lệ lỗi ≤ 5%) | ⬜ | ⬜ | — |
 
+Quota seed đã chọn, chưa phải câu đã sinh hay kiểm định: 95 single, 54 multihop hai đoạn,
+0 multihop ba đoạn, 30 amended, 6 historical, 20 comparison, 20 aggregate, 25 unanswerable.
+Trong lượt chọn hiện tại, không có chuỗi ba văn bản có đoạn nguồn xác định ở cả hai cạnh;
+multihop hai đoạn chỉ chọn được 54 dưới trần nhóm. Phần thiếu được chuyển sang single. Các seed
+so sánh/tổng hợp vẫn phải qua bước sinh và kiểm tra, không mặc định là câu đạt chất lượng.
+
 ## 3.1.3. Thống kê bộ dữ liệu ViAdmin-MHQA
 ⬜ Bảng số câu theo qtype × source × split (dev 60 / test 240), số bước, độ dài câu hỏi/đáp án, phân bố theo trường/nhóm.
 
@@ -47,7 +53,7 @@ kèm lý do. Ngày tham chiếu hiệu lực: **02/12/2026**.
 | Mục | Giá trị | TT | Nguồn |
 |---|---|---|---|
 | LLM | Azure OpenAI `gpt-5.6-luna` (OpenIE, lọc bộ ba, sinh/kiểm tra câu hỏi, trả lời) | ✅ | .env.example, config.py |
-| Embedding | Azure OpenAI, deployment `AZURE_OPENAI_EMBEDDING_DEPLOYMENT` (ghi tên cụ thể khi chạy kho thật) — thay cho BGE-M3 trong đề cương | ⏳ ghi tên model | outputs/runs/*/summary.json meta |
+| Embedding | Azure OpenAI `text-embedding-3-large` — thay cho BGE-M3 trong đề cương | ✅ | cấu hình triển khai do học viên xác nhận |
 | Tham số HippoRAG | damping 0,5; linking_top_k 5; retrieval_top_k 20; qa_top_k 5; passage_node_weight 0,05; ngưỡng cạnh đồng nghĩa 0,8 | ✅ | vihippo/engine.py make_config |
 | Tham số ViHippo | trọng số cạnh: sửa đổi/thay thế/bãi bỏ/bổ sung 3,0; ban hành/dẫn chiếu 2,0; căn cứ 1,0; thuộc văn bản 0,5; RRF k = 60, trọng số vector 1,0 (chỉnh trên dev); chế độ hiệu lực `demote` + phạm vi thời gian từ câu hỏi | ⏳ (chốt sau khi chỉnh trên dev) | vihippo/config.py, corpus.py |
 | Phương pháp đối chứng | BM25, vector, lai (RRF), HippoRAG (cài lại thuật toán bản 1 trên chỉ mục chung), HippoRAG 2; kiểm soát: lai + lọc hiệu lực | ✅ | vihippo/eval/runner.py |
