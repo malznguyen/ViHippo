@@ -3,6 +3,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from scripts.lock_dev_config import rewrite_defaults
 from scripts.rank_tuned_test import validate_lock
 from scripts.tune_dev import grid_search
 from vihippo import config
@@ -40,3 +41,15 @@ def test_test_ranking_requires_dev_lock_and_matching_dataset(tmp_path):
     dataset.write_text("changed", encoding="utf-8")
     with pytest.raises(ValueError, match="different dataset"):
         validate_lock(dataset, tuning, (.5, "demote", 1.0))
+
+
+def test_lock_changes_only_the_three_requested_defaults():
+    source = ('RRF_WEIGHT_DENSE = float(os.getenv("VIHIPPO_RRF_WEIGHT_DENSE", "1.0"))\n'
+              'VALIDITY_MODE = os.getenv("VIHIPPO_VALIDITY_MODE", "demote")\n'
+              'DOC_SEED_WEIGHT = float(os.getenv("VIHIPPO_DOC_SEED_WEIGHT", "1.0"))\n')
+    selected = {"rrf_weight_dense": .5, "validity_mode": "penalty", "doc_seed_weight": .5}
+    result = rewrite_defaults(source, selected)
+    assert '"VIHIPPO_RRF_WEIGHT_DENSE", "0.5"' in result
+    assert '"VIHIPPO_VALIDITY_MODE", "penalty"' in result
+    with pytest.raises(ValueError, match="expected one default"):
+        rewrite_defaults("missing", selected)

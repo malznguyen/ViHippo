@@ -1,0 +1,42 @@
+"""Write the selected dev parameters to defaults before touching test rankings."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+
+
+def rewrite_defaults(source, selected):
+    for env, value in (("VIHIPPO_RRF_WEIGHT_DENSE", selected["rrf_weight_dense"]),
+                       ("VIHIPPO_VALIDITY_MODE", selected["validity_mode"]),
+                       ("VIHIPPO_DOC_SEED_WEIGHT", selected["doc_seed_weight"])):
+        pattern = rf'(os\.getenv\("{env}", ")[^"]*("\))'
+        source, count = re.subn(pattern, lambda match, v=value: match.group(1) + str(v) + match.group(2), source)
+        if count != 1:
+            raise ValueError(f"expected one default for {env}, got {count}")
+    return source
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dataset", type=Path, default=Path("data/viadmin_mhqa.jsonl"))
+    parser.add_argument("--run", type=Path, default=Path("outputs/runs/real-reviewed"))
+    parser.add_argument("--config", type=Path, default=Path("vihippo/config.py"))
+    args = parser.parse_args()
+    if (args.run / "tuned-test" / "ranks.jsonl").exists() or (args.run / "test_retrieval_summary.json").exists():
+        raise RuntimeError("test retrieval has already started; cannot relock parameters")
+    tuning = json.loads((args.run / "dev_tuning.json").read_text(encoding="utf-8"))
+    if (tuning.get("split") != "dev"
+            or tuning.get("dataset_sha256") != hashlib.sha256(args.dataset.read_bytes()).hexdigest()
+            or tuning.get("retrieval_sha256") != hashlib.sha256((args.run / "ranks.jsonl").read_bytes()).hexdigest()):
+        raise ValueError("dev tuning and inputs do not match")
+    selected = tuning["selected"]
+    source = args.config.read_text(encoding="utf-8")
+    args.config.write_text(rewrite_defaults(source, selected), encoding="utf-8")
+    print(json.dumps(selected, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
