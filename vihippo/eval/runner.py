@@ -25,7 +25,7 @@ from .dataset import SOURCES, Question, load_questions, unknown_gold
 from .metrics import gold_ranks, mean, retrieval_scores
 
 METRICS = ("recall@5", "ndcg@10", "mrr")
-HIPPO_METHODS = ("hipporag1", "hipporag2", "vihippo", "vihippo-no-structchunk", "vihippo-no-rules",
+HIPPO_METHODS = ("hipporag1", "hipporag2", "vihippo", "vihippo-nofuse", "vihippo-no-structchunk", "vihippo-no-rules",
                  "vihippo-uniform-weights", "vihippo-no-validity", "hipporag2-legacy", "vihippo-doc",
                  "vihippo-legacy", "vihippo-inherit")
 LEGACY_METHODS = {"hipporag2-legacy", "vihippo-doc", "vihippo-legacy", "vihippo-inherit"}

@@ -62,6 +62,7 @@ trung bình Recall@5, nDCG@10 và MRR; báo cáo tách `all`, `graph`, `manual`,
 | `hipporag1` | Cài đặt lại thuật toán bản 1 trên chỉ mục `orig`; không phải mã gốc. OpenIE và embedding dùng chung với HippoRAG 2 |
 | `hipporag2` | HippoRAG 2 gốc, không lớp văn bản và không lọc hiệu lực |
 | `vihippo` | Đồ thị ba loại nút, trọng số quan hệ, hạt giống tham chiếu, RRF vector và lọc hiệu lực |
+| `vihippo-nofuse` | ViHippo không gộp vector vào PPR, để so sánh trên tập dev |
 | `vihippo-no-structchunk` | Ablation (a): khối độ dài cố định, ánh xạ kết quả về pid điều/khoản |
 | `vihippo-no-rules` | Ablation (b): bỏ cạnh quan hệ do quy tắc trích xuất |
 | `vihippo-uniform-weights` | Ablation (c): trọng số các cạnh quan hệ bằng 1 |
@@ -90,6 +91,7 @@ tắt nhận diện mốc trong câu hỏi. Mặc định, "trước ngày D" x�
 lần lượt lấy ngày 1 của tháng, 01/01 và 01/09 của năm đầu. "đợt tháng m/yyyy" được hiểu là tên đợt,
 không tự đổi mốc hiệu lực. Tín hiệu lịch sử không có mốc giữ cả đoạn đã hết hiệu lực, nhưng loại đoạn chưa
 có hiệu lực. Các quy tắc này dùng chung cho ViHippo và `hybrid+validity`.
+`VIHIPPO_RRF_WEIGHT_DENSE` đặt trọng số vector trong RRF, mặc định 1.0 (PPR cố định 1.0).
 `VIHIPPO_FUSE_DENSE=false` tắt
 RRF giữa PPR và vector. `VIHIPPO_FIXED_CHUNK_SYLLABLES=0` chọn trung vị độ dài đoạn, còn
 `VIHIPPO_FIXED_CHUNK_OVERLAP=0.1` là tỷ lệ chồng lấn mặc định.

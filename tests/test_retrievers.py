@@ -144,3 +144,17 @@ def test_uniform_weights_cover_every_relation_kind_without_mutating_original():
     uniform = HippoRetriever(engine, "vihippo-uniform-weights")._graph_for_mode("uniform")
     assert uniform.es["weight"] == [1.0] * len(kinds) + [0.75]
     assert engine.graph.es["weight"] == original
+
+
+def test_weighted_rrf():
+    import pytest
+
+    from vihippo.retrievers.base import reciprocal_rank_fusion
+
+    rankings = [[("a", 1), ("b", 0)], [("b", 1), ("a", 0)]]
+    assert reciprocal_rank_fusion(rankings) == reciprocal_rank_fusion(rankings, weights=[1, 1])
+    assert reciprocal_rank_fusion(rankings, weights=[1, 0])[0][0] == "a"
+    assert reciprocal_rank_fusion(rankings, weights=[1, 2])[0][0] == "b"
+    for weights in ([1], [1, -1], [1, float("nan")]):
+        with pytest.raises(ValueError):
+            reciprocal_rank_fusion(rankings, weights=weights)

@@ -37,6 +37,7 @@ FIXED_CHUNK_OVERLAP = float(os.getenv("VIHIPPO_FIXED_CHUNK_OVERLAP", "0.1"))
 # Gộp PPR và truy xuất vector trong ViHippo.
 FUSE_DENSE = os.getenv("VIHIPPO_FUSE_DENSE", "true").lower() in ("1", "true", "yes", "on")
 RRF_K = int(os.getenv("VIHIPPO_RRF_K", "60"))
+RRF_WEIGHT_DENSE = float(os.getenv("VIHIPPO_RRF_WEIGHT_DENSE", "1.0"))
 
 # Số lần thử lại khi OpenIE trả dữ liệu hỏng.
 OPENIE_MAX_RETRIES = min(2, max(0, int(os.getenv("VIHIPPO_OPENIE_MAX_RETRIES", "2"))))

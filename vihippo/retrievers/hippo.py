@@ -27,6 +27,7 @@ class HippoVariant:
     inherit: bool
     validity: str | None = None
     graph_mode: str = "full"
+    fuse_dense: bool = True
 
 
 VARIANTS = {
@@ -37,6 +38,8 @@ VARIANTS = {
         HippoVariant("vihippo-doc", doc_layer=True, penalty=False, inherit=False),
         HippoVariant("vihippo-legacy", doc_layer=True, penalty=True, inherit=False),
         HippoVariant("vihippo", doc_layer=True, penalty=False, inherit=False, validity="configured"),
+        HippoVariant("vihippo-nofuse", doc_layer=True, penalty=False, inherit=False, validity="configured",
+                     fuse_dense=False),
         HippoVariant("vihippo-no-structchunk", doc_layer=True, penalty=False, inherit=False, validity="configured"),
         HippoVariant("vihippo-no-rules", doc_layer=True, penalty=False, inherit=False,
                      validity="configured", graph_mode="no-rules"),
@@ -158,8 +161,8 @@ def retrieve_pipeline(engine, question, variant, graphs=None) -> PipelineResult:
         order = np.argsort(raw)[::-1]
         ranked = [(pid_for(i), float(raw[i])) for i in order]
         ppr_ranking = list(ranked) if used_ppr else []
-        fused = (reciprocal_rank_fusion([ranked, dense], C.RRF_K)
-                 if v.validity is not None and C.FUSE_DENSE and used_ppr else list(ranked))
+        fused = (reciprocal_rank_fusion([ranked, dense], C.RRF_K, weights=[1.0, C.RRF_WEIGHT_DENSE])
+                 if v.validity is not None and v.fuse_dense and C.FUSE_DENSE and used_ppr else list(ranked))
         if v.validity is not None:
             mode = C.VALIDITY_MODE if v.validity == "configured" else v.validity
             final = apply_validity(fused, eng.corpus, mode, inherit=v.inherit, time_scope=scope)
