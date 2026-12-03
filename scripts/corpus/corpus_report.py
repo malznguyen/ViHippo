@@ -49,7 +49,8 @@ def longest_chain(keys: set[str], edges: dict[str, set[str]]) -> int:
     return max((depth(k, frozenset()) for k in keys), default=0)
 
 
-def affected_clauses(rows: list[dict], relations: list[dict], reference_date: str) -> set[tuple[str, int, int]]:
+def affected_clauses(rows: list[dict], relations: list[dict], reference_date: str,
+                     include_external: bool = False) -> set[tuple[str, int, int]]:
     """Đếm khoản xác định được, duy nhất theo văn bản, điều và khoản.
 
     Địa chỉ mơ hồ như «một số điều» không được quy đổi thành số khoản. Khi toàn bộ
@@ -61,7 +62,10 @@ def affected_clauses(rows: list[dict], relations: list[dict], reference_date: st
         if rel.get("kind") not in {"sua_doi", "bo_sung", "bai_bo"}:
             continue
         key, loc = rel.get("dst_doc_key"), rel.get("dst_loc") or ""
-        if key not in keys or (rel.get("effective_from") and rel["effective_from"] > reference_date):
+        if not key and include_external and rel.get("dst_external"):
+            key = "external:" + rel["dst"]
+        if (key not in keys and not (include_external and key and key.startswith("external:"))) or (
+                rel.get("effective_from") and rel["effective_from"] > reference_date):
             continue
         article = re.search(r"\bđiều\s+(\d+)\b", loc, re.IGNORECASE)
         clause = re.search(r"\bkhoản\s+(\d+(?:\s*(?:,|và)\s*\d+)*)", loc, re.IGNORECASE)
@@ -108,6 +112,12 @@ def comparison(man: list[dict], graph: list[dict], formats: set[str], reference_
     temporal_groups = sum(any(g["kind"] in ("sua_doi", "bo_sung", "thay_the", "bai_bo")
                               and g["src_doc_key"] in members and g["dst_doc_key"] in members
                               for g in relations) for members in groups.values())
+    including_external = [g for g in graph if g.get("src_doc_key") in keys and
+                          (g.get("dst_doc_key") in keys or g.get("dst_external"))]
+    temporal_external = sum(any(g["kind"] in ("sua_doi", "bo_sung", "thay_the", "bai_bo")
+                                and g["src_doc_key"] in members and
+                                (g.get("dst_doc_key") in members or g.get("dst_external"))
+                                for g in including_external) for members in groups.values())
     with tempfile.TemporaryDirectory() as tmp:
         flat = Path(tmp)
         for r in rows:
@@ -119,6 +129,8 @@ def comparison(man: list[dict], graph: list[dict], formats: set[str], reference_
     return {"documents": len(rows), "passages": passages, "groups": len(groups), "temporal": temporal_groups,
             "chains": sum(longest_chain(members, edges) >= 3 for members in groups.values()),
             "affected": len(changed), "affected_clauses": len(affected_clauses(rows, relations, reference_date)),
+            "temporal_external": temporal_external,
+            "affected_clauses_external": len(affected_clauses(rows, including_external, reference_date, True)),
             "types": types,
             "schools": Counter(r["co_quan"] for r in rows),
             "distractors": sum(r.get("role") == "distractor" for r in rows)}
@@ -167,6 +179,11 @@ def main(argv: list[str] | None = None) -> int:
          distribution(included["schools"], included["documents"]))],
         ("Chỉ số", "Chỉ DOCX/PDF", "Kể cả HTML + DOC chuyển đổi" if formats == {
             "docx", "pdf", "html", "doc-converted"} else f"Theo --include-formats ({a.include_formats})"))
+    L += ["## Hiệu lực: nút ngoài kho", ""]
+    L += table([("Nhóm có quan hệ thay đổi hiệu lực", included["temporal"], included["temporal_external"]),
+                ("Khoản xác định chịu ảnh hưởng", included["affected_clauses"],
+                 included["affected_clauses_external"])], ("Chỉ số", "Chỉ trong kho", "Kể cả ngoài kho"))
+    L += ["Khoản ngoài kho chỉ tính khi quan hệ ghi rõ điều và khoản; không suy đoán nội dung văn bản ngoài kho.", ""]
     L += [("Các quan hệ tham chiếu là ứng viên chưa kiểm thủ công. Khoản được khử trùng theo văn bản, điều, khoản; "
            "chỉ đếm địa chỉ xác định trong đồ thị hoặc khoản đánh số của văn bản hết hiệu lực tại ngày tham chiếu. "
            "Địa chỉ mơ hồ và văn bản ngoài kho không được tính; số này không cộng trực tiếp với số văn bản. "

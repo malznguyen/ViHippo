@@ -187,7 +187,8 @@ def test_effective_date_in_words_and_repeal_of_unavailable_attached_rule():
             "ban hành kèm theo Quyết định số 1117/QĐ-ĐHH.")
     edges, _ = refgraph_extract.extract(man, {"source": body, "target_decision": "Nội dung."})
     repeal = next(edge for edge in edges if edge["kind"] == "bai_bo")
-    assert repeal["dst"] == "1117/QĐ-ĐHH#kem" and repeal["dst_doc_key"] is None
+    assert repeal["dst"] == "1117/QĐ-ĐHH" and repeal["dst_doc_key"] is None
+    assert repeal["dst_external"] and repeal["dst_attached"]
     assert repeal["evidence"] in body
 
 
@@ -799,6 +800,18 @@ def test_affected_clauses_deduplicates_and_counts_expired_text(tmp_path):
         ("old", 1, 1), ("old", 1, 2), ("old", 1, 3), ("old", 2, 1)}
 
 
+def test_external_affected_clauses_require_precise_location():
+    import corpus_report
+
+    rows = [{"doc_key": "src"}]
+    edges = [{"kind": "sua_doi", "dst_doc_key": None, "dst_external": True,
+              "dst": "123/QĐ-A", "dst_loc": "khoản 2 Điều 5"},
+             {"kind": "bai_bo", "dst_doc_key": None, "dst_external": True,
+              "dst": "123/QĐ-A", "dst_loc": "một số điều"}]
+    assert not corpus_report.affected_clauses(rows, edges, "2026-12-03")
+    assert corpus_report.affected_clauses(rows, edges, "2026-12-03", True) == {("external:123/QĐ-A", 5, 2)}
+
+
 def test_refgraph_extract_has_verbatim_evidence():
     import refgraph_extract as rx
 
@@ -814,7 +827,8 @@ def test_refgraph_extract_has_verbatim_evidence():
     assert ("can_cu", "1/QĐ-A") in kinds and ("thay_the", "3/QĐ-A") in kinds
     assert any(r["kind"] == "sua_doi" for r in rels)
     assert all(r["evidence"] in text for r in rels)
-    assert [e["so_ky_hieu"] for e in ext] == ["23/2021/TT-BGDĐT"]
+    assert {e["so_ky_hieu"]: e["kind"] for e in ext} == {
+        "23/2021/TT-BGDĐT": "legal", "1/QĐ-A": "administrative", "3/QĐ-A": "administrative"}
 
 
 def test_refgraph_amends_explicit_second_decision_not_first_rule():
@@ -828,7 +842,7 @@ def test_refgraph_amends_explicit_second_decision_not_first_rule():
     rels, _ = rx.extract(man, {"a": text, "b": "x"})
     changes = [r for r in rels if r["kind"] == "sua_doi"]
     assert {(r["dst"], r["dst_loc"]) for r in changes} == {
-        ("1/QĐ-A#kem", "khoản 2 Điều 18"), ("2/QĐ-A", "khoản 2, Điều 1")}
+        ("1/QĐ-A", "khoản 2 Điều 18"), ("2/QĐ-A", "khoản 2, Điều 1")}
     assert all(r["evidence"] in text for r in changes)
 
 
@@ -873,7 +887,8 @@ def test_refgraph_keeps_existing_edges_and_adds_new_targets_for_same_source(tmp_
     assert rx.main(["--manifest", str(manifest), "--graph", str(graph), "--external", str(tmp_path / "external"),
                     "--keep-hand"]) == 0
     result = [json.loads(line) for line in graph.read_text(encoding="utf-8").splitlines()]
-    assert {r["dst_doc_key"] for r in result} == {"b"}
+    assert {r["dst_doc_key"] for r in result} == {"b", None}
+    assert next(r for r in result if r["dst_doc_key"] is None)["dst_external"]
 
 
 def test_citations_with_multiple_slash_segments_resolve_to_full_number(tmp_path):

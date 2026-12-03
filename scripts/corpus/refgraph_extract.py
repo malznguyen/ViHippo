@@ -86,15 +86,30 @@ def extract(manifest: dict[str, dict], texts: dict[str, str]):
             identities = {(manifest[k].get("co_quan"), manifest[k].get("ngay_ban_hanh")) for k in candidates}
             return candidates[0] if len(identities) == 1 and candidates else None
 
-        dst_key = resolve(by_kem.get(dst_so, [])) if dst_is_attached else resolve(by_so.get(dst_so, []))
+        options = by_kem.get(dst_so, []) if dst_is_attached else by_so.get(dst_so, [])
+        dst_key = resolve(options)
         if dst_key == src_key:
             return
         in_kho = dst_key is not None
-        if not in_kho and kind in ("can_cu", "dan_chieu"):
+        if not in_kho and options:
             return
-        rels.append({"src": src_id, "kind": kind, "dst": dst_so + ("#kem" if dst_is_attached else ""),
+        if not in_kho:
+            match = RE_DATE.search(evidence)
+            try:
+                cited_date = date(int(match[4]), int(match[2] or match[3]), int(match[1])).isoformat() if match else None
+            except ValueError:
+                cited_date = None
+            entry = ext.setdefault(dst_so, {"so_ky_hieu": dst_so, "loai": "Văn bản hành chính",
+                                             "ngay_ban_hanh": cited_date, "trich_yeu": clip(evidence, 30),
+                                             "cited_by": [], "verified": False,
+                                             "kind": "legal" if QPPL_SO.search(dst_so) else "administrative"})
+            if src_key not in entry["cited_by"]:
+                entry["cited_by"].append(src_key)
+        rels.append({"src": src_id, "kind": kind,
+                     "dst": dst_so + ("#kem" if dst_is_attached and in_kho else ""),
                      "src_loc": src_loc, "dst_loc": dst_loc, "evidence": clip(evidence), "effective_from": eff,
-                     "verified": False, "src_doc_key": src_key, "dst_doc_key": dst_key})
+                     "verified": False, "src_doc_key": src_key, "dst_doc_key": dst_key,
+                     "dst_external": not in_kho, "dst_attached": dst_is_attached})
 
     for key, text in texts.items():
         r = manifest[key]
@@ -116,7 +131,8 @@ def extract(manifest: dict[str, dict], texts: dict[str, str]):
                 kind_w, so = c.group(1), c.group(2)
                 if kind_w in QPPL_KIND or QPPL_SO.search(so):
                     ext.setdefault(so, {"so_ky_hieu": so, "loai": kind_w, "ngay_ban_hanh": None,
-                                        "trich_yeu": clip(line, 30), "cited_by": [], "verified": False})
+                                        "trich_yeu": clip(line, 30), "cited_by": [], "verified": False,
+                                        "kind": "legal"})
                     if key not in ext[so]["cited_by"]:
                         ext[so]["cited_by"].append(key)
                 else:
@@ -152,7 +168,8 @@ def extract(manifest: dict[str, dict], texts: dict[str, str]):
                     continue
                 if kind_w in QPPL_KIND or QPPL_SO.search(so):
                     ext.setdefault(so, {"so_ky_hieu": so, "loai": kind_w, "ngay_ban_hanh": None,
-                                        "trich_yeu": clip(line, 30), "cited_by": [], "verified": False})
+                                        "trich_yeu": clip(line, 30), "cited_by": [], "verified": False,
+                                        "kind": "legal"})
                     if key not in ext[so]["cited_by"]:
                         ext[so]["cited_by"].append(key)
                 else:
@@ -200,8 +217,6 @@ def main(argv: list[str] | None = None) -> int:
                     and re.search(r"luật|thông tư", item.get("evidence", ""), re.IGNORECASE)):
                 continue
             if item.get("dst_doc_key") and item["dst_doc_key"] not in manifest:
-                if item["kind"] in ("can_cu", "dan_chieu"):
-                    continue
                 item["dst_doc_key"] = None
             hand.append(item)
         hand_keys = {(h.get("src_doc_key"), h.get("kind"), h.get("dst"), h.get("evidence")) for h in hand}
@@ -212,6 +227,11 @@ def main(argv: list[str] | None = None) -> int:
         other["src_doc_key"] == edge["src_doc_key"] and other["kind"] == edge["kind"]
         and other["evidence"] == edge["evidence"]
         and other["dst"].startswith(edge["dst"] + "/") for other in out)]
+    for edge in out:
+        edge["dst_external"] = not bool(edge.get("dst_doc_key"))
+        if edge["dst_external"] and edge["dst"].endswith("#kem"):
+            edge["dst"] = edge["dst"][:-4]
+            edge["dst_attached"] = True
     a.graph.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in out), encoding="utf-8", newline="\n")
     old_ext = {}
     if a.external.exists():
@@ -219,11 +239,22 @@ def main(argv: list[str] | None = None) -> int:
     for e in ext:
         old = old_ext.setdefault(e["so_ky_hieu"], e)
         old["cited_by"] = sorted(set(old.get("cited_by", [])) | set(e["cited_by"]))
+        old["kind"] = e["kind"]
+    for edge in out:
+        if not edge["dst_external"]:
+            continue
+        so = edge["dst"]
+        entry = old_ext.setdefault(so, {"so_ky_hieu": so, "loai": "Văn bản hành chính",
+                                        "ngay_ban_hanh": None, "trich_yeu": edge.get("evidence", ""),
+                                        "cited_by": [], "verified": False, "kind": "administrative"})
+        entry.setdefault("kind", "legal" if QPPL_SO.search(so) else "administrative")
+        entry["cited_by"] = sorted(set(entry["cited_by"]) | {edge["src_doc_key"]})
     for old in old_ext.values():
+        old.setdefault("kind", "legal")
         old["cited_by"] = [key for key in old.get("cited_by", []) if key in manifest]
     a.external.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in old_ext.values()),
                           encoding="utf-8", newline="\n")
-    print(f"{len(out)} quan hệ ({len(hand)} lập tay), {len(old_ext)} văn bản QPPL ngoài kho")
+    print(f"{len(out)} quan hệ ({len(hand)} lập tay), {len(old_ext)} văn bản ngoài kho")
     return 0
 
 
