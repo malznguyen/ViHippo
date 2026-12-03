@@ -52,6 +52,9 @@ class HippoRAG1Retriever:
         entities = json.loads(match.group())["named_entities"] if match else []
         if not entities or not self.phrase_keys:
             return []
+        from hipporag.utils.misc_utils import text_processing
+
+        entities = [text_processing(entity) for entity in entities]
         query_embeddings = np.asarray(eng.embedding_model.batch_encode(entities, norm=True))
         query_norm = np.linalg.norm(query_embeddings, axis=1, keepdims=True)
         phrase_norm = np.linalg.norm(self.phrase_embeddings, axis=1, keepdims=True)

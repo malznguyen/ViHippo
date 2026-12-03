@@ -158,3 +158,34 @@ def test_weighted_rrf():
     for weights in ([1], [1, -1], [1, float("nan")]):
         with pytest.raises(ValueError):
             reciprocal_rank_fusion(rankings, weights=weights)
+
+
+def test_hipporag1_normalizes_query_entities_before_embedding():
+    import json
+    from types import SimpleNamespace
+
+    import numpy as np
+    import pytest
+
+    pytest.importorskip("hipporag")
+    from vihippo.retrievers.hipporag1 import HippoRAG1Retriever
+
+    seen = []
+
+    def encode(texts, **kwargs):
+        seen.extend(texts)
+        return np.array([[1.0, 0.0]])
+
+    eng = SimpleNamespace(
+        prompt_template_manager=SimpleNamespace(render=lambda **kwargs: []),
+        extraction_llm=SimpleNamespace(infer=lambda **kwargs: (json.dumps({"named_entities": ["100/QĐ-ĐHABC"]}), {}, True)),
+        embedding_model=SimpleNamespace(batch_encode=encode),
+        passage_node_keys=["p"], ent_node_to_chunk_ids={"entity": {"p"}}, key_to_pid={"p": "pid"},
+    )
+    retriever = HippoRAG1Retriever.__new__(HippoRAG1Retriever)
+    retriever.engine = eng
+    retriever.phrase_keys = ["entity"]
+    retriever.phrase_embeddings = np.array([[1.0, 0.0]])
+    retriever.phrase_graph = SimpleNamespace(personalized_pagerank=lambda **kwargs: [1.0])
+    assert retriever.retrieve("q", 1)[0][0] == "pid"
+    assert seen == ["100 qđ đhabc"]
