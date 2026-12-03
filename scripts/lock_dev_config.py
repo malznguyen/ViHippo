@@ -32,6 +32,12 @@ def main():
             or tuning.get("dataset_sha256") != hashlib.sha256(args.dataset.read_bytes()).hexdigest()
             or tuning.get("retrieval_sha256") != hashlib.sha256((args.run / "ranks.jsonl").read_bytes()).hexdigest()):
         raise ValueError("dev tuning and inputs do not match")
+    from vihippo.eval.dataset import load_questions
+
+    dev_ids = {q.id for q in load_questions(args.dataset) if q.split == "dev"}
+    ranks = [json.loads(line) for line in (args.run / "dev_selected_ranks.jsonl").read_text(encoding="utf-8").splitlines()]
+    if len(dev_ids) != 60 or len(ranks) != 60 or {row["id"] for row in ranks} != dev_ids:
+        raise ValueError("selected dev rankings are missing, duplicated, or incomplete")
     selected = tuning["selected"]
     source = args.config.read_text(encoding="utf-8")
     args.config.write_text(rewrite_defaults(source, selected), encoding="utf-8")

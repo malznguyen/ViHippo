@@ -93,9 +93,9 @@ def main():
               "retrieval_sha256": hashlib.sha256((args.run / "ranks.jsonl").read_bytes()).hexdigest(),
               "grid": results, "selected": best,
               "selection": "max nDCG@10, then Recall@5, then prefer existing defaults"}
-    (args.run / "dev_tuning.json").write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
     (args.run / "dev_selected_ranks.jsonl").write_text(
         "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in best_ranks), encoding="utf-8")
+    (args.run / "dev_tuning.json").write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(best, ensure_ascii=False))
 
 
