@@ -12,6 +12,7 @@ from scripts.prelabel_retrieval import (
     require_finished_index,
     require_fixed_filter_cache,
     run_questions,
+    run_v2_shared,
     share_v2_filter_cache,
 )
 
@@ -165,3 +166,24 @@ def test_fixed_filter_cache_miss_cannot_call_provider(tmp_path):
     with pytest.raises(RuntimeError, match="cache miss was swallowed"):
         other.retrieve("different")
     assert llm.calls == 1
+
+
+def test_v2_variants_are_cache_only_after_main_method(tmp_path, monkeypatch):
+    order = []
+
+    class Fake:
+        def __init__(self, name):
+            self.name = name
+
+        def retrieve(self, question, k):
+            order.append(self.name)
+            return [("p", 1)]
+
+    def enforce(retrievers, profiles):
+        assert order == ["vihippo"] and set(retrievers) == {"variant"} and profiles == {"v2"}
+        order.append("guard")
+
+    monkeypatch.setattr("scripts.prelabel_retrieval.require_fixed_filter_cache", enforce)
+    assert run_v2_shared([{"id": "q", "question": "?"}],
+                         {"vihippo": Fake("vihippo"), "variant": Fake("variant")}, tmp_path) == []
+    assert order == ["vihippo", "guard", "variant"]

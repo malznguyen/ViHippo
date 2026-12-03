@@ -304,6 +304,16 @@ def validate_budget_plan(plan_path, dataset, group):
     return plan
 
 
+def run_v2_shared(questions, retrievers, out):
+    """Fill v2 filter cache first, then prohibit paid filter calls for its variants."""
+    failures = run_questions(questions, {"vihippo": retrievers["vihippo"]}, out)
+    if failures:
+        return failures
+    variants = {name: retriever for name, retriever in retrievers.items() if name != "vihippo"}
+    require_fixed_filter_cache(variants, profiles={"v2"})
+    return run_questions(questions, variants, out)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--group", choices=tuple(GROUPS), required=True)
@@ -381,7 +391,8 @@ def main(argv=None):
         require_fixed_filter_cache(retrievers)
         record_filter_usage(retrievers, args.out / "filter_usage.jsonl")
         record_ner_usage(retrievers, args.out / "ner_usage.jsonl")
-    failures = run_questions(questions, retrievers, args.out)
+    failures = (run_v2_shared(questions, retrievers, args.out) if args.group == "v2"
+                else run_questions(questions, retrievers, args.out))
     actual_encoder = retrievers["dense"].encode if args.group == "baseline" else encoder
     with (args.out / "embedding_usage.jsonl").open("a", encoding="utf-8") as stream:
         stream.write(json.dumps({"group": args.group, "input_tokens": actual_encoder.tokens,
