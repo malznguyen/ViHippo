@@ -29,8 +29,16 @@ Truy xuất vector, lai và HippoRAG cần thêm:
 git clone https://github.com/OSU-NLP-Group/HippoRAG.git third_party/HippoRAG
 git -C third_party/HippoRAG checkout d5c8329
 uv pip install --python .venv/Scripts/python.exe -e third_party/HippoRAG -e ".[dense]"
-copy .env.example .env   # điền Azure OpenAI
+copy .env.example .env   # điền Azure OpenAI và deployment embedding
 ```
+
+Embedding mặc định dùng Azure OpenAI. Đặt `AZURE_OPENAI_EMBEDDING_DEPLOYMENT` thành tên deployment
+embedding, cùng `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_API_VERSION` và `AZURE_OPENAI_API_KEY`.
+Có thể đặt `AZURE_OPENAI_EMBEDDING_ENDPOINT` và `AZURE_OPENAI_EMBEDDING_API_VERSION` riêng; nếu không,
+dùng endpoint và API version của chat. Thiếu deployment sẽ báo lỗi, không tự chuyển sang model local.
+`dense`, `hybrid` và các bước vector của HippoRAG dùng cùng deployment. Cache dense nằm trong
+`outputs/embed_cache/`, phân biệt deployment và endpoint. Nếu cần hồi quy BGE-M3, cài thêm
+`.[local]` và đặt `VIHIPPO_EMBEDDING_PROVIDER=local` (có thể chọn model bằng `VIHIPPO_EMBEDDING`).
 
 ## Chạy đánh giá
 
@@ -40,14 +48,16 @@ copy .env.example .env   # điền Azure OpenAI
     --split dev --methods bm25,dense,hybrid,hybrid+validity,hipporag1,hipporag2,vihippo
 ```
 
-Runner hỏi xác nhận trước khi gọi OpenIE cho các đoạn chưa có trong hồ sơ chỉ mục; thêm `--yes` để bỏ qua
-câu hỏi. Chỉ lập chỉ mục mới khi đã kiểm tra chi phí. Kết quả trong `outputs/runs/<thời điểm>/` gồm
+Runner in số chuỗi và token embedding ước tính, hỏi xác nhận trước khi gọi Azure; thêm `--yes` để bỏ qua
+câu hỏi. Số token truy vấn không bao gồm những thực thể có thể phát sinh khi truy xuất. Chỉ mục Azure có
+thư mục và identity riêng theo deployment; OpenIE cũ chỉ được dùng lại khi nguồn gốc khớp. Nếu thiếu OpenIE,
+chương trình dừng thay vì gọi lại OpenIE. Đoạn trên 8191 token được báo lỗi, không bị cắt ngầm. Kết quả trong `outputs/runs/<thời điểm>/` gồm
 `ranks.jsonl`, `summary.json`, `summary.md`. Câu `unanswerable` được giữ trong kết quả nhưng không tính vào
 trung bình Recall@5, nDCG@10 và MRR; báo cáo tách `all`, `graph`, `manual`, loại câu và số hop.
 
 | Phương pháp | Cấu hình |
 |---|---|
-| `bm25`, `dense`, `hybrid` | BM25, embedding BGE-M3 mặc định, và RRF hai kết quả |
+| `bm25`, `dense`, `hybrid` | BM25, Azure embedding mặc định, và RRF hai kết quả |
 | `hybrid+validity` | Lai với cùng bộ lọc hiệu lực của ViHippo |
 | `hipporag1` | Cài đặt lại thuật toán bản 1 trên chỉ mục `orig`; không phải mã gốc. OpenIE và embedding dùng chung với HippoRAG 2 |
 | `hipporag2` | HippoRAG 2 gốc, không lớp văn bản và không lọc hiệu lực |
@@ -65,7 +75,7 @@ trung bình Recall@5, nDCG@10 và MRR; báo cáo tách `all`, `graph`, `manual`,
 | `v2` | VI v2 | Bật | Điều/khoản | `vihippo` và ablation (b), (c), (d) |
 | `v2-fixed` | VI v2 | Bật | Cố định | Ablation (a) |
 
-Mỗi hồ sơ mới có thư mục và `index_identity` riêng dưới `outputs/hipporag/`; legacy giữ vị trí cũ.
+Mỗi hồ sơ có thư mục và `index_identity` riêng dưới `outputs/hipporag/`; chỉ mục local legacy giữ vị trí cũ.
 Sau khi sửa parser kho thật, các hồ sơ mới dùng thêm thư mục `corpus-v2`: `orig/corpus-v2`,
 `v2/idempotent-v1/corpus-v2` và `v2-fixed/sentence-v1/corpus-v2`, để không ghi đè chỉ mục cũ.
 `VIHIPPO_PROMPT_VERSION=v1|v2` chọn prompt của hồ sơ chuẩn hoá, mặc định `v2`; khi chọn `v1`, thư mục và
@@ -115,7 +125,7 @@ trên kho demo.
 
 Các phương pháp demo legacy đã chạy trên kho demo (3 câu). Hạng của mọi gold pid khớp bảng “Hạng của đoạn cần tìm” trong
 README của bản demo; `tests/test_demo_hippo_ranks.py` giữ các con số đó làm test hồi quy (tự bỏ qua khi chưa cài
-HippoRAG 2 hoặc chưa có `.env`). Muốn chạy legacy mà không gọi lại LLM để lập chỉ mục thì chép `outputs/hipporag/`
+HippoRAG 2 hoặc chưa chọn `VIHIPPO_EMBEDDING_PROVIDER=local`). Muốn chạy legacy mà không gọi lại LLM để lập chỉ mục thì chép `outputs/hipporag/`
 từ bản demo sang.
 
 Kết quả demo (chỉ để kiểm tra code, 3 câu không đủ để kết luận gì):
