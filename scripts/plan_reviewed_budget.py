@@ -30,7 +30,9 @@ def project(orig, ner, v2, baseline_embedding_usd, query_embedding_usd, fixed_em
               "v2": forecast(v2) + query_embedding_usd,
               "v2-fixed": 0.0, "fixed_index": fixed_embedding_usd, "already_spent_pilots": sample_usd}
     total = sum(groups.values())
-    return {"group_usd": groups, "total_usd": total,
+    return {"group_usd": groups, "llm_components_usd": {"hipporag2": forecast(orig),
+            "hipporag1_ner": forecast(ner), "v2_shared_filter": forecast(v2), "fixed_filter": 0.0},
+            "total_usd": total,
             "allowed": max(groups.values()) <= 3 and total <= 8,
             "assumptions": ("All full-run LLM calls assumed cache misses; pilot calls are also included, "
                             "so completed calls may be counted twice. Fixed filter is cache-only. "
