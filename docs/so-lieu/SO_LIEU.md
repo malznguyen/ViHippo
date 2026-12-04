@@ -526,7 +526,7 @@ Nguồn: `data/qgen/final_graph.jsonl`, `final_supplement_checked.jsonl`, `final
 
 ## Tài liệu 12: kiểm tra bổ sung
 
-Nguồn dữ liệu và thứ hạng đã khóa tại commit `6cacb8f`; phép đo offline ở `scripts/audit_task12.py`, `data/eval/task12_offline.md`. Phần A không phát sinh LLM/embedding.
+Nguồn dữ liệu và thứ hạng đã khóa tại commit `6cacb8f`; phép đo offline ở `scripts/audit_task12.py`, `data/eval/task12_offline.md`, commit `ee6c256`. Phần A không phát sinh LLM/embedding.
 
 ### A1. HippoRAG 1
 
@@ -644,7 +644,7 @@ Pilot 20 câu ViHippo: 20 lượt mới, 0 cache hit, **0,052889 USD**; ngoại 
 
 Toàn bộ: 424 câu-phương pháp, 422 lượt LLM mới, 2 cache hit; 556,826 token vào, 83,159 token ra (trong đó 29,341 reasoning token, đã tính trong token ra), **1.055780 USD** theo 1/6 USD mỗi triệu token. Phần A và chụp ảnh: 0 USD. Tổng mới của tài liệu 12 **1.055780 USD**. Không gọi LLM chấm độ trung thực.
 
-Nguồn: `data/eval/task12_qa/usage.jsonl`, `answers.jsonl`, `report.md`, `scripts/qa_task12.py`; cấu hình và dữ liệu đã khóa tại `6cacb8f`, audit offline ở `ee6c256`.
+Nguồn: `data/eval/task12_qa/usage.jsonl`, `answers.jsonl`, `report.md`, `scripts/qa_task12.py`, commit `db20d0f`; cấu hình và dữ liệu đã khóa tại `6cacb8f`, audit offline ở `ee6c256`.
 
 # QA test tài liệu 12
 
