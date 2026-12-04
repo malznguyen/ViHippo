@@ -1,0 +1,12 @@
+# Ảnh demo tài liệu 12
+
+Ba ảnh dùng giao diện ứng dụng và câu trả lời, top-5 đã lưu từ chỉ mục v2 thật:
+
+- `task12-multihop.jpg`: câu test `r0337`, EM = 1.
+- `task12-amended.jpg`: câu test `r0030`, EM = 1.
+- `task12-refusal.jpg`: câu test `b0032`, từ chối đúng theo nhãn.
+
+Ảnh được chụp bằng chế độ phát lại trong `scripts/demo_task12_cached.py`; lúc chụp không gọi
+LLM hoặc embedding. Dòng dự toán hiện trên giao diện là ước tính cho truy vấn thông thường,
+không phải chi phí thực của lượt phát lại. Các tầng trung gian không được lưu trong dữ liệu
+phát lại, nên khung giải thích được để đóng và không coi là bằng chứng về các tầng đó.

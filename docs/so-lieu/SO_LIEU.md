@@ -150,8 +150,8 @@ Chạy ngày 03/12/2026 trên đồ thị đã kiểm thủ công; tập giữ l
 
 Nguồn: `outputs/parser_after_a.json`. Quy tắc ghép và mẫu số bằng 0 theo `scripts/corpus/eval_rules.py`.
 
-⏳ data/rule_evaluation.md hiện tính trên đồ thị CHƯA kiểm thủ công → phải chạy lại `scripts/corpus/eval_rules.py` sau khi sửa
-parser lần cuối. Ghi P/R/F1 theo loại quan hệ cho **tập giữ lại** (số báo cáo) và tập chỉnh (chỉ tham khảo).
+~~`data/rule_evaluation.md` tính trên đồ thị chưa kiểm thủ công; cần đánh giá lại sau sửa parser.~~ Đã đánh giá lại
+bằng hàm `evaluate` trên đồ thị 415 quan hệ đã kiểm; số cập nhật và mẫu số ở phần Tài liệu 12 bên dưới.
 
 ## 3.4.3. Chi phí lập chỉ mục và độ trễ
 
@@ -486,13 +486,13 @@ Nguồn: `data/eval/test_retrieval_summary.json`, `data/eval/test_retrieval_summ
 
 ## 3.4.2. Kết quả hỏi đáp
 
-⬜ **Chưa chạy hỏi đáp thật:** dự toán dev **3,392122 USD** và test **11,767980 USD** đều vượt ngưỡng
+~~Chưa chạy hỏi đáp thật~~ (trạng thái trước tài liệu 12): dự toán dev **3,392122 USD** và test **11,767980 USD** đều vượt ngưỡng
 3 USD/lượt; cộng khoảng **3,042904 USD** các lượt truy xuất đã làm thì tổng dự kiến **18,203006 USD**,
 vượt trần 8 USD học viên đặt. Dừng trước khi gọi LLM hỏi đáp. Ước dev có 358 prompt trả lời duy nhất,
 tối đa 358 lượt sinh và 358 lượt kiểm; test có 1.245 prompt, tối đa 1.245 lượt sinh và 1.245 lượt kiểm.
 Ước lượng dùng 400 token đầu ra/lượt và giả định bộ kiểm nhìn toàn bộ top-5; cache, trích dẫn ít hơn và
-từ chối có thể làm chi phí thực thấp hơn. Đây **không phải usage thực**. Chưa có EM/F1, độ trung thực,
-từ chối hay trích dẫn; phân tích lỗi cần kết quả hỏi đáp cũng chưa hoàn tất. Nguồn:
+từ chối có thể làm chi phí thực thấp hơn. Đây **không phải usage thực**. Kết quả test phạm vi tiết kiệm hai phương pháp
+được ghi ở phần Tài liệu 12; phân tích lỗi cần kết quả hỏi đáp vẫn chưa hoàn tất. Nguồn:
 `data/eval/qa_budget_estimate.json`, `scripts/qa_budget_report.py`.
 
 ## Ghi chú trung thực bắt buộc đưa vào đề án (Hạn chế / phương pháp)
@@ -637,3 +637,63 @@ Thời gian end-to-end đã lưu, gồm cache hit và miss; không có dữ li�
 
 
 Chỉ mục v2: 6.763 nút đoạn, 28.298 nút thực thể, 502 nút văn bản, 66.064 bộ ba, 223.312 cạnh. `edge_kind`: fact 55.702, fact+synonym 399, passage 97.350, synonym 61.832, thuộc văn bản 7.244, căn cứ 461, ban hành 62, dẫn chiếu 212, sửa đổi 24, bãi bỏ 4, thay thế 22; synonym gồm 61.832 cạnh riêng và 399 cạnh fact+synonym, tổng 62.231. OpenIE 9.666.374 token vào / 4.992.031 token ra, 40.219,2 giây, 0 lỗi; token embedding không đo được. Nguồn: `data/eval/task12_index_stats.json`, `outputs/index-real-v2.log`. Bảng độ trễ test ở trên không tách được LLM khỏi phần còn lại.
+
+## Tài liệu 12: hỏi đáp test và chi phí
+
+Pilot 20 câu ViHippo: 20 lượt mới, 0 cache hit, **0,052889 USD**; ngoại suy ban đầu **1,115958 USD** cho toàn bộ hai phương pháp sau trừ prompt trùng cache, dưới trần 3 USD. Sau lần tạm dừng do Windows giữ khóa tệp, đã đối chiếu đầy đủ usage/câu trả lời của lượt cuối trước khi tiếp tục. Chi tiết ở `data/eval/task12_qa/pilot.json`.
+
+Toàn bộ: 424 câu-phương pháp, 422 lượt LLM mới, 2 cache hit; 556,826 token vào, 83,159 token ra (trong đó 29,341 reasoning token, đã tính trong token ra), **1.055780 USD** theo 1/6 USD mỗi triệu token. Phần A và chụp ảnh: 0 USD. Tổng mới của tài liệu 12 **1.055780 USD**. Không gọi LLM chấm độ trung thực.
+
+Nguồn: `data/eval/task12_qa/usage.jsonl`, `answers.jsonl`, `report.md`, `scripts/qa_task12.py`; cấu hình và dữ liệu đã khóa tại `6cacb8f`, audit offline ở `ee6c256`.
+
+# QA test tài liệu 12
+
+Đã xử lý 424/424 lượt câu-phương pháp. ĐỦ 424 lượt.
+Không đo độ trung thực bằng LLM do giới hạn ngân sách. Trích dẫn chính xác = số PID trích dẫn thuộc gold / tổng số PID trích dẫn, gồm cả câu không có gold. Chỉ số nội dung tính trên phản hồi hợp lệ theo schema. Từ chối đúng dùng mẫu số toàn bộ câu unanswerable: phản hồi sai schema được tính là chưa xác nhận từ chối, nên đây là cận dưới.
+
+| Phương pháp | Nhóm | n / hợp lệ schema | EM | F1 | Từ chối đúng | Từ chối sai | Chính xác trích dẫn | Hợp lệ schema |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| vihippo | all | 212 / 212 | 0.1559 | 0.4309 | 0.9615 | 0.2634 | 0.6117 | 1.0000 |
+| vihippo | multihop | 46 / 46 | 0.0217 | 0.2848 | — | 0.4783 | 0.6818 | 1.0000 |
+| vihippo | aggregate | 17 / 17 | 0.4118 | 0.5441 | — | 0.3529 | 0.6552 | 1.0000 |
+| vihippo | single | 69 / 69 | 0.2029 | 0.4983 | — | 0.0435 | 0.8133 | 1.0000 |
+| vihippo | amended | 27 / 27 | 0.1111 | 0.4370 | — | 0.1481 | 0.4634 | 1.0000 |
+| vihippo | as_of | 4 / 4 | 0.0000 | 0.5877 | — | 0.0000 | 0.8000 | 1.0000 |
+| vihippo | comparison | 21 / 21 | 0.1905 | 0.4343 | — | 0.5714 | 0.5455 | 1.0000 |
+| vihippo | unanswerable | 26 / 26 | — | — | 0.9615 | — | 0.0000 | 1.0000 |
+| vihippo | historical | 2 / 2 | 0.0000 | 0.0714 | — | 1.0000 | 1.0000 | 1.0000 |
+| hybrid | all | 212 / 211 | 0.1237 | 0.4047 | 0.8462 | 0.2366 | 0.6117 | 0.9953 |
+| hybrid | multihop | 46 / 46 | 0.0217 | 0.2871 | — | 0.4348 | 0.7015 | 1.0000 |
+| hybrid | aggregate | 17 / 17 | 0.4118 | 0.5588 | — | 0.4118 | 0.6000 | 1.0000 |
+| hybrid | single | 69 / 69 | 0.1739 | 0.4852 | — | 0.0145 | 0.8533 | 1.0000 |
+| hybrid | amended | 27 / 27 | 0.0741 | 0.3808 | — | 0.0741 | 0.5625 | 1.0000 |
+| hybrid | as_of | 4 / 4 | 0.0000 | 0.4619 | — | 0.0000 | 0.7500 | 1.0000 |
+| hybrid | comparison | 21 / 21 | 0.0476 | 0.3135 | — | 0.5714 | 0.4444 | 1.0000 |
+| hybrid | unanswerable | 26 / 25 | — | — | 0.8462 | — | 0.0000 | 0.9615 |
+| hybrid | historical | 2 / 2 | 0.0000 | 0.1843 | — | 1.0000 | 1.0000 | 1.0000 |
+
+JSON cú pháp hợp lệ: 424/424. Hybrid b0000 có JSON parse được nhưng thiếu trường answer hoặc refused, nên chỉ 211/212 hợp lệ theo schema; từ chối đúng hybrid là 22/26 (cận dưới), hoặc 22/25 trên phản hồi hợp lệ.
+
+Bootstrap ghép cặp ViHippo − hybrid; chỉ câu có gold và cả hai JSON hợp lệ; 10.000 mẫu, seed 20261203.
+
+| Nhóm | Chỉ số | n | Chênh lệch | KTC 95% |
+|---|---|---:|---:|---|
+| all | em | 186 | 0.0323 | [-0.0054, 0.0699] |
+| all | f1 | 186 | 0.0262 | [-0.0065, 0.0605] |
+| aggregate | em | 17 | 0.0000 | [-0.1765, 0.1765] |
+| aggregate | f1 | 17 | -0.0147 | [-0.1912, 0.1618] |
+| amended | em | 27 | 0.0370 | [0.0000, 0.1111] |
+| amended | f1 | 27 | 0.0562 | [-0.0057, 0.1259] |
+| as_of | em | 4 | 0.0000 | [0.0000, 0.0000] |
+| as_of | f1 | 4 | 0.1258 | [0.0170, 0.2206] |
+| comparison | em | 21 | 0.1429 | [0.0000, 0.2857] |
+| comparison | f1 | 21 | 0.1208 | [-0.0104, 0.2652] |
+| historical | em | 2 | 0.0000 | [0.0000, 0.0000] |
+| historical | f1 | 2 | -0.1129 | [-0.1463, -0.0794] |
+| multihop | em | 46 | 0.0000 | [0.0000, 0.0000] |
+| multihop | f1 | 46 | -0.0022 | [-0.0417, 0.0409] |
+| single | em | 69 | 0.0290 | [-0.0435, 0.1159] |
+| single | f1 | 69 | 0.0131 | [-0.0387, 0.0707] |
+
+
+Ảnh demo: `docs/screenshots/task12-multihop.jpg`, `task12-amended.jpg`, `task12-refusal.jpg`; cách phát lại cache và giới hạn được ghi ở `docs/screenshots/README.md`.
