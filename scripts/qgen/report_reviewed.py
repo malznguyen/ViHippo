@@ -167,10 +167,10 @@ def main():
               "Judge đã chọn toàn bộ 222 câu là Đ trước khi học viên duyệt; không diễn giải κ này cho tập ứng viên ban đầu."),
               "Học viên xác nhận 272/272 dùng sau sửa; 174 graph và 5 manual được đánh dấu `student_fixed`. "
               "Các nhóm lý do có thể chồng lấn: " + "; ".join(f"{k}: {v}" for k, v in reasons.items()) + ".",
-              ("Hai mẫu 27 câu không trùng, seed 20261203: học viên gán lại sớm nhất 17/12/2026 và người gán nhãn độc lập thứ hai kiểm. "
+              ("Hai mẫu 27 câu không trùng, seed 20261203: học viên gán lại ngày 04/12/2026 (theo thời điểm lưu tệp), khoảng một ngày sau lần duyệt đầu, không phải sau hai tuần; người gán nhãn độc lập thứ hai kiểm. "
               "Nguồn: `data/viadmin_mhqa.jsonl`, `data/qgen/disagreements.md`, "
               "`data/qgen/repeat_student_20261217.csv`, `data/qgen/review_annotator2.csv`."), ""]
-    lines += review_lines + [""]
+    lines += review_lines + ["", "Lần đầu chấm câu hỏi gốc, lần gán lại chấm câu hỏi đã sửa; hai lần không hoàn toàn cùng đối tượng. Do đó đồng thuận và κ không đo độ ổn định thuần túy khi chấm lại cùng một câu hỏi.", ""]
     args.stats.write_text("\n".join(lines), encoding="utf-8")
     print(f"reviews=27+27; manifest_unmatched={unmatched}")
 
