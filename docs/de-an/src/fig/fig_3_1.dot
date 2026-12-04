@@ -1,7 +1,0 @@
-digraph G { rankdir=LR; fontname="Liberation Serif"; node [fontname="Liberation Serif", fontsize=13, shape=box, style="rounded", margin="0.12,0.07"]; edge [fontname="Liberation Serif", fontsize=11]; nodesep=0.3;
- U[label="Trình duyệt\n(trang tra cứu)"]; API[label="Máy chủ FastAPI\n(ước tính chi phí, kiểm tra chỉ mục)"];
- P[label="Luồng ViHippoRAG\nchuẩn hóa → PPR + vector\n→ RRF → hiệu lực"]; A[label="Sinh câu trả lời\ncó trích dẫn / từ chối"];
- IDX[label="Chỉ mục: đồ thị,\nvector, OpenIE, kho đoạn", shape=cylinder, style=""]; CACHE[label="Bộ nhớ đệm\nLLM và embedding", shape=cylinder, style=""];
- AZ[label="Azure OpenAI\n(LLM, embedding)", style="rounded,dashed"];
- U->API->P->A->API->U; IDX->P [style=dotted]; P->CACHE [dir=both, style=dotted]; A->CACHE [dir=both, style=dotted]; CACHE->AZ [dir=both, style=dashed];
-}

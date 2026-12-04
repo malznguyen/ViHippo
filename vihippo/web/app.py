@@ -32,16 +32,27 @@ def estimate_query(question):
             "estimated_usd": round(price, 6)}
 
 
+def _require_finished_index(profile: str, log_dir: Path | None = None) -> None:
+    if log_dir is None:
+        from vihippo import config
+        log_dir = config.ROOT / "outputs"
+    path = log_dir / f"index-real-{profile}.log"
+    if not path.is_file():
+        raise RuntimeError(f"{profile} indexing log is missing")
+    log = path.read_text(encoding="utf-8", errors="replace")
+    latest = log.rsplit(f"Starting {profile},", 1)
+    if len(latest) != 2 or "Process exit: 0" not in latest[1]:
+        raise RuntimeError(f"{profile} index has not finished successfully")
+
+
 class RealService:
     def __init__(self):
         self.lock = threading.Lock()
         self.engine = None
 
     def ready(self):
-        from scripts.prelabel_retrieval import require_finished_index
-
         try:
-            require_finished_index("v2")
+            _require_finished_index("v2")
             return True
         except RuntimeError:
             return False

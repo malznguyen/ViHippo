@@ -1,5 +1,0 @@
-digraph G { rankdir=TB; fontname="Liberation Serif"; node [fontname="Liberation Serif", fontsize=13, shape=box, style="rounded", margin="0.15,0.08"]; edge [fontname="Liberation Serif", fontsize=11]; nodesep=0.3; ranksep=0.35;
- subgraph cluster_a { label="Pha lập chỉ mục"; style=dashed; P[label="Đoạn văn"]; O[label="LLM: OpenIE\n(nhận diện thực thể → bộ ba)"]; G1[label="Đồ thị cụm từ\n+ cạnh đồng nghĩa (embedding)"]; P->O->G1; }
- subgraph cluster_b { label="Pha truy xuất"; style=dashed; Q[label="Câu hỏi"]; N[label="Hạt giống\n(HippoRAG: thực thể; HippoRAG 2: bộ ba đã lọc + đoạn)"]; PPR[label="Personalized PageRank"]; S[label="Xếp hạng đoạn văn"]; Q->N->PPR->S; }
- G1->PPR [style=dotted];
-}
