@@ -1,0 +1,24 @@
+{
+  "completed": true,
+  "cache": {
+    "embedding_hits": 3,
+    "embedding_misses": 0,
+    "filter_hits": 3,
+    "filter_misses": 0
+  },
+  "rankings": {
+    "r0337": {
+      "matches_saved_ranks": true,
+      "matches_qa": true
+    },
+    "r0030": {
+      "matches_saved_ranks": true,
+      "matches_qa": true
+    },
+    "b0032": {
+      "matches_saved_ranks": true,
+      "matches_qa": true
+    }
+  },
+  "usd": 0
+}

@@ -1,0 +1,1115 @@
+{
+  "id": "b0032",
+  "doc_refs": [],
+  "time_scope": {
+    "kind": "current",
+    "as_of": null,
+    "evidence": ""
+  },
+  "seeds": [
+    {
+      "type": "cụm từ",
+      "label": "kinh phí hỗ trợ xuất bản tái bản giáo trình hàng năm",
+      "name": "entity-f593959c72660b22ef278aa2360febf3",
+      "weight": 0.9899311065673828
+    },
+    {
+      "type": "cụm từ",
+      "label": "nhà xuất bản đại học huế",
+      "name": "entity-03b00fe4a00016481b08154857050b98",
+      "weight": 0.19902357459068298
+    },
+    {
+      "type": "đoạn văn",
+      "label": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 1",
+      "name": "chunk-9fd2a7d248167bd7370633ca88b7cd78",
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K1",
+      "weight": 0.05000000074505806
+    },
+    {
+      "type": "đoạn văn",
+      "label": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 4",
+      "name": "chunk-727d02624d25c9d91e0c8d3164f5b74e",
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K4",
+      "weight": 0.04861951991915703
+    },
+    {
+      "type": "đoạn văn",
+      "label": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 3",
+      "name": "chunk-6cf76c52904205f2e9c5e75bda15c588",
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K3",
+      "weight": 0.04825230687856674
+    },
+    {
+      "type": "đoạn văn",
+      "label": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 5",
+      "name": "chunk-aa356b318673efafb4f62fc44e9029ec",
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K5",
+      "weight": 0.04723736271262169
+    },
+    {
+      "type": "đoạn văn",
+      "label": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 2",
+      "name": "chunk-00b471ea985baec5ba416961bb4b7668",
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K2",
+      "weight": 0.0461140014231205
+    },
+    {
+      "type": "đoạn văn",
+      "label": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 6",
+      "name": "chunk-b7329ba6c4bd2d9c2661d00bec8e4373",
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K6",
+      "weight": 0.04415793716907501
+    },
+    {
+      "type": "đoạn văn",
+      "label": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 6, Khoản 4",
+      "name": "chunk-ffcffaabf433fbe104e42a2fed594a58",
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ6.K4",
+      "weight": 0.04024667292833328
+    },
+    {
+      "type": "đoạn văn",
+      "label": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 6, Khoản 1",
+      "name": "chunk-47005042ff5eb6d302f85c23b65000e8",
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ6.K1",
+      "weight": 0.03849096596240997
+    }
+  ],
+  "ppr": [
+    {
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K5",
+      "citation": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 5",
+      "score": 0.00086241350171242,
+      "status": "valid"
+    },
+    {
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K6",
+      "citation": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 6",
+      "score": 0.00036702667461044184,
+      "status": "valid"
+    },
+    {
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ5.K1",
+      "citation": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 5, Khoản 1",
+      "score": 0.000333524743521003,
+      "status": "valid"
+    },
+    {
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K4",
+      "citation": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 4",
+      "score": 0.0003239156280020439,
+      "status": "valid"
+    },
+    {
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K3",
+      "citation": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 3",
+      "score": 0.00032184978568208344,
+      "status": "valid"
+    }
+  ],
+  "vector": [
+    {
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K1",
+      "citation": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 1",
+      "score": 1.0,
+      "status": "valid"
+    },
+    {
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K4",
+      "citation": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 4",
+      "score": 0.972390353679657,
+      "status": "valid"
+    },
+    {
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K3",
+      "citation": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 3",
+      "score": 0.9650461077690125,
+      "status": "valid"
+    },
+    {
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K5",
+      "citation": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 5",
+      "score": 0.944747269153595,
+      "status": "valid"
+    },
+    {
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K2",
+      "citation": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 2",
+      "score": 0.9222800135612488,
+      "status": "valid"
+    }
+  ],
+  "rrf": [
+    {
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K5",
+      "citation": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 5",
+      "score": 0.032018442622950824,
+      "status": "valid"
+    },
+    {
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K4",
+      "citation": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 4",
+      "score": 0.031754032258064516,
+      "status": "valid"
+    },
+    {
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K6",
+      "citation": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 6",
+      "score": 0.03128054740957967,
+      "status": "valid"
+    },
+    {
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K3",
+      "citation": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 3",
+      "score": 0.03125763125763126,
+      "status": "valid"
+    },
+    {
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K1",
+      "citation": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 1",
+      "score": 0.031099324975891997,
+      "status": "valid"
+    }
+  ],
+  "final": [
+    {
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K5",
+      "citation": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 5",
+      "score": 0.032018442622950824,
+      "status": "valid"
+    },
+    {
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K4",
+      "citation": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 4",
+      "score": 0.031754032258064516,
+      "status": "valid"
+    },
+    {
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K6",
+      "citation": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 6",
+      "score": 0.03128054740957967,
+      "status": "valid"
+    },
+    {
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K3",
+      "citation": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 3",
+      "score": 0.03125763125763126,
+      "status": "valid"
+    },
+    {
+      "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K1",
+      "citation": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 1",
+      "score": 0.031099324975891997,
+      "status": "valid"
+    }
+  ],
+  "subgraph": {
+    "nodes": [
+      {
+        "type": "cụm từ",
+        "label": "cá nhân trong và ngoài đơn vị đào tạo",
+        "name": "entity-5757930037f3e93816b1646bbb6d97f1",
+        "id": 5254,
+        "seed": 0.0,
+        "ppr": 8.743917503379086e-06,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "2 500 000đ tín chỉ",
+        "name": "entity-0640343c0342c464371cf5e903461d73",
+        "id": 1287,
+        "seed": 0.0,
+        "ppr": 5.003223716602082e-05,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "khoản 1",
+        "name": "entity-7a49ab56f731a15def0cf744333e49bf",
+        "id": 11654,
+        "seed": 0.0,
+        "ppr": 0.005494451369193915,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "giao nhiệm vụ đặt hàng",
+        "name": "entity-4e8b04ed7b031297a098f04d8aebddd8",
+        "id": 8842,
+        "seed": 0.0,
+        "ppr": 9.41260921636501e-06,
+        "rank": null
+      },
+      {
+        "type": "văn bản",
+        "label": "QĐ 713/QĐ-ĐHH",
+        "name": "doc::713/QĐ-ĐHH",
+        "id": 35083,
+        "seed": 0.0,
+        "ppr": 6.830791411169718e-05,
+        "rank": null
+      },
+      {
+        "type": "văn bản",
+        "label": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH)",
+        "name": "doc::Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế",
+        "id": 35084,
+        "seed": 0.0,
+        "ppr": 0.0002796958584185771,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "kinh phí hỗ trợ xuất bản tái bản giáo trình hàng năm",
+        "name": "entity-f593959c72660b22ef278aa2360febf3",
+        "id": 12301,
+        "seed": 0.9899311065673828,
+        "ppr": 0.005830187912031843,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "các quy định có liên quan",
+        "name": "entity-84e65689a509588a50e6e4ac38d77fc6",
+        "id": 6295,
+        "seed": 0.0,
+        "ppr": 2.310945250468471e-05,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "khoản 2",
+        "name": "entity-cc0799052d66330eea76b4e63a41620f",
+        "id": 11684,
+        "seed": 0.0,
+        "ppr": 0.006001622976313864,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "kinh phí xuất bản",
+        "name": "entity-f674042fa9c5283a46f701f79d738a05",
+        "id": 12324,
+        "seed": 0.0,
+        "ppr": 1.569006936703834e-05,
+        "rank": null
+      },
+      {
+        "type": "đoạn văn",
+        "label": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 1",
+        "name": "chunk-9fd2a7d248167bd7370633ca88b7cd78",
+        "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K1",
+        "id": 28714,
+        "seed": 0.05000000074505806,
+        "ppr": 0.0002994258877132534,
+        "rank": 5
+      },
+      {
+        "type": "đoạn văn",
+        "label": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 2",
+        "name": "chunk-00b471ea985baec5ba416961bb4b7668",
+        "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K2",
+        "id": 28715,
+        "seed": 0.0461140014231205,
+        "ppr": 0.00030419160792413257,
+        "rank": null
+      },
+      {
+        "type": "đoạn văn",
+        "label": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 3",
+        "name": "chunk-6cf76c52904205f2e9c5e75bda15c588",
+        "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K3",
+        "id": 28716,
+        "seed": 0.04825230687856674,
+        "ppr": 0.00032184978568208344,
+        "rank": 4
+      },
+      {
+        "type": "đoạn văn",
+        "label": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 4",
+        "name": "chunk-727d02624d25c9d91e0c8d3164f5b74e",
+        "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K4",
+        "id": 28717,
+        "seed": 0.04861951991915703,
+        "ppr": 0.0003239156280020439,
+        "rank": 2
+      },
+      {
+        "type": "đoạn văn",
+        "label": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 5",
+        "name": "chunk-aa356b318673efafb4f62fc44e9029ec",
+        "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K5",
+        "id": 28718,
+        "seed": 0.04723736271262169,
+        "ppr": 0.00086241350171242,
+        "rank": 1
+      },
+      {
+        "type": "đoạn văn",
+        "label": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 4, Khoản 6",
+        "name": "chunk-b7329ba6c4bd2d9c2661d00bec8e4373",
+        "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ4.K6",
+        "id": 28719,
+        "seed": 0.04415793716907501,
+        "ppr": 0.00036702667461044184,
+        "rank": 3
+      },
+      {
+        "type": "cụm từ",
+        "label": "chủ biên hoặc đồng chủ biên",
+        "name": "entity-d6e52631803e0be836affb6bafba2e49",
+        "id": 4913,
+        "seed": 0.0,
+        "ppr": 1.109309686978073e-05,
+        "rank": null
+      },
+      {
+        "type": "đoạn văn",
+        "label": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 6, Khoản 1",
+        "name": "chunk-47005042ff5eb6d302f85c23b65000e8",
+        "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ6.K1",
+        "id": 28722,
+        "seed": 0.03849096596240997,
+        "ppr": 0.00024229023653291477,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "02 cuốn",
+        "name": "entity-0959e2ff36eb3558a3fa3dab9fb28b1a",
+        "id": 179,
+        "seed": 0.0,
+        "ppr": 2.046237379520411e-05,
+        "rank": null
+      },
+      {
+        "type": "đoạn văn",
+        "label": "Quy định biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại đại học huế (kèm QĐ 713/QĐ-ĐHH), Điều 6, Khoản 4",
+        "name": "chunk-ffcffaabf433fbe104e42a2fed594a58",
+        "pid": "Quy định|Biên soạn, thẩm định, xuất bản và sử dụng giáo trình giáo dục đại học tại Đại học Huế#Đ6.K4",
+        "id": 28725,
+        "seed": 0.04024667292833328,
+        "ppr": 0.00025193599641194764,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "khoản 3",
+        "name": "entity-91748dd9340c66aa63e1bca2c09726cf",
+        "id": 11703,
+        "seed": 0.0,
+        "ppr": 0.00475591701394007,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "5 000 000đ tín chỉ",
+        "name": "entity-5bf2edf0222d952ff9c2eddd13090a53",
+        "id": 2233,
+        "seed": 0.0,
+        "ppr": 4.991330401824241e-05,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "khoa",
+        "name": "entity-e8ed38edd226e6d0bb0f65e07d8f3f55",
+        "id": 11578,
+        "seed": 0.0,
+        "ppr": 0.0004429840414399111,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "khoản 4",
+        "name": "entity-e1b460b48eb1719b6f18fb28e0a380c0",
+        "id": 11720,
+        "seed": 0.0,
+        "ppr": 0.0030897958757248488,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "công tác biên soạn thẩm định giáo trình",
+        "name": "entity-0e82368a327361d464bdf20919aee130",
+        "id": 7373,
+        "seed": 0.0,
+        "ppr": 2.3540029731270063e-05,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "khoản 5",
+        "name": "entity-763de0783e6c0b46277d1f6d17b91d21",
+        "id": 11727,
+        "seed": 0.0,
+        "ppr": 0.0026368431647155826,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "các bên có liên quan",
+        "name": "entity-79eaedc47cf727ce262cc7753c8a2069",
+        "id": 5329,
+        "seed": 0.0,
+        "ppr": 1.129269452010201e-05,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "01 cuốn",
+        "name": "entity-b9b1dfd26a3028cc1c3042958a5e147a",
+        "id": 83,
+        "seed": 0.0,
+        "ppr": 1.620263188137384e-05,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "ban đào tạo và công tác sinh viên đại học huế",
+        "name": "entity-75c0698623a72bbf2e6194589251f1a0",
+        "id": 2900,
+        "seed": 0.0,
+        "ppr": 3.129865668495726e-05,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "khoản 6",
+        "name": "entity-99fba2e5c63efaa51a2e9a3af9d781a0",
+        "id": 11733,
+        "seed": 0.0,
+        "ppr": 0.0013576411724163903,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "bộ môn",
+        "name": "entity-38eead3c8271a1064211c400973645de",
+        "id": 3926,
+        "seed": 0.0,
+        "ppr": 0.00024290986391050317,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "01 giáo trình",
+        "name": "entity-6b95b487e264b779a649e51241b5fd05",
+        "id": 87,
+        "seed": 0.0,
+        "ppr": 4.920415262369632e-05,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "01 giáo trình tái bản",
+        "name": "entity-40d5bb9b485fae705b9ad1e00ae84de3",
+        "id": 88,
+        "seed": 0.0,
+        "ppr": 4.932434269071846e-05,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "kinh phí biên soạn thẩm định và hỗ trợ xuất bản giáo trình",
+        "name": "entity-6d0390119b0ca708e41a1243f35065a1",
+        "id": 12279,
+        "seed": 0.0,
+        "ppr": 0.0005264109229633461,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "nhà xuất bản đại học huế",
+        "name": "entity-03b00fe4a00016481b08154857050b98",
+        "id": 16230,
+        "seed": 0.19902357459068298,
+        "ppr": 0.0017697196343976693,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "danh mục",
+        "name": "entity-f6bae15ff96cf18f269f5da066fba673",
+        "id": 8168,
+        "seed": 0.0,
+        "ppr": 1.6963941218483947e-05,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "ban biên soạn",
+        "name": "entity-d617bf10b1281e384ac8905ad906c072",
+        "id": 2793,
+        "seed": 0.0,
+        "ppr": 9.606832911167245e-05,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "713 qđ đhh",
+        "name": "entity-05a47d29aa00d3f2efacbf354dc430d5",
+        "id": 2549,
+        "seed": 0.0,
+        "ppr": 0.0007580657034793323,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "giáo trình",
+        "name": "entity-2a76c543566638e4df2d6b4887658708",
+        "id": 8950,
+        "seed": 0.0,
+        "ppr": 0.0004927020966880786,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "kinh phí",
+        "name": "entity-f1174ccb7de93b9a3fb745781c410af6",
+        "id": 12278,
+        "seed": 0.0,
+        "ppr": 0.00010079224617941643,
+        "rank": null
+      }
+    ],
+    "edges": [
+      {
+        "s": 11703,
+        "t": 11727,
+        "w": 2.0,
+        "kind": "fact"
+      },
+      {
+        "s": 8950,
+        "t": 11684,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 8950,
+        "t": 11703,
+        "w": 3.0,
+        "kind": "fact"
+      },
+      {
+        "s": 8950,
+        "t": 11733,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 7373,
+        "t": 12278,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 11703,
+        "t": 12279,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 2233,
+        "t": 12279,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 11720,
+        "t": 12279,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 1287,
+        "t": 12279,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 11727,
+        "t": 12301,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 12301,
+        "t": 16230,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 83,
+        "t": 2900,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 8168,
+        "t": 8950,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 3926,
+        "t": 8842,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 5254,
+        "t": 8842,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 8842,
+        "t": 11578,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 11578,
+        "t": 11654,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 2793,
+        "t": 16230,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 8950,
+        "t": 16230,
+        "w": 2.0,
+        "kind": "fact"
+      },
+      {
+        "s": 2793,
+        "t": 8950,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 11684,
+        "t": 11703,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 3926,
+        "t": 11578,
+        "w": 2.0,
+        "kind": "fact"
+      },
+      {
+        "s": 11578,
+        "t": 11684,
+        "w": 2.0,
+        "kind": "fact"
+      },
+      {
+        "s": 28714,
+        "t": 35084,
+        "w": 0.5,
+        "kind": "thuoc_van_ban"
+      },
+      {
+        "s": 28715,
+        "t": 35084,
+        "w": 0.5,
+        "kind": "thuoc_van_ban"
+      },
+      {
+        "s": 28716,
+        "t": 35084,
+        "w": 0.5,
+        "kind": "thuoc_van_ban"
+      },
+      {
+        "s": 28717,
+        "t": 35084,
+        "w": 0.5,
+        "kind": "thuoc_van_ban"
+      },
+      {
+        "s": 28718,
+        "t": 35084,
+        "w": 0.5,
+        "kind": "thuoc_van_ban"
+      },
+      {
+        "s": 28719,
+        "t": 35084,
+        "w": 0.5,
+        "kind": "thuoc_van_ban"
+      },
+      {
+        "s": 28722,
+        "t": 35084,
+        "w": 0.5,
+        "kind": "thuoc_van_ban"
+      },
+      {
+        "s": 28725,
+        "t": 35084,
+        "w": 0.5,
+        "kind": "thuoc_van_ban"
+      },
+      {
+        "s": 11654,
+        "t": 12278,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 11654,
+        "t": 11684,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 11733,
+        "t": 12278,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 11578,
+        "t": 11720,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 83,
+        "t": 179,
+        "w": 0.8241782784461975,
+        "kind": "synonym"
+      },
+      {
+        "s": 87,
+        "t": 88,
+        "w": 0.8238635063171387,
+        "kind": "synonym"
+      },
+      {
+        "s": 11654,
+        "t": 11703,
+        "w": 3.0,
+        "kind": "fact"
+      },
+      {
+        "s": 87,
+        "t": 12279,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 88,
+        "t": 12279,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 11654,
+        "t": 11720,
+        "w": 2.0,
+        "kind": "fact"
+      },
+      {
+        "s": 11684,
+        "t": 11720,
+        "w": 0.8059640526771545,
+        "kind": "synonym"
+      },
+      {
+        "s": 11720,
+        "t": 11727,
+        "w": 0.8038779497146606,
+        "kind": "synonym"
+      },
+      {
+        "s": 35083,
+        "t": 35084,
+        "w": 2.0,
+        "kind": "ban_hanh"
+      },
+      {
+        "s": 12279,
+        "t": 12301,
+        "w": 0.8066182136535645,
+        "kind": "synonym"
+      },
+      {
+        "s": 11654,
+        "t": 28714,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 2549,
+        "t": 28714,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 12278,
+        "t": 28714,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 7373,
+        "t": 28714,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 11684,
+        "t": 28715,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 2549,
+        "t": 28715,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 12279,
+        "t": 28715,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 8950,
+        "t": 28715,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 12324,
+        "t": 28715,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 11703,
+        "t": 28716,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 2549,
+        "t": 28716,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 12279,
+        "t": 28716,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 87,
+        "t": 28716,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 11720,
+        "t": 28717,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 2549,
+        "t": 28717,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 2233,
+        "t": 28716,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 1287,
+        "t": 28717,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 88,
+        "t": 28717,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 12279,
+        "t": 28717,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 2549,
+        "t": 28718,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 16230,
+        "t": 28718,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 12301,
+        "t": 28718,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 11727,
+        "t": 28718,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 83,
+        "t": 28719,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 2549,
+        "t": 28719,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 16230,
+        "t": 28719,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 2900,
+        "t": 28719,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 11733,
+        "t": 28719,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 179,
+        "t": 28719,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 12279,
+        "t": 28719,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 5254,
+        "t": 28722,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 6295,
+        "t": 28722,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 11654,
+        "t": 28722,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 11578,
+        "t": 28722,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 3926,
+        "t": 28722,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 8950,
+        "t": 28722,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 8168,
+        "t": 28722,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 2549,
+        "t": 28722,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 8842,
+        "t": 28722,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 11720,
+        "t": 28725,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 2549,
+        "t": 28725,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 5329,
+        "t": 28725,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 4913,
+        "t": 28725,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 1287,
+        "t": 2233,
+        "w": 0.9238498210906982,
+        "kind": "synonym"
+      }
+    ]
+  }
+}

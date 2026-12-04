@@ -1,0 +1,1133 @@
+{
+  "id": "r0337",
+  "doc_refs": [],
+  "time_scope": {
+    "kind": "as_of",
+    "as_of": "2016-01-01",
+    "evidence": "năm 2016"
+  },
+  "seeds": [
+    {
+      "type": "cụm từ",
+      "label": "các quy định tại điều 7 khoản 5 của quy định đào tạo trình độ tiến sĩ của trường đại học nha trang",
+      "name": "entity-2f761ee95c44aecaecad1a9b7f376961",
+      "weight": 1.0
+    },
+    {
+      "type": "cụm từ",
+      "label": "vi phạm quy định của nhà trường ở mức độ buộc thôi học",
+      "name": "entity-083bb82d504467981e08fe76d78e4030",
+      "weight": 0.3192448318004608
+    },
+    {
+      "type": "đoạn văn",
+      "label": "Quy định đào tạo trình độ tiến sĩ của trường đại học nha trang (kèm QĐ 780/QĐ-ĐHNT), Điều 64, Khoản 1",
+      "name": "chunk-f2db1854275b3fd5319c286715c066e0",
+      "pid": "Quy định|ĐÀO TẠO TRÌNH ĐỘ TIẾN SĨ CỦA TRƯỜNG ĐẠI HỌC NHA TRANG@2013#Đ64.K1",
+      "weight": 0.05000000074505806
+    },
+    {
+      "type": "đoạn văn",
+      "label": "Quy định đào tạo trình độ tiến sĩ của trường đại học nha trang (kèm QĐ 780/QĐ-ĐHNT), Điều 64, Khoản 2",
+      "name": "chunk-cd40dd37b9e36aa1ccab69b6f3cdc2b0",
+      "pid": "Quy định|ĐÀO TẠO TRÌNH ĐỘ TIẾN SĨ CỦA TRƯỜNG ĐẠI HỌC NHA TRANG@2013#Đ64.K2",
+      "weight": 0.04649529978632927
+    },
+    {
+      "type": "đoạn văn",
+      "label": "Quy định về đào tạo trình độ tiến sĩ (kèm QĐ 846/QĐ-ĐHNL-ĐTSĐH), Điều 39, Khoản 1",
+      "name": "chunk-039995419ef94525d0bea16f4e376d40",
+      "pid": "Quy định|Về đào tạo trình độ tiến sĩ#Đ39.K1",
+      "weight": 0.04569441080093384
+    },
+    {
+      "type": "đoạn văn",
+      "label": "Quy chế tuyển sinh và đào tạo trình độ tiến sĩ (kèm QĐ 411/2022/VHU/QĐ), Điều 25, Khoản 3",
+      "name": "chunk-344694c93ea164ba26be5197e3165615",
+      "pid": "Quy chế|Tuyển sinh và đào tạo trình độ tiến sĩ@2022#Đ25.K3",
+      "weight": 0.04562950134277344
+    },
+    {
+      "type": "đoạn văn",
+      "label": "Quy chế đào tạo trình độ thạc sĩ của trường đại học nha trang (kèm QĐ 771/QĐ-ĐHNT), Điều 55, Khoản 2",
+      "name": "chunk-b4c79a943f9f1644a5807060f5ca9369",
+      "pid": "Quy chế|Đào tạo trình độ thạc sĩ của Trường Đại học Nha Trang@2025#Đ55.K2",
+      "weight": 0.045096974819898605
+    },
+    {
+      "type": "đoạn văn",
+      "label": "Quy chế đào tạo trình độ thạc sĩ của trường đại học nha trang (kèm QĐ 771/QĐ-ĐHNT), Điều 55, Khoản 3",
+      "name": "chunk-3a8f82f9f0c159716505114443c61550",
+      "pid": "Quy chế|Đào tạo trình độ thạc sĩ của Trường Đại học Nha Trang@2025#Đ55.K3",
+      "weight": 0.044602978974580765
+    },
+    {
+      "type": "đoạn văn",
+      "label": "Quy chế tuyển sinh và đào tạo trình độ tiến sĩ (kèm QĐ 3177/QĐ-ĐHCN), Điều 31, Khoản 3",
+      "name": "chunk-8876504ee841d08bcc5fd0403d736b12",
+      "pid": "Quy chế|Tuyển sinh và đào tạo trình độ tiến sĩ@2017#Đ31.K3",
+      "weight": 0.04414695128798485
+    },
+    {
+      "type": "đoạn văn",
+      "label": "Quy chế tuyển sinh và đào tạo trình độ tiến sĩ tại đại học huế (kèm QĐ 1528/QĐ-ĐHH), Điều 39, Khoản 3",
+      "name": "chunk-fbf3c9b53c38597b82c52c31481df7c1",
+      "pid": "Quy chế|Tuyển sinh và đào tạo trình độ tiến sĩ tại Đại học Huế#Đ39.K3",
+      "weight": 0.04391888529062271
+    }
+  ],
+  "ppr": [
+    {
+      "pid": "Quy định|ĐÀO TẠO TRÌNH ĐỘ TIẾN SĨ CỦA TRƯỜNG ĐẠI HỌC NHA TRANG@2013#Đ64.K2",
+      "citation": "Quy định đào tạo trình độ tiến sĩ của trường đại học nha trang (kèm QĐ 780/QĐ-ĐHNT), Điều 64, Khoản 2",
+      "score": 0.00027441732569718564,
+      "status": "valid"
+    },
+    {
+      "pid": "Quy chế|Tuyển sinh và đào tạo trình độ tiến sĩ@2021#Đ11.K2",
+      "citation": "Quy chế tuyển sinh và đào tạo trình độ tiến sĩ (kèm QĐ 1470/QĐ-ĐHCN), Điều 11, Khoản 2",
+      "score": 0.000194547263466202,
+      "status": "not_yet"
+    },
+    {
+      "pid": "Quy định|ĐÀO TẠO TRÌNH ĐỘ TIẾN SĨ CỦA TRƯỜNG ĐẠI HỌC NHA TRANG@2013#Đ64.K1",
+      "citation": "Quy định đào tạo trình độ tiến sĩ của trường đại học nha trang (kèm QĐ 780/QĐ-ĐHNT), Điều 64, Khoản 1",
+      "score": 0.00019295275686556835,
+      "status": "valid"
+    },
+    {
+      "pid": "Quy chế|TUYỂN SINH VÀ ĐÀO TẠO TRÌNH ĐỘ TIẾN SĨ@2025#Đ11.K2",
+      "citation": "Quy chế tuyển sinh và đào tạo trình độ tiến sĩ (kèm QĐ 1357/QĐ-ĐHCN), Điều 11, Khoản 2",
+      "score": 0.0001878120935338795,
+      "status": "not_yet"
+    },
+    {
+      "pid": "Quy chế|TUYỂN SINH VÀ ĐÀO TẠO TRÌNH ĐỘ TIẾN SĨ@2023#Đ11.K2",
+      "citation": "Quy chế tuyển sinh và đào tạo trình độ tiến sĩ (kèm QĐ 1053/QĐ-ĐHCN), Điều 11, Khoản 2",
+      "score": 0.00018606837542864426,
+      "status": "not_yet"
+    }
+  ],
+  "vector": [
+    {
+      "pid": "Quy định|ĐÀO TẠO TRÌNH ĐỘ TIẾN SĨ CỦA TRƯỜNG ĐẠI HỌC NHA TRANG@2013#Đ64.K1",
+      "citation": "Quy định đào tạo trình độ tiến sĩ của trường đại học nha trang (kèm QĐ 780/QĐ-ĐHNT), Điều 64, Khoản 1",
+      "score": 1.0,
+      "status": "valid"
+    },
+    {
+      "pid": "Quy định|ĐÀO TẠO TRÌNH ĐỘ TIẾN SĨ CỦA TRƯỜNG ĐẠI HỌC NHA TRANG@2013#Đ64.K2",
+      "citation": "Quy định đào tạo trình độ tiến sĩ của trường đại học nha trang (kèm QĐ 780/QĐ-ĐHNT), Điều 64, Khoản 2",
+      "score": 0.9299060106277466,
+      "status": "valid"
+    },
+    {
+      "pid": "Quy định|Về đào tạo trình độ tiến sĩ#Đ39.K1",
+      "citation": "Quy định về đào tạo trình độ tiến sĩ (kèm QĐ 846/QĐ-ĐHNL-ĐTSĐH), Điều 39, Khoản 1",
+      "score": 0.9138882160186768,
+      "status": "valid"
+    },
+    {
+      "pid": "Quy chế|Tuyển sinh và đào tạo trình độ tiến sĩ@2022#Đ25.K3",
+      "citation": "Quy chế tuyển sinh và đào tạo trình độ tiến sĩ (kèm QĐ 411/2022/VHU/QĐ), Điều 25, Khoản 3",
+      "score": 0.9125900268554688,
+      "status": "not_yet"
+    },
+    {
+      "pid": "Quy chế|Đào tạo trình độ thạc sĩ của Trường Đại học Nha Trang@2025#Đ55.K2",
+      "citation": "Quy chế đào tạo trình độ thạc sĩ của trường đại học nha trang (kèm QĐ 771/QĐ-ĐHNT), Điều 55, Khoản 2",
+      "score": 0.9019394516944885,
+      "status": "not_yet"
+    }
+  ],
+  "rrf": [
+    {
+      "pid": "Quy định|ĐÀO TẠO TRÌNH ĐỘ TIẾN SĨ CỦA TRƯỜNG ĐẠI HỌC NHA TRANG@2013#Đ64.K2",
+      "citation": "Quy định đào tạo trình độ tiến sĩ của trường đại học nha trang (kèm QĐ 780/QĐ-ĐHNT), Điều 64, Khoản 2",
+      "score": 0.03252247488101534,
+      "status": "valid"
+    },
+    {
+      "pid": "Quy định|ĐÀO TẠO TRÌNH ĐỘ TIẾN SĨ CỦA TRƯỜNG ĐẠI HỌC NHA TRANG@2013#Đ64.K1",
+      "citation": "Quy định đào tạo trình độ tiến sĩ của trường đại học nha trang (kèm QĐ 780/QĐ-ĐHNT), Điều 64, Khoản 1",
+      "score": 0.032266458495966696,
+      "status": "valid"
+    },
+    {
+      "pid": "Quy định|Về đào tạo trình độ tiến sĩ#Đ39.K1",
+      "citation": "Quy định về đào tạo trình độ tiến sĩ (kèm QĐ 846/QĐ-ĐHNL-ĐTSĐH), Điều 39, Khoản 1",
+      "score": 0.031024531024531024,
+      "status": "valid"
+    },
+    {
+      "pid": "Quy chế|Tuyển sinh và đào tạo trình độ tiến sĩ@2022#Đ25.K3",
+      "citation": "Quy chế tuyển sinh và đào tạo trình độ tiến sĩ (kèm QĐ 411/2022/VHU/QĐ), Điều 25, Khoản 3",
+      "score": 0.030330882352941176,
+      "status": "not_yet"
+    },
+    {
+      "pid": "Quy chế|Đào tạo trình độ thạc sĩ của Trường Đại học Nha Trang@2025#Đ55.K2",
+      "citation": "Quy chế đào tạo trình độ thạc sĩ của trường đại học nha trang (kèm QĐ 771/QĐ-ĐHNT), Điều 55, Khoản 2",
+      "score": 0.029877369007803793,
+      "status": "not_yet"
+    }
+  ],
+  "final": [
+    {
+      "pid": "Quy định|ĐÀO TẠO TRÌNH ĐỘ TIẾN SĨ CỦA TRƯỜNG ĐẠI HỌC NHA TRANG@2013#Đ64.K2",
+      "citation": "Quy định đào tạo trình độ tiến sĩ của trường đại học nha trang (kèm QĐ 780/QĐ-ĐHNT), Điều 64, Khoản 2",
+      "score": 0.03252247488101534,
+      "status": "valid"
+    },
+    {
+      "pid": "Quy định|ĐÀO TẠO TRÌNH ĐỘ TIẾN SĨ CỦA TRƯỜNG ĐẠI HỌC NHA TRANG@2013#Đ64.K1",
+      "citation": "Quy định đào tạo trình độ tiến sĩ của trường đại học nha trang (kèm QĐ 780/QĐ-ĐHNT), Điều 64, Khoản 1",
+      "score": 0.032266458495966696,
+      "status": "valid"
+    },
+    {
+      "pid": "Quy định|Về đào tạo trình độ tiến sĩ#Đ39.K1",
+      "citation": "Quy định về đào tạo trình độ tiến sĩ (kèm QĐ 846/QĐ-ĐHNL-ĐTSĐH), Điều 39, Khoản 1",
+      "score": 0.031024531024531024,
+      "status": "valid"
+    },
+    {
+      "pid": "Quy chế|Tuyển sinh và đào tạo trình độ tiến sĩ@2022#Đ25.K3",
+      "citation": "Quy chế tuyển sinh và đào tạo trình độ tiến sĩ (kèm QĐ 411/2022/VHU/QĐ), Điều 25, Khoản 3",
+      "score": 0.030330882352941176,
+      "status": "not_yet"
+    },
+    {
+      "pid": "Quy chế|Đào tạo trình độ thạc sĩ của Trường Đại học Nha Trang@2025#Đ55.K2",
+      "citation": "Quy chế đào tạo trình độ thạc sĩ của trường đại học nha trang (kèm QĐ 771/QĐ-ĐHNT), Điều 55, Khoản 2",
+      "score": 0.029877369007803793,
+      "status": "not_yet"
+    }
+  ],
+  "subgraph": {
+    "nodes": [
+      {
+        "type": "đoạn văn",
+        "label": "Quy chế đào tạo trình độ thạc sĩ của trường đại học nha trang (kèm QĐ 771/QĐ-ĐHNT), Điều 55, Khoản 2",
+        "name": "chunk-b4c79a943f9f1644a5807060f5ca9369",
+        "pid": "Quy chế|Đào tạo trình độ thạc sĩ của Trường Đại học Nha Trang@2025#Đ55.K2",
+        "id": 31874,
+        "seed": 0.045096974819898605,
+        "ppr": 0.00017266550609424668,
+        "rank": 5
+      },
+      {
+        "type": "đoạn văn",
+        "label": "Quy chế đào tạo trình độ thạc sĩ của trường đại học nha trang (kèm QĐ 771/QĐ-ĐHNT), Điều 55, Khoản 3",
+        "name": "chunk-3a8f82f9f0c159716505114443c61550",
+        "pid": "Quy chế|Đào tạo trình độ thạc sĩ của Trường Đại học Nha Trang@2025#Đ55.K3",
+        "id": 31875,
+        "seed": 0.044602978974580765,
+        "ppr": 0.00017184079820566165,
+        "rank": null
+      },
+      {
+        "type": "văn bản",
+        "label": "VĂN BẢN 771/QĐ-ĐHNT",
+        "name": "doc::771/QĐ-ĐHNT",
+        "id": 35460,
+        "seed": 0.0,
+        "ppr": 8.132901962211111e-06,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "khoản 1",
+        "name": "entity-7a49ab56f731a15def0cf744333e49bf",
+        "id": 11654,
+        "seed": 0.0,
+        "ppr": 0.005456993600625952,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "3177 qđ đhcn",
+        "name": "entity-ec600fd7aec0594d12f9cd7d15072f26",
+        "id": 2056,
+        "seed": 0.0,
+        "ppr": 0.00046496594753066164,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "771 qđ đhnt",
+        "name": "entity-c2b94bfb8840bfbc644167b40ff424b7",
+        "id": 2576,
+        "seed": 0.0,
+        "ppr": 0.001436533831920457,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "780 qđ đhnt",
+        "name": "entity-04bbbf4a9a4876bbc0d367e22ca540da",
+        "id": 2577,
+        "seed": 0.0,
+        "ppr": 0.0014158379655361973,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "cảnh cáo",
+        "name": "entity-2aba0195bd468b1ba1a6f75e035e09cc",
+        "id": 7956,
+        "seed": 0.0,
+        "ppr": 9.506115479468686e-05,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "những người liên quan đến quá trình gửi luận án đi xin ý kiến phản biện độc lập",
+        "name": "entity-efd4fd07af227d6cbeddcac3a7480396",
+        "id": 16405,
+        "seed": 0.0,
+        "ppr": 1.7090500597146778e-05,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "nghiên cứu sinh",
+        "name": "entity-e5ced554e962c02baaf718fe2205d2f5",
+        "id": 14742,
+        "seed": 0.0,
+        "ppr": 0.004543709030382803,
+        "rank": null
+      },
+      {
+        "type": "văn bản",
+        "label": "VĂN BẢN 846/QĐ-ĐHNL-ĐTSĐH",
+        "name": "doc::846/QĐ-ĐHNL-ĐTSĐH",
+        "id": 35480,
+        "seed": 0.0,
+        "ppr": 3.276392929440811e-06,
+        "rank": null
+      },
+      {
+        "type": "văn bản",
+        "label": "VĂN BẢN 411/2022/VHU/QĐ",
+        "name": "doc::411/2022/VHU/QĐ",
+        "id": 35483,
+        "seed": 0.0,
+        "ppr": 3.2461152778105876e-06,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "quy chế tuyển sinh và đào tạo trình độ tiến sĩ",
+        "name": "entity-2352b7de1ada7af30dfbc6f3e5137169",
+        "id": 17693,
+        "seed": 0.0,
+        "ppr": 0.002616278048529835,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "1528 qđ đhh",
+        "name": "entity-c8d02f71765cfda4b4f8b6b05a4f2e77",
+        "id": 1058,
+        "seed": 0.0,
+        "ppr": 0.0008424009606386754,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "khoản 2",
+        "name": "entity-cc0799052d66330eea76b4e63a41620f",
+        "id": 11684,
+        "seed": 0.0,
+        "ppr": 0.00594892694433793,
+        "rank": null
+      },
+      {
+        "type": "văn bản",
+        "label": "Quy chế đào tạo trình độ thạc sĩ của trường đại học nha trang (kèm QĐ 771/QĐ-ĐHNT)",
+        "name": "doc::Quy chế|Đào tạo trình độ thạc sĩ của Trường Đại học Nha Trang@2025",
+        "id": 35238,
+        "seed": 0.0,
+        "ppr": 0.0005629316216303255,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "khiển trách",
+        "name": "entity-cf99d6fcd28a606ae4151a44251ff91d",
+        "id": 11568,
+        "seed": 0.0,
+        "ppr": 7.649458313111752e-05,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "khiển trách cảnh cáo đến buộc thôi việc",
+        "name": "entity-cf2ac4cb8a5003d4563873d630977343",
+        "id": 11569,
+        "seed": 0.0,
+        "ppr": 1.3758108982331293e-05,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "khiển trách cảnh cáo đến hủy bỏ kết quả học tập hủy bỏ quyền được bảo vệ luận án",
+        "name": "entity-9c4f55d341c60b671796719fa9776a89",
+        "id": 11570,
+        "seed": 0.0,
+        "ppr": 1.3917216456013965e-05,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "khoản 3",
+        "name": "entity-91748dd9340c66aa63e1bca2c09726cf",
+        "id": 11703,
+        "seed": 0.0,
+        "ppr": 0.00474501652596312,
+        "rank": null
+      },
+      {
+        "type": "văn bản",
+        "label": "Quy định về đào tạo trình độ tiến sĩ (kèm QĐ 846/QĐ-ĐHNL-ĐTSĐH)",
+        "name": "doc::Quy định|Về đào tạo trình độ tiến sĩ",
+        "id": 35259,
+        "seed": 0.0,
+        "ppr": 0.0002719406131464079,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "người phản biện độc lập",
+        "name": "entity-2e15b73d5a68c712c4b1a21995e2e422",
+        "id": 15810,
+        "seed": 0.0,
+        "ppr": 0.00010178849605028121,
+        "rank": null
+      },
+      {
+        "type": "đoạn văn",
+        "label": "Quy định đào tạo trình độ tiến sĩ của trường đại học nha trang (kèm QĐ 780/QĐ-ĐHNT), Điều 64, Khoản 1",
+        "name": "chunk-f2db1854275b3fd5319c286715c066e0",
+        "pid": "Quy định|ĐÀO TẠO TRÌNH ĐỘ TIẾN SĨ CỦA TRƯỜNG ĐẠI HỌC NHA TRANG@2013#Đ64.K1",
+        "id": 34887,
+        "seed": 0.05000000074505806,
+        "ppr": 0.00019295275686556835,
+        "rank": 2
+      },
+      {
+        "type": "cụm từ",
+        "label": "846 qđ đhnl đtsđh",
+        "name": "entity-56609360ee81b562b7479706e1ef991e",
+        "id": 2632,
+        "seed": 0.0,
+        "ppr": 0.0006566833213503105,
+        "rank": null
+      },
+      {
+        "type": "đoạn văn",
+        "label": "Quy chế tuyển sinh và đào tạo trình độ tiến sĩ (kèm QĐ 3177/QĐ-ĐHCN), Điều 31, Khoản 3",
+        "name": "chunk-8876504ee841d08bcc5fd0403d736b12",
+        "pid": "Quy chế|Tuyển sinh và đào tạo trình độ tiến sĩ@2017#Đ31.K3",
+        "id": 31560,
+        "seed": 0.04414695128798485,
+        "ppr": 0.00016690347799253613,
+        "rank": null
+      },
+      {
+        "type": "đoạn văn",
+        "label": "Quy định đào tạo trình độ tiến sĩ của trường đại học nha trang (kèm QĐ 780/QĐ-ĐHNT), Điều 64, Khoản 2",
+        "name": "chunk-cd40dd37b9e36aa1ccab69b6f3cdc2b0",
+        "pid": "Quy định|ĐÀO TẠO TRÌNH ĐỘ TIẾN SĨ CỦA TRƯỜNG ĐẠI HỌC NHA TRANG@2013#Đ64.K2",
+        "id": 34888,
+        "seed": 0.04649529978632927,
+        "ppr": 0.00027441732569718564,
+        "rank": 1
+      },
+      {
+        "type": "cụm từ",
+        "label": "các quy định tại điều 7 khoản 5 của quy định đào tạo trình độ tiến sĩ của trường đại học nha trang",
+        "name": "entity-2f761ee95c44aecaecad1a9b7f376961",
+        "id": 6348,
+        "seed": 1.0,
+        "ppr": 0.0036189043353256666,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "hồ sơ dự tuyển",
+        "name": "entity-3ca5d25ed18f04d8f9b153d54290cfe9",
+        "id": 10839,
+        "seed": 0.0,
+        "ppr": 0.00026406920001323896,
+        "rank": null
+      },
+      {
+        "type": "đoạn văn",
+        "label": "Quy chế tuyển sinh và đào tạo trình độ tiến sĩ (kèm QĐ 411/2022/VHU/QĐ), Điều 25, Khoản 3",
+        "name": "chunk-344694c93ea164ba26be5197e3165615",
+        "pid": "Quy chế|Tuyển sinh và đào tạo trình độ tiến sĩ@2022#Đ25.K3",
+        "id": 34008,
+        "seed": 0.04562950134277344,
+        "ppr": 0.00017277699243589768,
+        "rank": 4
+      },
+      {
+        "type": "cụm từ",
+        "label": "học viên",
+        "name": "entity-16c1407699c0a45c76e6d93c92c64708",
+        "id": 10586,
+        "seed": 0.0,
+        "ppr": 0.0024709493325794853,
+        "rank": null
+      },
+      {
+        "type": "đoạn văn",
+        "label": "Quy định về đào tạo trình độ tiến sĩ (kèm QĐ 846/QĐ-ĐHNL-ĐTSĐH), Điều 39, Khoản 1",
+        "name": "chunk-039995419ef94525d0bea16f4e376d40",
+        "pid": "Quy định|Về đào tạo trình độ tiến sĩ#Đ39.K1",
+        "id": 33628,
+        "seed": 0.04569441080093384,
+        "ppr": 0.00017654539707204062,
+        "rank": 3
+      },
+      {
+        "type": "văn bản",
+        "label": "Quy chế tuyển sinh và đào tạo trình độ tiến sĩ (kèm QĐ 411/2022/VHU/QĐ)",
+        "name": "doc::Quy chế|Tuyển sinh và đào tạo trình độ tiến sĩ@2022",
+        "id": 35296,
+        "seed": 0.0,
+        "ppr": 0.00018340551319834098,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "nhờ người thi hộ",
+        "name": "entity-98bfdfa712a92e8e99d582776870e4bf",
+        "id": 16361,
+        "seed": 0.0,
+        "ppr": 7.267764138693321e-05,
+        "rank": null
+      },
+      {
+        "type": "đoạn văn",
+        "label": "Quy chế tuyển sinh và đào tạo trình độ tiến sĩ tại đại học huế (kèm QĐ 1528/QĐ-ĐHH), Điều 39, Khoản 3",
+        "name": "chunk-fbf3c9b53c38597b82c52c31481df7c1",
+        "pid": "Quy chế|Tuyển sinh và đào tạo trình độ tiến sĩ tại Đại học Huế#Đ39.K3",
+        "id": 29162,
+        "seed": 0.04391888529062271,
+        "ppr": 0.00016758481197064702,
+        "rank": null
+      },
+      {
+        "type": "văn bản",
+        "label": "QĐ 780/QĐ-ĐHNT",
+        "name": "doc::780/QĐ-ĐHNT",
+        "id": 35308,
+        "seed": 0.0,
+        "ppr": 2.725279172247278e-05,
+        "rank": null
+      },
+      {
+        "type": "văn bản",
+        "label": "Quy định đào tạo trình độ tiến sĩ của trường đại học nha trang (kèm QĐ 780/QĐ-ĐHNT)",
+        "name": "doc::Quy định|ĐÀO TẠO TRÌNH ĐỘ TIẾN SĨ CỦA TRƯỜNG ĐẠI HỌC NHA TRANG@2013",
+        "id": 35309,
+        "seed": 0.0,
+        "ppr": 0.0005423336307608939,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "dự kiểm tra và đánh giá kết quả học tập nghiên cứu",
+        "name": "entity-9bf55aaceac97fa8c7e9ee561098e248",
+        "id": 8687,
+        "seed": 0.0,
+        "ppr": 1.3951471579027907e-05,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "vi phạm quy định của nhà trường ở mức độ buộc thôi học",
+        "name": "entity-083bb82d504467981e08fe76d78e4030",
+        "id": 24180,
+        "seed": 0.3192448318004608,
+        "ppr": 0.0011797148084279501,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "gian lận trong thi kiểm tra đánh giá kết quả học tập",
+        "name": "entity-9ac9fa42169a0c09db00b67dfc10fcbf",
+        "id": 8828,
+        "seed": 0.0,
+        "ppr": 5.6125210111192065e-05,
+        "rank": null
+      },
+      {
+        "type": "cụm từ",
+        "label": "411 2022 vhu qđ",
+        "name": "entity-772eaac786cc56c32cb08056f98a2453",
+        "id": 2174,
+        "seed": 0.0,
+        "ppr": 0.00044158995977062267,
+        "rank": null
+      }
+    ],
+    "edges": [
+      {
+        "s": 11654,
+        "t": 33628,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 14742,
+        "t": 33628,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 11568,
+        "t": 33628,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 2632,
+        "t": 33628,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 10839,
+        "t": 33628,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 7956,
+        "t": 33628,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 1058,
+        "t": 29162,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 14742,
+        "t": 29162,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 11568,
+        "t": 29162,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 7956,
+        "t": 29162,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 11703,
+        "t": 29162,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 2576,
+        "t": 2577,
+        "w": 0.9032103419303894,
+        "kind": "synonym"
+      },
+      {
+        "s": 11703,
+        "t": 31560,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 14742,
+        "t": 31560,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 11568,
+        "t": 31560,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 2056,
+        "t": 31560,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 17693,
+        "t": 31560,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 7956,
+        "t": 31560,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 10839,
+        "t": 11684,
+        "w": 3.0,
+        "kind": "fact"
+      },
+      {
+        "s": 11684,
+        "t": 11703,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 10839,
+        "t": 11654,
+        "w": 6.0,
+        "kind": "fact"
+      },
+      {
+        "s": 11684,
+        "t": 31874,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 2576,
+        "t": 31874,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 10586,
+        "t": 31874,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 8828,
+        "t": 31874,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 2576,
+        "t": 31875,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 11703,
+        "t": 31875,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 10586,
+        "t": 31875,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 16361,
+        "t": 31875,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 11654,
+        "t": 14742,
+        "w": 24.0,
+        "kind": "fact"
+      },
+      {
+        "s": 11684,
+        "t": 14742,
+        "w": 22.0,
+        "kind": "fact"
+      },
+      {
+        "s": 11568,
+        "t": 11654,
+        "w": 2.0,
+        "kind": "fact"
+      },
+      {
+        "s": 7956,
+        "t": 11654,
+        "w": 2.0,
+        "kind": "fact"
+      },
+      {
+        "s": 11703,
+        "t": 14742,
+        "w": 23.0,
+        "kind": "fact"
+      },
+      {
+        "s": 11703,
+        "t": 34008,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 14742,
+        "t": 34008,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 11568,
+        "t": 34008,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 2174,
+        "t": 34008,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 7956,
+        "t": 34008,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 17693,
+        "t": 34008,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 11568,
+        "t": 14742,
+        "w": 4.0,
+        "kind": "fact"
+      },
+      {
+        "s": 7956,
+        "t": 14742,
+        "w": 4.0,
+        "kind": "fact"
+      },
+      {
+        "s": 1058,
+        "t": 17693,
+        "w": 2.0,
+        "kind": "fact"
+      },
+      {
+        "s": 8828,
+        "t": 10586,
+        "w": 4.0,
+        "kind": "fact"
+      },
+      {
+        "s": 10586,
+        "t": 11684,
+        "w": 9.0,
+        "kind": "fact"
+      },
+      {
+        "s": 10586,
+        "t": 16361,
+        "w": 2.0,
+        "kind": "fact"
+      },
+      {
+        "s": 10839,
+        "t": 14742,
+        "w": 4.0,
+        "kind": "fact"
+      },
+      {
+        "s": 8687,
+        "t": 14742,
+        "w": 2.0,
+        "kind": "fact"
+      },
+      {
+        "s": 2174,
+        "t": 17693,
+        "w": 104.0,
+        "kind": "fact"
+      },
+      {
+        "s": 8687,
+        "t": 33628,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 2577,
+        "t": 34887,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 11654,
+        "t": 34887,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 7956,
+        "t": 34887,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 14742,
+        "t": 34887,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 11568,
+        "t": 34887,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 10839,
+        "t": 34887,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 8687,
+        "t": 34887,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 2577,
+        "t": 34888,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 11684,
+        "t": 34888,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 16405,
+        "t": 34888,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 14742,
+        "t": 34888,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 15810,
+        "t": 34888,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 11570,
+        "t": 34888,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 6348,
+        "t": 34888,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 11569,
+        "t": 34888,
+        "w": 1.0,
+        "kind": "passage"
+      },
+      {
+        "s": 11654,
+        "t": 11684,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 31874,
+        "t": 35238,
+        "w": 0.5,
+        "kind": "thuoc_van_ban"
+      },
+      {
+        "s": 31875,
+        "t": 35238,
+        "w": 0.5,
+        "kind": "thuoc_van_ban"
+      },
+      {
+        "s": 6348,
+        "t": 14742,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 11570,
+        "t": 14742,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 15810,
+        "t": 16405,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 11569,
+        "t": 16405,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 11654,
+        "t": 11703,
+        "w": 3.0,
+        "kind": "fact"
+      },
+      {
+        "s": 2577,
+        "t": 11654,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 14742,
+        "t": 24180,
+        "w": 3.0,
+        "kind": "fact"
+      },
+      {
+        "s": 14742,
+        "t": 15810,
+        "w": 9.0,
+        "kind": "fact"
+      },
+      {
+        "s": 11684,
+        "t": 17693,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 14742,
+        "t": 17693,
+        "w": 6.0,
+        "kind": "fact"
+      },
+      {
+        "s": 33628,
+        "t": 35259,
+        "w": 0.5,
+        "kind": "thuoc_van_ban"
+      },
+      {
+        "s": 34008,
+        "t": 35296,
+        "w": 0.5,
+        "kind": "thuoc_van_ban"
+      },
+      {
+        "s": 10586,
+        "t": 11654,
+        "w": 17.0,
+        "kind": "fact"
+      },
+      {
+        "s": 10586,
+        "t": 11703,
+        "w": 10.0,
+        "kind": "fact"
+      },
+      {
+        "s": 34887,
+        "t": 35309,
+        "w": 0.5,
+        "kind": "thuoc_van_ban"
+      },
+      {
+        "s": 34888,
+        "t": 35309,
+        "w": 0.5,
+        "kind": "thuoc_van_ban"
+      },
+      {
+        "s": 35238,
+        "t": 35460,
+        "w": 2.0,
+        "kind": "ban_hanh"
+      },
+      {
+        "s": 35259,
+        "t": 35480,
+        "w": 2.0,
+        "kind": "ban_hanh"
+      },
+      {
+        "s": 35296,
+        "t": 35483,
+        "w": 2.0,
+        "kind": "ban_hanh"
+      },
+      {
+        "s": 35308,
+        "t": 35309,
+        "w": 2.0,
+        "kind": "ban_hanh"
+      },
+      {
+        "s": 2056,
+        "t": 17693,
+        "w": 99.0,
+        "kind": "fact"
+      },
+      {
+        "s": 11654,
+        "t": 17693,
+        "w": 1.0,
+        "kind": "fact"
+      },
+      {
+        "s": 11568,
+        "t": 11703,
+        "w": 2.0,
+        "kind": "fact"
+      },
+      {
+        "s": 7956,
+        "t": 11703,
+        "w": 2.0,
+        "kind": "fact"
+      }
+    ]
+  }
+}

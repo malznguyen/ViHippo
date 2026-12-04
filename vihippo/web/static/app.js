@@ -121,7 +121,7 @@ function ranked(title, entries, passageByPid) {
   if (!entries.length) { block.append(el('p', 'Không có dữ liệu ở tầng này.', 'muted')); return block; }
   const rows = entries.slice(0, 5).map((entry, i) => {
     const row = el('div', null, 'ag-table__row'); row.setAttribute('role', 'row');
-    row.append(cell(String(i + 1), 'ag-cell ag-num'), cell(entry.citation || entry.pid || 'Chưa rõ'), cell(badge(passageByPid.get(entry.pid)?.status))); return row;
+    row.append(cell(String(i + 1), 'ag-cell ag-num'), cell(entry.citation || entry.pid || 'Chưa rõ'), cell(badge(entry.status || passageByPid.get(entry.pid)?.status))); return row;
   });
   block.append(makeTable(['Hạng', 'Văn bản, điều, khoản', 'Hiệu lực'], rows, '60px minmax(240px,1fr) 165px')); return block;
 }
@@ -156,6 +156,16 @@ function render(data) {
   });
   $('#citations').replaceChildren(rows.length ? makeTable(['Số', 'Văn bản, điều, khoản', 'Hiệu lực'], rows, '60px minmax(240px,1fr) 165px') : el('p', 'Không có đoạn trích dẫn.', 'muted'));
   renderTrace(data.trace || {}, data.passages || []);
+  const graph = $('#panel-graph');
+  if (!data.trace_id) {
+    graph.replaceChildren(el('p', 'Chưa có dữ liệu đồ thị cho câu hỏi này.', 'muted'));
+  } else {
+    graph.replaceChildren(el('p', 'Đang tải đồ thị đã lưu.', 'muted'));
+    fetch(`/api/subgraph?id=${encodeURIComponent(data.trace_id)}`).then(response => {
+      if (!response.ok) throw new Error('Không tải được đồ thị đã lưu.');
+      return response.json();
+    }).then(value => window.renderDemoGraph(graph, value)).catch(() => graph.replaceChildren(el('p', 'Không tải được đồ thị đã lưu.', 'muted')));
+  }
 }
 form.addEventListener('submit', async event => {
   event.preventDefault(); const value = question.value.trim(); if (!value) { question.focus(); return; }

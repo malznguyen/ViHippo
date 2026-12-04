@@ -16,8 +16,9 @@ phát lại, nên khung giải thích được để đóng và không coi là b
 `afterglow-multihop.png`, `afterglow-amended.png`, `afterglow-refusal.png` và
 `afterglow-multihop-seeds.png` phát lại cùng ba câu và thứ hạng đã lưu từ tài liệu 12;
 không gọi LLM hoặc embedding. Dòng dự toán vẫn là ước tính mặc định của giao diện,
-không phải chi phí phát lại. Chế độ phát lại không lưu các hạt giống hay tầng trung gian,
-vì vậy ảnh tab Hạt giống thể hiện trạng thái không có dữ liệu.
+không phải chi phí phát lại. Tài liệu 14 đã bổ sung trace hạt giống và các tầng trung gian từ cache.
 
-Ảnh toàn trang được chụp tại viewport 1440 × 900; trình duyệt chụp báo devicePixelRatio 1,
-không đạt yêu cầu mật độ 2. File PNG được chuyển từ ảnh JPEG do trình duyệt cung cấp.
+~~Ảnh tài liệu 13 có devicePixelRatio 1, không đạt mật độ 2.~~ Tài liệu 14 đã chụp lại bằng
+Playwright Python headless: viewport 1440 × 900, `window.devicePixelRatio = 2`, PNG toàn trang.
+Hai ảnh bổ sung `afterglow-multihop-graph.png` và `afterglow-amended-graph.png` hiển thị
+đồ thị con từ chỉ mục v2 thật; trace được đối chiếu với top-5 đã lưu. Không phát sinh lượt gọi mới.
