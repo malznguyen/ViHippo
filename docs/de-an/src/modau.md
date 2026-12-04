@@ -27,18 +27,18 @@ Phạm vi nghiên cứu: kho 250 văn bản hành chính công khai, có lớp c
 
 ### 4. Tóm tắt luận điểm cơ bản và đóng góp mới
 
-Luận điểm cơ bản của đề án là: các quan hệ giữa văn bản hành chính được ghi tường minh theo thể thức, nên có thể rút bằng quy tắc và đưa vào đồ thị của HippoRAG thành một lớp nút văn bản với cạnh có trọng số theo loại quan hệ; kết hợp với thông tin hiệu lực theo thời gian, lớp này giúp Personalized PageRank tìm được văn bản trung gian và ưu tiên quy định hiện hành mà không cần thêm lần gọi LLM nào khi truy vấn.
+Luận điểm cơ bản của đề án là: các quan hệ giữa văn bản hành chính được ghi tường minh theo thể thức, nên có thể rút bằng quy tắc và đưa vào đồ thị của HippoRAG thành một lớp nút văn bản với cạnh có trọng số theo loại quan hệ; kết hợp với thông tin hiệu lực theo thời gian, lớp này giúp Personalized PageRank tìm được văn bản trung gian và ưu tiên quy định hiện hành mà không cần thêm lần gọi LLM nào khi truy vấn. Kết quả thực nghiệm ủng hộ một phần luận điểm này: lan truyền trên đồ thị giúp tìm đoạn sửa đổi, nhưng tác dụng trên toàn bộ dữ liệu bị giới hạn bởi độ bao phủ của tầng quy tắc (mục 3.6.2).
 
 Đóng góp của đề án gồm:
 
 - Phương pháp ViHippoRAG cho văn bản hành chính tiếng Việt, cài đặt trên mã nguồn HippoRAG 2 (Chương 2).
 - Bộ dữ liệu ViAdmin-MHQA gồm 272 câu hỏi trên kho 250 văn bản, kèm đồ thị tham chiếu 415 quan hệ đã kiểm tra, quy trình sinh câu hỏi bán tự động và kết quả kiểm định (mục 3.1).
-- Kết quả so sánh ViHippoRAG với BM25, truy xuất vector, truy xuất lai, HippoRAG, HippoRAG 2 và cấu hình lai có lọc hiệu lực, cùng bốn thí nghiệm loại bỏ thành phần, có kiểm định ý nghĩa thống kê (mục 3.4, 3.5).
+- Kết quả so sánh ViHippoRAG với BM25, truy xuất vector, truy xuất lai, HippoRAG, HippoRAG 2 và cấu hình lai có lọc hiệu lực, cùng bốn thí nghiệm loại bỏ thành phần theo đề cương và một thí nghiệm bổ sung, có kiểm định ý nghĩa thống kê (mục 3.4, 3.5).
 - Bản thử nghiệm hệ thống hỏi đáp ViHippo có trích dẫn, từ chối và giải thích quá trình truy xuất (mục 3.2).
 
 ### 5. Phương pháp nghiên cứu
 
-Đề án sử dụng các phương pháp: nghiên cứu tài liệu để tổng hợp cơ sở lý thuyết và xác định khoảng trống; mô hình hóa để biểu diễn kho văn bản bằng đồ thị không đồng nhất và quá trình truy xuất bằng PageRank có trọng số; thực nghiệm để cài đặt phương pháp đề xuất và các phương pháp đối chứng trên cùng dữ liệu, cùng phân đoạn, cùng mô hình; đánh giá định lượng bằng các độ đo truy xuất (Recall@5, nDCG@10, MRR) và hỏi đáp (EM, F1, độ trung thực, tỉ lệ từ chối đúng), kiểm định bootstrap ghép cặp; và phương pháp chuyên gia, trong đó người hướng dẫn khoa học kiểm tra mẫu bộ dữ liệu. Tham số chỉ được chọn trên tập phát triển, kết quả báo cáo trên tập kiểm thử.
+Đề án sử dụng các phương pháp: nghiên cứu tài liệu để tổng hợp cơ sở lý thuyết và xác định khoảng trống; mô hình hóa để biểu diễn kho văn bản bằng đồ thị không đồng nhất và quá trình truy xuất bằng PageRank có trọng số; thực nghiệm để cài đặt phương pháp đề xuất và các phương pháp đối chứng trên cùng dữ liệu, cùng phân đoạn, cùng mô hình; đánh giá định lượng bằng các độ đo truy xuất (Recall@5, nDCG@10, MRR) và hỏi đáp (EM, F1, tỉ lệ từ chối đúng, độ chính xác trích dẫn), kiểm định bootstrap ghép cặp; và kiểm định bộ dữ liệu bằng gán nhãn lặp lại của học viên cùng một người gán nhãn độc lập thứ hai. Tham số chỉ được chọn trên tập phát triển, kết quả báo cáo trên tập kiểm thử.
 
 ### 6. Bố cục của đề án
 

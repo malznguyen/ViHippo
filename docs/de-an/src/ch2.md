@@ -226,14 +226,14 @@ ALGO: Thuật toán 2.1. Pha truy xuất của ViHippoRAG
 
 ## 2.7. SINH CÂU TRẢ LỜI CÓ TRÍCH DẪN NGUỒN
 
-Năm đoạn đứng đầu (bằng tham số số đoạn đưa vào hỏi đáp của HippoRAG 2) được đánh số [1] đến [5], mỗi đoạn kèm dòng trích dẫn dạng "QĐ 623/QĐ-ĐHH, Điều 1, Khoản 6" và nội dung. Lời nhắc hệ thống yêu cầu LLM:
+Năm đoạn đứng đầu (theo giá trị mặc định của HippoRAG 2 cho bước hỏi đáp) được đánh số [1] đến [5], mỗi đoạn kèm dòng trích dẫn dạng "QĐ 623/QĐ-ĐHH, Điều 1, Khoản 6" và nội dung. Lời nhắc hệ thống yêu cầu LLM:
 
 - Chỉ dựa trên các đoạn được cung cấp, không dùng kiến thức bên ngoài và không suy đoán.
 - Trả về JSON gồm câu trả lời ngắn (ưu tiên trích nguyên văn), danh sách số thứ tự đoạn được trích dẫn, cờ từ chối và giải thích tối đa hai câu.
 - Chỉ trích dẫn đoạn thực sự hỗ trợ câu trả lời; nêu rõ khi đoạn cho thấy nội dung đã sửa đổi hoặc hết hiệu lực.
 - Từ chối khi không đủ căn cứ.
 
-Yêu cầu trả về JSON có cấu trúc giúp kiểm tra tự động: số thứ tự trích dẫn phải nằm trong khoảng 1–5, câu trả lời từ chối không được có trích dẫn. Trạng thái hiệu lực của từng đoạn được hiển thị cho người dùng bên cạnh trích dẫn trong hệ thống thử nghiệm (mục 3.2), để người dùng tự kiểm tra lại căn cứ. Cùng một lời nhắc trả lời được dùng cho mọi phương pháp truy xuất trong thực nghiệm hỏi đáp, nên khác biệt về chất lượng câu trả lời chỉ đến từ khác biệt về đoạn được truy xuất.
+Yêu cầu trả về JSON có cấu trúc giúp kiểm tra tự động: số thứ tự trích dẫn phải nằm trong khoảng 1–5 và không trùng lặp, phần giải thích không quá hai câu; khi từ chối, câu trả lời vẫn có thể trích dẫn đoạn liên quan nhất để cho thấy vì sao căn cứ chưa đủ. Trạng thái hiệu lực của từng đoạn được hiển thị cho người dùng bên cạnh trích dẫn trong hệ thống thử nghiệm (mục 3.2), để người dùng tự kiểm tra lại căn cứ. Cùng một lời nhắc trả lời được dùng cho mọi phương pháp truy xuất trong thực nghiệm hỏi đáp, nên khác biệt về chất lượng câu trả lời chỉ đến từ khác biệt về đoạn được truy xuất.
 
 ## KẾT LUẬN CHƯƠNG 2
 
