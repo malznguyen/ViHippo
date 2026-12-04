@@ -1,0 +1,38 @@
+<!-- @dsCard group="Data" height=300 width=960 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>DataTable — preview</title>
+<style>
+  html, body { margin: 0; background: var(--bg-app); }
+  body { padding: 24px; min-height: 100vh; box-sizing: border-box; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .stack { display: flex; flex-direction: column; gap: 16px; }
+  .cap { font-size: 12px; line-height: 16px; color: var(--ink-50); font-weight: 550; text-transform: uppercase; }
+
+</style></head>
+<body class="ag-root" style="background:var(--surface-100)">
+<div class="ag-table-wrap"><div class="ag-table" role="table" style="--cols: minmax(190px,190fr) minmax(280px,280fr) minmax(120px,120fr) minmax(170px,170fr) minmax(150px,150fr)">
+  <div role="rowgroup"><div role="row" class="ag-table__row ag-table__head">
+    <span role="columnheader">Name</span><span role="columnheader">Description</span><span role="columnheader">Status</span><span role="columnheader">Enrolled</span><span role="columnheader">Last edited</span>
+  </div></div>
+  <div role="rowgroup" class="ag-table__body" id="rows"></div>
+</div></div>
+<script>
+  var data = [
+    ['Welcome sequence', 'Sends a welcome series to new subscribers', 'draft', 0, '9 minutes ago'],
+    ['First hello', 'A short email sequence to greet and onboard', 'running', 76, '12 minutes ago'],
+    ['Win-back', 'Re-engagement flow for inactive readers', 'paused', 42, '35 minutes ago'],
+    ['Tips and next steps', 'Helpful tips after the first week', 'running', 89, '1 day ago']
+  ];
+  var label = { draft: 'Draft', running: 'Running', paused: 'Paused' };
+  document.getElementById('rows').innerHTML = data.map(function (r) {
+    return '<div role="row" tabindex="0" class="ag-table__row">' +
+      '<span role="cell" class="ag-cell"><span class="ag-cell__title">' + r[0] + '</span></span>' +
+      '<span role="cell" class="ag-cell"><span class="ag-cell__muted">' + r[1] + '</span></span>' +
+      '<span role="cell" class="ag-cell"><span class="ag-badge ag-badge--' + r[2] + '">' + label[r[2]] + '</span></span>' +
+      '<span role="cell" class="ag-cell"><span><span class="ag-num">' + r[3] + '</span>&nbsp;&nbsp;<span class="ag-unit">subscribers</span></span></span>' +
+      '<span role="cell" class="ag-cell"><span><span class="ag-num" style="font-weight:500">' + r[4].split(' ')[0] + '</span> <span class="ag-unit">' + r[4].split(' ').slice(1).join(' ') + '</span></span></span>' +
+    '</div>';
+  }).join('');
+</script>
+</body></html>

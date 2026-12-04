@@ -1,0 +1,143 @@
+/* Afterglow — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --bg-app: #0c0c0f;
+  --bg-canvas: #0e0e12;
+  --surface-100: #111114;
+  --surface-150: #121215;
+  --surface-200: #131317;
+  --surface-row: #101014;
+  --surface-row-hover: #15151a;
+  --surface-head: #16161a;
+  --surface-menu: #17171ccc;
+  --surface-input: #1b1b2080;
+  --raised: #1b1b20;
+  --raised-hover: #222228;
+  --raised-active: #18181c;
+  --raised-top: #27272e;
+  --raised-pressed: #26262d;
+  --tab-top: #222229;
+  --tab-active-bottom: #1e1e24;
+  --tab-highlight: #4b4c4d;
+  --dot-grid: #1c1c21;
+  --edge-black: #000000;
+  --ink: #ffffff;
+  --ink-90: #fcfdffe6;
+  --ink-80: #ffffffcc;
+  --ink-60: #ffffff99;
+  --ink-50: #ffffff80;
+  --ink-40: #ffffff66;
+  --ink-32: #ffffff52;
+  --ink-30: #fcfdff4d;
+  --tab-ink: #989899;
+  --tab-ink-hover: #c2c2c3;
+  --primary: #5016ff;
+  --primary-hover: #5b25ff;
+  --primary-active: #4812e6;
+  --violet-ink: #7f59f0;
+  --violet-ink-hover: #9b7dff;
+  --focus-violet: #7445ff;
+  --upgrade-ink: #6359f0;
+  --status-running: #59f089;
+  --status-paused: #f05959;
+  --danger: #ff6b61;
+  --node-trigger: #9875ff;
+  --node-trigger-body: #272438;
+  --node-wait: #ff75e3;
+  --node-wait-body: #382434;
+  --node-branch: #75ffd3;
+  --node-branch-body: #243832;
+  --node-email: #75caff;
+  --node-email-body: #243038;
+  --node-update: #75ff77;
+  --node-update-body: #243824;
+  --node-webhook: #ffb575;
+  --node-webhook-body: #382d24;
+  --node-delay: #ff7575;
+  --node-delay-body: #382424;
+  --node-enroll: #75aaff;
+  --node-enroll-body: #242c38;
+  --workspace-pink: #e471cd;
+  --shadow-hairline: inset 0 1px 0 rgba(255,255,255,0.04), inset 0 0 0 1px rgba(253,253,255,0.04);
+  --shadow-button: 0 2px 4px -1px rgba(0,0,0,0.08), 0 1px 1px -1px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.04), inset 0 0 0 1px rgba(253,253,255,0.04);
+  --shadow-raised: 0 4px 8px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.04), inset 0 0 0 1px rgba(253,253,255,0.04);
+  --shadow-primary: 0 2px 6.5px rgba(80,22,255,0.22), 0 4px 4px rgba(80,22,255,0.25), 0 0 0 1px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.04), inset 0 0 0 1px rgba(253,253,255,0.04);
+  --shadow-badge: 0 1px 2px rgba(0,0,0,0.08), 0 1px 0 rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.01), inset 0 0 0 1px rgba(253,253,255,0.04);
+  --shadow-panel: 0 24px 48px rgba(0,0,0,0.12), 0 10px 18px rgba(0,0,0,0.12), 0 5px 8px rgba(0,0,0,0.16), 0 2px 4px rgba(0,0,0,0.16), 0 0 0 1px rgba(0,0,0,0.12);
+  --shadow-menu: -10px 32px 64px 2px rgba(0,0,0,0.5), 0 24px 48px rgba(0,0,0,0.12), 0 10px 18px rgba(0,0,0,0.12), 0 5px 8px rgba(0,0,0,0.16), 0 2px 4px rgba(0,0,0,0.16), 0 0 0 1.7px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.04), inset 0 0 0 1px rgba(253,253,255,0.04);
+  --shadow-frame: 0 0 0 1px rgba(0,0,0,0.4), 0 0 2px rgba(0,0,0,0.3);
+  --shadow-track: 0 0 0 1px rgba(0,0,0,0.24), 0 1px 1px rgba(0,0,0,0.05), inset 0 2px 4px rgba(0,0,0,0.2), inset 0 1.048px 2.096px rgba(0,0,0,0.05);
+  --shadow-tab: 0 2px 4px -1px rgba(0,0,0,0.5), inset 0 0.8px 0 #4b4c4d, inset 0 1px 1px rgba(255,255,255,0.12), inset 0 -1px 0.5px rgba(0,0,0,0.02), inset 0 0 1px rgba(0,0,0,0.05), inset 0 1px 2px -1px rgba(255,255,255,0.1);
+  --shadow-tab-active: inset 0 -1px 2px rgba(0,0,0,0.32), inset 0 2px 4px rgba(0,0,0,0.2), inset 0 -1px 2px rgba(255,255,255,0.08), inset 0 -1px 0.5px rgba(0,0,0,0.02), inset 0 0 1px rgba(0,0,0,0.05);
+  --shadow-node-drag: 0 24px 48px rgba(0,0,0,0.32), 0 8px 16px rgba(0,0,0,0.24);
+  --shadow-endpoint: 0 0 0 3px rgba(255,255,255,0.3), 0 0 4px 3px rgba(0,0,0,0.25);
+  --shadow-endpoint-hover: 0 0 0 5px rgba(255,255,255,0.4), 0 0 4px 5px rgba(0,0,0,0.25);
+  --shadow-endpoint-snap: 0 0 0 7px rgba(255,255,255,0.45), 0 0 4px 7px rgba(0,0,0,0.25);
+  --shadow-nav-indicator: 2px 0 8px 1px rgba(255,255,255,0.25);
+  --shadow-focus-input: 0 0 0 1px #17171c, 0 0 0 4px rgba(117,71,255,0.2), inset 0 0 0 1px #7445ff;
+}
+:root {
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-2-5: 10px;
+  --space-3: 12px;
+  --space-3-5: 14px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --radius-tab: 2px;
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-track: 9px;
+  --radius-md: 10px;
+  --radius-tile: 11px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 21px;
+  --radius-full: 9999px;
+  --ease-power3-out: cubic-bezier(.25,1,.5,1);
+  --ease-power3-in: cubic-bezier(.5,0,.75,0);
+  --ease-power3-in-out: cubic-bezier(.76,0,.24,1);
+  --ease-smooth-in-out: cubic-bezier(.7,0,0,1);
+  --duration-fast: 100ms;
+  --duration-base: 150ms;
+  --duration-medium: 200ms;
+  --duration-slow: 300ms;
+  --duration-fade-in: 400ms;
+  --duration-chart: 900ms;
+  --blur-scrim: 3px;
+  --blur-label: 4px;
+  --blur-menu: 10px;
+  --blur-node: 16px;
+  --opacity-edge: 0.4;
+  --opacity-edge-hover: 0.7;
+  --opacity-edge-done: 1;
+  --opacity-scrim: 0.25;
+  --size-rail: 70px;
+  --size-rail-open: 236px;
+  --size-header: 64px;
+  --size-control: 32px;
+  --size-nav-item: 36px;
+  --size-node: 400px;
+  --size-handle: 8px;
+  --size-endpoint: 12px;
+  --font-sans: "Inter", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.page-title { font-family: var(--font-sans); font-size: 24px; line-height: 32px; font-weight: 600; }
+.heading { font-family: var(--font-sans); font-size: 32px; line-height: 0.923; font-weight: 700; letter-spacing: -0.03em; }
+.lead { font-family: var(--font-sans); font-size: 16px; line-height: 1.5; font-weight: 500; letter-spacing: -0.01em; }
+.brand-name { font-family: var(--font-sans); font-size: 15px; line-height: 20px; font-weight: 550; letter-spacing: -0.01em; }
+.label-strong { font-family: var(--font-sans); font-size: 14px; line-height: 24px; font-weight: 550; }
+.ui { font-family: var(--font-sans); font-size: 14px; line-height: 24px; font-weight: 500; }
+.body { font-family: var(--font-sans); font-size: 14px; line-height: 24px; font-weight: 400; }
+.tab { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: -0.2596px; }
+.caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 400; }
+.badge { font-family: var(--font-sans); font-size: 12px; line-height: 24px; font-weight: 550; }
+.overline { font-family: var(--font-sans); font-size: 12px; line-height: 24px; font-weight: 550; }
+.pill-label { font-family: var(--font-sans); font-size: 12px; line-height: 24px; font-weight: 700; }
+.node-kind { font-family: var(--font-sans); font-size: 14px; line-height: 24px; font-weight: 500; }
+.node-title { font-family: var(--font-sans); font-size: 14px; line-height: 24px; font-weight: 600; }
+.node-desc { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 500; }

@@ -1,0 +1,66 @@
+<!-- @dsCard group="Overlays" height=560 width=960 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ProfileMenu — preview</title>
+<style>
+  html, body { margin: 0; background: var(--bg-app); }
+  body { padding: 24px; min-height: 100vh; box-sizing: border-box; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .stack { display: flex; flex-direction: column; gap: 16px; }
+  .cap { font-size: 12px; line-height: 16px; color: var(--ink-50); font-weight: 550; text-transform: uppercase; }
+
+  body { padding: 0; position: relative; overflow: hidden; height: 560px; }
+  .page { padding: 24px 32px; display: flex; flex-direction: column; gap: 16px; }
+  .fake { height: 44px; border-radius: 8px; background: var(--surface-row); display: flex; align-items: center; padding: 0 16px; gap: 16px; }
+  .top { display: flex; justify-content: flex-end; gap: 12px; padding: 16px; position: relative; z-index: 45; }
+  .ag-scrim { position: absolute; }
+  .menu-at { position: absolute; top: 60px; right: 12px; z-index: 50; }
+
+</style></head>
+<body class="ag-root" style="background:var(--surface-100)">
+<div class="top">
+  <button class="ag-btn ag-btn--secondary"><i data-lucide="circle-help"></i><span class="ag-btn__label">Help</span></button>
+  <button class="ag-avatar" id="av" aria-haspopup="menu" aria-expanded="true" data-state="open" aria-label="Open profile menu">A</button>
+</div>
+<div class="page">
+  <h1 class="ag-page-title">Automations</h1>
+  <div class="fake"><span class="ag-cell__title">Welcome sequence</span><span class="ag-badge ag-badge--draft">Draft</span></div>
+  <div class="fake"><span class="ag-cell__title">First hello</span><span class="ag-badge ag-badge--running">Running</span></div>
+  <div class="fake"><span class="ag-cell__title">Win-back</span><span class="ag-badge ag-badge--paused">Paused</span></div>
+</div>
+<div class="ag-scrim" id="scrim" data-open aria-hidden="true"></div>
+<div class="menu-at"><div class="ag-menu" role="menu" id="menu" data-state="open">
+  <div class="ag-menu__section"><div class="ag-menu__profile"><span class="ag-menu__avatar">A</span><span style="display:flex;flex-direction:column"><span class="ag-menu__name">@you</span><span class="ag-menu__sub">Personal</span></span></div></div>
+  <div class="ag-rule" aria-hidden="true"></div>
+  <div style="padding:10px"><div class="ag-menu__box" role="group">
+    <span class="ag-menu__box-label">Switch Workspaces</span>
+    <div class="ag-menu__list">
+      <div class="ag-menu__item ag-menu__item--split" role="menuitem"><span style="display:flex;align-items:center;gap:12px"><span class="ag-monogram">A</span><span class="ag-menu__name">Your workspace</span></span><span class="ag-menu__sub">Free</span></div>
+      <div class="ag-menu__item ag-menu__item--split" role="menuitem"><span style="display:flex;align-items:center;gap:12px"><span class="ag-chip"><i data-lucide="plus"></i></span><span style="font-size:14px;line-height:20px;color:var(--ink-60)">Create new</span></span><span class="ag-badge ag-badge--upgrade"><i data-lucide="sparkles"></i>Upgrade</span></div>
+    </div>
+  </div></div>
+  <div class="ag-rule" aria-hidden="true"></div>
+  <div class="ag-menu__section ag-menu__list" role="group">
+    <div class="ag-menu__item" role="menuitem"><i data-lucide="circle-user"></i><span class="ag-menu__item-label">Personal info</span></div>
+    <div class="ag-menu__item" role="menuitem"><i data-lucide="shield-check"></i><span class="ag-menu__item-label">Account Security</span></div>
+    <div class="ag-menu__item" role="menuitem"><i data-lucide="layout-grid"></i><span class="ag-menu__item-label">Templates</span></div>
+    <div class="ag-menu__item" role="menuitem"><i data-lucide="users"></i><span class="ag-menu__item-label">Manage users</span></div>
+    <div class="ag-menu__item" role="menuitem"><i data-lucide="settings"></i><span class="ag-menu__item-label">Settings</span></div>
+  </div>
+  <div class="ag-rule" aria-hidden="true"></div>
+  <div class="ag-menu__section ag-menu__section--tight"><div class="ag-menu__item ag-menu__item--danger" role="menuitem"><i data-lucide="log-out"></i><span class="ag-menu__item-label">Logout</span></div></div>
+</div></div>
+<script>
+  Afterglow.icons();
+  var av = document.getElementById('av'), sc = document.getElementById('scrim'), m = document.getElementById('menu');
+  function set(open) {
+    av.setAttribute('data-state', open ? 'open' : 'closed'); av.setAttribute('aria-expanded', open);
+    sc.toggleAttribute('data-open', open);
+    m.setAttribute('data-state', open ? 'open' : 'closed');
+    m.parentElement.style.visibility = 'visible';
+    if (!open) setTimeout(function () { if (m.getAttribute('data-state') === 'closed') m.parentElement.style.visibility = 'hidden'; }, 100);
+  }
+  av.addEventListener('click', function () { set(av.getAttribute('data-state') !== 'open'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+</script>
+</body></html>

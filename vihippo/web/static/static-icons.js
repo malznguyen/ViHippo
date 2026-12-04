@@ -1,0 +1,1 @@
+window.Afterglow.icons();

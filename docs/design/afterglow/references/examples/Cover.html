@@ -1,0 +1,58 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Afterglow</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--bg-app); color: var(--ink); font-family: var(--font-sans); overflow: hidden; }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; }
+  .art { position: absolute; top: 0; left: 480px; width: 480px; height: 288px; }
+  .art svg { display: block; width: 480px; height: 288px; }
+  .ground { fill: var(--bg-canvas); }
+  .dot { fill: var(--raised-top); }
+  .slab { fill: var(--primary); }
+  .trig { fill: var(--node-trigger); }
+  .wait { fill: var(--node-wait); }
+  .branch { fill: var(--node-branch); }
+  .deep { fill: var(--raised); }
+  .r-lg { rx: var(--radius-lg); }
+  .r-md { rx: var(--radius-md); }
+  .text { position: absolute; left: 40px; bottom: 36px; max-width: 440px; }
+  .name { font-size: 80px; line-height: .92; font-weight: 700; letter-spacing: -0.03em; margin: 0; }
+  .tag { margin: 16px 0 0; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--ink-60); }
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="art">
+    <!--
+      blocks: primary slab 160×320 (bleeds off top/right), node-trigger / node-wait / node-branch 176×48 at radius-lg, raised 120×48 at radius-md
+      arrangement: a staggered stack, the way nodes cascade down the canvas, 32px apart (space-8), offset 24px per step
+      pattern: dot grid — "precise, technical, a canvas you build on" → 2px dots at a 48px pitch (3 × space-4) on bg-canvas, under 60 units
+      steps & radii: space-4 multiples for the pitch, space-8 stack gap, radius-lg node blocks, radius-md satellite
+    -->
+    <svg viewBox="0 0 480 288" aria-hidden="true">
+      <rect class="ground" x="0" y="0" width="480" height="288"/>
+      <g id="dots"></g>
+      <rect class="slab" x="360" y="-32" width="160" height="320" rx="0"/>
+      <rect class="trig r-lg" x="40" y="40" width="176" height="48"/>
+      <rect class="wait r-lg" x="88" y="120" width="176" height="48"/>
+      <rect class="branch r-lg" x="136" y="200" width="176" height="48"/>
+      <rect class="deep r-md" x="248" y="40" width="88" height="48"/>
+    </svg>
+  </div>
+  <div class="text">
+    <h1 class="name">Afterglow</h1>
+    <p class="tag">Dark, carved, quietly lit. Colour lives in the work, not the chrome.</p>
+  </div>
+</div>
+<script>
+  var g = document.getElementById('dots'), ns = 'http://www.w3.org/2000/svg', n = 0;
+  for (var y = 12; y < 288 && n < 60; y += 48) for (var x = 12; x < 360 && n < 60; x += 48) {
+    var c = document.createElementNS(ns, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 2); c.setAttribute('class', 'dot'); g.appendChild(c); n++;
+  }
+</script>
+</body>
+</html>

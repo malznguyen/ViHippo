@@ -1,0 +1,5 @@
+digraph G { rankdir=LR; fontname="Liberation Serif"; node [fontname="Liberation Serif", fontsize=13, shape=box, style="rounded", margin="0.15,0.08"]; edge [fontname="Liberation Serif", fontsize=11];
+ subgraph cluster_a { label="Pha lập chỉ mục"; style=dashed; D[label="Kho văn bản"]; C[label="Chia đoạn"]; E[label="Mã hóa\n(từ khóa / vector)"]; I[label="Chỉ mục", shape=cylinder, style=""]; D->C->E->I; }
+ subgraph cluster_b { label="Pha trả lời"; style=dashed; Q[label="Câu hỏi"]; R[label="Bộ truy xuất"]; K[label="k đoạn liên quan"]; L[label="LLM"]; A[label="Câu trả lời\nkèm trích dẫn"]; Q->R->K->L->A; Q->L [style=dotted]; }
+ I->R;
+}

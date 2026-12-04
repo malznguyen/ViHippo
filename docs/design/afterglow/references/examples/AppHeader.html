@@ -1,0 +1,48 @@
+<!-- @dsCard group="Navigation" height=190 width=960 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>AppHeader — preview</title>
+<style>
+  html, body { margin: 0; background: var(--bg-app); }
+  body { padding: 24px; min-height: 100vh; box-sizing: border-box; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .stack { display: flex; flex-direction: column; gap: 16px; }
+  .cap { font-size: 12px; line-height: 16px; color: var(--ink-50); font-weight: 550; text-transform: uppercase; }
+
+  body { padding: 6px; }
+
+</style></head>
+<body class="ag-root">
+<div class="ag-frame">
+  <header class="ag-header">
+    <div class="ag-header__start">
+      <button class="ag-btn ag-btn--ghost" aria-label="Expand sidebar"><i data-lucide="panel-left"></i></button>
+      <div style="display:flex;align-items:center;gap:12px">
+        <nav aria-label="Breadcrumb"><ol class="ag-crumbs">
+          <li><button class="ag-crumb-link">Automations</button></li>
+          <li aria-hidden="true" class="ag-crumb-sep"><i data-lucide="chevron-right"></i></li>
+          <li aria-current="page" class="ag-crumb-current">Workflow</li>
+        </ol></nav>
+        <span class="ag-badge ag-badge--draft">Draft</span>
+      </div>
+    </div>
+    <div class="ag-header__center"><button class="ag-doc-title" title="Double-click to rename">Welcome sequence</button></div>
+    <div class="ag-header__end">
+      <button class="ag-btn ag-btn--secondary"><i data-lucide="unplug"></i><span class="ag-btn__label">Connect MCP</span></button>
+      <button class="ag-btn ag-btn--primary"><i data-lucide="play"></i><span class="ag-btn__label">Run once</span></button>
+      <button class="ag-avatar" aria-label="Open profile menu">A</button>
+    </div>
+  </header>
+  <div class="ag-groove" aria-hidden="true"></div>
+  <div style="padding:8px 16px;height:51px;box-sizing:border-box;background:var(--surface-100)">
+    <div role="tablist" class="ag-tabs" id="tabs">
+      <button class="ag-tab" role="tab" aria-selected="false"><span class="ag-tab__ghost" aria-hidden="true">Overview</span><span class="ag-tab__label">Overview</span><span class="ag-tab__active" aria-hidden="true">Overview</span></button>
+      <button class="ag-tab" role="tab" aria-selected="true"><span class="ag-tab__ghost" aria-hidden="true">Workflow</span><span class="ag-tab__label">Workflow</span><span class="ag-tab__active" aria-hidden="true">Workflow</span></button>
+      <button class="ag-tab" role="tab" aria-selected="false"><span class="ag-tab__ghost" aria-hidden="true">Settings</span><span class="ag-tab__label">Settings</span><span class="ag-tab__active" aria-hidden="true">Settings</span></button>
+    </div>
+  </div>
+  <div class="ag-groove" aria-hidden="true"></div>
+  <div style="height:20px;background:var(--bg-canvas)"></div>
+</div>
+<script>Afterglow.icons(); Afterglow.tabs(document.getElementById('tabs'));</script>
+</body></html>

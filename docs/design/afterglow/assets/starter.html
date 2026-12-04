@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automations</title>
+<!-- Afterglow: tokens, components, helpers. scripts/inline.py turns these three tags into inline code for single-file pages. -->
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="bundle.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="bundle.js"></script>
+<style>
+  html, body { margin: 0; height: 100%; }
+  /* App shell: rail on bg-app, the frame inset 6px around it. */
+  .shell { display: flex; height: 100vh; padding: 6px 6px 6px 0; }
+  .content { flex: 1; min-height: 0; overflow: auto; }
+  .page { max-width: 1200px; margin: 0 auto; padding: 32px; display: flex; flex-direction: column; gap: 40px; }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .toolbar__end { margin-left: auto; display: flex; gap: 12px; align-items: center; }
+  .scroll-x { overflow-x: auto; }
+  .scroll-x > .ag-table-wrap { min-width: 860px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 720px) {
+    .shell { padding: 0; }
+    .ag-rail { display: none; }
+    .page { padding: 16px; gap: 28px; }
+    .toolbar__end { margin-left: 0; width: 100%; }
+    .toolbar__end .ag-field { flex: 1; }
+    .hide-sm { display: none !important; }
+    .ag-header__end { gap: 8px; }
+  }
+</style>
+</head>
+<body class="ag-root">
+<div class="shell">
+  <!-- SidebarNav -->
+  <div class="ag-rail" id="rail">
+    <nav aria-label="Primary" class="ag-rail__nav">
+      <span class="ag-rail__brand"><span class="ag-rail__slot"><i data-lucide="sunset" class="ag-icon--20"></i></span><span class="ag-rail__label" style="color:var(--ink)">Afterglow</span></span>
+      <div class="ag-rail__main">
+        <button class="ag-rail__create" aria-label="New automation"><span class="ag-rail__slot"><i data-lucide="plus"></i></span><span class="ag-rail__label">New automation</span></button>
+        <ul class="ag-nav" id="nav" style="--nav-index:1">
+          <span class="ag-nav__indicator" aria-hidden="true"></span>
+          <li><button class="ag-nav__item" aria-label="Dashboard" title="Dashboard"><span class="ag-rail__slot"><i data-lucide="layout-grid"></i></span><span class="ag-rail__label">Dashboard</span></button></li>
+          <li><button class="ag-nav__item" aria-label="Automations" title="Automations" aria-current="page"><span class="ag-rail__slot"><i data-lucide="zap"></i></span><span class="ag-rail__label">Automations</span></button></li>
+          <li><button class="ag-nav__item" aria-label="Analytics" title="Analytics"><span class="ag-rail__slot"><i data-lucide="chart-column"></i></span><span class="ag-rail__label">Analytics</span></button></li>
+        </ul>
+      </div>
+      <button class="ag-rail__foot" aria-label="Settings"><span class="ag-rail__slot"><i data-lucide="settings"></i></span><span class="ag-rail__label">Settings</span></button>
+    </nav>
+  </div>
+
+  <!-- Main frame -->
+  <div class="ag-frame">
+    <header class="ag-header">
+      <div class="ag-header__start">
+        <button class="ag-btn ag-btn--ghost hide-sm" id="toggle" aria-label="Toggle sidebar"><i data-lucide="panel-left"></i></button>
+        <nav aria-label="Breadcrumb"><ol class="ag-crumbs">
+          <li class="hide-sm"><button class="ag-crumb-link">Workspace</button></li>
+          <li aria-hidden="true" class="ag-crumb-sep hide-sm"><i data-lucide="chevron-right"></i></li>
+          <li aria-current="page" class="ag-crumb-current">Automations</li>
+        </ol></nav>
+      </div>
+      <div class="ag-header__end">
+        <!-- Secondary header actions hide below md (AppHeader rule). -->
+        <button class="ag-btn ag-btn--secondary hide-sm"><i data-lucide="circle-help"></i><span class="ag-btn__label">Help</span></button>
+        <button class="ag-btn ag-btn--primary"><i data-lucide="plus"></i><span class="ag-btn__label">Create New</span></button>
+        <button class="ag-avatar" aria-label="Open profile menu">A</button>
+      </div>
+    </header>
+    <div class="ag-groove" aria-hidden="true"></div>
+
+    <div class="content">
+      <main class="page">
+        <!-- PageHeader -->
+        <div class="ag-page-head">
+          <span class="ag-icon-tile" aria-hidden="true"><i data-lucide="zap"></i></span>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <h1 class="ag-page-title">Automations</h1>
+            <p class="ag-page-desc">Craft automated journeys for your subscribers. <button class="ag-link">Watch the tutorial</button></p>
+          </div>
+        </div>
+
+        <section style="display:flex;flex-direction:column;gap:16px">
+          <!-- Filters left, search right -->
+          <div class="toolbar">
+            <button class="ag-btn ag-btn--secondary"><i data-lucide="list-filter"></i><span class="ag-btn__label">All automations</span></button>
+            <button class="ag-btn ag-btn--secondary"><i data-lucide="circle-dot"></i><span class="ag-btn__label">Status</span></button>
+            <div class="toolbar__end">
+              <label class="ag-field" style="width:260px"><span class="sr-only">Search automations</span><i data-lucide="search"></i><input class="ag-input" type="search" placeholder="Search"></label>
+            </div>
+          </div>
+
+          <!-- DataTable -->
+          <div class="scroll-x"><div class="ag-table-wrap"><div class="ag-table" role="table" style="--cols: minmax(190px,190fr) minmax(280px,280fr) minmax(120px,120fr) minmax(170px,170fr)">
+            <div role="rowgroup"><div role="row" class="ag-table__row ag-table__head">
+              <span role="columnheader">Name</span><span role="columnheader">Description</span><span role="columnheader">Status</span><span role="columnheader">Enrolled</span>
+            </div></div>
+            <div role="rowgroup" class="ag-table__body">
+              <div role="row" tabindex="0" class="ag-table__row">
+                <span role="cell" class="ag-cell"><span class="ag-cell__title">Welcome sequence</span></span>
+                <span role="cell" class="ag-cell"><span class="ag-cell__muted">Sends a welcome series to new subscribers</span></span>
+                <span role="cell" class="ag-cell"><span class="ag-badge ag-badge--running">Running</span></span>
+                <span role="cell" class="ag-cell"><span><span class="ag-num">76</span>&nbsp;&nbsp;<span class="ag-unit">subscribers</span></span></span>
+              </div>
+              <div role="row" tabindex="0" class="ag-table__row">
+                <span role="cell" class="ag-cell"><span class="ag-cell__title">Win-back</span></span>
+                <span role="cell" class="ag-cell"><span class="ag-cell__muted">Re-engagement flow for inactive readers</span></span>
+                <span role="cell" class="ag-cell"><span class="ag-badge ag-badge--paused">Paused</span></span>
+                <span role="cell" class="ag-cell"><span><span class="ag-num">42</span>&nbsp;&nbsp;<span class="ag-unit">subscribers</span></span></span>
+              </div>
+            </div>
+          </div></div></div>
+        </section>
+      </main>
+    </div>
+  </div>
+</div>
+<script>
+  Afterglow.icons();
+  Afterglow.nav(document.getElementById('nav'));
+  var rail = document.getElementById('rail');
+  document.getElementById('toggle').addEventListener('click', function () { rail.toggleAttribute('data-open'); });
+</script>
+</body>
+</html>

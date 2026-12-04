@@ -1,0 +1,30 @@
+<!-- @dsCard group="Status" height=110 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Badge — preview</title>
+<style>
+  html, body { margin: 0; background: var(--bg-app); }
+  body { padding: 24px; min-height: 100vh; box-sizing: border-box; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .stack { display: flex; flex-direction: column; gap: 16px; }
+  .cap { font-size: 12px; line-height: 16px; color: var(--ink-50); font-weight: 550; text-transform: uppercase; }
+
+</style></head>
+<body class="ag-root">
+<div class="stack">
+  <div class="row">
+    <span class="ag-badge ag-badge--draft">Draft</span>
+    <span class="ag-badge ag-badge--running">Running</span>
+    <span class="ag-badge ag-badge--paused">Paused</span>
+    <span class="ag-badge ag-badge--draft">7 total</span>
+    <span class="ag-badge ag-badge--upgrade"><i data-lucide="sparkles"></i>Upgrade</span>
+  </div>
+  <div class="row" style="background:var(--bg-canvas);padding:12px;border-radius:12px">
+    <span class="ag-pill ag-accent-branch">TRUE</span>
+    <span class="ag-pill ag-accent-branch">FALSE</span>
+    <span class="ag-pill ag-pill--if">IF</span>
+    <span class="ag-pill ag-accent-wait">LATER</span>
+  </div>
+</div>
+<script>Afterglow.icons();</script>
+</body></html>

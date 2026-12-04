@@ -1,41 +1,19 @@
-<!doctype html>
-<html lang="vi">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ViHippo | Tra cứu văn bản</title>
-  <script>document.documentElement.dataset.theme = localStorage.getItem('vihippo-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
-  <link rel="stylesheet" href="/static/tokens.css">
-  <link rel="stylesheet" href="/static/app.css">
-</head>
-<body>
-  <header class="bar">
-    <a class="brand" href="/" aria-label="ViHippo, trang tra cứu"><span class="brand-mark">V</span><span>ViHippo</span></a>
-    <div class="bar-actions"><span id="index-status" role="status">Đang kiểm tra chỉ mục</span><button class="secondary" id="theme" type="button">Đổi giao diện</button></div>
-  </header>
-  <main>
-    <section class="intro" aria-labelledby="title">
-      <p class="section-label">Tra cứu văn bản hành chính</p>
-      <h1 id="title">Tìm câu trả lời trong văn bản</h1>
-      <p>Đặt câu hỏi bằng tiếng Việt. Câu trả lời đi kèm đoạn văn bản để bạn kiểm tra nguồn.</p>
-    </section>
-    <form id="question-form" class="composer">
-      <label for="question">Câu hỏi của bạn</label>
-      <textarea id="question" name="question" rows="3" maxlength="2000" required placeholder="Ví dụ: Thời hạn nộp hồ sơ bảo vệ luận án là bao lâu?"></textarea>
-      <div class="form-footer"><span id="estimate" class="muted">Dự toán sẽ hiện khi nhập câu hỏi.</span><button id="submit" class="primary" type="submit">Tra cứu câu hỏi</button></div>
-      <p id="error" class="error" role="alert" hidden></p>
-    </form>
-    <section id="answer-section" class="answer" hidden aria-live="polite">
-      <div class="section-head"><div><p class="section-label">Kết quả tra cứu</p><h2>Câu trả lời</h2></div><span id="answer-status" class="status"></span></div>
-      <p id="answer-text" class="answer-text"></p>
-      <p id="answer-explanation" class="muted"></p>
-      <div id="citations" class="citations"></div>
-      <div id="source-detail" class="source-detail" hidden></div>
-      <details class="trace" id="trace"><summary>Giải thích truy xuất</summary><div id="trace-body"></div></details>
-    </section>
-    <section id="empty" class="empty"><h2>Bắt đầu bằng một câu hỏi</h2><p>Sau khi tra cứu, bạn có thể mở từng trích dẫn và xem các tầng truy xuất.</p></section>
-    <footer><span>Bản thử nghiệm nghiên cứu</span><a href="/static/nap-van-ban.html">Nạp văn bản</a></footer>
-  </main>
-  <script src="/static/app.js"></script>
-</body>
-</html>
+<!doctype html><html lang="vi" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:"><title>ViHippo | Tra cứu văn bản</title>
+<link rel="stylesheet" href="/static/afterglow/tokens.css"><link rel="stylesheet" href="/static/afterglow/bundle.css"><link rel="stylesheet" href="/static/app.css?v=13.1">
+<script defer src="/static/afterglow/lucide-0.460.0.min.js"></script><script defer src="/static/afterglow/bundle.js"></script><script defer src="/static/app.js?v=13.1"></script></head>
+<body class="ag-root"><div class="shell"><div class="ag-frame">
+<header class="ag-header"><div class="ag-header__start"><a class="brand" href="/"><i data-lucide="landmark" aria-hidden="true"></i><span>ViHippo</span></a><span class="header-context">Tra cứu văn bản</span></div><div class="ag-header__end"><span id="index-status" class="ag-badge ag-badge--draft" role="status">Đang kiểm tra chỉ mục</span></div></header><div class="ag-groove" aria-hidden="true"></div>
+<main class="page"><div class="ag-page-head page-title"><span class="ag-icon-tile" aria-hidden="true"><i data-lucide="search"></i></span><div><h1 class="ag-page-title">Tra cứu văn bản hành chính</h1><p class="ag-page-desc">Đặt câu hỏi và kiểm tra câu trả lời qua các đoạn văn bản được trích dẫn.</p></div></div>
+<div class="workspace"><div class="main-column">
+<form id="question-form" class="ag-panel composer"><div class="ag-panel__body"><div class="section-heading"><div><h2>Câu hỏi của bạn</h2><p>Nhập câu hỏi bằng tiếng Việt để bắt đầu tra cứu.</p></div><i data-lucide="message-square-text" aria-hidden="true"></i></div><label for="question" class="field-label">Nội dung câu hỏi</label><div class="ag-field"><textarea class="ag-input question-input" id="question" name="question" rows="4" maxlength="2000" required placeholder="Ví dụ: Thời hạn nộp hồ sơ bảo vệ luận án là bao lâu?"></textarea></div><div class="form-footer"><span id="estimate" class="estimate" aria-live="polite">Dự toán sẽ hiện khi nhập câu hỏi.</span><button id="submit" class="ag-btn ag-btn--primary ag-btn--lg" type="submit"><span class="ag-btn__icon-slot"><i data-lucide="arrow-right" aria-hidden="true"></i><span class="ag-spinner" data-hidden></span></span><span class="ag-btn__label">Tra cứu</span></button></div><p id="error" class="error" role="alert" hidden></p></div></form>
+<section id="answer-section" class="ag-panel answer" hidden aria-live="polite"><div class="ag-panel__body"><div class="section-heading"><div><p class="eyebrow">Kết quả tra cứu</p><h2>Câu trả lời</h2></div><span id="answer-status" class="ag-badge ag-badge--draft"></span></div><div id="refusal-title" class="refusal" hidden><i data-lucide="shield-alert" aria-hidden="true"></i><strong>Không đủ căn cứ trong kho văn bản</strong></div><p id="answer-text" class="answer-text"></p><p id="answer-explanation" class="muted"></p><div class="ag-rule" aria-hidden="true"></div><div class="section-heading"><h3>Đoạn trích dẫn</h3><span id="citation-count" class="ag-unit"></span></div><div id="citations"></div><div id="source-detail" class="source-collapse" aria-live="polite"><div id="source-content"></div></div></div></section>
+<section id="empty" class="empty"><i data-lucide="file-search" aria-hidden="true"></i><div><h2>Bắt đầu bằng một câu hỏi</h2><p>Câu trả lời và trích dẫn sẽ xuất hiện tại đây sau khi tra cứu.</p></div></section></div>
+<aside class="ag-panel trace-panel" aria-labelledby="trace-title"><div class="ag-panel__head"><div class="ag-panel__title"><i data-lucide="network" aria-hidden="true"></i><h2 id="trace-title">Giải thích truy xuất</h2></div><span class="ag-badge ag-badge--draft">Chi tiết</span></div><div class="ag-groove" aria-hidden="true"></div><div class="trace-tabs-scroll"><div role="tablist" aria-label="Các tầng truy xuất" class="ag-tabs" id="trace-tabs">
+<button class="ag-tab" id="tab-recognition" role="tab" aria-selected="true" aria-controls="panel-recognition"><span class="ag-tab__ghost" aria-hidden="true">Nhận diện</span><span class="ag-tab__label">Nhận diện</span><span class="ag-tab__active" aria-hidden="true">Nhận diện</span></button>
+<button class="ag-tab" id="tab-seeds" role="tab" aria-selected="false" aria-controls="panel-seeds" tabindex="-1"><span class="ag-tab__ghost" aria-hidden="true">Hạt giống</span><span class="ag-tab__label">Hạt giống</span><span class="ag-tab__active" aria-hidden="true">Hạt giống</span></button>
+<button class="ag-tab" id="tab-ranking" role="tab" aria-selected="false" aria-controls="panel-ranking" tabindex="-1"><span class="ag-tab__ghost" aria-hidden="true">PageRank / Vector</span><span class="ag-tab__label">PageRank / Vector</span><span class="ag-tab__active" aria-hidden="true">PageRank / Vector</span></button>
+<button class="ag-tab" id="tab-final" role="tab" aria-selected="false" aria-controls="panel-final" tabindex="-1"><span class="ag-tab__ghost" aria-hidden="true">Sau hợp nhất</span><span class="ag-tab__label">Sau hợp nhất</span><span class="ag-tab__active" aria-hidden="true">Sau hợp nhất</span></button>
+<button class="ag-tab" id="tab-graph" role="tab" aria-selected="false" aria-controls="panel-graph" tabindex="-1"><span class="ag-tab__ghost" aria-hidden="true">Đồ thị</span><span class="ag-tab__label">Đồ thị</span><span class="ag-tab__active" aria-hidden="true">Đồ thị</span></button>
+</div></div><div class="ag-panel__body trace-body"><section id="panel-recognition" role="tabpanel" aria-labelledby="tab-recognition"><p class="muted">Chi tiết nhận diện sẽ xuất hiện sau khi tra cứu.</p></section><section id="panel-seeds" role="tabpanel" aria-labelledby="tab-seeds" hidden><p class="muted">Chưa có dữ liệu hạt giống.</p></section><section id="panel-ranking" role="tabpanel" aria-labelledby="tab-ranking" hidden><p class="muted">Chưa có dữ liệu xếp hạng.</p></section><section id="panel-final" role="tabpanel" aria-labelledby="tab-final" hidden><p class="muted">Chưa có kết quả sau hợp nhất.</p></section><section id="panel-graph" role="tabpanel" aria-labelledby="tab-graph" hidden><div class="graph-empty"><i data-lucide="network" aria-hidden="true"></i><h3>Chưa có dữ liệu đồ thị</h3><p>Giao diện chưa nhận được các nút và quan hệ đồ thị từ dịch vụ hiện tại.</p></div></section></div></aside></div>
+<footer><span>Bản thử nghiệm nghiên cứu</span><a href="/static/nap-van-ban.html">Nạp văn bản <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></footer></main></div></div></body></html>

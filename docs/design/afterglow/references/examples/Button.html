@@ -1,0 +1,43 @@
+<!-- @dsCard group="Actions" height=150 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Button — preview</title>
+<style>
+  html, body { margin: 0; background: var(--bg-app); }
+  body { padding: 24px; min-height: 100vh; box-sizing: border-box; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .stack { display: flex; flex-direction: column; gap: 16px; }
+  .cap { font-size: 12px; line-height: 16px; color: var(--ink-50); font-weight: 550; text-transform: uppercase; }
+
+</style></head>
+<body class="ag-root">
+<div class="stack">
+  <div class="row">
+    <button class="ag-btn ag-btn--primary" id="run" style="min-width:114px;justify-content:flex-start" aria-live="polite">
+      <span class="ag-btn__icon-slot"><i data-lucide="play"></i><span class="ag-spinner" data-hidden></span></span><span class="ag-btn__label">Run once</span>
+    </button>
+    <button class="ag-btn ag-btn--secondary"><i data-lucide="unplug"></i><span class="ag-btn__label">Connect MCP</span></button>
+    <button class="ag-btn ag-btn--secondary"><i data-lucide="circle-help"></i><span class="ag-btn__label">Help</span></button>
+    <button class="ag-btn ag-btn--secondary"><i data-lucide="arrow-down-wide-narrow"></i><span class="ag-btn__label"><span style="color:var(--ink-60)">Sorted by</span> <b style="font-weight:600;color:var(--ink)">creation date</b></span></button>
+  </div>
+  <div class="row">
+    <button class="ag-btn ag-btn--ghost" aria-label="Expand sidebar"><i data-lucide="panel-left"></i></button>
+    <button class="ag-btn ag-btn--raised" aria-label="Zoom in"><i data-lucide="plus"></i></button>
+    <button class="ag-btn ag-btn--raised" aria-label="Zoom out"><i data-lucide="minus"></i></button>
+    <button class="ag-btn ag-btn--raised" aria-label="Fit to screen"><i data-lucide="maximize"></i></button>
+    <button class="ag-btn ag-btn--square" aria-label="Show as cards" aria-pressed="false" id="tog"><i data-lucide="layout-grid"></i></button>
+    <button class="ag-btn ag-btn--primary ag-btn--lg"><i data-lucide="plus"></i><span>Create New</span></button>
+    <span class="body" style="color:var(--ink-80)">Need help? <button class="ag-link">Watch the tutorial</button></span>
+  </div>
+</div>
+<script>
+  Afterglow.icons();
+  var run = document.getElementById('run'), sp = run.querySelector('.ag-spinner'), lb = run.querySelector('.ag-btn__label');
+  run.addEventListener('click', function () {
+    run.setAttribute('data-busy', ''); sp.removeAttribute('data-hidden'); lb.textContent = 'Running\u2026';
+    setTimeout(function () { run.removeAttribute('data-busy'); sp.setAttribute('data-hidden', ''); lb.textContent = 'Run once'; }, 1800);
+  });
+  var t = document.getElementById('tog');
+  t.addEventListener('click', function () { t.setAttribute('aria-pressed', t.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });
+</script>
+</body></html>

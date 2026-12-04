@@ -1,0 +1,21 @@
+graph G { layout=neato; overlap=false; splines=true; fontname="Liberation Serif"; node [fontname="Liberation Serif", fontsize=12, margin="0.08,0.05"]; edge [fontname="Liberation Serif", fontsize=10];
+ A [label="QĐ A\n(ban hành)", shape=box, style="filled", fillcolor="#dbe4f0", pos="0,3!"];
+ B [label="Quy chế B", shape=box, style="filled", fillcolor="#dbe4f0", pos="4,3!"];
+ C [label="QĐ C\n(sửa đổi)", shape=box, style="filled", fillcolor="#dbe4f0", pos="8,3!"];
+ ND [label="Nghị định X\n(ngoài kho)", shape=box, style="filled,dashed", fillcolor="#f2f2f2", pos="2,5.2!"];
+ B2 [label="B: Điều 2, Khoản 6\n(đã sửa đổi)", shape=note, pos="4,0.8!"];
+ C1 [label="C: Điều 1, Khoản 3", shape=note, pos="8,0.8!"];
+ e1 [label="thời gian\nđào tạo", shape=ellipse, pos="6,-1.2!"];
+ e2 [label="4 năm", shape=ellipse, pos="2,-1.2!"];
+ n1 [shape=plain, label="ban hành kèm theo (2,0)", pos="2,3.35!"];
+ n2 [shape=plain, label="sửa đổi (3,0)", pos="6,3.35!"];
+ n3 [shape=plain, label="sửa đổi (3,0)", pos="6,1.15!"];
+ n4 [shape=plain, label="căn cứ (1,0)", pos="0.4,4.3!"];
+ n5 [shape=plain, label="căn cứ (1,0)", pos="3.6,4.3!"];
+ n6 [shape=plain, label="thuộc (0,5)", pos="4.6,1.9!"];
+ n7 [shape=plain, label="thuộc (0,5)", pos="8.6,1.9!"];
+ A -- B; C -- B; B -- ND; A -- ND;
+ B2 -- B [style=dashed]; C1 -- C [style=dashed];
+ C1 -- B2 [penwidth=2.5];
+ B2 -- e1; C1 -- e1; B2 -- e2;
+}
