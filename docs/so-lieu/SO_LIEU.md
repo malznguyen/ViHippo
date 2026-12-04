@@ -523,3 +523,117 @@ Trần nhóm và Văn Hiến tính trên số câu thực tế, mỗi nhóm xu�
 Cụ thể: multihop_2 thiếu do trùng bằng chứng và giới hạn nhóm; multihop_3 và historical mỗi loại chỉ có một câu đạt từ lượt trước; amended thiếu do số câu đạt còn hạn chế; aggregate thiếu do nháp không đủ hai thành phần nguyên văn hoặc không qua kiểm tra. Hai unanswerable cũ bị loại thêm: r0317 có đáp án ở BM25 top-1, r0147 thiếu bối cảnh.
 Lượt bù sinh: {'logical_prompt_tokens': 97866, 'new_prompt_tokens': 97866, 'logical_completion_tokens': 29726, 'new_completion_tokens': 29726, 'logical_total_tokens': 127592, 'new_total_tokens': 127592, 'new_calls': 67}. Judge: {'logical_prompt_tokens': 129619, 'new_prompt_tokens': 129619, 'logical_completion_tokens': 20233, 'new_completion_tokens': 20233, 'logical_total_tokens': 149852, 'new_total_tokens': 149852, 'new_calls': 54}.
 Nguồn: `data/qgen/final_graph.jsonl`, `final_supplement_checked.jsonl`, `final_supplement_judge.jsonl`, `unanswerable_rejection_audit.md`.
+
+## Tài liệu 12: kiểm tra bổ sung
+
+Nguồn dữ liệu và thứ hạng đã khóa tại commit `6cacb8f`; phép đo offline ở `scripts/audit_task12.py`, `data/eval/task12_offline.md`. Phần A không phát sinh LLM/embedding.
+
+### A1. HippoRAG 1
+
+20 câu test đầu: NER rỗng **0/20**, cache đủ **20/20**; 23.869 key cụm từ và embedding cùng thứ tự truy xuất; 6.756 chunk key trong ánh xạ đều thuộc key đoạn. Seed và cosine ở `data/eval/task12_hipporag1.md`; một số seed rất chung, ví dụ Đại học Huế nối tới 1.781 đoạn và một số câu chỉ nhận diện thực thể này. Điều này có thể góp phần giải thích điểm thấp, chưa chứng minh nguyên nhân duy nhất. Top đã lưu: 211/212 câu có 20 PID, một câu rỗng; MRR chỉ trên danh sách depth 20. Chưa có căn cứ sửa bug hay thay số cũ.
+
+### A2. Hiệu lực
+
+**57/186** câu có gold khác valid: `not_yet` 53, `doc_expired` 3, `amended` 1, `repealed` 0 (đếm theo câu, các trạng thái có thể giao nhau). Theo qtype: multihop 36, as_of 2, comparison 6, aggregate 3, historical 1, single 6, amended 3. Mốc năm học hoặc năm tuyển sinh thường bị diễn giải thành mốc hiệu lực; mười ví dụ, ngày và bằng chứng ở báo cáo offline. Các trường hợp gold/trạng thái nghi vấn cần kiểm tra thủ công; chưa kết luận nhãn sai. Không sửa logic hay dữ liệu.
+
+| qtype | amended | repealed | doc_expired | not_yet |
+|---|---:|---:|---:|---:|
+| aggregate | 0 | 0 | 0 | 3 |
+| amended | 0 | 0 | 1 | 2 |
+| as_of | 0 | 0 | 0 | 2 |
+| comparison | 0 | 0 | 0 | 6 |
+| historical | 0 | 0 | 0 | 1 |
+| multihop | 1 | 0 | 1 | 34 |
+| single | 0 | 0 | 1 | 5 |
+
+
+### A3. Bootstrap ablation
+
+Ghép cặp, ViHippo trừ biến thể; 10.000 mẫu, seed 20261203; nhóm thời gian gộp amended/as_of/historical.
+
+| Biến thể | Chỉ số | Tất cả (n=186) | Thời gian (n=33) | Multihop (n=46) |
+|---|---|---|---|---|
+| vihippo-nofuse | recall@5 | -0.0367 [-0.0806, 0.0054] | -0.2121 [-0.3636, -0.0909] | 0.0145 [-0.0543, 0.0870] |
+| vihippo-nofuse | ndcg@10 | 0.0174 [-0.0200, 0.0553] | -0.1039 [-0.2095, 0.0003] | 0.0376 [-0.0227, 0.0974] |
+| vihippo-nofuse | mrr | 0.0713 [0.0212, 0.1221] | -0.0691 [-0.1947, 0.0560] | 0.1227 [0.0229, 0.2230] |
+| vihippo-no-rules | recall@5 | 0.0108 [-0.0081, 0.0296] | 0.0000 [-0.0909, 0.0909] | 0.0217 [0.0000, 0.0543] |
+| vihippo-no-rules | ndcg@10 | 0.0036 [-0.0100, 0.0171] | 0.0105 [-0.0435, 0.0625] | 0.0232 [0.0059, 0.0444] |
+| vihippo-no-rules | mrr | 0.0033 [-0.0144, 0.0214] | 0.0248 [-0.0407, 0.0901] | 0.0157 [-0.0027, 0.0471] |
+| vihippo-uniform-weights | recall@5 | 0.0081 [0.0000, 0.0188] | 0.0000 [0.0000, 0.0000] | 0.0217 [0.0000, 0.0543] |
+| vihippo-uniform-weights | ndcg@10 | -0.0015 [-0.0076, 0.0033] | -0.0053 [-0.0263, 0.0103] | 0.0043 [-0.0018, 0.0138] |
+| vihippo-uniform-weights | mrr | -0.0012 [-0.0076, 0.0028] | 0.0038 [-0.0008, 0.0121] | 0.0014 [0.0002, 0.0031] |
+| vihippo-no-validity | recall@5 | -0.0027 [-0.0081, 0.0000] | 0.0000 [0.0000, 0.0000] | -0.0109 [-0.0326, 0.0000] |
+| vihippo-no-validity | ndcg@10 | 0.0011 [-0.0032, 0.0063] | 0.0122 [0.0000, 0.0353] | -0.0052 [-0.0155, 0.0000] |
+| vihippo-no-validity | mrr | 0.0033 [0.0001, 0.0092] | 0.0162 [0.0000, 0.0472] | 0.0000 [0.0000, 0.0000] |
+| vihippo-no-structchunk | recall@5 | 0.1102 [0.0511, 0.1694] | -0.0606 [-0.2121, 0.1212] | 0.1413 [0.0543, 0.2283] |
+| vihippo-no-structchunk | ndcg@10 | 0.0791 [0.0272, 0.1306] | -0.0490 [-0.1690, 0.0812] | 0.1110 [0.0313, 0.1893] |
+| vihippo-no-structchunk | mrr | 0.1008 [0.0386, 0.1636] | -0.0434 [-0.1802, 0.1007] | 0.1706 [0.0530, 0.2854] |
+
+
+### A4. Không chọn lại theo test
+
+`hybrid+validity` và `vihippo-nofuse` không được dùng để chọn lại cấu hình. `vihippo-nofuse` chỉ là ablation bỏ hợp nhất RRF. Cấu hình chọn trên dev giữ nguyên.
+
+### A5. Đồ thị, máy và lưới dev
+
+Tính bằng hàm evaluate hiện tại; 415 cạnh tham chiếu đã kiểm, lọc/khai triển theo quy tắc của phép đo.
+
+| Tập | Loại | Khớp/dự đoán/tham chiếu | P | R | F1 |
+|---|---|---|---:|---:|---:|
+| chinh | can_cu | 7/26/9 | 0.269 | 0.778 | 0.400 |
+| chinh | ban_hanh | 5/5/5 | 1.000 | 1.000 | 1.000 |
+| chinh | dan_chieu | 10/20/15 | 0.500 | 0.667 | 0.571 |
+| chinh | sua_doi | 5/5/9 | 1.000 | 0.556 | 0.714 |
+| chinh | bo_sung | 0/0/0 | 0.000 | 0.000 | 0.000 |
+| chinh | thay_the | 3/3/5 | 1.000 | 0.600 | 0.750 |
+| chinh | bai_bo | 1/1/2 | 1.000 | 0.500 | 0.667 |
+| giu_lai | can_cu | 203/435/207 | 0.467 | 0.981 | 0.632 |
+| giu_lai | ban_hanh | 53/57/58 | 0.930 | 0.914 | 0.922 |
+| giu_lai | dan_chieu | 42/192/56 | 0.219 | 0.750 | 0.339 |
+| giu_lai | sua_doi | 0/7/14 | 0.000 | 0.000 | 0.000 |
+| giu_lai | bo_sung | 0/0/0 | 0.000 | 0.000 | 0.000 |
+| giu_lai | thay_the | 17/19/26 | 0.895 | 0.654 | 0.756 |
+| giu_lai | bai_bo | 2/2/8 | 1.000 | 0.250 | 0.400 |
+
+
+Đối chiếu 7 dự đoán/14 tham chiếu: ba dự đoán nguồn DHH-2635-0 có cùng vị trí đích với tham chiếu nhưng đích `176/QĐ-ĐHH#kem` so với `176/QĐ-ĐHH`; hai dự đoán DHH-2862-0 có cùng vị trí đích với tham chiếu nhưng đích là tên quy định kèm theo so với `1504/QĐ-ĐHH`. Hai dự đoán còn lại cùng nguồn có vị trí đích 4.4 và 4.5 không có dòng gold cùng vị trí; các nguồn khác không có dự đoán tương ứng. Chưa kiểm chứng đủ để coi mọi cặp khác định danh là cùng văn bản; cần đối chiếu và duyệt trước khi sửa cách ghép. Danh sách 21 tuple tại `data/eval/task12_offline.md`.
+
+Máy hiện tại: Intel Core i3-12100, RAM 34.029.740.032 byte, Windows 11 Pro 10.0.26300 64-bit, Python 3.12.10, python-igraph 0.11.8; chưa có bằng chứng độc lập đây là cấu hình máy tại thời điểm chạy cũ.
+
+
+| Dense | Hiệu lực | Doc-seed | Recall@5 | nDCG@10 | MRR |
+|---:|---|---:|---:|---:|---:|
+| 0.0 | penalty | 0.5 | 0.6321 | 0.5479 | 0.5211 |
+| 0.0 | penalty | 1.0 | 0.6321 | 0.5665 | 0.5503 |
+| 0.0 | demote | 0.5 | 0.5849 | 0.5124 | 0.5052 |
+| 0.0 | demote | 1.0 | 0.5849 | 0.5311 | 0.5345 |
+| 0.5 | penalty | 0.5 | 0.6321 | 0.6004 | 0.6161 |
+| 0.5 | penalty | 1.0 | 0.6321 | 0.6050 | 0.6209 |
+| 0.5 | demote | 0.5 | 0.5755 | 0.5597 | 0.5935 |
+| 0.5 | demote | 1.0 | 0.5755 | 0.5643 | 0.5984 |
+| 1.0 | penalty | 0.5 | 0.6321 | 0.6068 | 0.6068 |
+| 1.0 | penalty | 1.0 | 0.6321 | 0.6068 | 0.6068 |
+| 1.0 | demote | 0.5 | 0.5849 | 0.5512 | 0.5654 |
+| 1.0 | demote | 1.0 | 0.5849 | 0.5512 | 0.5654 |
+
+## A5. Độ trễ test
+
+Thời gian end-to-end đã lưu, gồm cache hit và miss; không có dữ liệu thời gian riêng cho lọc LLM. Các lượt tuned-test dùng cache ấm.
+
+| Phương pháp | n | median ms | p90 ms |
+|---|---:|---:|---:|
+| bm25 | 212 | 34.514 | 47.298 |
+| dense | 212 | 700.704 | 970.678 |
+| hipporag1 | 212 | 2475.659 | 3258.184 |
+| hipporag2 | 212 | 1794.825 | 2313.382 |
+| hybrid | 212 | 41.435 | 54.258 |
+| hybrid+validity | 212 | 49.918 | 64.812 |
+| vihippo | 212 | 319.592 | 376.255 |
+| vihippo-no-rules | 212 | 306.733 | 362.497 |
+| vihippo-no-structchunk | 212 | 349.171 | 390.205 |
+| vihippo-no-validity | 212 | 301.394 | 335.169 |
+| vihippo-nofuse | 212 | 301.015 | 358.695 |
+| vihippo-uniform-weights | 212 | 301.610 | 344.457 |
+
+
+Chỉ mục v2: 6.763 nút đoạn, 28.298 nút thực thể, 502 nút văn bản, 66.064 bộ ba, 223.312 cạnh. `edge_kind`: fact 55.702, fact+synonym 399, passage 97.350, synonym 61.832, thuộc văn bản 7.244, căn cứ 461, ban hành 62, dẫn chiếu 212, sửa đổi 24, bãi bỏ 4, thay thế 22; synonym gồm 61.832 cạnh riêng và 399 cạnh fact+synonym, tổng 62.231. OpenIE 9.666.374 token vào / 4.992.031 token ra, 40.219,2 giây, 0 lỗi; token embedding không đo được. Nguồn: `data/eval/task12_index_stats.json`, `outputs/index-real-v2.log`. Bảng độ trễ test ở trên không tách được LLM khỏi phần còn lại.

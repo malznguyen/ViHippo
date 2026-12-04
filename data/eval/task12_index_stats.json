@@ -1,0 +1,20 @@
+{
+  "passages": 6763,
+  "phrases": 28298,
+  "documents": 502,
+  "facts": 66064,
+  "edges": 223312,
+  "edge_kind": {
+    "fact": 55702,
+    "fact+synonym": 399,
+    "passage": 97350,
+    "synonym": 61832,
+    "thuoc_van_ban": 7244,
+    "can_cu": 461,
+    "ban_hanh": 62,
+    "dan_chieu": 212,
+    "sua_doi": 24,
+    "bai_bo": 4,
+    "thay_the": 22
+  }
+}
