@@ -84,7 +84,7 @@ TABLE: Bảng 2.3. Các loại quan hệ giữa văn bản được rút bằng 
 | Thay thế | "… thay thế Quyết định số …" | Văn bản/đoạn → văn bản |
 | Bãi bỏ | "Bãi bỏ … Quyết định số …" | Văn bản/đoạn → văn bản hoặc khoản |
 
-Số ký hiệu tìm được được đối chiếu với danh mục văn bản trong kho. Nếu khớp, quan hệ trỏ tới văn bản đó, và với quan hệ sửa đổi thì trỏ tới đúng khoản bị sửa. Nếu không khớp nhưng là văn bản được viện dẫn (luật, nghị định, thông tư hoặc văn bản hành chính chỉ có bản ảnh quét), văn bản được tạo thành nút ngoài kho chỉ gồm số ký hiệu và trích yếu, không có nội dung (mục 2.5). Cách xử lý này phù hợp với phạm vi đã thống nhất sau thẩm định đề cương: văn bản quy phạm pháp luật không được lập chỉ mục nội dung.
+Số ký hiệu tìm được được đối chiếu với danh mục văn bản trong kho. Nếu khớp, quan hệ trỏ tới văn bản đó, và với quan hệ sửa đổi thì trỏ tới đúng khoản bị sửa. Nếu không khớp nhưng là văn bản được viện dẫn (luật, nghị định, thông tư hoặc văn bản hành chính chỉ có bản ảnh quét), văn bản được tạo thành nút ngoài kho chỉ gồm số ký hiệu và trích yếu, không có nội dung (mục 2.5). Cách xử lý này phù hợp với phạm vi nghiên cứu của đề án: văn bản quy phạm pháp luật không được lập chỉ mục nội dung.
 
 Tầng 1 có ưu điểm là chính xác, chạy lại được và không tốn chi phí gọi LLM. Nhược điểm là chỉ bắt được các cách viết đã có mẫu; cách viết lạ (ví dụ "nay điều chỉnh nội dung …") sẽ bị bỏ sót. Độ chính xác, độ bao phủ của tầng này được đo trên đồ thị tham chiếu ở mục 3.1.2.
 
@@ -209,7 +209,7 @@ Sau khi có trạng thái, danh sách hợp nhất được xếp lại theo m�
 
 Đề cương dự kiến loại bỏ văn bản hết hiệu lực. Khi cài đặt, học viên nhận thấy loại bỏ cứng làm hỏng các câu hỏi cần so sánh nội dung trước và sau sửa đổi, vì đoạn bị sửa cũng là bằng chứng. Chế độ hạ hạng giữ được đoạn này ở cuối danh sách trong khi vẫn ưu tiên nội dung hiện hành. Với câu hỏi về lịch sử, chỉ các đoạn chưa có hiệu lực tại mốc bị loại; các đoạn đã bị sửa không bị hạ hạng. Chế độ mặc định được chọn trên tập phát triển giữa giảm điểm và hạ hạng (mục 3.3).
 
-Bộ lọc hiệu lực được cài đặt thành một mô-đun độc lập nhận đầu vào là danh sách đoạn đã xếp hạng. Nhờ vậy, cùng bộ lọc được gắn được vào truy xuất lai BM25 kết hợp vector để tạo cấu hình đối chứng "lai + hiệu lực". So sánh ViHippoRAG với cấu hình này tách được phần đóng góp của đồ thị khỏi phần đóng góp của bộ lọc hiệu lực, đúng như cam kết trong đề cương.
+Bộ lọc hiệu lực được cài đặt thành một mô-đun độc lập nhận đầu vào là danh sách đoạn đã xếp hạng. Nhờ vậy, cùng bộ lọc được gắn vào truy xuất lai BM25 kết hợp vector để tạo cấu hình đối chứng "lai + hiệu lực". So sánh ViHippoRAG với cấu hình này tách được phần đóng góp của đồ thị khỏi phần đóng góp của bộ lọc hiệu lực, đúng như cam kết trong đề cương.
 
 Thuật toán 2.1 tóm tắt toàn bộ pha truy xuất.
 
@@ -233,7 +233,7 @@ Năm đoạn đứng đầu (bằng tham số số đoạn đưa vào hỏi đá
 - Chỉ trích dẫn đoạn thực sự hỗ trợ câu trả lời; nêu rõ khi đoạn cho thấy nội dung đã sửa đổi hoặc hết hiệu lực.
 - Từ chối khi không đủ căn cứ.
 
-Yêu cầu trả về JSON có cấu trúc giúp kiểm tra tự động: số thứ tự trích dẫn phải nằm trong khoảng 1–5, câu trả lời từ chối không được có trích dẫn. Trạng thái hiệu lực của từng đoạn được hiển thị cho người dùng bên cạnh trích dẫn trong hệ thống thử nghiệm (mục 3.2), để người dùng tự kiểm tra lại căn cứ. Cùng một lời nhắc trả lời được dùng cho mọi phương pháp truy xuất trong thực nghiệm hỏi đáp, nên khác biệt về chất lượng câu trả lời chỉ đến từ khác biệt về đoạn được truy xuất.
+Yêu cầu trả về JSON có cấu trúc giúp kiểm tra tự động: số thứ tự trích dẫn phải nằm trong khoảng 1–5 và không trùng lặp, phần giải thích không quá hai câu; khi từ chối, câu trả lời vẫn có thể trích dẫn đoạn liên quan nhất để cho thấy vì sao căn cứ chưa đủ. Trạng thái hiệu lực của từng đoạn được hiển thị cho người dùng bên cạnh trích dẫn trong hệ thống thử nghiệm (mục 3.2), để người dùng tự kiểm tra lại căn cứ. Cùng một lời nhắc trả lời được dùng cho mọi phương pháp truy xuất trong thực nghiệm hỏi đáp, nên khác biệt về chất lượng câu trả lời chỉ đến từ khác biệt về đoạn được truy xuất.
 
 ## KẾT LUẬN CHƯƠNG 2
 

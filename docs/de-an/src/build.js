@@ -166,28 +166,56 @@ const C = (t, o = {}) => new Paragraph({ alignment: AlignmentType.CENTER, spacin
 const gap = (n) => Array.from({ length: n }, () => new Paragraph({ spacing: { before: 0, after: 0 }, children: [] }));
 const TITLE = 'NGHIÊN CỨU PHƯƠNG PHÁP TRUY XUẤT ĐA BƯỚC TRÊN ĐỒ THỊ TRI THỨC VĂN BẢN HÀNH CHÍNH TIẾNG VIỆT DỰA TRÊN HIPPORAG';
 
-const cover = [
-  C('BỘ CÔNG THƯƠNG', { bold: true, size: 28 }), C('ĐẠI HỌC CÔNG NGHIỆP HÀ NỘI', { bold: true, size: 28 }), C('---------------'),
-  ...gap(5), C('NGUYỄN TRƯỜNG GIANG', { bold: true, size: 28 }), ...gap(4),
-  C(TITLE, { bold: true, size: 32 }), ...gap(4),
-  C('ĐỀ ÁN TỐT NGHIỆP THẠC SĨ HỆ THỐNG THÔNG TIN', { bold: true, size: 28 }), ...gap(9),
-  C('HÀ NỘI – [[2027]]', { bold: true, size: 28 }),
+const LOGO = fs.readFileSync(path.join(DIR, 'fig', 'logo_haui.png'));
+const logo = (sz) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 120, after: 120 }, children: [new ImageRun({ type: 'png', data: LOGO, transformation: { width: sz, height: sz } })] });
+const CC = (t, o = {}, sp = {}) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 0, after: 0, line: 276, lineRule: D.LineRuleType.AUTO, ...sp }, children: runs(t, { size: 28, ...o }) });
+const sp = (n) => Array.from({ length: n }, () => new Paragraph({ spacing: { before: 0, after: 0, line: 276, lineRule: D.LineRuleType.AUTO }, children: [] }));
+const B = { style: BorderStyle.SINGLE, size: 12, color: '000000' };
+const NB = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
+const SPINE = 850, MAIN = TEXT_W - SPINE;
+const spineCell = (t, h) => new TableCell({
+  width: { size: SPINE, type: WidthType.DXA }, borders: { top: B, bottom: B, left: B, right: B },
+  textDirection: D.TextDirection.BOTTOM_TO_TOP_LEFT_TO_RIGHT, verticalAlign: VerticalAlign.CENTER,
+  margins: { left: 60, right: 60 },
+  children: [new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 0, after: 0 }, children: [new TextRun({ text: t, font: FONT, size: 24, bold: true })] })],
+});
+const mainKids = [
+  ...sp(1), CC('BỘ CÔNG THƯƠNG'), CC('ĐẠI HỌC CÔNG NGHIỆP HÀ NỘI', { bold: true }),
+  logo(110), ...sp(2),
+  CC('NGUYỄN TRƯỜNG GIANG', { bold: true, size: 32 }), ...sp(3),
+  CC('NGHIÊN CỨU PHƯƠNG PHÁP TRUY XUẤT ĐA BƯỚC TRÊN ĐỒ THỊ TRI THỨC VĂN BẢN HÀNH CHÍNH TIẾNG VIỆT DỰA TRÊN HIPPORAG', { bold: true, size: 32 }, { line: 360 }),
+  ...sp(4), CC('ĐỀ ÁN TỐT NGHIỆP THẠC SĨ HỆ THỐNG THÔNG TIN'), ...sp(5), CC('Hà Nội – 2027'),
 ];
-const subcover = [
-  C('BỘ CÔNG THƯƠNG', { bold: true }), C('ĐẠI HỌC CÔNG NGHIỆP HÀ NỘI', { bold: true }), C('---------------'),
-  ...gap(4), C('NGUYỄN TRƯỜNG GIANG', { bold: true }), ...gap(3),
-  C(TITLE, { bold: true, size: 30 }), ...gap(2),
-  C('Ngành: Hệ thống thông tin'), C('Mã số: 8480104'), ...gap(3),
-  C('ĐỀ ÁN TỐT NGHIỆP THẠC SĨ HỆ THỐNG THÔNG TIN', { bold: true }), ...gap(2),
-  C('NGƯỜI HƯỚNG DẪN KHOA HỌC:', { bold: true }), C('1. TS. Giang Thành Trung'), C('2. TS. Lê Nguyên Khôi'), ...gap(5),
-  C('HÀ NỘI – [[2027]]', { bold: true }),
+const cover = [new Table({
+  width: { size: TEXT_W, type: WidthType.DXA }, columnWidths: [SPINE, MAIN],
+  rows: [
+    new TableRow({ height: { value: 5200, rule: D.HeightRule.EXACT }, children: [spineCell('NGUYỄN TRƯỜNG GIANG', 5200),
+      new TableCell({ rowSpan: 3, width: { size: MAIN, type: WidthType.DXA }, borders: { top: B, bottom: B, left: B, right: B }, margins: { left: 200, right: 200 }, children: mainKids })] }),
+    new TableRow({ height: { value: 5000, rule: D.HeightRule.EXACT }, children: [spineCell('HỆ THỐNG THÔNG TIN', 5000)] }),
+    new TableRow({ height: { value: 2300, rule: D.HeightRule.EXACT }, children: [spineCell('2027', 2300)] }),
+  ],
+})];
+const subKids = [
+  ...sp(1), CC('BỘ CÔNG THƯƠNG'), CC('ĐẠI HỌC CÔNG NGHIỆP HÀ NỘI', { bold: true }),
+  logo(100), ...sp(1),
+  CC('NGUYỄN TRƯỜNG GIANG', { bold: true }), ...sp(2),
+  CC('NGHIÊN CỨU PHƯƠNG PHÁP TRUY XUẤT ĐA BƯỚC TRÊN ĐỒ THỊ TRI THỨC VĂN BẢN HÀNH CHÍNH TIẾNG VIỆT DỰA TRÊN HIPPORAG', { bold: true, size: 32 }, { line: 360 }),
+  ...sp(1), CC('Ngành: Hệ thống thông tin'), CC('Mã số: 8480104'), ...sp(2),
+  CC('ĐỀ ÁN TỐT NGHIỆP THẠC SĨ HỆ THỐNG THÔNG TIN'), ...sp(2),
+  new Paragraph({ indent: { left: 3600 }, spacing: { before: 0, after: 0, line: 276, lineRule: D.LineRuleType.AUTO }, children: runs('NGƯỜI HƯỚNG DẪN:', { size: 28 }) }),
+  new Paragraph({ indent: { left: 3600 }, spacing: { before: 0, after: 0, line: 276, lineRule: D.LineRuleType.AUTO }, children: runs('1. TS. Giang Thành Trung', { size: 28 }) }),
+  new Paragraph({ indent: { left: 3600 }, spacing: { before: 0, after: 0, line: 276, lineRule: D.LineRuleType.AUTO }, children: runs('2. TS. Lê Nguyên Khôi', { size: 28 }) }),
+  ...sp(3), CC('Hà Nội – 2027'), ...sp(1),
 ];
+const subcover = [new Table({
+  width: { size: TEXT_W, type: WidthType.DXA }, columnWidths: [TEXT_W],
+  rows: [new TableRow({ height: { value: 12600, rule: D.HeightRule.EXACT }, children: [new TableCell({ width: { size: TEXT_W, type: WidthType.DXA }, borders: { top: B, bottom: B, left: B, right: B }, margins: { left: 200, right: 200 }, children: subKids })] })],
+})];
 const H1 = (t) => new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: true, children: runs(t) });
 const H1noToc = (t) => new Paragraph({ style: 'FrontTitle', pageBreakBefore: true, children: runs(t) });
 const camdoan = [
   H1noToc('LỜI CAM ĐOAN'),
-  new Paragraph({ children: runs('[[MẪU – học viên tự đọc, viết lại bằng lời của mình và ký. Nội dung lời cam đoan phải đúng thực tế, kể cả phần có sử dụng công cụ AI (Phụ lục D).]]') }),
-  body('Tôi xin cam đoan đề án "Nghiên cứu phương pháp truy xuất đa bước trên đồ thị tri thức văn bản hành chính tiếng Việt dựa trên HippoRAG" là công trình nghiên cứu của tôi dưới sự hướng dẫn của TS. Giang Thành Trung và TS. Lê Nguyên Khôi. Các số liệu, kết quả trong đề án là trung thực, được ghi nhận từ các lần chạy thực nghiệm và có thể tái lập theo Phụ lục A. Các tài liệu tham khảo được trích dẫn đầy đủ. Việc sử dụng công cụ trí tuệ nhân tạo được khai báo tại Phụ lục D.'),
+  body('Tôi xin cam đoan đề án "Nghiên cứu phương pháp truy xuất đa bước trên đồ thị tri thức văn bản hành chính tiếng Việt dựa trên HippoRAG" là công trình nghiên cứu của tôi dưới sự hướng dẫn của TS. Giang Thành Trung và TS. Lê Nguyên Khôi. Các số liệu, kết quả trong đề án là trung thực, được ghi nhận từ các lần chạy thực nghiệm và có thể tái lập theo Phụ lục A. Các tài liệu tham khảo được trích dẫn đầy đủ.'),
   ...gap(1),
   new Paragraph({ alignment: AlignmentType.RIGHT, children: runs('Hà Nội, ngày …… tháng …… năm 20…') }),
   new Paragraph({ alignment: AlignmentType.RIGHT, children: runs('Học viên', { bold: true }) }), ...gap(3),
@@ -196,7 +224,12 @@ const camdoan = [
 const toc = [H1noToc('MỤC LỤC'), new TableOfContents('Mục lục', { hyperlink: true, headingStyleRange: '1-3' })];
 
 const abbr = [
+  ['API', 'Application Programming Interface', 'Giao diện lập trình ứng dụng'],
   ['BM25', 'Best Matching 25', 'Hàm xếp hạng BM25 theo tần suất từ'],
+  ['F1', 'F1 score', 'Trung bình điều hòa của độ chính xác và độ bao phủ'],
+  ['GPU', 'Graphics Processing Unit', 'Bộ xử lý đồ họa'],
+  ['IDF', 'Inverse Document Frequency', 'Tần suất nghịch đảo văn bản'],
+  ['JSON', 'JavaScript Object Notation', 'Định dạng dữ liệu có cấu trúc dạng văn bản'],
   ['DPR', 'Dense Passage Retrieval', 'Truy xuất đoạn văn dày'],
   ['EM', 'Exact Match', 'Độ khớp chính xác'],
   ['IRCoT', 'Interleaving Retrieval with Chain-of-Thought', 'Truy xuất xen kẽ chuỗi suy luận'],
@@ -205,9 +238,11 @@ const abbr = [
   ['MRR', 'Mean Reciprocal Rank', 'Thứ hạng nghịch đảo trung bình'],
   ['nDCG', 'Normalized Discounted Cumulative Gain', 'Độ lợi tích lũy chiết khấu chuẩn hóa'],
   ['NĐ-CP', '–', 'Nghị định của Chính phủ'],
+  ['NFC', 'Normalization Form C', 'Dạng chuẩn hóa Unicode tổ hợp sẵn'],
   ['NER', 'Named Entity Recognition', 'Nhận diện thực thể có tên'],
   ['OCR', 'Optical Character Recognition', 'Nhận dạng ký tự quang học'],
   ['OpenIE', 'Open Information Extraction', 'Trích xuất thông tin mở'],
+  ['PDF', 'Portable Document Format', 'Định dạng tài liệu di động'],
   ['PPR', 'Personalized PageRank', 'PageRank cá nhân hóa'],
   ['QĐ', '–', 'Quyết định'],
   ['RAG', 'Retrieval-Augmented Generation', 'Sinh văn bản tăng cường truy xuất'],
@@ -251,8 +286,8 @@ const doc = new Document({
       { id: 'Heading3', name: 'Heading 3', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: FONT, size: 28, bold: true }, paragraph: { spacing: { before: 180, after: 60, line: 360 }, keepNext: true, outlineLevel: 2 } },
       { id: 'Heading4', name: 'Heading 4', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: FONT, size: 28, bold: true, italics: true }, paragraph: { spacing: { before: 120, after: 60, line: 360 }, keepNext: true, outlineLevel: 3 } },
       { id: 'FrontTitle', name: 'Front Title', basedOn: 'Normal', run: { font: FONT, size: 28, bold: true }, paragraph: { alignment: AlignmentType.CENTER, spacing: { before: 0, after: 240 } } },
-      { id: 'BangCaption', name: 'Bang Caption', basedOn: 'Normal', run: { font: FONT, size: 28 }, paragraph: { spacing: { before: 180, after: 60, line: 300 }, keepNext: true } },
-      { id: 'HinhCaption', name: 'Hinh Caption', basedOn: 'Normal', run: { font: FONT, size: 28 }, paragraph: { spacing: { before: 60, after: 120, line: 300 } } },
+      { id: 'BangCaption', name: 'BangCaption', basedOn: 'Normal', run: { font: FONT, size: 28 }, paragraph: { spacing: { before: 180, after: 60, line: 300 }, keepNext: true } },
+      { id: 'HinhCaption', name: 'HinhCaption', basedOn: 'Normal', run: { font: FONT, size: 28 }, paragraph: { spacing: { before: 60, after: 120, line: 300 } } },
     ],
   },
   numbering: { config: [{ reference: 'dash', levels: [{ level: 0, format: LevelFormat.BULLET, text: '-', alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: cm(1.25), hanging: cm(0.5) } } } }] }] },

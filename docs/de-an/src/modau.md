@@ -38,7 +38,7 @@ Luận điểm cơ bản của đề án là: các quan hệ giữa văn bản h
 
 ### 5. Phương pháp nghiên cứu
 
-Đề án sử dụng các phương pháp: nghiên cứu tài liệu để tổng hợp cơ sở lý thuyết và xác định khoảng trống; mô hình hóa để biểu diễn kho văn bản bằng đồ thị không đồng nhất và quá trình truy xuất bằng PageRank có trọng số; thực nghiệm để cài đặt phương pháp đề xuất và các phương pháp đối chứng trên cùng dữ liệu, cùng phân đoạn, cùng mô hình; đánh giá định lượng bằng các độ đo truy xuất (Recall@5, nDCG@10, MRR) và hỏi đáp (EM, F1, độ trung thực, tỉ lệ từ chối đúng), kiểm định bootstrap ghép cặp; và phương pháp chuyên gia, trong đó người hướng dẫn khoa học kiểm tra mẫu bộ dữ liệu. Tham số chỉ được chọn trên tập phát triển, kết quả báo cáo trên tập kiểm thử.
+Đề án sử dụng các phương pháp: nghiên cứu tài liệu để tổng hợp cơ sở lý thuyết và xác định khoảng trống; mô hình hóa để biểu diễn kho văn bản bằng đồ thị không đồng nhất và quá trình truy xuất bằng PageRank có trọng số; thực nghiệm để cài đặt phương pháp đề xuất và các phương pháp đối chứng trên cùng dữ liệu, cùng phân đoạn, cùng mô hình; đánh giá định lượng bằng các độ đo truy xuất (Recall@5, nDCG@10, MRR) và hỏi đáp (EM, F1, tỉ lệ từ chối đúng, độ chính xác trích dẫn), kiểm định bootstrap ghép cặp; và kiểm định bộ dữ liệu bằng gán nhãn lặp lại của học viên cùng một người gán nhãn độc lập thứ hai. Tham số chỉ được chọn trên tập phát triển, kết quả báo cáo trên tập kiểm thử.
 
 ### 6. Bố cục của đề án
 

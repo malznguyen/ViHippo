@@ -6,7 +6,7 @@ Chương này trình bày các kiến thức nền cần cho phương pháp đ�
 
 ### 1.1.1. Khái niệm, phân loại và thể thức văn bản hành chính
 
-Văn bản hành chính là văn bản do cơ quan, tổ chức ban hành để thực hiện công việc quản lý, điều hành hằng ngày. Khác với văn bản quy phạm pháp luật được ban hành theo trình tự của Luật Ban hành văn bản quy phạm pháp luật [@luat64], văn bản hành chính được điều chỉnh bởi Nghị định số 30/2020/NĐ-CP về công tác văn thư [@nd30]. Điều 7 của Nghị định liệt kê 29 loại văn bản hành chính, trong đó các loại thường gặp tại cơ sở giáo dục đại học là quyết định (cá biệt), quy chế, quy định, hướng dẫn, kế hoạch, thông báo và công văn. Đề án chỉ xét các loại văn bản này; văn bản quy phạm pháp luật được viện dẫn chỉ được ghi nhận số, ký hiệu và trích yếu, như đã thống nhất trong bản giải trình sau thẩm định đề cương.
+Văn bản hành chính là văn bản do cơ quan, tổ chức ban hành để thực hiện công việc quản lý, điều hành hằng ngày. Khác với văn bản quy phạm pháp luật được ban hành theo trình tự của Luật Ban hành văn bản quy phạm pháp luật [@luat64], văn bản hành chính được điều chỉnh bởi Nghị định số 30/2020/NĐ-CP về công tác văn thư [@nd30]. Điều 7 của Nghị định liệt kê 29 loại văn bản hành chính, trong đó các loại thường gặp tại cơ sở giáo dục đại học là quyết định (cá biệt), quy chế, quy định, hướng dẫn, kế hoạch, thông báo và công văn. Đề án chỉ xét các loại văn bản này; văn bản quy phạm pháp luật được viện dẫn chỉ được ghi nhận số, ký hiệu và trích yếu theo đúng phạm vi nghiên cứu.
 
 Nghị định 30/2020/NĐ-CP quy định thể thức gồm chín thành phần chính, trình bày ở vị trí cố định trên trang. Bảng 1.1 liệt kê các thành phần có ý nghĩa với việc tra cứu.
 
