@@ -1,0 +1,50 @@
+/* Lined utilities. screen-line-* lấy từ components/bundle.css (200vw, z-index -1).
+   Mỗi vùng app đặt isolation:isolate và overflow-x:clip để đường kẻ hiện và không tràn sang vùng khác. */
+
+.screen-line-top {
+  position: relative;
+}
+.screen-line-top::before {
+  content: "";
+  z-index: -1;
+  background-color: var(--line);
+  width: 200vw;
+  height: 1px;
+  position: absolute;
+  top: 0;
+  left: -100vw;
+}
+.screen-line-bottom {
+  position: relative;
+}
+.screen-line-bottom::after {
+  content: "";
+  z-index: -1;
+  background-color: var(--line);
+  width: 200vw;
+  height: 1px;
+  position: absolute;
+  bottom: 0;
+  left: -100vw;
+}
+.diagonal-stripes {
+  background-image: repeating-linear-gradient(
+    315deg,
+    color-mix(in oklab, var(--line) 56%, transparent) 0,
+    color-mix(in oklab, var(--line) 56%, transparent) 1px,
+    transparent 1px,
+    transparent var(--stripe-pitch, 10px)
+  );
+}
+.stripe-divider {
+  height: 16px;
+  width: 100%;
+}
+.dot-grid {
+  background-image: radial-gradient(color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px);
+  background-size: var(--dot-pitch, 8px) var(--dot-pitch, 8px);
+}
+.pane {
+  isolation: isolate;
+  overflow-x: clip;
+}

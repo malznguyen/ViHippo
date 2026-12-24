@@ -11,3 +11,5 @@ data/corpus_cache/
 data/corpus_flat/
 data/probe_out/
 .corpus_recovery/
+chat_ui/node_modules/
+chat_ui/dist/

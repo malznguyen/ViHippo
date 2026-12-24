@@ -1,0 +1,173 @@
+@import "tailwindcss";
+@import "./lined/tokens.css";
+@import "./lined/utilities.css";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-accent: var(--accent);
+  --color-accent-muted: var(--accent-muted);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-line: var(--line);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-info: var(--info);
+  --color-success: var(--success);
+  --color-destructive: var(--destructive);
+  --color-link: var(--link);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-bubble: 20px;
+  --radius-composer: 24px;
+  --text-page: 30px;
+  --text-page--line-height: 36px;
+  --text-question: 18px;
+  --text-question--line-height: 28px;
+  --text-answer: 16px;
+  --text-answer--line-height: 28px;
+  --text-doc: 15px;
+  --text-doc--line-height: 26px;
+  --text-ui: 14px;
+  --text-ui--line-height: 20px;
+  --text-meta: 12px;
+  --text-meta--line-height: 16px;
+}
+
+:root {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --z-header: 20;
+  --z-drawer: 30;
+  --z-toast: 40;
+  --z-popover: 50;
+  --header-height: 60px;
+  --radius-bubble: 20px;
+  --radius-composer: 24px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: var(--text-ui);
+  line-height: var(--text-ui--line-height);
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--selection-foreground);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+#composer:focus-visible {
+  outline: none;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+.shimmer-text {
+  background-image: linear-gradient(
+    90deg,
+    var(--muted-foreground) 0%,
+    var(--muted-foreground) 40%,
+    var(--foreground) 50%,
+    var(--muted-foreground) 60%,
+    var(--muted-foreground) 100%
+  );
+  background-size: 200% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-sweep 1.4s linear infinite;
+}
+
+@keyframes answer-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.answer-in {
+  animation: answer-in 200ms ease-out both;
+}
+
+@keyframes hit-settle {
+  from { background: color-mix(in oklab, var(--accent) 100%, var(--foreground) 12%); }
+  to { background: var(--accent); }
+}
+
+.passage-hit {
+  background: var(--accent);
+  box-shadow: inset 2px 0 0 var(--foreground);
+  border-radius: 0 8px 8px 0;
+  animation: hit-settle 600ms ease-out both;
+}
+
+.scroll-fade {
+  mask-image: linear-gradient(to bottom, transparent, black 12px, black calc(100% - 12px), transparent);
+}
+
+.overflow-y-auto,
+.overflow-y-scroll {
+  overflow-x: clip;
+}
+
+.chat-scroll,
+.composer-dock {
+  scrollbar-gutter: stable;
+}
+
+.composer-dock {
+  overflow-x: clip;
+  overflow-y: hidden;
+}

@@ -1,0 +1,235 @@
+/* Lined — generated from tokens.json */
+:root, [data-theme="light"] {
+  --background: oklch(1 0 0); /* Page ground. Everything sits on it; there are no tinted page sections. */
+  --foreground: oklch(0.141 0.005 285.823); /* Body text, headings and icons on `background`, `card`, `popover` and `surface`. */
+  --primary: oklch(0.141 0.005 285.823); /* Solid primary button fill (`Button` default). Ink, not a brand hue. */
+  --primary-foreground: oklch(0.985 0 0); /* Text and icons on `primary`. */
+  --secondary: oklch(0.967 0.001 286.375); /* Secondary button fill and quiet chips. */
+  --secondary-foreground: oklch(0.141 0.005 285.823); /* Text on `secondary`. */
+  --muted: oklch(0.967 0.001 286.375); /* Muted fills: inline code ground, step counters, skeletons. */
+  --muted-foreground: oklch(0.552 0.016 285.938); /* Secondary text: descriptions, taglines, metadata, placeholder copy. On `background` and `card`: 4.8:1 light, 7.6:1 / 6.7:1 dark. On `muted` it drops to 4.4:1 in light (source value kept), so keep muted-on-muted text at 14px+ and non-essential. */
+  --card: oklch(1 0 0); /* Card and panel ground (lifts slightly off `background` in dark). */
+  --card-foreground: oklch(0.141 0.005 285.823); /* Text on `card`. */
+  --popover: oklch(1 0 0); /* Menus, tooltips, dropdowns, hover cards. */
+  --popover-foreground: oklch(0.141 0.005 285.823); /* Text on `popover`. */
+  --accent: oklch(0.967 0.001 286.375); /* Hover and highlighted row fill in menus and lists. */
+  --accent-muted: oklab(0.9670 0.0003 -0.0010 / 0.50); /* Half-strength `accent` for resting hover states (50% light, 20% dark). */
+  --accent-foreground: oklch(0.21 0.006 285.885); /* Text on `accent`. */
+  --border: oklch(0.92 0.004 286.32); /* Component borders: inputs, cards, code blocks, separators inside components. */
+  --line: oklab(0.9488 0.0007 -0.0025); /* The hairline. Layout rules that run edge to edge (`screen-line-*`), the page's `border-x` gutters, lined grids and `diagonal-stripes`. Softer than `border`: 64% border into background. */
+  --input: oklch(0.92 0.004 286.32); /* Input and textarea borders (dark: 15% white). */
+  --ring: oklch(0.705 0.015 286.067); /* Focus ring colour, drawn as a 3px outline at 50% (`outline-ring/50`). At 50% it is below 3:1 against `background` (source value kept); where focus must be unmistakable, draw it at full strength. */
+  --info: oklch(0.623 0.214 259.815); /* Informational accent: verified badges, info callouts. 3.8:1 on white: icons and 24px+ text only. */
+  --success: oklch(0.723 0.219 149.579); /* Success state (status button check, positive deltas). 2.2:1 on white, 9:1 on zinc-950: in light use it only for icons and marks next to a sign or word, never as small text alone. */
+  --destructive: oklch(0.577 0.245 27.325); /* Destructive actions and errors: text, borders and the 10–30% tinted fills of destructive buttons. Light (red-600) 4.8:1 on `background`. Dark (red-400) 6.9:1 on `background`, 6.1:1 on `card`, 5.2:1 on `muted`, 5.4:1 on its own 20% button fill; changed from the source's red-700 (3.1:1) for legibility. */
+  --link: oklch(0.488 0.243 264.376); /* Inline text links in prose. */
+  --dimension: oklab(0.8230 0.0025 -0.0086); /* Dimension/measurement guides on illustrations (60% zinc-400 into background). */
+  --dimension-foreground: oklch(70.5% 0.015 286.067); /* Dimension labels and tick marks. */
+  --surface: oklch(0.985 0 0); /* Raised surfaces: code block frame, Carbon ad, sidebar. */
+  --surface-foreground: oklch(0.141 0.005 285.823); /* Text on `surface`. */
+  --code: var(--background); /* Code block ground (aliases `background`). */
+  --code-foreground: var(--foreground); /* Code text (aliases `foreground`). */
+  --code-number: oklch(0.24 0.01 0 / 0.3); /* Line numbers in code blocks. */
+  --code-highlight: oklch(0.49 0.18 257.61 / 0.06); /* Highlighted line or characters in code blocks. */
+  --selection: oklch(0.141 0.005 285.823); /* Text selection fill (inverted ink). */
+  --selection-foreground: oklch(0.985 0 0); /* Text inside a selection. */
+  --chart-1: oklch(0.32 0 0); /* Chart series 1 (strongest). Charts are monochrome: steps of grey, not hues. */
+  --chart-2: oklch(0.41 0 0); /* Chart series 2. */
+  --chart-3: oklch(0.54 0 0); /* Chart series 3. */
+  --chart-4: oklch(0.71 0 0); /* Chart series 4. */
+  --chart-5: oklch(0.89 0 0); /* Chart series 5 (faintest). */
+  --ring-hairline: inset 0 0 0 1px oklch(0.141 0.005 285.823 / 0.1); /* Card edge: `inset-ring-1 inset-ring-foreground/10` instead of a drop shadow (ink at 10% in light, white at 10% in dark). */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05); /* Buttons with an outline, inputs. */
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); /* Floating menus and popovers only. */
+}
+[data-theme="dark"] {
+  --background: oklch(0.141 0.005 285.823);
+  --foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.141 0.005 285.823);
+  --secondary: oklch(0.274 0.006 286.033);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.274 0.006 286.033);
+  --muted-foreground: oklch(0.705 0.015 286.067);
+  --card: oklch(0.21 0.006 285.885);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.21 0.006 285.885);
+  --popover-foreground: oklch(0.985 0 0);
+  --accent: oklch(0.274 0.006 286.033);
+  --accent-muted: oklab(0.2740 0.0017 -0.0058 / 0.20);
+  --accent-foreground: oklch(0.985 0 0);
+  --border: oklch(0.274 0.006 286.033);
+  --line: oklab(0.2261 0.0016 -0.0054);
+  --input: oklch(1 0 0 / 0.15);
+  --ring: oklch(0.552 0.016 285.938);
+  --destructive: oklch(0.704 0.191 22.216);
+  --link: oklch(0.623 0.214 259.815);
+  --dimension: oklab(0.3242 0.0031 -0.0110);
+  --dimension-foreground: oklch(37% 0.013 285.805);
+  --surface: oklch(0.21 0.006 285.885);
+  --surface-foreground: oklch(0.985 0 0);
+  --code: var(--background);
+  --code-foreground: var(--foreground);
+  --code-number: oklch(0.43 0 0);
+  --code-highlight: oklch(0.71 0.24 42.36 / 0.06);
+  --selection: oklch(0.985 0 0);
+  --selection-foreground: oklch(0.141 0.005 285.823);
+  --chart-1: oklch(1 0 0);
+  --chart-2: oklch(0.73 0 0);
+  --chart-3: oklch(0.51 0 0);
+  --chart-4: oklch(0.39 0 0);
+  --chart-5: oklch(0.32 0 0);
+  --ring-hairline: inset 0 0 0 1px oklch(0.985 0 0 / 0.1);
+}
+:root {
+  --space-0\.5: 2px; /* Hairline nudges: badge padding, icon offsets. */
+  --space-1: 4px; /* Inner padding of code frames (`p-1`), tight icon gaps. */
+  --space-1\.5: 6px; /* Icon-to-label gap in buttons and menu rows. */
+  --space-2: 8px; /* Small gaps, page side padding on mobile (`px-2`), footer rows (`py-2`). */
+  --space-3: 12px; /* Card inner padding, list item gaps. */
+  --space-4: 16px; /* THE step: gutter inset from `line` (`px-4`/`p-4`), grid gaps, title indent (`ml-4`). */
+  --space-6: 24px; /* Gaps between groups inside a block. */
+  --space-8: 32px; /* Block vertical padding (`py-8`), stripe divider height (`h-8`). */
+  --space-12: 48px; /* Top padding of a page frame (`pt-12`). */
+  --header-height: 60px; /* Sticky header height (`--header-height`). */
+  --radius-xs: 2px; /* Highlighted characters in code. */
+  --radius-sm: 4px; /* `rounded`: chips, kbd, small tags. */
+  --radius-md: 6px; /* Inline code, inputs, small buttons. */
+  --radius-lg: 8px; /* Buttons, menu items, step counters, most controls (the most used radius). */
+  --radius-xl: 12px; /* Cards, code block frames, testimonials, previews. */
+  --radius-2xl: 16px; /* Large showcase cards, illustration frames. */
+  --radius-full: 9999px; /* Avatars, pills, dots, toggles. */
+  --hairline: 1px; /* Every rule and border. On retina, inline code borders drop to 0.5px. */
+  --hairline-retina: 0.5px; /* Inline code border on 2x screens (`retina:border-[0.5px]`). */
+  --stripe-pitch: 10px; /* Tile size of `diagonal-stripes` (315deg, 1px lines, `line` at 56%). */
+  --dot-pitch: 8px; /* Tile size of `dot-grid` (1px dots, ink at 5%). */
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Geist", ui-serif, Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-page-title: 500 36px/40px var(--font-heading); /* Page title (`text-4xl font-medium tracking-tight`), set between two `screen-line` hairlines. */
+  --text-section-title: 500 30px/36px var(--font-heading); /* Block heading (`text-3xl font-medium tracking-tight`), left-indented 16px from the gutter. */
+  --text-prose-h2: 500 20px/28px var(--font-heading); /* Doc section heading in prose (`prose-h2:text-xl`). */
+  --text-prose-h3: 500 18px/28px var(--font-heading); /* Doc sub-heading in prose (`prose-h3:text-lg`). */
+  --text-lead: 400 16px/24px var(--font-sans); /* Description under a title, in `muted-foreground`, `text-balance`. */
+  --text-description: 400 15px/1.6 var(--font-sans); /* Component descriptions (`.typeset-description`). */
+  --text-body: 400 14px/20px var(--font-sans); /* Default UI text (`text-sm`): buttons, list rows, menus. */
+  --text-label: 500 14px/20px var(--font-sans); /* Item titles, names, button labels (`text-sm font-medium`). */
+  --text-tagline: 500 14px/1 var(--font-sans); /* Eyebrow above a page title, `muted-foreground` (`text-sm/none tracking-wider`). */
+  --text-caption: 400 12px/16px var(--font-sans); /* Metadata, timestamps, badges (`text-xs`). */
+  --text-quote: 400 16px/24px var(--font-serif); /* Testimonial and pull-quote text (`font-serif`). */
+  --text-code: 400 14px/20px var(--font-mono); /* Code blocks, install commands, inline code (with `ss01` and slashed `zero`). */
+  --text-mono-caption: 400 12px/16px var(--font-mono); /* Counts, versions, kbd hints. */
+}
+.page-title {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  line-height: 40px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.prose-h2 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.prose-h3 {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.lead {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.description {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.tagline {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.quote {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.code {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.mono-caption {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("fonts/Geist-Italic-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
