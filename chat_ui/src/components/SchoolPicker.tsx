@@ -1,7 +1,23 @@
 import { Check, ChevronDown } from "lucide-react";
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { cn } from "../lib/cn";
 import type { School } from "../types";
+
+const GAP = 8;
+const MAX_HEIGHT = 288;
+
+/** Vị trí theo khung nhìn, để khung cha có overflow không cắt menu. */
+function menuStyle(button: HTMLElement, placement: "top" | "bottom", align: "left" | "right"): CSSProperties {
+  const box = button.getBoundingClientRect();
+  const width = document.documentElement.clientWidth;
+  const height = window.innerHeight;
+  const room = (placement === "top" ? box.top : height - box.bottom) - GAP * 2;
+  return {
+    maxHeight: Math.min(MAX_HEIGHT, room),
+    ...(placement === "top" ? { bottom: height - box.top + GAP } : { top: box.bottom + GAP }),
+    ...(align === "right" ? { right: width - box.right } : { left: box.left }),
+  };
+}
 
 /** Chọn trường cho câu hỏi hoặc danh sách văn bản. Giá trị rỗng là mọi trường. */
 export function SchoolPicker({
@@ -21,6 +37,7 @@ export function SchoolPicker({
 }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
+  const [style, setStyle] = useState<CSSProperties>({});
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLUListElement>(null);
@@ -34,12 +51,25 @@ export function SchoolPicker({
 
   useEffect(() => {
     if (!open) return;
-    list.current?.focus();
+    list.current?.focus({ preventScroll: true });
     function onDown(event: MouseEvent) {
       if (!root.current?.contains(event.target as Node)) setOpen(false);
     }
+    // Nút dời chỗ thì đóng menu; cuộn trong danh sách hoặc vùng khác thì giữ.
+    function onScroll(event: Event) {
+      if ((event.target as Node).contains(root.current)) setOpen(false);
+    }
+    function onResize() {
+      setOpen(false);
+    }
     window.addEventListener("mousedown", onDown);
-    return () => window.removeEventListener("mousedown", onDown);
+    window.addEventListener("scroll", onScroll, true);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("mousedown", onDown);
+      window.removeEventListener("scroll", onScroll, true);
+      window.removeEventListener("resize", onResize);
+    };
   }, [open]);
 
   useEffect(() => {
@@ -47,6 +77,7 @@ export function SchoolPicker({
   }, [open, active, id]);
 
   function show() {
+    if (button.current) setStyle(menuStyle(button.current, placement, align));
     setActive(Math.max(0, options.findIndex((option) => option.name === value)));
     setOpen(true);
   }
@@ -115,11 +146,8 @@ export function SchoolPicker({
           aria-label="Chọn trường"
           aria-activedescendant={`${id}-${active}`}
           onKeyDown={onListKey}
-          className={cn(
-            "absolute z-[var(--z-popover)] max-h-72 w-72 max-w-[calc(100vw-3rem)] overflow-y-auto rounded-xl border border-border bg-popover p-1 shadow-lg outline-none",
-            placement === "top" ? "bottom-full mb-2" : "top-full mt-2",
-            align === "right" ? "right-0" : "left-0",
-          )}
+          style={style}
+          className="fixed z-[var(--z-popover)] w-72 max-w-[calc(100vw-3rem)] overflow-y-auto rounded-xl border border-border bg-popover p-1 shadow-lg outline-none"
         >
           {options.map((option, index) => (
             <li
