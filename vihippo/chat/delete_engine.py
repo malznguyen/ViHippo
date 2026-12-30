@@ -13,8 +13,8 @@ def run_real_delete(ctx: JobContext) -> None:
 
     from vihippo import config as C
     from vihippo.corpus import load_corpus
-    from vihippo.engine import ViHippoRAG
 
+    from .azure import open_engine
     from .lean_store import DeleteEmbeddingStore, lean_parquet_stores
 
     C.OUTPUT_DIR = ctx.index_partial
@@ -23,7 +23,7 @@ def run_real_delete(ctx: JobContext) -> None:
     engine = None
     try:
         with lean_parquet_stores(DeleteEmbeddingStore):
-            engine = ViHippoRAG(corpus, profile="v2")
+            engine = open_engine(corpus, ctx.index_partial, calls_models=False)
         ctx.engine = engine
         _forbid_model_calls(engine)
         ctx.report("delete")
@@ -39,8 +39,8 @@ def run_real_delete(ctx: JobContext) -> None:
 def verify_deleted_index(ctx: JobContext) -> None:
     from vihippo import config as C
     from vihippo.corpus import load_corpus
-    from vihippo.engine import ViHippoRAG
 
+    from .azure import open_engine
     from .lean_store import lean_parquet_stores
 
     if ctx.engine is not None:
@@ -52,7 +52,7 @@ def verify_deleted_index(ctx: JobContext) -> None:
     engine = None
     try:
         with lean_parquet_stores():
-            engine = ViHippoRAG(corpus, profile="v2")
+            engine = open_engine(corpus, ctx.index_partial, calls_models=False)
         _forbid_model_calls(engine)
         engine.prepare_retrieval_objects()
     finally:

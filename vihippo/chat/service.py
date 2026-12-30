@@ -160,6 +160,10 @@ class RealService:
         self._detail = None
         try:
             engine = self._engine_factory()
+        except ChatError as exc:
+            self._state = "error"
+            self._detail = str(exc)
+            raise
         except Exception as exc:  # noqa: BLE001 — phân loại mismatch hoặc lỗi nạp
             _log_original(exc)
             if _is_mismatch(exc):
@@ -191,8 +195,9 @@ class RealService:
     def _default_engine(self):
         from vihippo import config
         from vihippo.corpus import load_corpus
-        from vihippo.engine import ViHippoRAG
         from vihippo.retrievers.dense import AzureEncoder
+
+        from .azure import open_engine
 
         root = index_dir()
         if root is None:
@@ -204,7 +209,7 @@ class RealService:
         engine = None
         try:
             with lean_parquet_stores():
-                engine = ViHippoRAG(corpus, profile="v2")
+                engine = open_engine(corpus, root)
             if not engine._graph_state_available:
                 raise ChatError("Không tìm thấy chỉ mục hoàn chỉnh.")
             engine.prepare_retrieval_objects()

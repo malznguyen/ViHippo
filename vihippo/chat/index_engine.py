@@ -4,16 +4,17 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from .errors import ChatError
 from .ingest import INPUT_USD_PER_TOKEN
-from .jobs import CostOverrun, JobContext, OpenIEFailed
+from .jobs import CostOverrun, JobContext, JobFailed, OpenIEFailed
 from .paths import reference_date
 
 
 def run_real_index(ctx: JobContext) -> None:
     from vihippo import config as C
     from vihippo.corpus import load_corpus
-    from vihippo.engine import ViHippoRAG
 
+    from .azure import open_engine
     from .lean_store import AppendEmbeddingStore, lean_parquet_stores
 
     if not ctx.new_contents:
@@ -24,9 +25,11 @@ def run_real_index(ctx: JobContext) -> None:
     engine = None
     try:
         with lean_parquet_stores(AppendEmbeddingStore):
-            engine = ViHippoRAG(corpus, profile="v2")
+            engine = open_engine(corpus, ctx.index_partial)
         ctx.engine = engine
         _extract_and_index(engine, ctx)
+    except ChatError as exc:
+        raise JobFailed(str(exc)) from None
     except Exception:
         if engine is not None and ctx.engine is None:
             engine.close()
